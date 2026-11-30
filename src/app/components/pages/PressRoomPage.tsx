@@ -9,6 +9,8 @@
    so it stays consistent with the rest of the publication.
 ───────────────────────────────────────────────────────── */
 
+import { Link } from "react-router";
+
 const releases = [
   {
     date: "AUG 12, 2026",
@@ -94,12 +96,20 @@ export function PressRoomPage() {
             contact our communications team.
           </p>
 
-          <a
-            href="mailto:press@thepridetime.com"
-            className="pt-subscribe-btn inline-flex items-center justify-center px-6 py-3"
-          >
-            press@thepridetime.com
-          </a>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="mailto:press@thepridetime.com"
+              className="pt-subscribe-btn inline-flex items-center justify-center px-6 py-3"
+            >
+              press@thepridetime.com
+            </a>
+            <Link
+              to="/contact"
+              className="inline-flex items-center justify-center px-6 py-3 bg-black text-white hover:bg-neutral-800 text-sm font-semibold rounded-sm transition-colors"
+            >
+              Submit Media Inquiry Online &rarr;
+            </Link>
+          </div>
         </section>
 
       </div>

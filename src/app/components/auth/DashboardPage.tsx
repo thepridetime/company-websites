@@ -29,11 +29,16 @@ import {
   X,
   Compass,
   ArrowUpRight,
+  Mail,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import logoImg from "../../../imports/logo.png";
 import { supabase } from "../../../lib/supabase";
-import { setNewsletterSubscribed } from "../../../lib/newsletterPreferences";
+import {
+  NEWSLETTER_CATALOG,
+  setNewsletterSubscribed,
+  getLocalNewsletterPreferences,
+} from "../../../lib/newsletterPreferences";
 import { unsaveArticle, listSavedArticles } from "../../../lib/savedArticles";
 import { clearReadingHistory, getReadingStats } from "../../../lib/readingHistory";
 import { downloadExecutiveReport } from "../../../lib/reportDownload";
@@ -123,6 +128,45 @@ const MAGAZINE_CATEGORIES = [
   },
 ];
 
+function formatReadTime(iso: string): string {
+  try {
+    const d = new Date(iso);
+    const now = new Date();
+    const diffMs = now.getTime() - d.getTime();
+    const diffMins = Math.floor(diffMs / (60 * 1000));
+    if (diffMins < 1) return "Just now";
+    if (diffMins < 60) return `${diffMins}m ago`;
+    const diffHours = Math.floor(diffMins / 60);
+    if (diffHours < 24) return `${diffHours}h ago`;
+    const diffDays = Math.floor(diffHours / 24);
+    if (diffDays === 1) return "Yesterday";
+    if (diffDays < 7) return `${diffDays}d ago`;
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  } catch {
+    return "Recently";
+  }
+}
+
+function getArticleThumbnail(title: string, category: string): string {
+  const t = (title + " " + category).toLowerCase();
+  if (t.includes("quantum") || t.includes("ai") || t.includes("chip") || t.includes("tech") || t.includes("robot")) {
+    return "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=200&q=80";
+  }
+  if (t.includes("bank") || t.includes("settlement") || t.includes("market") || t.includes("stock") || t.includes("finance")) {
+    return "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=200&q=80";
+  }
+  if (t.includes("destination") || t.includes("travel") || t.includes("culture") || t.includes("lifestyle")) {
+    return "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=200&q=80";
+  }
+  if (t.includes("health") || t.includes("pharma") || t.includes("bio") || t.includes("medical")) {
+    return "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=200&q=80";
+  }
+  if (t.includes("energy") || t.includes("solar") || t.includes("oil") || t.includes("gas") || t.includes("power")) {
+    return "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=200&q=80";
+  }
+  return "https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=200&q=80";
+}
+
 export function DashboardPage() {
   const { user, isSignedIn, isLoading, signOut } = useAuth();
   const navigate = useNavigate();
@@ -139,28 +183,21 @@ export function DashboardPage() {
   const [timeFilter, setTimeFilter] = useState("This Month");
 
   useEffect(() => {
-    // If not logged in, populate demo data so the dashboard is immediately accessible and rich
-    if (!user?.id) {
-      setJoinedDate("Sep 2026");
-      setArticlesThisMonth(24);
-      setStreak(12);
-      setSavedArticles(DEMO_SAVED_ARTICLES);
-      setDataLoading(false);
-      return;
-    }
-
     let cancelled = false;
 
     const load = async () => {
       setDataLoading(true);
 
+      const userId = user?.id || "guest";
       const [saved, stats, nlRes, sessionRes] = await Promise.all([
-        listSavedArticles(user.id),
-        getReadingStats(user.id),
-        supabase
-          .from("newsletter_subscriptions")
-          .select("newsletter_key, subscribed")
-          .eq("user_id", user.id),
+        listSavedArticles(userId),
+        getReadingStats(userId),
+        user?.id
+          ? supabase
+              .from("newsletter_subscriptions")
+              .select("newsletter_key, subscribed")
+              .eq("user_id", user.id)
+          : Promise.resolve({ data: [] }),
         supabase.auth.getSession(),
       ]);
 
@@ -174,14 +211,25 @@ export function DashboardPage() {
             year: "numeric",
           })
         );
+      } else {
+        setJoinedDate("Sep 2026");
       }
 
-      setRecentlyRead(stats.recent);
-      setArticlesThisMonth(stats.readsThisMonth || 24);
-      setStreak(stats.streak || 12);
-      setSavedArticles(saved.length > 0 ? saved : DEMO_SAVED_ARTICLES);
+      setRecentlyRead(stats.recent || []);
+      setArticlesThisMonth(stats.readsThisMonth || 0);
+      setStreak(stats.streak || 0);
+
+      if (user?.id) {
+        setSavedArticles(saved || []);
+      } else {
+        setSavedArticles(saved.length > 0 ? saved : DEMO_SAVED_ARTICLES);
+      }
 
       const map: Record<string, boolean> = {};
+      const localPrefs = getLocalNewsletterPreferences(userId);
+      for (const [k, v] of Object.entries(localPrefs)) {
+        map[k] = v;
+      }
       for (const row of nlRes.data ?? []) {
         map[row.newsletter_key] = row.subscribed;
       }
@@ -207,9 +255,23 @@ export function DashboardPage() {
     e.preventDefault();
     e.stopPropagation();
     setSavedArticles((prev) => prev.filter((a) => a.path !== path));
-    if (user?.id) {
-      await unsaveArticle(user.id, path);
+    await unsaveArticle(user?.id || "guest", path);
+  };
+
+  const handleClearHistory = async () => {
+    if (!window.confirm("Are you sure you want to clear your reading history?")) return;
+    const ok = await clearReadingHistory(user?.id);
+    if (ok) {
+      setRecentlyRead([]);
+      setArticlesThisMonth(0);
+      setStreak(0);
     }
+  };
+
+  const handleToggleNewsletter = async (key: string) => {
+    const nextVal = !subscribed[key];
+    setSubscribed((prev) => ({ ...prev, [key]: nextVal }));
+    await setNewsletterSubscribed(user?.id || "guest", key, nextVal);
   };
 
   const handleInstallClick = () => {
@@ -318,12 +380,26 @@ export function DashboardPage() {
             </a>
 
             <a
-              href="#reading-activity-section"
+              href="#reading-history-section"
               onClick={() => setSidebarOpen(false)}
               className="flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition"
             >
               <Clock size={17} />
               <span>Reading History</span>
+              {recentlyRead.length > 0 && (
+                <span className="ml-auto bg-slate-800 text-slate-300 text-[10.5px] px-2 py-0.5 rounded-full">
+                  {recentlyRead.length}
+                </span>
+              )}
+            </a>
+
+            <a
+              href="#newsletters-section"
+              onClick={() => setSidebarOpen(false)}
+              className="flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition"
+            >
+              <Mail size={17} />
+              <span>Newsletters</span>
             </a>
 
             <Link
@@ -887,6 +963,82 @@ export function DashboardPage() {
                 </div>
               </section>
 
+              {/* CARD: RECENT READING HISTORY (FROM DATABASE) */}
+              <section id="reading-history-section" className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
+                <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
+                  <div className="flex items-center gap-2">
+                    <Clock size={17} className="text-[#e31b23]" />
+                    <h2 className="font-serif text-lg font-bold text-slate-900">
+                      Reading History
+                    </h2>
+                    {recentlyRead.length > 0 && (
+                      <span className="bg-slate-100 text-slate-700 text-[11px] font-bold px-2 py-0.5 rounded-full">
+                        {recentlyRead.length}
+                      </span>
+                    )}
+                  </div>
+                  {recentlyRead.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={handleClearHistory}
+                      className="text-xs font-semibold text-slate-400 hover:text-red-600 flex items-center gap-1 transition cursor-pointer"
+                      title="Clear reading history from database"
+                    >
+                      <Trash2 size={12} /> Clear History
+                    </button>
+                  )}
+                </div>
+
+                {recentlyRead.length === 0 ? (
+                  <div className="text-center py-6 px-4">
+                    <BookOpen size={28} className="mx-auto text-slate-300 mb-2" />
+                    <p className="text-xs text-slate-500 font-medium">
+                      No reading history recorded yet.
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Articles you open across World, Tech, and Markets will automatically sync here.
+                    </p>
+                    <Link
+                      to="/breaking-news"
+                      className="inline-block mt-3 text-xs font-bold text-red-600 hover:text-red-700"
+                    >
+                      Explore Latest Stories &rarr;
+                    </Link>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {recentlyRead.slice(0, 5).map((item, idx) => (
+                      <Link
+                        key={`${item.path}-${idx}`}
+                        to={item.path}
+                        className="group flex items-center justify-between gap-3 p-2.5 rounded-xl border border-slate-100 hover:border-slate-300 hover:bg-slate-50 transition"
+                      >
+                        <img
+                          src={getArticleThumbnail(item.title, item.category)}
+                          alt={item.title}
+                          className="w-12 h-12 rounded-lg object-cover shrink-0"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-2 mb-0.5">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-red-600 truncate max-w-[130px]">
+                              {item.category || "General"}
+                            </span>
+                            <span className="text-slate-300">&bull;</span>
+                            <span className="text-[10px] text-slate-400">
+                              {formatReadTime(item.read_at)}
+                            </span>
+                          </div>
+                          <h4 className="font-serif font-bold text-xs text-slate-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
+                            {item.title}
+                          </h4>
+                        </div>
+                        <ArrowUpRight size={14} className="text-slate-300 group-hover:text-red-600 shrink-0 transition" />
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </section>
+
               {/* CARD: SAVED ARTICLES */}
               <section id="saved-articles-section" className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
                 <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
@@ -895,52 +1047,124 @@ export function DashboardPage() {
                     <h2 className="font-serif text-lg font-bold text-slate-900">
                       Saved Articles
                     </h2>
+                    {savedArticles.length > 0 && (
+                      <span className="bg-amber-100 text-amber-800 text-[11px] font-bold px-2 py-0.5 rounded-full">
+                        {savedArticles.length}
+                      </span>
+                    )}
                   </div>
                   <Link
                     to="/featured"
                     className="text-xs font-bold text-red-600 hover:text-red-700 flex items-center gap-1 group"
                   >
-                    See All <ChevronRight size={13} className="group-hover:translate-x-0.5 transition" />
+                    Browse <ChevronRight size={13} className="group-hover:translate-x-0.5 transition" />
                   </Link>
                 </div>
 
+                {savedArticles.length === 0 ? (
+                  <div className="text-center py-6 px-4">
+                    <Bookmark size={28} className="mx-auto text-slate-300 mb-2" />
+                    <p className="text-xs text-slate-500 font-medium">
+                      You haven't saved any articles yet.
+                    </p>
+                    <p className="text-[11px] text-slate-400 mt-1">
+                      Click the bookmark button on any story to save it for offline reading.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {savedArticles.map((a) => (
+                      <div
+                        key={`${a.path}|${a.title}`}
+                        className="group flex items-center justify-between gap-3 p-2.5 rounded-xl border border-slate-100 hover:border-slate-300 hover:bg-slate-50 transition"
+                      >
+                        <Link to={a.path} className="flex items-center gap-3 min-w-0 flex-1">
+                          <img
+                            src={getArticleThumbnail(a.title, a.category)}
+                            alt={a.title}
+                            className="w-14 h-14 rounded-lg object-cover shrink-0"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-red-600 block mb-0.5">
+                              {a.category || "Editorial"}
+                            </span>
+                            <h4 className="font-serif font-bold text-xs text-slate-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
+                              {a.title}
+                            </h4>
+                            <span className="text-[10.5px] text-slate-400 mt-1 block">
+                              {a.saved_at ? (a.saved_at.includes("T") ? new Date(a.saved_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : a.saved_at) : "Saved"}
+                            </span>
+                          </div>
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={(e) => handleUnsave(e, a.path)}
+                          title="Remove from saved articles"
+                          className="p-1.5 text-slate-300 hover:text-red-600 transition cursor-pointer"
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </section>
+
+              {/* CARD: NEWSLETTER SUBSCRIPTIONS (SYNCED TO DB) */}
+              <section id="newsletters-section" className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
+                <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
+                  <div className="flex items-center gap-2">
+                    <Mail size={17} className="text-[#e31b23]" />
+                    <h2 className="font-serif text-lg font-bold text-slate-900">
+                      Editorial Newsletters
+                    </h2>
+                  </div>
+                  <Link
+                    to="/dashboard/notifications"
+                    className="text-xs font-bold text-red-600 hover:text-red-700 flex items-center gap-1 group"
+                  >
+                    Manage All <ChevronRight size={13} className="group-hover:translate-x-0.5 transition" />
+                  </Link>
+                </div>
+
+                <p className="text-xs text-slate-500 mb-4">
+                  Curated intelligence briefings delivered directly to {activeUser.email || "your inbox"}.
+                </p>
+
                 <div className="space-y-3">
-                  {savedArticles.map((a) => (
-                    <div
-                      key={`${a.path}|${a.title}`}
-                      className="group flex items-center justify-between gap-3 p-2.5 rounded-xl border border-slate-100 hover:border-slate-300 hover:bg-slate-50 transition"
-                    >
-                      <Link to={a.path} className="flex items-center gap-3 min-w-0 flex-1">
-                        <img
-                          src={
-                            a.title.includes("Destinations")
-                              ? "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=150&q=80"
-                              : a.title.includes("Quantum")
-                              ? "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=150&q=80"
-                              : "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=150&q=80"
-                          }
-                          alt={a.title}
-                          className="w-14 h-14 rounded-lg object-cover shrink-0"
-                        />
+                  {NEWSLETTER_CATALOG.slice(0, 4).map((nl) => {
+                    const isSubbed = Boolean(subscribed[nl.key]);
+                    return (
+                      <div
+                        key={nl.key}
+                        className="flex items-center justify-between gap-3 p-2.5 rounded-xl border border-slate-100 hover:border-slate-200 bg-slate-50/50"
+                      >
                         <div className="min-w-0 flex-1">
-                          <h4 className="font-serif font-bold text-xs text-slate-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
-                            {a.title}
+                          <h4 className="text-xs font-bold text-slate-900 leading-snug">
+                            {nl.name}
                           </h4>
-                          <span className="text-[10.5px] text-slate-400 mt-1 block">
-                            {a.saved_at || "Sep 4, 2026"}
+                          <span className="text-[10.5px] text-slate-400 block mt-0.5">
+                            {nl.freq}
                           </span>
                         </div>
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={(e) => handleUnsave(e, a.path)}
-                        title="Remove from saved articles"
-                        className="p-1.5 text-slate-300 hover:text-red-600 transition"
-                      >
-                        <Trash2 size={14} />
-                      </button>
-                    </div>
-                  ))}
+                        <button
+                          type="button"
+                          onClick={() => handleToggleNewsletter(nl.key)}
+                          className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+                            isSubbed ? "bg-[#e31b23]" : "bg-slate-200"
+                          }`}
+                          role="switch"
+                          aria-checked={isSubbed}
+                        >
+                          <span
+                            className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
+                              isSubbed ? "translate-x-5" : "translate-x-0"
+                            }`}
+                          />
+                        </button>
+                      </div>
+                    );
+                  })}
                 </div>
               </section>
 

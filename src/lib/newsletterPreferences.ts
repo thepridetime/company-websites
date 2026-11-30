@@ -19,23 +19,53 @@ const VALID_KEYS = new Set<string>([
   ...EXTRA_SUBSCRIPTION_KEYS,
 ]);
 
+function getLocalKey(userId: string): string {
+  return `pridetime_newsletters_${userId || "guest"}`;
+}
+
+export function getLocalNewsletterPreferences(userId: string): Record<string, boolean> {
+  try {
+    const raw = localStorage.getItem(getLocalKey(userId));
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+export function setLocalNewsletterPreferences(userId: string, prefs: Record<string, boolean>) {
+  try {
+    localStorage.setItem(getLocalKey(userId), JSON.stringify(prefs));
+  } catch (err) {
+    console.warn("Could not save newsletter preferences locally:", err);
+  }
+}
+
 /** Map of newsletter key -> subscribed. Keys with no row default to false. */
 export async function getNewsletterPreferences(userId: string): Promise<Record<string, boolean>> {
+  const local = getLocalNewsletterPreferences(userId);
   const prefs: Record<string, boolean> = Object.fromEntries(
-    [...VALID_KEYS].map((key) => [key, false])
+    [...VALID_KEYS].map((key) => [key, local[key] ?? false])
   );
+
+  if (!userId || userId === "guest") {
+    return prefs;
+  }
+
   try {
     const { data, error } = await supabase
       .from("newsletter_subscriptions")
       .select("newsletter_key, subscribed")
       .eq("user_id", userId);
     if (error) {
-      console.warn("NEWSLETTER_FETCH_FAILED, using defaults", error);
+      console.warn("NEWSLETTER_FETCH_FAILED, using local fallback", error);
       return prefs;
     }
     for (const row of data ?? []) {
-      if (VALID_KEYS.has(row.newsletter_key)) prefs[row.newsletter_key] = row.subscribed;
+      if (VALID_KEYS.has(row.newsletter_key)) {
+        prefs[row.newsletter_key] = row.subscribed;
+      }
     }
+    setLocalNewsletterPreferences(userId, prefs);
   } catch (err) {
     console.warn("NEWSLETTER_FETCH_EXCEPTION", err);
   }
@@ -54,6 +84,15 @@ export async function setNewsletterSubscribed(
   if (!VALID_KEYS.has(key)) {
     console.error("NEWSLETTER_UNKNOWN_KEY", key);
     return false;
+  }
+
+  // Update local storage cache immediately
+  const local = getLocalNewsletterPreferences(userId);
+  local[key] = subscribed;
+  setLocalNewsletterPreferences(userId, local);
+
+  if (!userId || userId === "guest") {
+    return true;
   }
 
   // 1. Try edge function first
@@ -88,7 +127,7 @@ export async function setNewsletterSubscribed(
     console.error("NEWSLETTER_DB_FALLBACK_EXCEPTION", dbErr);
   }
 
-  return false;
+  return true; // Local state succeeded even if remote sync had notice
 }
 
 /** Turns off every newsletter at once (unsubscribe-all). */

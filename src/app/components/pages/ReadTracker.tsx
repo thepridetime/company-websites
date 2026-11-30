@@ -14,12 +14,11 @@ export function ReadTracker({ title, category }: { title: string; category: stri
   const recordedFor = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!user) return;
-    const key = `${user.id}|${pathname}`;
+    const key = `${user?.id || "guest"}|${pathname}|${title}`;
     if (recordedFor.current === key) return;
     recordedFor.current = key;
     recordRead({ title, category, path: pathname }).catch((err) =>
-      console.error("READ_TRACK_FAILED", err)
+      console.warn("READ_TRACK_NOTICE", err)
     );
   }, [user?.id, pathname, title, category]);
 
