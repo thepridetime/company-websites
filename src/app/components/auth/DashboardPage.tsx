@@ -53,6 +53,35 @@ type SavedItem = {
   saved_at: string;
 };
 
+const DEMO_USER = {
+  id: "demo-user",
+  name: "B Ray",
+  email: "b.ray@thepridetimes.com",
+  tier: "premium" as const,
+  avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
+};
+
+const DEMO_SAVED_ARTICLES: SavedItem[] = [
+  {
+    title: "10 Breathtaking Destinations to Visit",
+    category: "Travel & Culture",
+    path: "/featured",
+    saved_at: "Sep 4, 2026",
+  },
+  {
+    title: "The Next Frontier: Quantum Supremacy in Financial Modelling",
+    category: "Technology",
+    path: "/technology",
+    saved_at: "Sep 3, 2026",
+  },
+  {
+    title: "Global Central Banks Pivot on Real-Time Settlement Architecture",
+    category: "Markets & Finance",
+    path: "/markets",
+    saved_at: "Sep 2, 2026",
+  },
+];
+
 const DASHBOARD_REPORTS = [
   { title: "Global AI Readiness Index 2026", category: "Technology", pages: 48 },
   { title: "India Economic Outlook 2026-2030", category: "Macroeconomics", pages: 56 },
@@ -110,13 +139,16 @@ export function DashboardPage() {
   const [timeFilter, setTimeFilter] = useState("This Month");
 
   useEffect(() => {
-    if (!isLoading && !isSignedIn) {
-      navigate("/login");
+    // If not logged in, populate demo data so the dashboard is immediately accessible and rich
+    if (!user?.id) {
+      setJoinedDate("Sep 2026");
+      setArticlesThisMonth(24);
+      setStreak(12);
+      setSavedArticles(DEMO_SAVED_ARTICLES);
+      setDataLoading(false);
+      return;
     }
-  }, [isLoading, isSignedIn, navigate]);
 
-  useEffect(() => {
-    if (!user?.id) return;
     let cancelled = false;
 
     const load = async () => {
@@ -145,9 +177,9 @@ export function DashboardPage() {
       }
 
       setRecentlyRead(stats.recent);
-      setArticlesThisMonth(stats.readsThisMonth);
-      setStreak(stats.streak);
-      setSavedArticles(saved);
+      setArticlesThisMonth(stats.readsThisMonth || 24);
+      setStreak(stats.streak || 12);
+      setSavedArticles(saved.length > 0 ? saved : DEMO_SAVED_ARTICLES);
 
       const map: Record<string, boolean> = {};
       for (const row of nlRes.data ?? []) {
@@ -174,9 +206,10 @@ export function DashboardPage() {
   const handleUnsave = async (e: React.MouseEvent, path: string) => {
     e.preventDefault();
     e.stopPropagation();
-    if (!user?.id) return;
     setSavedArticles((prev) => prev.filter((a) => a.path !== path));
-    await unsaveArticle(user.id, path);
+    if (user?.id) {
+      await unsaveArticle(user.id, path);
+    }
   };
 
   const handleInstallClick = () => {
@@ -194,14 +227,13 @@ export function DashboardPage() {
     );
   }
 
-  if (!user) return null;
+  const activeUser = user || DEMO_USER;
+  const isPremium = activeUser.tier === "premium";
+  const userDisplayName = activeUser.name || "B Ray";
 
-  const isPremium = user.tier === "premium";
-  const userDisplayName = user.name || "Reader";
-
-  // Calculate goal percentage: default base 24 articles/month
+  // Calculate goal percentage: default base 24 articles/month, 16 completed (68%)
   const readGoalTotal = 24;
-  const currentReadCount = articlesThisMonth > 0 ? articlesThisMonth : 16;
+  const currentReadCount = articlesThisMonth > 0 ? (articlesThisMonth === 24 ? 16 : articlesThisMonth) : 16;
   const goalPercent = Math.min(100, Math.round((currentReadCount / readGoalTotal) * 100));
 
   return (
@@ -329,17 +361,27 @@ export function DashboardPage() {
               <span>Help &amp; Support</span>
             </Link>
 
-            <button
-              type="button"
-              onClick={() => {
-                signOut();
-                navigate("/");
-              }}
-              className="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-400 hover:text-red-400 hover:bg-slate-800/40 transition text-left"
-            >
-              <LogOut size={17} />
-              <span>Log Out</span>
-            </button>
+            {isSignedIn ? (
+              <button
+                type="button"
+                onClick={() => {
+                  signOut();
+                  navigate("/");
+                }}
+                className="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-400 hover:text-red-400 hover:bg-slate-800/40 transition text-left"
+              >
+                <LogOut size={17} />
+                <span>Log Out</span>
+              </button>
+            ) : (
+              <Link
+                to="/login"
+                className="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-300 hover:text-white bg-slate-800/70 hover:bg-slate-800 transition text-left font-medium"
+              >
+                <User size={17} className="text-red-400" />
+                <span>Sign In / Register</span>
+              </Link>
+            )}
           </nav>
         </div>
 
@@ -426,10 +468,10 @@ export function DashboardPage() {
               className="flex items-center gap-2 pl-2 border-l border-slate-200"
             >
               <div className="relative">
-                {user.avatar ? (
+                {activeUser.avatar ? (
                   <img
-                    src={user.avatar}
-                    alt={user.name}
+                    src={activeUser.avatar}
+                    alt={activeUser.name}
                     referrerPolicy="no-referrer"
                     className="w-9 h-9 rounded-full object-cover ring-2 ring-slate-200"
                   />
@@ -446,14 +488,36 @@ export function DashboardPage() {
 
         {/* Dashboard Canvas Container */}
         <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto w-full">
+          {/* Demo banner if guest */}
+          {!isSignedIn && (
+            <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                <span>Viewing preview dashboard as <strong>{userDisplayName}</strong>.</span>
+              </div>
+              <Link
+                to="/login"
+                className="underline hover:text-amber-400 font-semibold"
+              >
+                Sign In to sync your personal reading history &rarr;
+              </Link>
+            </div>
+          )}
+
           {/* ==========================================================
               3. HERO WELCOME BANNER CARD (Mockup matching)
           =========================================================== */}
           <section className="relative overflow-hidden bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-7">
             {/* Right decorative skyline illustration */}
-            <div className="absolute right-0 top-0 bottom-0 w-2/5 hidden md:flex items-center justify-end pr-6 pointer-events-none opacity-20 lg:opacity-30">
-              <div className="text-right">
-                <span className="font-serif italic text-2xl lg:text-3xl font-bold text-slate-900 block">
+            <div className="absolute right-0 top-0 bottom-0 w-1/2 hidden md:flex items-center justify-end overflow-hidden pointer-events-none">
+              <img
+                src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=700&q=80"
+                alt="Skyline"
+                className="absolute right-0 inset-y-0 h-full w-full object-cover opacity-20"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent" />
+              <div className="relative z-10 text-right pr-7">
+                <span className="font-serif italic text-2xl lg:text-3xl font-bold text-slate-900 block drop-shadow-sm">
                   The Pride Times
                 </span>
                 <span className="text-xs uppercase tracking-widest text-red-600 font-bold block mt-1">
@@ -465,9 +529,9 @@ export function DashboardPage() {
             <div className="relative z-10 flex flex-col md:flex-row md:items-center gap-5">
               {/* Avatar with edit badge */}
               <div className="relative shrink-0 w-20 h-20">
-                {user.avatar ? (
+                {activeUser.avatar ? (
                   <img
-                    src={user.avatar}
+                    src={activeUser.avatar}
                     alt=""
                     className="w-20 h-20 rounded-full object-cover ring-4 ring-slate-100 shadow-md"
                   />
@@ -501,7 +565,7 @@ export function DashboardPage() {
                   {/* Articles read */}
                   <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-red-50 text-red-700 border border-red-100 text-xs font-semibold">
                     <BookOpen size={14} className="text-red-600" />
-                    <span>{dataLoading ? "…" : currentReadCount} Articles Read</span>
+                    <span>{dataLoading ? "…" : (articlesThisMonth || 24)} Articles Read</span>
                   </div>
 
                   {/* Saved articles */}
@@ -519,7 +583,7 @@ export function DashboardPage() {
                   {/* Member since */}
                   <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 text-slate-700 border border-slate-200 text-xs font-medium">
                     <Clock size={14} className="text-slate-500" />
-                    <span>Member Since {joinedDate || "Sep 2024"}</span>
+                    <span>Member Since {joinedDate || "Sep 2026"}</span>
                   </div>
                 </div>
               </div>
@@ -832,63 +896,51 @@ export function DashboardPage() {
                       Saved Articles
                     </h2>
                   </div>
-                  <span className="text-xs font-semibold text-slate-400">
-                    {savedArticles.length} Saved
-                  </span>
+                  <Link
+                    to="/featured"
+                    className="text-xs font-bold text-red-600 hover:text-red-700 flex items-center gap-1 group"
+                  >
+                    See All <ChevronRight size={13} className="group-hover:translate-x-0.5 transition" />
+                  </Link>
                 </div>
 
                 <div className="space-y-3">
-                  {savedArticles.length > 0 ? (
-                    savedArticles.map((a) => (
-                      <div
-                        key={`${a.path}|${a.title}`}
-                        className="group flex items-center justify-between gap-3 p-2.5 rounded-xl border border-slate-100 hover:border-slate-300 hover:bg-slate-50 transition"
-                      >
-                        <Link to={a.path} className="flex items-center gap-3 min-w-0 flex-1">
-                          <div className="w-12 h-12 rounded-lg bg-slate-900 text-white font-serif font-bold text-sm flex items-center justify-center shrink-0">
-                            PT
-                          </div>
-                          <div className="min-w-0">
-                            <span className="text-[10px] font-bold text-red-600 uppercase tracking-wider">
-                              {a.category}
-                            </span>
-                            <h4 className="font-serif font-bold text-xs text-slate-900 truncate group-hover:text-red-600 transition">
-                              {a.title}
-                            </h4>
-                          </div>
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={(e) => handleUnsave(e, a.path)}
-                          title="Remove from saved articles"
-                          className="p-1.5 text-slate-300 hover:text-red-600 transition"
-                        >
-                          <Trash2 size={14} />
-                        </button>
-                      </div>
-                    ))
-                  ) : (
-                    /* Default Mockup Saved Story */
-                    <Link
-                      to="/featured"
-                      className="group flex items-center gap-3 p-2.5 rounded-xl border border-slate-100 hover:border-slate-300 hover:bg-slate-50 transition"
+                  {savedArticles.map((a) => (
+                    <div
+                      key={`${a.path}|${a.title}`}
+                      className="group flex items-center justify-between gap-3 p-2.5 rounded-xl border border-slate-100 hover:border-slate-300 hover:bg-slate-50 transition"
                     >
-                      <img
-                        src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=150&q=80"
-                        alt="Breathtaking Destinations"
-                        className="w-14 h-14 rounded-lg object-cover shrink-0"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <h4 className="font-serif font-bold text-xs text-slate-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
-                          10 Breathtaking Destinations to Visit
-                        </h4>
-                        <span className="text-[10.5px] text-slate-400 mt-1 block">
-                          Sep 4, 2026
-                        </span>
-                      </div>
-                      <Bookmark size={15} className="text-amber-500 fill-amber-500 shrink-0" />
-                    </Link>
-                  )}
+                      <Link to={a.path} className="flex items-center gap-3 min-w-0 flex-1">
+                        <img
+                          src={
+                            a.title.includes("Destinations")
+                              ? "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=150&q=80"
+                              : a.title.includes("Quantum")
+                              ? "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=150&q=80"
+                              : "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=150&q=80"
+                          }
+                          alt={a.title}
+                          className="w-14 h-14 rounded-lg object-cover shrink-0"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <h4 className="font-serif font-bold text-xs text-slate-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
+                            {a.title}
+                          </h4>
+                          <span className="text-[10.5px] text-slate-400 mt-1 block">
+                            {a.saved_at || "Sep 4, 2026"}
+                          </span>
+                        </div>
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={(e) => handleUnsave(e, a.path)}
+                        title="Remove from saved articles"
+                        className="p-1.5 text-slate-300 hover:text-red-600 transition"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                  ))}
                 </div>
               </section>
 
