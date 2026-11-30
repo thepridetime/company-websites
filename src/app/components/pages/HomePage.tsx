@@ -228,47 +228,22 @@ const sectionStoryCounts = new Map<number, number>(
   ])
 );
 
-/* Stories shown as headline-only rows (no image), so no image repeats. */
-const textOnlyIds = new Set<string>();
-
 const sectionModules = digestSections
   .slice(0, 4)
   .map((section) => {
     const pool = digestArticles.filter(
       (article) => article.sectionNumber === section.number
     );
-    const [lead, ...rest] = claimStories(pool, 5, false);
+    const [lead, ...rest] = pool.slice(0, 5);
 
-    const extras = pool
-      .filter(
-        (article) =>
-          article.id !== lead?.id &&
-          !rest.some((item) => item.id === article.id)
-      )
-      .slice(0, Math.max(0, 5 - rest.length));
-
-    extras.forEach((article) => textOnlyIds.add(article.id));
-
-    return { section, lead, rest: [...rest, ...extras] };
+    return { section, lead, rest };
   })
   .filter((module) => Boolean(module.lead));
 
-/* Latest feed: unused digest stories (with image), then headline-only stories. */
-const feedStories: DigestArticle[] = digestArticles.filter(
-  (article) => !claimedImages.has(article.image)
+/* Latest feed: all digest stories for the selected filter tab */
+const feedAll: DigestArticle[] = digestArticles.filter(
+  (article) => !maEdition1Articles.some((item) => item.id === article.id)
 );
-
-const feedExtras: DigestArticle[] = digestArticles
-  .filter(
-    (article) =>
-      !feedStories.some((item) => item.id === article.id) &&
-      !maEdition1Articles.some((item) => item.id === article.id)
-  )
-  .slice(0, 16);
-
-feedExtras.forEach((article) => textOnlyIds.add(article.id));
-
-const feedAll: DigestArticle[] = [...feedStories, ...feedExtras];
 
 const latestNewsTabs = [
   "All",
@@ -910,22 +885,24 @@ export function HomePage() {
                         <li key={story.id}>
                           <Link
                             to={digestArticlePath(story)}
-                            className="group flex items-start gap-4 py-4 first:pt-0 last:pb-0"
+                            className="group flex items-start gap-4 py-3.5 first:pt-0 last:pb-0"
                           >
-                            {!textOnlyIds.has(story.id) && (
-                              <div className="h-[72px] w-[104px] shrink-0 overflow-hidden rounded-md bg-gray-100">
-                                <ImageWithFallback
-                                  src={story.image}
-                                  alt={story.title}
-                                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                />
-                              </div>
-                            )}
+                            <div className="h-[76px] w-[110px] shrink-0 overflow-hidden rounded-md bg-gray-100">
+                              <ImageWithFallback
+                                src={story.image}
+                                alt={story.title}
+                                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                              />
+                            </div>
 
                             <div className="min-w-0 flex-1">
-                              <h4 className="line-clamp-2 text-[16px] font-bold leading-[1.28] text-gray-950 group-hover:underline">
+                              <h4 className="line-clamp-2 text-[15px] font-bold leading-[1.28] text-gray-950 group-hover:underline">
                                 {story.title}
                               </h4>
+
+                              <p className="mt-1 line-clamp-1 text-[13px] leading-[1.4] text-gray-500">
+                                {story.lede}
+                              </p>
 
                               <div className="mt-1.5">
                                 <TimeStamp>{story.publishedAt}</TimeStamp>
@@ -1009,21 +986,15 @@ export function HomePage() {
                     <Link
                       key={story.id}
                       to={digestArticlePath(story)}
-                      className={`group items-start gap-4 py-7 sm:gap-6 ${
-                        textOnlyIds.has(story.id)
-                          ? "block"
-                          : "grid grid-cols-[110px_1fr] sm:grid-cols-[200px_1fr]"
-                      }`}
+                      className="group grid grid-cols-[110px_1fr] items-start gap-4 py-6 sm:grid-cols-[180px_1fr] sm:gap-6 border-b border-gray-200 last:border-b-0"
                     >
-                      {!textOnlyIds.has(story.id) && (
-                        <div className="h-[80px] w-full overflow-hidden bg-gray-100 sm:h-[126px]">
-                          <ImageWithFallback
-                            src={story.image}
-                            alt={story.title}
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                          />
-                        </div>
-                      )}
+                      <div className="h-[80px] w-full overflow-hidden rounded-md bg-gray-100 sm:h-[120px]">
+                        <ImageWithFallback
+                          src={story.image}
+                          alt={story.title}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
 
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-x-2">
@@ -1041,15 +1012,15 @@ export function HomePage() {
                           </span>
                         </div>
 
-                        <h3 className="mt-1 line-clamp-2 text-[16px] font-bold leading-[1.25] text-gray-950 group-hover:underline sm:text-[21px]">
+                        <h3 className="mt-1 line-clamp-2 text-[16px] font-bold leading-[1.25] text-gray-950 group-hover:underline sm:text-[20px]">
                           {story.title}
                         </h3>
 
-                        <p className="mt-1.5 hidden text-[13px] leading-[1.5] text-gray-500 line-clamp-2 sm:block">
+                        <p className="mt-1.5 text-[13px] leading-[1.5] text-gray-600 line-clamp-2">
                           {story.lede}
                         </p>
 
-                        <div className="mt-1.5">
+                        <div className="mt-2">
                           <TimeStamp>
                             {story.publishedAt} · {story.readTime}
                           </TimeStamp>
@@ -1081,40 +1052,74 @@ export function HomePage() {
               </div>
 
               <div className="min-w-0">
-                <div className="lg:sticky lg:top-24 lg:pt-1">
-                  <SectionHeader title="Magazine" link="/magazine" />
+                <div className="lg:sticky lg:top-24 lg:pt-1 space-y-6">
+                  <div>
+                    <SectionHeader title="Magazine" link="/magazine" />
 
-                  <Link
-                    to="/magazine"
-                    className="group block overflow-hidden rounded-md bg-black"
-                  >
-                    <div className="overflow-hidden rounded-md">
-                      <ImageWithFallback
-                        src={magazinePreview.image}
-                        alt={magazinePreview.title}
-                        className="h-[210px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                      />
+                    <Link
+                      to="/magazine"
+                      className="group block overflow-hidden rounded-md bg-black"
+                    >
+                      <div className="overflow-hidden rounded-md">
+                        <ImageWithFallback
+                          src={magazinePreview.image}
+                          alt={magazinePreview.title}
+                          className="h-[210px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                        />
+                      </div>
+
+                      <div className="p-4">
+                        <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-gray-500">
+                          Pride Times Magazine
+                        </span>
+
+                        <h3 className="mt-1 line-clamp-2 text-[20px] font-extrabold leading-[1.2] text-white">
+                          {magazinePreview.title}
+                        </h3>
+
+                        <p className="mt-1.5 text-[12px] leading-[1.5] text-gray-400">
+                          {magazinePreview.subtitle}
+                        </p>
+
+                        <span className="mt-4 inline-flex items-center gap-1.5 border-b border-white/50 pb-1 text-[10px] font-bold uppercase tracking-wide text-white">
+                          Read Digital Edition
+                          <ArrowRight size={10} />
+                        </span>
+                      </div>
+                    </Link>
+                  </div>
+
+                  <div className="rounded-lg border border-gray-200 bg-gray-50/70 p-4">
+                    <div className="flex items-center justify-between border-b border-gray-200 pb-2">
+                      <h4 className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-gray-950">
+                        Executive Watch
+                      </h4>
+                      <span className="text-[9px] font-bold uppercase tracking-wider text-red-600">
+                        Top 30
+                      </span>
                     </div>
 
-                    <div className="p-4">
-                      <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-gray-500">
-                        Pride Times Magazine
-                      </span>
-
-                      <h3 className="mt-1 line-clamp-2 text-[20px] font-extrabold leading-[1.2] text-white">
-                        {magazinePreview.title}
-                      </h3>
-
-                      <p className="mt-1.5 text-[12px] leading-[1.5] text-gray-400">
-                        {magazinePreview.subtitle}
-                      </p>
-
-                      <span className="mt-4 inline-flex items-center gap-1.5 border-b border-white/50 pb-1 text-[10px] font-bold uppercase tracking-wide text-white">
-                        Read Digital Edition
-                        <ArrowRight size={10} />
-                      </span>
+                    <div className="mt-3 divide-y divide-gray-200/80">
+                      {prideTimes30.slice(0, 4).map((exec) => (
+                        <div key={exec.rank} className="py-2.5 first:pt-0 last:pb-0">
+                          <div className="flex items-center justify-between text-[11px]">
+                            <span className="font-bold text-gray-900">{exec.name}</span>
+                            <span className="text-red-600 font-semibold">{exec.company}</span>
+                          </div>
+                          <p className="mt-0.5 text-[11px] text-gray-500 line-clamp-1">
+                            {exec.sector}
+                          </p>
+                        </div>
+                      ))}
                     </div>
-                  </Link>
+
+                    <Link
+                      to="/ceospotlight"
+                      className="mt-3 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-red-600 hover:underline"
+                    >
+                      View Executive List <ArrowRight size={10} />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1304,51 +1309,58 @@ export function HomePage() {
             </Link>
 
             <div className="mt-10 space-y-12">
-              {editionIndustries.map((group) => (
-                <div key={group.name}>
-                  <div className="mb-4 flex items-baseline justify-between border-b border-gray-300 pb-2">
-                    <h3 className="text-[12px] font-extrabold uppercase tracking-[0.1em] text-gray-950">
-                      {group.name}
-                    </h3>
+              {editionIndustries.map((group) => {
+                const stories = group.stories.slice(
+                  0,
+                  Math.floor(group.stories.length / 4) * 4 || 4
+                );
 
-                    <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
-                      {group.stories.length} stories
-                    </span>
+                return (
+                  <div key={group.name}>
+                    <div className="mb-4 flex items-baseline justify-between border-b border-gray-300 pb-2">
+                      <h3 className="text-[12px] font-extrabold uppercase tracking-[0.1em] text-gray-950">
+                        {group.name}
+                      </h3>
+
+                      <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                        {stories.length} stories
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 items-stretch gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+                      {stories.map((story) => {
+                        const chip = editionDealChip(story);
+
+                        return (
+                          <Link
+                            key={story.id}
+                            to={maEdition1ArticlePath(story)}
+                            className="group flex h-full flex-col"
+                          >
+                            <div className="aspect-[16/10] w-full overflow-hidden rounded-md bg-gray-100">
+                              <ImageWithFallback
+                                src={story.image}
+                                alt={story.title}
+                                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                              />
+                            </div>
+
+                            <div className="flex flex-1 flex-col">
+                              <span className="mt-2.5 block min-h-[1.2em] text-[11px] font-bold uppercase tracking-[0.1em] text-red-600">
+                                {chip ? chip.value : ""}
+                              </span>
+
+                              <h4 className="mt-1 line-clamp-2 min-h-[2.5em] text-[16px] font-bold leading-[1.25] text-gray-950 group-hover:underline">
+                                {story.title}
+                              </h4>
+                            </div>
+                          </Link>
+                        );
+                      })}
+                    </div>
                   </div>
-
-                  <div className="grid grid-cols-1 items-stretch gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-                    {group.stories.map((story) => {
-                      const chip = editionDealChip(story);
-
-                      return (
-                        <Link
-                          key={story.id}
-                          to={maEdition1ArticlePath(story)}
-                          className="group flex h-full flex-col"
-                        >
-                          <div className="aspect-[16/10] w-full overflow-hidden rounded-md bg-gray-100">
-                            <ImageWithFallback
-                              src={story.image}
-                              alt={story.title}
-                              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                          </div>
-
-                          <div className="flex flex-1 flex-col">
-                            <span className="mt-2.5 block min-h-[1.2em] text-[11px] font-bold uppercase tracking-[0.1em] text-red-600">
-                              {chip ? chip.value : ""}
-                            </span>
-
-                            <h4 className="mt-1 line-clamp-2 min-h-[2.5em] text-[16px] font-bold leading-[1.25] text-gray-950 group-hover:underline">
-                              {story.title}
-                            </h4>
-                          </div>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             <details className="mt-8 border border-gray-300">
