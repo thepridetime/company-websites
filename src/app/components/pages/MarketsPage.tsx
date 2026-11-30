@@ -531,20 +531,22 @@ export function MarketsPage() {
                   {marketGlance.map((item) => (
                     <li
                       key={item.indicator}
-                      className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-[1fr_auto]"
+                      className="flex items-center justify-between gap-4 py-3"
                     >
-                      <div>
+                      <div className="min-w-0 pr-2">
                         <p className="text-[13px] font-bold leading-[1.3] text-gray-950">
                           {item.indicator}
                         </p>
-                        <p className="mt-0.5 text-[11px] text-gray-400">
+                        <p className="mt-0.5 text-[11px] text-gray-500 font-medium">
                           {item.source}
                         </p>
                       </div>
 
-                      <p className="text-[14px] font-extrabold tabular-nums text-red-600 sm:text-right">
-                        {item.figure}
-                      </p>
+                      <div className="shrink-0 text-right">
+                        <span className="inline-block text-[14px] font-extrabold text-[#e31b23] tabular-nums whitespace-nowrap bg-red-50 px-2 py-0.5 rounded border border-red-100">
+                          {item.figure}
+                        </span>
+                      </div>
                     </li>
                   ))}
                 </ul>

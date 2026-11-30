@@ -59,7 +59,7 @@ export function articlePath(title: string) {
   return `/article/${articleSlug(title)}`;
 }
 
-function toHomepageArticle(
+export function toHomepageArticle(
   article: DigestArticle | EditionArticle | OctEditionArticle,
   collection = "Global Corporate News Digest"
 ): HomepageArticle {
@@ -217,5 +217,17 @@ export const homepageArticles: HomepageArticle[] = [
 ];
 
 export function getHomepageArticleBySlug(slug?: string) {
-  return homepageArticles.find((article) => article.slug === slug);
+  if (!slug) return undefined;
+  const target = slug.trim().toLowerCase();
+  const targetClean = target.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+  return homepageArticles.find((article) => {
+    if (article.slug.toLowerCase() === target) return true;
+    const cleanArtSlug = article.slug.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    if (cleanArtSlug === targetClean) return true;
+    const titleSlug = articleSlug(article.title).toLowerCase();
+    if (titleSlug === targetClean || titleSlug === target) return true;
+    const cleanTitle = article.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return cleanTitle === targetClean;
+  });
 }

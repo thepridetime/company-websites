@@ -417,6 +417,31 @@ export const maEdition1Articles: EditionArticle[] = [
     keyFacts: [{"label": "Sector", "value": "Industrials, Consumer and Telecoms"}, {"label": "Announced", "value": "29 Jun 2026"}, {"label": "Enterprise value", "value": "$13.5B"}, {"label": "Status", "value": "Pending, expected H2 2026"}],
     highlights: ["Sector: Industrials, Consumer and Telecoms", "Announced: 29 Jun 2026", "Enterprise value: $13.5B", "Status: Pending, expected H2 2026"],
   },
+  {
+    ...base,
+    id: "brightmoor-divests-industrial-unit-to-pe-consortium",
+    industry: "Industrials, Consumer and Telecoms",
+    title: "Brightmoor Holdings divests industrial systems unit in $29.2B transaction",
+    lede: "Brightmoor Holdings reached an agreement to sell its specialized industrial automation division to an international private equity consortium for $29.2 billion in cash.",
+    location: "United Kingdom",
+    readTime: "1 min read",
+    image: img_Manu1,
+    body: [
+      "Brightmoor Holdings reached an agreement to sell its specialized industrial automation division to an international private equity consortium for $29.2 billion in cash. The transaction allows Brightmoor to streamline its operational core while providing substantial liquidity for next-generation automated distribution investments.",
+    ],
+    keyFacts: [
+      { label: "Sector", value: "Industrials, Consumer and Telecoms" },
+      { label: "Announced", value: "14 Jul 2026" },
+      { label: "Enterprise value", value: "$29.2B" },
+      { label: "Status", value: "Pending, expected Q1 2027" },
+    ],
+    highlights: [
+      "Sector: Industrials, Consumer and Telecoms",
+      "Announced: 14 Jul 2026",
+      "Enterprise value: $29.2B",
+      "Status: Pending, expected Q1 2027",
+    ],
+  },
 ];
 
 export const maEdition1DealTable: { deal: string; value: string; announced: string; status: string }[] = [

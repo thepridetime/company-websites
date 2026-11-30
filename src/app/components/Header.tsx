@@ -25,6 +25,7 @@ const primaryNav = [
   { label: "CEO Spotlight", path: "/ceospotlight" },
   { label: "Magazines", path: "/magazine" },
   { label: "Innovation", path: "/innovation" },
+  { label: "Dashboard", path: "/dashboard" },
 ];
 
 const editions = [
@@ -212,21 +213,31 @@ export function Header() {
               Digital Edition
             </Link>
 
-            {/* Signed In User */}
+            {/* Signed In User / Dashboard */}
 
-            {isSignedIn && (
+            {isSignedIn ? (
               <Link
                 to="/dashboard"
-                className="pt-focusable flex items-center gap-1"
+                className="pt-focusable flex items-center gap-1 font-semibold text-white hover:text-red-400"
               >
-                {isPremium && (
+                {isPremium ? (
                   <Crown
                     size={10}
                     className="text-yellow-400"
                   />
+                ) : (
+                  <User size={11} />
                 )}
 
-                {user?.name.split(" ")[0]}
+                <span>{user?.name?.split(" ")[0] || "Dashboard"}</span>
+              </Link>
+            ) : (
+              <Link
+                to="/dashboard"
+                className="pt-focusable flex items-center gap-1 text-gray-300 hover:text-white"
+              >
+                <User size={11} />
+                <span>Dashboard</span>
               </Link>
             )}
 
@@ -332,7 +343,7 @@ export function Header() {
                   onClick={() =>
                     setUserMenuOpen(!userMenuOpen)
                   }
-                  className="pt-account-btn hidden md:flex items-center justify-center transition-colors hover:bg-gray-50"
+                  className="pt-account-btn flex items-center justify-center transition-colors hover:bg-gray-50"
                   aria-label="Account"
                   aria-expanded={userMenuOpen}
                 >
@@ -357,61 +368,77 @@ export function Header() {
                 </button>
 
                 {userMenuOpen && (
-                  <div className="absolute right-0 top-full mt-1 w-52 bg-white border border-gray-200 rounded shadow-lg z-[100]">
+                  <div className="absolute right-0 top-full mt-1 w-56 bg-white border border-gray-200 rounded shadow-lg z-[100]">
                     <div className="px-4 py-3 border-b border-gray-100">
-                      <p className="text-sm">
+                      <p className="text-sm font-semibold text-gray-900">
                         {user?.name}
                       </p>
 
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-gray-500 truncate">
                         {user?.email}
                       </p>
 
-                      {isPremium && (
-                        <span className="inline-flex items-center gap-1 text-xs text-yellow-700 bg-yellow-100 px-1.5 py-0.5 rounded mt-1">
-                          <Crown size={10} />
-                          Premium
+                      {isPremium ? (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-yellow-700 bg-yellow-100 px-2 py-0.5 rounded mt-1.5">
+                          <Crown size={11} />
+                          Premium Member
                         </span>
+                      ) : (
+                        <Link
+                          to="/premium"
+                          onClick={() => setUserMenuOpen(false)}
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-red-600 hover:underline mt-1.5"
+                        >
+                          Upgrade to Premium →
+                        </Link>
                       )}
                     </div>
 
                     <div className="py-1">
                       <Link
                         to="/dashboard"
-                        className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-gray-50 transition-colors"
+                        className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-800 hover:bg-gray-50 transition-colors"
                         onClick={() =>
                           setUserMenuOpen(false)
                         }
                       >
                         <User
-                          size={14}
-                          className="text-gray-400"
+                          size={15}
+                          className="text-gray-500"
                         />
-
                         My Dashboard
                       </Link>
 
                       <Link
+                        to="/dashboard/profile"
+                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                        onClick={() =>
+                          setUserMenuOpen(false)
+                        }
+                      >
+                        <span className="w-4 h-4 flex items-center justify-center text-xs text-gray-400">⚙</span>
+                        Account Settings
+                      </Link>
+
+                      <Link
                         to="/magazine"
-                        className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-gray-50 transition-colors"
+                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
                         onClick={() =>
                           setUserMenuOpen(false)
                         }
                       >
                         <BookOpen
-                          size={14}
+                          size={15}
                           className="text-gray-400"
                         />
-
-                        Magazine
+                        Digital Magazine
                       </Link>
 
                       <button
                         onClick={handleSignOut}
-                        className="flex items-center gap-2 px-4 py-2 text-sm hover:bg-gray-50 transition-colors w-full text-left text-red-600"
+                        className="flex items-center gap-2.5 px-4 py-2 text-sm hover:bg-gray-50 transition-colors w-full text-left text-red-600 border-t border-gray-100 mt-1"
                       >
-                        <LogOut size={14} />
-
+                        <LogOut size={15} />
                         Sign Out
                       </button>
                     </div>
@@ -420,12 +447,13 @@ export function Header() {
               </div>
             ) : (
               <>
-                {/* Sign In */}
+                {/* Sign In / Dashboard */}
 
                 <Link
-                  to="/login"
-                  className="pt-account-btn hidden md:flex items-center justify-center transition-colors hover:bg-gray-50"
-                  aria-label="Sign In"
+                  to="/dashboard"
+                  className="pt-account-btn flex items-center justify-center transition-colors hover:bg-gray-50"
+                  aria-label="Account Dashboard"
+                  title="User Dashboard"
                 >
                   <User
                     size={18}
@@ -437,7 +465,7 @@ export function Header() {
 
                 <Link
                   to="/signup"
-                  className="pt-subscribe-btn hidden md:inline-flex items-center"
+                  className="pt-subscribe-btn hidden sm:inline-flex items-center"
                 >
                   Subscribe
                 </Link>
