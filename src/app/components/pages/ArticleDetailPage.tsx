@@ -17,8 +17,15 @@ import {
   getHomepageArticleBySlug,
   homepageArticles,
   articlePath,
+  toHomepageArticle,
   type HomepageArticle as HomepageArticleType,
 } from "../../data/homepageArticleData";
+
+import {
+  getDigestArticleBySlug,
+  digestArticles,
+  articleSlug,
+} from "../../data/digestArticleData";
 
 import {
   getBusinessArticleById,
@@ -211,6 +218,15 @@ function getSectionPath(section: string) {
     case "Supply Chain":
       return "/supply-chain";
 
+    case "Consumer and Retail":
+      return "/consumer-retail";
+
+    case "Leadership & Governance":
+      return "/leadership-governance";
+
+    case "Sustainability & ESG":
+      return "/sustainability-esg";
+
     default:
       return "/ceospotlight";
   }
@@ -246,10 +262,15 @@ function getSectionName(section: string) {
       return "Energy";
 
     case "Leadership and Governance":
+    case "Leadership & Governance":
       return "Leadership and Governance";
 
     case "Sustainability and ESG":
+    case "Sustainability & ESG":
       return "Sustainability and ESG";
+
+    case "Consumer and Retail":
+      return "Consumer and Retail";
 
     case "Markets":
       return "Markets";
@@ -1893,6 +1914,25 @@ function renderArticle(id: string | undefined): ReactNode {
         backTo="/technology"
       />
     );
+  }
+
+  /* FALLBACK DIGEST ARTICLE */
+  if (id) {
+    const targetClean = id.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const digestMatch =
+      getDigestArticleBySlug(id) ||
+      digestArticles.find((d) => {
+        if (d.id.toLowerCase() === id.toLowerCase()) return true;
+        const dClean = d.id.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        if (dClean === targetClean) return true;
+        const slug = articleSlug(d.title).toLowerCase();
+        return slug === targetClean || slug === id.toLowerCase();
+      });
+
+    if (digestMatch) {
+      const hpArticle = toHomepageArticle(digestMatch);
+      return <DigestBlog article={hpArticle} />;
+    }
   }
 
   /* ARTICLE NOT FOUND */

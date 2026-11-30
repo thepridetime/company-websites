@@ -2529,7 +2529,96 @@ const leadershipGovernanceSpecialArticles: SpecialArticle[] =
       highlights: a.highlights,
       sections: [
         { heading: "The leadership brief", body: a.excerpt },
-        { heading: "The signals to watch", body: a.highlights.join(" ") },
+        { heading: "Operating and governance implications", body: a.highlights.slice(0, 2).join(" ") },
+        { heading: "The signals to watch", body: a.highlights.slice(2).join(" ") || "Board oversight, stakeholder consultations and proxy advisor recommendations will shape ongoing decisions." },
+      ],
+      keyFacts: a.keyFacts,
+      publishedAt: a.publishedAt,
+      readTime: a.readTime,
+    })
+  );
+
+/* Consumer & Retail articles → /article/<consumer-id> */
+const consumerRetailSpecialArticles: SpecialArticle[] =
+  consumerRetailArticles.map((a) =>
+    makeArticle({
+      id: a.id,
+      section: "Consumer and Retail",
+      category: a.category,
+      title: a.title,
+      dek: a.excerpt,
+      image: a.image,
+      highlights: a.highlights,
+      sections: [
+        { heading: "The retail & consumer brief", body: a.excerpt },
+        { heading: "Operating and market implications", body: a.highlights.slice(0, 2).join(" ") },
+        { heading: "Signals to watch", body: a.highlights.slice(2).join(" ") || "Consumer demand patterns, pricing elasticity and shelf velocity will guide operational forecasts." },
+      ],
+      keyFacts: a.keyFacts,
+      publishedAt: a.publishedAt,
+      readTime: a.readTime,
+    })
+  );
+
+/* Healthcare & Pharma articles → /article/<healthcare-id> */
+const healthcarePharmaSpecialArticles: SpecialArticle[] =
+  healthcarePharmaArticles.map((a) =>
+    makeArticle({
+      id: a.id,
+      section: "Healthcare",
+      category: a.category,
+      title: a.title,
+      dek: a.excerpt,
+      image: a.image,
+      highlights: a.highlights,
+      sections: [
+        { heading: "The clinical & healthcare brief", body: a.excerpt },
+        { heading: "Regulatory and commercial impact", body: a.highlights.slice(0, 2).join(" ") },
+        { heading: "Outlook and timeline", body: a.highlights.slice(2).join(" ") || "Pipeline progress and reimbursement discussions will determine market adoption." },
+      ],
+      keyFacts: a.keyFacts,
+      publishedAt: a.publishedAt,
+      readTime: a.readTime,
+    })
+  );
+
+/* Industry & Supply Chain articles → /article/<industry-id> */
+const industrySupplyChainSpecialArticles: SpecialArticle[] =
+  industrySupplyChainArticles.map((a) =>
+    makeArticle({
+      id: a.id,
+      section: "Supply Chain",
+      category: a.category,
+      title: a.title,
+      dek: a.excerpt,
+      image: a.image,
+      highlights: a.highlights,
+      sections: [
+        { heading: "The supply chain brief", body: a.excerpt },
+        { heading: "Logistics and operational execution", body: a.highlights.slice(0, 2).join(" ") },
+        { heading: "Risk factors and next milestones", body: a.highlights.slice(2).join(" ") || "Freight rates, port turnaround times and supplier lead times remain critical indicators." },
+      ],
+      keyFacts: a.keyFacts,
+      publishedAt: a.publishedAt,
+      readTime: a.readTime,
+    })
+  );
+
+/* Sustainability & ESG articles → /article/<sustainability-id> */
+const sustainabilityEsgSpecialArticles: SpecialArticle[] =
+  sustainabilityEsgArticles.map((a) =>
+    makeArticle({
+      id: a.id,
+      section: "Sustainability and ESG",
+      category: a.category,
+      title: a.title,
+      dek: a.excerpt,
+      image: a.image,
+      highlights: a.highlights,
+      sections: [
+        { heading: "The sustainability brief", body: a.excerpt },
+        { heading: "Compliance and capital impact", body: a.highlights.slice(0, 2).join(" ") },
+        { heading: "Transition indicators to monitor", body: a.highlights.slice(2).join(" ") || "Audited metrics and institutional investor responses will shape upcoming disclosure rounds." },
       ],
       keyFacts: a.keyFacts,
       publishedAt: a.publishedAt,
@@ -2539,6 +2628,10 @@ const leadershipGovernanceSpecialArticles: SpecialArticle[] =
 
 export const specialArticles: SpecialArticle[] = [
   ...healthcareArticles,
+  ...healthcarePharmaSpecialArticles,
+  ...consumerRetailSpecialArticles,
+  ...industrySupplyChainSpecialArticles,
+  ...sustainabilityEsgSpecialArticles,
   ...refreshedDigestArticles,
   ...manufacturingArticles,
   ceoFeatured,
@@ -2567,7 +2660,16 @@ export const specialArticles: SpecialArticle[] = [
 
 export function getSpecialArticleById(id?: string) {
   if (!id) return undefined;
-  const found = specialArticles.find((article) => article.id === id);
+  const target = id.trim().toLowerCase();
+  const targetClean = target.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+  const found = specialArticles.find((article) => {
+    if (article.id.toLowerCase() === target) return true;
+    const cleanArtId = article.id.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    if (cleanArtId === targetClean) return true;
+    const artSlug = article.title.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return artSlug === targetClean || artSlug === target;
+  });
   if (found) return found;
 
   // Industry-stream cards use a readable slug so every manufacturing story remains clickable.

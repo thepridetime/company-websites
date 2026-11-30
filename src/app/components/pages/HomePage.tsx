@@ -237,7 +237,7 @@ const sectionModules = digestSections
     const pool = digestArticles.filter(
       (article) => article.sectionNumber === section.number
     );
-    const [lead, ...rest] = claimStories(pool, 4, false);
+    const [lead, ...rest] = claimStories(pool, 5, false);
 
     const extras = pool
       .filter(
@@ -245,7 +245,7 @@ const sectionModules = digestSections
           article.id !== lead?.id &&
           !rest.some((item) => item.id === article.id)
       )
-      .slice(0, Math.max(0, 3 - rest.length));
+      .slice(0, Math.max(0, 5 - rest.length));
 
     extras.forEach((article) => textOnlyIds.add(article.id));
 
@@ -618,9 +618,20 @@ export function HomePage() {
                 <p className="mt-2 line-clamp-3 text-[14px] leading-[1.5] text-gray-600">
                   {featureStory.lede}
                 </p>
+
+                {featureStory.highlights && featureStory.highlights.length > 0 && (
+                  <ul className="mt-3.5 space-y-1.5 border-t border-gray-100 pt-3 text-[12px] text-gray-600">
+                    {featureStory.highlights.slice(0, 3).map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-1.5">
+                        <span className="text-red-600 font-bold mt-0.5">•</span>
+                        <span className="line-clamp-2">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </Link>
 
-              <div className="mt-auto">
+              <div className="mt-6 border-t border-gray-200 pt-5">
                 <RelatedBox items={relatedFeature} />
               </div>
             </div>
@@ -644,9 +655,20 @@ export function HomePage() {
                 <p className="mt-2 line-clamp-3 text-[14px] leading-[1.5] text-gray-600">
                   {leadStory.lede}
                 </p>
+
+                {leadStory.highlights && leadStory.highlights.length > 0 && (
+                  <ul className="mt-3.5 space-y-1.5 border-t border-gray-100 pt-3 text-[12px] text-gray-600">
+                    {leadStory.highlights.slice(0, 3).map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-1.5">
+                        <span className="text-red-600 font-bold mt-0.5">•</span>
+                        <span className="line-clamp-2">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </Link>
 
-              <div className="mt-auto">
+              <div className="mt-6 border-t border-gray-200 pt-5">
                 <RelatedBox items={relatedLead} />
               </div>
             </div>
@@ -877,7 +899,7 @@ export function HomePage() {
                   </div>
                 </Link>
 
-                <div className="flex flex-col justify-center lg:col-span-5">
+                <div className="flex flex-col justify-start lg:col-span-5">
                   {rest.length === 0 ? (
                     <p className="text-[12px] text-gray-400">
                       More stories coming soon.
@@ -888,7 +910,7 @@ export function HomePage() {
                         <li key={story.id}>
                           <Link
                             to={digestArticlePath(story)}
-                            className="group flex items-start gap-5 py-6"
+                            className="group flex items-start gap-4 py-4 first:pt-0 last:pb-0"
                           >
                             {!textOnlyIds.has(story.id) && (
                               <div className="h-[72px] w-[104px] shrink-0 overflow-hidden rounded-md bg-gray-100">

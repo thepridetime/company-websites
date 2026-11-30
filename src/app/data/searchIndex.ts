@@ -14,6 +14,7 @@
 
 import { octEditionArticles } from "./octEditionData";
 import { oct13EditionArticles } from "./oct13EditionData";
+import { specialArticles } from "./specialArticleData";
 
 export type SearchItem = {
   id: string;
@@ -220,6 +221,18 @@ searchIndex.unshift(
     title: article.title,
     category: article.industry,
     excerpt: article.lede,
+    time: article.publishedAt,
+    link: `/article/${article.id}`,
+  }))
+);
+
+/* Site-wide special and section articles are also searchable */
+searchIndex.push(
+  ...specialArticles.map((article) => ({
+    id: article.id,
+    title: article.title,
+    category: article.category || article.section,
+    excerpt: article.dek,
     time: article.publishedAt,
     link: `/article/${article.id}`,
   }))
