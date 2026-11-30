@@ -3,6 +3,10 @@ const ALPHA_VANTAGE_KEY  = import.meta.env.VITE_ALPHA_VANTAGE_API_KEY;
 
 // ── 1. FINNHUB ─────────────────────────────────────────────────
 async function finnhubQuote(symbol: string) {
+  if (!FINNHUB_KEY || FINNHUB_KEY === "undefined" || FINNHUB_KEY.trim() === "") {
+    // When no key is configured, reject immediately without sending requests to finnhub.io
+    throw new Error(`Finnhub key not configured: ${symbol}`);
+  }
   const res = await fetch(
     `https://finnhub.io/api/v1/quote?symbol=${symbol}&token=${FINNHUB_KEY}`
   );
@@ -10,6 +14,25 @@ async function finnhubQuote(symbol: string) {
   const d = await res.json();
   if (!d || d.c === 0) throw new Error(`No data: ${symbol}`);
   return d;
+}
+
+// NOTE: Crypto quote: if Finnhub key is configured, use Finnhub. Otherwise, use public Binance ticker.
+async function cryptoQuote(symbol: string) {
+  if (FINNHUB_KEY && FINNHUB_KEY !== "undefined" && FINNHUB_KEY.trim() !== "") {
+    return finnhubQuote(`BINANCE:${symbol}`);
+  }
+  try {
+    const res = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbol=${symbol}`);
+    if (!res.ok) throw new Error(`Binance ticker failed: ${symbol}`);
+    const d = await res.json();
+    return {
+      c: parseFloat(d.lastPrice),
+      dp: parseFloat(d.priceChangePercent),
+      d: parseFloat(d.priceChange),
+    };
+  } catch {
+    throw new Error(`Crypto quote failed: ${symbol}`);
+  }
 }
 
 // NOTE: Finnhub's /forex/rates endpoint is premium-only (returns 403 on the
@@ -26,6 +49,9 @@ async function fxRates(): Promise<{ INR?: number; EUR?: number; GBP?: number }> 
 
 // ── 2. ALPHA VANTAGE ───────────────────────────────────────────
 async function avQuote(symbol: string) {
+  if (!ALPHA_VANTAGE_KEY || ALPHA_VANTAGE_KEY === "undefined" || ALPHA_VANTAGE_KEY.trim() === "") {
+    throw new Error(`Alpha Vantage key not configured: ${symbol}`);
+  }
   const res = await fetch(
     `https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=${symbol}&apikey=${ALPHA_VANTAGE_KEY}`
   );
@@ -41,6 +67,9 @@ async function avQuote(symbol: string) {
 }
 
 async function avForex(from: string, to: string) {
+  if (!ALPHA_VANTAGE_KEY || ALPHA_VANTAGE_KEY === "undefined" || ALPHA_VANTAGE_KEY.trim() === "") {
+    throw new Error(`Alpha Vantage key not configured`);
+  }
   const res = await fetch(
     `https://www.alphavantage.co/query?function=CURRENCY_EXCHANGE_RATE&from_currency=${from}&to_currency=${to}&apikey=${ALPHA_VANTAGE_KEY}`
   );
@@ -143,9 +172,9 @@ async function fetchQuotes() {
     finnhubQuote("QQQ"),
     finnhubQuote("DIA"),
     finnhubQuote("IWM"),
-    finnhubQuote("BINANCE:BTCUSDT"),
-    finnhubQuote("BINANCE:ETHUSDT"),
-    finnhubQuote("BINANCE:SOLUSDT"),
+    cryptoQuote("BTCUSDT"),
+    cryptoQuote("ETHUSDT"),
+    cryptoQuote("SOLUSDT"),
     fxRates(),
     finnhubQuote("GLD"),
     finnhubQuote("USO"),
