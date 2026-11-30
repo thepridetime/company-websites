@@ -999,50 +999,29 @@ export function InnovationPage() {
           <section className="mb-12">
             <SectionHeader title="Stories by Category" />
 
-            <div className="space-y-8">
-              {categoryGroups.map((group) => (
-                <div key={group.name}>
-                  {/* OLD (commented): <div className="mb-4 flex items-baseline justify-between border-b border-gray-300 pb-2"> (unchanged) */}
-                  <div className="mb-4 flex items-baseline justify-between border-b border-gray-300 pb-2">
-                    {/* OLD (commented): <h3 className="text-[12px] font-bold uppercase tracking-[0.14em] text-gray-950"> */}
-                    {/* NEW: */}
-                    <h3 className="text-[13px] font-extrabold uppercase tracking-[0.04em] text-gray-950">
-                      {group.name}
-                    </h3>
-
-                    <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-400">
-                      {storyCount(group.stories.length)}
-                    </span>
+            <div className="grid grid-cols-1 gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+              {allStories.map((story) => (
+                <Link key={story.id} to={storyHref(story)} className="group flex h-full flex-col">
+                  <div className="aspect-[16/10] w-full overflow-hidden rounded-md bg-gray-100">
+                    <ImageWithFallback
+                      src={story.image}
+                      alt={story.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
                   </div>
 
-                  <div className="grid grid-cols-1 gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
-                    {group.stories.map((story) => (
-                      <Link key={story.id} to={storyHref(story)} className="group block">
-                        {/* OLD (commented): <div className="aspect-[16/10] w-full overflow-hidden rounded-sm bg-gray-100"> */}
-                        {/* NEW: */}
-                        <div className="aspect-[16/10] w-full overflow-hidden bg-gray-100">
-                          <ImageWithFallback
-                            src={story.image}
-                            alt={story.title}
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                          />
-                        </div>
+                  <span className="mt-2.5 block text-[10px] font-bold uppercase tracking-[0.1em] text-red-600">
+                    {story.category}
+                  </span>
 
-                        {/* OLD (commented): <span className="mt-2.5 block text-[10px] font-bold uppercase tracking-[0.12em] text-gray-400"> */}
-                        {/* NEW: */}
-                        <span className="mt-2.5 block text-[10px] font-bold uppercase tracking-[0.1em] text-gray-500">
-                          {story.publishedAt}
-                        </span>
+                  <h4 className="mt-1 line-clamp-2 text-[16px] font-bold leading-[1.2] tracking-tight text-gray-950 group-hover:underline">
+                    {story.title}
+                  </h4>
 
-                        {/* OLD (commented): <h4 className="mt-1 font-serif text-[17px] font-bold leading-[1.25] text-gray-950 group-hover:underline"> */}
-                        {/* NEW: */}
-                        <h4 className="mt-1 text-[16px] font-bold leading-[1.2] tracking-tight text-gray-950 group-hover:underline">
-                          {story.title}
-                        </h4>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
+                  <span className="mt-auto pt-2 block text-[10px] text-gray-500">
+                    {story.publishedAt}
+                  </span>
+                </Link>
               ))}
             </div>
 

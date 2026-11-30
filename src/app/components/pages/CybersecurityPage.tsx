@@ -97,13 +97,13 @@ function take(count: number): CyberItem[] {
 }
 
 const [featureStory, leadStory] = take(2);
-const relatedFeature = take(2);
-const relatedLead = take(2);
+const relatedFeature = take(3);
+const relatedLead = take(3);
 const todaysNews = take(3);
 const latestList = take(6);
 const [interviewStory, interviewRelated] = take(2);
-const trendingStrip = take(4);
-const [editorsPick] = take(1);
+const trendingStrip = take(8);
+const [editorsPick, ...editorsPickRelated] = take(3);
 
 const promoLabels = [
   "Top Story",
@@ -175,19 +175,28 @@ function TimeStamp({ children }: { children: ReactNode }) {
 
 function RelatedBox({ items }: { items: CyberItem[] }) {
   return (
-    <div className="mt-4 border border-gray-200">
-      <div className="border-b border-gray-200 px-3 py-1.5 text-[11px] text-gray-500">
-        Related
+    <div className="border border-gray-200 bg-gray-50/50 rounded-sm">
+      <div className="flex items-center justify-between border-b border-gray-200 px-3 py-1.5 bg-gray-100/60 text-[10px] font-bold uppercase tracking-wider text-gray-600">
+        <span>Related Coverage</span>
+        <span className="text-[9px] font-semibold text-red-600">{items.length} Stories</span>
       </div>
 
-      <ul className="divide-y divide-gray-200">
+      <ul className="divide-y divide-gray-200/80">
         {items.map((item) => (
           <li key={item.id}>
             <Link
               to={item.href}
-              className="block px-3 py-2.5 text-[14px] font-bold leading-[1.3] text-gray-950 hover:underline"
+              className="block px-3 py-2.5 transition-colors hover:bg-white"
             >
-              {item.title}
+              <div className="text-[10px] font-bold uppercase tracking-wide text-red-600">
+                {item.kicker}
+              </div>
+              <h4 className="mt-0.5 line-clamp-2 text-[13px] font-bold leading-[1.3] text-gray-950 hover:underline">
+                {item.title}
+              </h4>
+              <div className="mt-1 text-[10px] text-gray-400">
+                {item.publishedAt}
+              </div>
             </Link>
           </li>
         ))}

@@ -122,19 +122,32 @@ function TimeStamp({ children }: { children: React.ReactNode }) {
 
 function RelatedBox({ items }: { items: StoryLike[] }) {
   return (
-    <div className="mt-4 border border-gray-200">
-      <div className="border-b border-gray-200 px-3 py-1.5 text-[11px] text-gray-500">
-        Related
+    <div className="border border-gray-200 bg-gray-50/50 rounded-sm">
+      <div className="flex items-center justify-between border-b border-gray-200 px-3 py-1.5 bg-gray-100/60 text-[10px] font-bold uppercase tracking-wider text-gray-600">
+        <span>Related Coverage</span>
+        <span className="text-[9px] font-semibold text-red-600">{items.length} Stories</span>
       </div>
 
-      <ul className="divide-y divide-gray-200">
+      <ul className="divide-y divide-gray-200/80">
         {items.map((item) => (
           <li key={item.id}>
             <Link
               to={storyHref(item)}
-              className="block px-3 py-2.5 text-[14px] font-bold leading-[1.3] text-gray-950 hover:underline"
+              className="block px-3 py-2.5 transition-colors hover:bg-white"
             >
-              {item.title}
+              {"category" in item && (item as any).category && (
+                <div className="text-[10px] font-bold uppercase tracking-wide text-red-600">
+                  {(item as any).category}
+                </div>
+              )}
+              <h4 className="mt-0.5 line-clamp-2 text-[13px] font-bold leading-[1.3] text-gray-950 hover:underline">
+                {item.title}
+              </h4>
+              {"publishedAt" in item && (item as any).publishedAt && (
+                <div className="mt-1 text-[10px] text-gray-400">
+                  {(item as any).publishedAt}
+                </div>
+              )}
             </Link>
           </li>
         ))}
