@@ -119,4 +119,22 @@ export const globalSectorMoreNews: GlobalSectorMoreNews[] = [
       "2027 outlook: interactive volumetric cinema becomes a premium category",
     ],
   },
+  {
+    sector: "Manufacturing",
+    headlines: [
+      "Industrial automation platforms integrate machine vision and generative motion planning",
+      "Tier-1 suppliers accelerate capital expenditure in localized fabrication facilities",
+      "Precision tooling shortages drive vertical integration across high-spec hardware manufacturers",
+      "Smart factories cut changeover times from days to hours with software-defined lines",
+    ],
+  },
+  {
+    sector: "Logistics",
+    headlines: [
+      "Autonomous freight and electrification redefine long-haul transportation unit economics",
+      "Deep-water port terminal automation reduces container dwell times across global hubs",
+      "Multi-modal cross-border corridors expand resilience against geopolitical chokepoints",
+      "Warehouse robotics scale from pilot projects to 24/7 autonomous fulfillment facilities",
+    ],
+  },
 ];

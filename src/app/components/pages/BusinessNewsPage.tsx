@@ -1247,28 +1247,34 @@ export function BusinessNewsPage() {
               </Link>
             )}
 
-            {maIndustries.map((group) => (
-              <div key={group.name} className="mb-12">
-                <div className="mb-6 flex items-baseline justify-between border-b border-gray-200 pb-2">
-                  <h3 className="text-[18px] font-extrabold text-gray-950">
-                    {group.name}
-                  </h3>
+            {maIndustries.map((group) => {
+              const stories = group.stories.slice(
+                0,
+                Math.floor(group.stories.length / 4) * 4 || 4
+              );
 
-                  <span className="text-[11px] font-semibold text-gray-400">
-                    {group.stories.length} stories
-                  </span>
-                </div>
+              return (
+                <div key={group.name} className="mb-12">
+                  <div className="mb-6 flex items-baseline justify-between border-b border-gray-200 pb-2">
+                    <h3 className="text-[18px] font-extrabold text-gray-950">
+                      {group.name}
+                    </h3>
 
-                <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-                  {group.stories.map((story) => {
-                    const chip = maValueChip(story);
+                    <span className="text-[11px] font-semibold text-gray-400">
+                      {stories.length} stories
+                    </span>
+                  </div>
 
-                    return (
-                      <Link
-                        key={story.id}
-                        to={maEdition1ArticlePath(story)}
-                        className="group flex h-full flex-col"
-                      >
+                  <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+                    {stories.map((story) => {
+                      const chip = maValueChip(story);
+
+                      return (
+                        <Link
+                          key={story.id}
+                          to={maEdition1ArticlePath(story)}
+                          className="group flex h-full flex-col"
+                        >
                         <div className="overflow-hidden rounded-md bg-gray-100">
                           <ImageWithFallback
                             src={story.image}
@@ -1295,7 +1301,8 @@ export function BusinessNewsPage() {
                   })}
                 </div>
               </div>
-            ))}
+            );
+          })}
 
             {/* DEAL STATUS TRACKER */}
 

@@ -96,6 +96,22 @@ export const globalSectorItems: GlobalSectorItem[] = [
     bottleneck: "Hardware and venue economics",
     verdict: "Mainstream adoption is beginning, but the format is still niche",
   },
+  {
+    sector: "Manufacturing",
+    headline:
+      "Advanced industrial automation and robotics reshore critical component fabrication",
+    signal: "Next-gen automation anchors manufacturing resilience",
+    bottleneck: "Specialized tooling and multi-axis CNC capacity",
+    verdict: "Order books are booked for years; execution speed will dictate margin durability",
+  },
+  {
+    sector: "Logistics",
+    headline:
+      "Autonomous freight corridors and smart intermodal hubs accelerate global trade velocity",
+    signal: "Decarbonized multi-modal logistics attracts sovereign and private infrastructure capital",
+    bottleneck: "Port automation permits and terminal electrification",
+    verdict: "Supply chains are permanently re-engineered around regional resilience",
+  },
 ];
 
 /* Slug of each sector's inner article: /article/global-sector-<sector> */

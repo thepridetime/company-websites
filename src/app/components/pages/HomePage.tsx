@@ -148,13 +148,13 @@ const octoberStories: OctEditionArticle[] = [
 ];
 
 const [featureStory, leadStory] = claimStories(octoberStories, 2);
-const relatedFeature = claimStories(octoberStories, 2);
-const relatedLead = claimStories(octoberStories, 2);
+const relatedFeature = claimStories(octoberStories, 3);
+const relatedLead = claimStories(octoberStories, 3);
 const todaysNews = claimStories(octoberStories, 3);
 const latestList = claimStories(octoberStories, 6);
 const [interviewStory, interviewRelated] = claimStories(octoberStories, 2);
-const trendingStrip = claimStories(octoberStories, 4);
-const [editorsPick] = claimStories(octoberStories, 1);
+const trendingStrip = claimStories(octoberStories, 8);
+const [editorsPick, ...editorsPickRelated] = claimStories(octoberStories, 3);
 
 /* Newsletter strip: six different stories, three shown at a time.
    The arrows step through them. */
@@ -234,7 +234,7 @@ const sectionModules = digestSections
     const pool = digestArticles.filter(
       (article) => article.sectionNumber === section.number
     );
-    const [lead, ...rest] = pool.slice(0, 5);
+    const [lead, ...rest] = pool.slice(0, 6);
 
     return { section, lead, rest };
   })
@@ -370,19 +370,28 @@ function TimeStamp({ children }: { children: React.ReactNode }) {
 
 function RelatedBox({ items }: { items: OctEditionArticle[] }) {
   return (
-    <div className="mt-4 border border-gray-200">
-      <div className="border-b border-gray-200 px-3 py-1.5 text-[11px] text-gray-500">
-        Related
+    <div className="border border-gray-200 bg-gray-50/50 rounded-sm">
+      <div className="flex items-center justify-between border-b border-gray-200 px-3 py-1.5 bg-gray-100/60 text-[10px] font-bold uppercase tracking-wider text-gray-600">
+        <span>Related Coverage</span>
+        <span className="text-[9px] font-semibold text-red-600">{items.length} Stories</span>
       </div>
 
-      <ul className="divide-y divide-gray-200">
+      <ul className="divide-y divide-gray-200/80">
         {items.map((item) => (
           <li key={item.id}>
             <Link
               to={digestArticlePath(item)}
-              className="block px-3 py-2.5 text-[14px] font-bold leading-[1.3] text-gray-950 hover:underline"
+              className="block px-3 py-2.5 transition-colors hover:bg-white"
             >
-              {item.title}
+              <div className="text-[10px] font-bold uppercase tracking-wide text-red-600">
+                {item.section}
+              </div>
+              <h4 className="mt-0.5 line-clamp-2 text-[13px] font-bold leading-[1.3] text-gray-950 hover:underline">
+                {item.title}
+              </h4>
+              <div className="mt-1 text-[10px] text-gray-400">
+                {item.publishedAt}
+              </div>
             </Link>
           </li>
         ))}
@@ -607,7 +616,7 @@ export function HomePage() {
                 )}
               </Link>
 
-              <div className="mt-6 border-t border-gray-200 pt-5">
+              <div className="mt-auto border-t border-gray-200 pt-5">
                 <RelatedBox items={relatedFeature} />
               </div>
             </div>
@@ -644,7 +653,7 @@ export function HomePage() {
                 )}
               </Link>
 
-              <div className="mt-6 border-t border-gray-200 pt-5">
+              <div className="mt-auto border-t border-gray-200 pt-5">
                 <RelatedBox items={relatedLead} />
               </div>
             </div>
@@ -1195,37 +1204,58 @@ export function HomePage() {
               </Link>
             </div>
 
-            <div className="lg:col-span-7">
-              <SectionHeader
-                title="Editor's Pick"
-                link={editorsPick.sectionPath}
-                linkText="Explore more"
-              />
+            <div className="lg:col-span-7 flex flex-col justify-between">
+              <div>
+                <SectionHeader
+                  title="Editor's Pick"
+                  link={editorsPick.sectionPath}
+                  linkText="Explore more"
+                />
 
-              <Link
-                to={digestArticlePath(editorsPick)}
-                className="group grid grid-cols-1 items-start gap-8 sm:grid-cols-2"
-              >
-                <div className="overflow-hidden rounded-md bg-gray-100">
-                  <ImageWithFallback
-                    src={editorsPick.image}
-                    alt={editorsPick.title}
-                    className="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
+                <Link
+                  to={digestArticlePath(editorsPick)}
+                  className="group grid grid-cols-1 items-start gap-8 sm:grid-cols-2"
+                >
+                  <div className="overflow-hidden rounded-md bg-gray-100">
+                    <ImageWithFallback
+                      src={editorsPick.image}
+                      alt={editorsPick.title}
+                      className="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
+
+                  <div>
+                    <Kicker>{editorsPick.section}</Kicker>
+
+                    <h3 className="mt-1.5 line-clamp-3 text-[20px] font-bold leading-[1.22] text-gray-950 group-hover:underline">
+                      {editorsPick.title}
+                    </h3>
+
+                    <p className="mt-2 line-clamp-3 text-[13px] leading-[1.5] text-gray-500">
+                      {editorsPick.lede}
+                    </p>
+                  </div>
+                </Link>
+              </div>
+
+              {editorsPickRelated.length > 0 && (
+                <div className="mt-6 border-t border-gray-200 pt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {editorsPickRelated.map((story) => (
+                    <Link
+                      key={story.id}
+                      to={digestArticlePath(story)}
+                      className="group block"
+                    >
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-red-600">
+                        {story.section}
+                      </span>
+                      <h4 className="mt-0.5 line-clamp-2 text-[14px] font-bold leading-[1.3] text-gray-950 group-hover:underline">
+                        {story.title}
+                      </h4>
+                    </Link>
+                  ))}
                 </div>
-
-                <div>
-                  <Kicker>{editorsPick.section}</Kicker>
-
-                  <h3 className="mt-1.5 line-clamp-3 text-[20px] font-bold leading-[1.22] text-gray-950 group-hover:underline">
-                    {editorsPick.title}
-                  </h3>
-
-                  <p className="mt-2 line-clamp-3 text-[13px] leading-[1.5] text-gray-500">
-                    {editorsPick.lede}
-                  </p>
-                </div>
-              </Link>
+              )}
             </div>
           </section>
 
