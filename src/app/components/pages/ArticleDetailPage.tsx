@@ -64,7 +64,7 @@ const focusRing =
 const pageClass = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
 
 /* =========================================================
-   ADSENSE
+   ADSENSE (unchanged logic)
 ========================================================= */
 
 function AdSenseUnit({
@@ -109,7 +109,9 @@ function AdSenseUnit({
   if (!showAds) return null;
   if (side) {
     return (
-      <div className="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-2">
+      /* OLD (commented): className="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-2" */
+      /* NEW: square corners, grey line */
+      <div className="flex h-full min-h-0 w-full flex-col overflow-hidden border border-gray-300 bg-white p-2">
         <p className="mb-2 select-none text-center text-[9px] font-semibold uppercase tracking-[0.22em] text-slate-400">
           Advertisement
         </p>
@@ -131,9 +133,11 @@ function AdSenseUnit({
   }
 
   return (
-    <div className="clear-both my-6 w-full overflow-hidden border-y border-slate-200 bg-white py-5">
+    /* OLD (commented): className="clear-both my-6 w-full overflow-hidden border-y border-slate-200 bg-white py-5" */
+    /* NEW: smaller gap (my-5, py-4) */
+    <div className="clear-both my-5 w-full overflow-hidden border-y border-gray-300 bg-white py-4">
       <div className="mx-auto max-w-3xl px-3 sm:px-5">
-        <p className="mb-3 select-none text-center text-[9px] font-semibold uppercase tracking-[0.22em] text-slate-400">
+        <p className="mb-2 select-none text-center text-[9px] font-semibold uppercase tracking-[0.22em] text-slate-400">
           Advertisement
         </p>
 
@@ -471,12 +475,16 @@ function BlogMeta({
   readTime?: string;
 }) {
   return (
-    <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-y border-slate-200 py-2 text-left text-[9px] text-slate-500 sm:text-[10px] md:text-[11px]">
+    /* OLD (commented): className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-y border-slate-200 py-2 text-left ..." */
+    /* NEW: grey (gray-300) thin lines */
+    <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-y border-gray-300 py-2 text-left text-[9px] text-slate-500 sm:text-[10px] md:text-[11px]">
       <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5">
         {location && (
           <>
             <span className="inline-flex items-center gap-0.5 text-[8px] font-bold uppercase tracking-[0.1em] text-slate-500 sm:text-[9px] md:text-[10px]">
-              <MapPin size={10} className="shrink-0 text-red-600" />
+              {/* OLD (commented): <MapPin size={10} className="shrink-0 text-red-600" /> */}
+              {/* NEW: grey icon */}
+              <MapPin size={10} className="shrink-0 text-gray-500" />
               {location}
             </span>
 
@@ -523,7 +531,7 @@ function BlogMeta({
           type="button"
           aria-label="Adjust text size"
           onClick={toggleArticleTextSize}
-          className={`inline-flex h-7 w-7 items-center justify-center rounded-md text-[11px] font-semibold transition-colors duration-200 hover:bg-slate-100 hover:text-red-600 ${focusRing}`}
+          className={`inline-flex h-7 w-7 items-center justify-center text-[11px] font-semibold transition-colors duration-200 hover:bg-gray-100 hover:text-gray-950 ${focusRing}`}
         >
           Aa
         </button>
@@ -531,7 +539,7 @@ function BlogMeta({
           type="button"
           aria-label="Share article"
           onClick={shareArticleLink}
-          className={`inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors duration-200 hover:bg-slate-100 hover:text-red-600 ${focusRing}`}
+          className={`inline-flex h-7 w-7 items-center justify-center transition-colors duration-200 hover:bg-gray-100 hover:text-gray-950 ${focusRing}`}
         >
           <Share2 size={13} />
         </button>
@@ -541,7 +549,7 @@ function BlogMeta({
 }
 
 /* =========================================================
-   FIT SIDEBAR TO ARTICLE HEIGHT
+   FIT SIDEBAR TO ARTICLE HEIGHT (unchanged logic)
    On desktop the sidebar must never be taller than the article,
    otherwise the grid grows and leaves a blank gap above the bottom ad.
    The sidebar is clipped to the article column's height and any
@@ -605,16 +613,16 @@ function useFitSidebar(
 /* =========================================================
    SHARED ARTICLE SHELL
    One layout for every article template.
-   - Header (kicker, title, dek, meta) is centred over the
-     article column.
-   - Desktop (lg+): article body on the left, 300px ad column
-     on the right starting just below the heading. The ads
-     are clipped to the height of the article body, so they
-     never push into or overlap the related posts.
-   - Tablet / mobile: single column; ads fall below the article.
-   - Only ONE "Back to ..." button exists (the top bar). The
-     bottom row holds just the share button.
-   - Related posts keep their original card layout.
+   Bloomberg-style, minimal:
+   - NO heading (hero) image.
+   - Sans-serif headline, grey kicker, thin grey lines,
+     square corners.
+   - One spacing scale everywhere:
+       --g-sm 12px  (inside the header)
+       --g-md 20px  (between blocks)
+       --g-lg 32px  (between big areas)
+   - Desktop (lg+): article on the left, 320px sidebar on the right.
+   - Tablet / mobile: single column; sidebar below the article.
 ========================================================= */
 
 function ArticleShell({
@@ -651,7 +659,7 @@ function ArticleShell({
   related?: ReactNode;
   /** AdSense slots for the banner under the header and the banner above the footer. */
   adSlots?: SideAdSlots;
-  /** Optional lead image shown under the header. */
+  /** Not shown any more: articles have no heading image. Kept so old call sites compile. */
   heroImage?: string;
   share: {
     title: string;
@@ -666,89 +674,92 @@ function ArticleShell({
     <article className="pt-magazine min-h-screen bg-white text-slate-900 antialiased">
 
       <style>{`
-        .pt-magazine { background:#fff !important; color:#202124 !important; font-family:Arial,Helvetica,sans-serif !important; }
+        /* OLD: font-family Arial; colour #202124; red kicker; serif headline and body */
+        .pt-magazine { --g-sm:12px; --g-md:20px; --g-lg:32px; background:#fff !important; color:#111827 !important; font-family:Arial,Helvetica,sans-serif !important; }
         .pt-magazine * { box-sizing:border-box; }
         .pt-magazine .max-w-6xl { max-width:1240px !important; padding-left:clamp(16px,3vw,42px) !important; padding-right:clamp(16px,3vw,42px) !important; }
-        .pt-magazine > .border-b { background:#fff !important; border-color:#e4e7eb !important; }
-        .pt-magazine nav[aria-label="Breadcrumb"] { font-size:11px !important; font-weight:500 !important; gap:7px !important; color:#7b8188 !important; }
-        .pt-magazine nav[aria-label="Breadcrumb"] a { color:#777e86 !important; }
-        .pt-magazine .max-w-6xl.pb-12 { padding-top:14px !important; }
+        /* OLD: border-color #e4e7eb */
+        .pt-magazine > .border-b { background:#fff !important; border-color:#d1d5db !important; }
+        .pt-magazine nav[aria-label="Breadcrumb"] { font-size:11px !important; font-weight:500 !important; gap:7px !important; color:#6b7280 !important; }
+        .pt-magazine nav[aria-label="Breadcrumb"] a { color:#6b7280 !important; }
         .pt-magazine header { max-width:none !important; }
-        .pt-magazine header > div:first-child { color:#d71920 !important; font-size:9px !important; letter-spacing:.13em !important; line-height:1.5 !important; }
+
+        /* Header: kicker (grey), headline (sans), dek, meta */
+        /* OLD: color #d71920 (red), font-size 9px, letter-spacing .13em */
+        .pt-magazine header > div:first-child { color:#6b7280 !important; font-size:10px !important; letter-spacing:.1em !important; line-height:1.5 !important; }
         .pt-magazine header > div:first-child + h1 { margin-top:8px !important; }
-        .pt-magazine header h1 { font-family:Georgia,'Times New Roman',serif !important; font-size:clamp(30px,3.5vw,47px) !important; line-height:1.02 !important; font-weight:700 !important; letter-spacing:-.045em !important; color:#17191c !important; margin-left:0 !important; max-width:850px !important; }
-        .pt-magazine header > p { margin-top:10px !important; color:#60656c !important; font-family:Georgia,'Times New Roman',serif !important; font-size:16px !important; line-height:1.42 !important; white-space:normal !important; overflow:visible !important; text-overflow:clip !important; }
-        .pt-magazine header .border-y { border-color:#e4e7eb !important; margin-top:12px !important; padding:8px 0 !important; }
-        .pt-magazine header .border-y button { border:1px solid #e2e5e8 !important; border-radius:50% !important; width:27px !important; height:27px !important; }
+        /* OLD: Georgia serif, 30-47px, line-height 1.02, weight 700, letter-spacing -.045em */
+        .pt-magazine header h1 { font-family:Arial,Helvetica,sans-serif !important; font-size:clamp(28px,3.2vw,40px) !important; line-height:1.1 !important; font-weight:800 !important; letter-spacing:-.02em !important; color:#0b0d10 !important; margin-left:0 !important; max-width:850px !important; }
+        /* OLD: Georgia serif, margin-top 10px, line-height 1.42 */
+        .pt-magazine header > p { margin-top:var(--g-sm) !important; color:#4b5563 !important; font-family:Arial,Helvetica,sans-serif !important; font-size:16px !important; line-height:1.45 !important; white-space:normal !important; overflow:visible !important; text-overflow:clip !important; }
+        /* OLD: margin-top 12px, padding 8px 0, border #e4e7eb */
+        .pt-magazine header .border-y { border-color:#d1d5db !important; margin-top:var(--g-sm) !important; padding:8px 0 !important; }
+        /* OLD: round buttons with border */
+        .pt-magazine header .border-y button { border:0 !important; border-radius:0 !important; width:27px !important; height:27px !important; }
         .pt-magazine .pt-article-col { min-width:0; }
 
-        /* Blog-style reading column */
-        .pt-magazine .blog-prose { max-width:68ch !important; margin-left:0 !important; margin-right:0 !important; font-family:Georgia,'Times New Roman',serif !important; font-size:17px !important; line-height:1.75 !important; color:#2b2f35 !important; }
-        .pt-magazine .blog-prose section { border-bottom:1px solid #edf0f2 !important; padding:0 0 22px !important; margin:0 0 30px !important; }
-        .pt-magazine .blog-prose section:last-child { border-bottom:none !important; margin-bottom:0 !important; }
-        .pt-magazine .blog-prose h2 { font-family:Georgia,'Times New Roman',serif !important; font-size:23px !important; line-height:1.3 !important; color:#17191c !important; margin:0 0 12px !important; }
-        .pt-magazine .blog-prose p { font-family:Georgia,'Times New Roman',serif !important; font-size:17px !important; line-height:1.75 !important; margin:0 0 1.25em !important; color:#2b2f35 !important; text-align:left; }
+        /* Reading column */
+        /* OLD: Georgia serif 17px / 1.75, colour #2b2f35 */
+        .pt-magazine .blog-prose { max-width:68ch !important; margin-left:0 !important; margin-right:0 !important; font-family:Arial,Helvetica,sans-serif !important; font-size:17px !important; line-height:1.7 !important; color:#1f2937 !important; }
+        /* OLD: border-bottom 1px, padding 0 0 22px, margin 0 0 30px (divider line under every section) */
+        .pt-magazine .blog-prose section { border-bottom:none !important; padding:0 !important; margin:0 0 var(--g-md) !important; }
+        .pt-magazine .blog-prose section:last-child { margin-bottom:0 !important; }
+        /* OLD: Georgia serif 23px, margin 0 0 12px */
+        .pt-magazine .blog-prose h2 { font-family:Arial,Helvetica,sans-serif !important; font-size:20px !important; line-height:1.25 !important; font-weight:800 !important; letter-spacing:-.01em !important; color:#0b0d10 !important; margin:0 0 8px !important; }
+        /* OLD: Georgia serif 17px / 1.75, margin 0 0 1.25em */
+        .pt-magazine .blog-prose p { font-family:Arial,Helvetica,sans-serif !important; font-size:17px !important; line-height:1.7 !important; margin:0 0 var(--g-sm) !important; color:#1f2937 !important; text-align:left; }
         .pt-magazine .blog-prose section > p:last-child { margin-bottom:0 !important; }
+        .pt-magazine .blog-prose > p:last-child { margin-bottom:0 !important; }
         .pt-magazine.pt-text-large .blog-prose p,
-        .pt-magazine.pt-text-large .blog-prose li { font-size:20px !important; line-height:1.8 !important; }
-        .pt-magazine.pt-text-large .blog-prose h2 { font-size:28px !important; }
-        .pt-magazine.pt-text-large header h1 { font-size:clamp(34px,4vw,54px) !important; }
+        .pt-magazine.pt-text-large .blog-prose li { font-size:20px !important; line-height:1.75 !important; }
+        .pt-magazine.pt-text-large .blog-prose h2 { font-size:26px !important; }
+        .pt-magazine.pt-text-large header h1 { font-size:clamp(32px,3.8vw,48px) !important; }
         /* Drop cap removed (cleaner, Bloomberg-style opening paragraph) */
 
-        .pt-magazine aside .rounded-xl { border-radius:0 !important; box-shadow:none !important; border-color:#e3e7eb !important; }
-        .pt-magazine aside img { border-radius:8px !important; }
-        .pt-magazine aside ul li { padding-top:14px !important; padding-bottom:14px !important; }
-        .pt-magazine aside ul h3 { font-family:Georgia,'Times New Roman',serif !important; font-size:15px !important; line-height:1.25 !important; }
+        /* Sidebar */
+        .pt-magazine aside .rounded-xl { border-radius:0 !important; box-shadow:none !important; border-color:#d1d5db !important; }
+        .pt-magazine aside img { border-radius:0 !important; }
         .pt-magazine aside .adsbygoogle { border-radius:0 !important; }
         .pt-magazine aside section[aria-label="Related articles"] { margin:0 !important; }
-        .pt-magazine aside section[aria-label="Related articles"] > div { margin-bottom:8px !important; padding-bottom:7px !important; border-bottom:1px solid #dfe3e7 !important; }
-        .pt-magazine aside section[aria-label="Related articles"] h2 { font-family:Georgia,'Times New Roman',serif !important; font-size:18px !important; line-height:1.15 !important; }
         .pt-magazine aside section[aria-label="Related articles"] ul { margin:0 !important; }
-        .pt-magazine aside section[aria-label="Related articles"] ul li { padding:14px 0 !important; }
+        /* OLD: padding 14px 0 */
+        .pt-magazine aside section[aria-label="Related articles"] ul li { padding:var(--g-sm) 0 !important; }
         .pt-magazine aside section[aria-label="Related articles"] ul li:first-child { padding-top:0 !important; }
         .pt-magazine aside section[aria-label="Related articles"] ul li:last-child { padding-bottom:0 !important; }
-        .pt-magazine aside section[aria-label="Related articles"] ul h3 { font-family:Georgia,'Times New Roman',serif !important; font-size:15px !important; line-height:1.25 !important; }
+        /* OLD: Georgia serif 15px */
+        .pt-magazine aside section[aria-label="Related articles"] ul h3 { font-family:Arial,Helvetica,sans-serif !important; font-size:15px !important; line-height:1.25 !important; letter-spacing:-.005em !important; }
         .pt-magazine aside section[aria-label="Related articles"] ul p { margin:0 !important; }
-        .pt-magazine blockquote { border-radius:0 !important; background:#f7f8f9 !important; }
-        .pt-magazine .mt-6.border-t { margin-top:24px !important; border-color:#e3e7eb !important; }
+
+        /* OLD: background #f7f8f9 on the pull quote */
+        .pt-magazine blockquote { border-radius:0 !important; background:transparent !important; }
+        .pt-magazine .mt-6.border-t { margin-top:var(--g-md) !important; border-color:#d1d5db !important; }
         .pt-magazine .mt-6.border-t > p { font-size:9px !important; letter-spacing:.14em !important; }
-        .pt-magazine .mt-6.border-t > h2 { font-family:Georgia,'Times New Roman',serif !important; font-size:24px !important; }
         .pt-magazine .mt-5.grid > a { border-radius:0 !important; box-shadow:none !important; padding:16px !important; }
-        .pt-magazine .mt-8.flex.flex-wrap.items-center.justify-between { border-color:#e3e7eb !important; border-radius:0 !important; }
+        /* Share row (was .mt-8, now .mt-5) */
+        .pt-magazine .mt-5.flex.flex-wrap.items-center.justify-between { border-color:#d1d5db !important; border-radius:0 !important; }
 
-       
+        /* Sidebar (Markets, ad, related) sits BELOW the article on tablet and mobile,
+           and beside it (sticky, 320px) on desktop. */
+        .pt-magazine .pt-article-grid { display:block !important; }
+        /* OLD: margin-top 40px, padding-top 24px, border #dfe3e7 */
+        .pt-magazine aside { position:static !important; margin-top:var(--g-lg) !important; padding-top:var(--g-md) !important; border-top:1px solid #d1d5db !important; }
+        .pt-magazine .pt-aside-inner { position:static !important; overflow:visible !important; }
 
+        @media (min-width:1024px) {
+          .pt-magazine main { max-width:none !important; }
+          /* OLD: column-gap 48px */
+          .pt-magazine .pt-article-grid { display:grid !important; grid-template-columns:minmax(0,1fr) 320px; column-gap:40px; align-items:start; }
+          .pt-magazine aside { position:sticky !important; top:16px !important; margin-top:0 !important; padding-top:0 !important; border-top:none !important; }
+        }
 
-
-       /* Sidebar (Markets, ad, related) sits BELOW the article on tablet and mobile,
-          and beside it (sticky, 320px) on desktop. */
-.pt-magazine .pt-article-grid { display:block !important; }
-.pt-magazine aside { position:static !important; margin-top:40px !important; padding-top:24px !important; border-top:1px solid #dfe3e7 !important; }
-.pt-magazine .pt-aside-inner { position:static !important; overflow:visible !important; }
-
-/* Related cards laid out in a grid */
-.pt-magazine aside section[aria-label="Related articles"] ul { display:block !important; }
-.pt-magazine aside section[aria-label="Related articles"] ul li { padding:14px 0 !important; }
-.pt-magazine aside section[aria-label="Related articles"] ul li:first-child { padding-top:0 !important; }
-@media (min-width:1024px) {
-  .pt-magazine .max-w-6xl.pb-12 { padding-top:12px !important; }
-  .pt-magazine main { max-width:none !important; }
-  .pt-magazine .pt-article-grid { display:grid !important; grid-template-columns:minmax(0,1fr) 320px; column-gap:48px; align-items:start; }
-  .pt-magazine aside { position:sticky !important; top:16px !important; margin-top:0 !important; padding-top:0 !important; border-top:none !important; }
-}
-
-
-
-        
         @media (max-width:767px) {
-          .pt-magazine header h1 { font-size:31px !important; line-height:1.04 !important; }
+          .pt-magazine header h1 { font-size:28px !important; line-height:1.1 !important; }
           .pt-magazine header > p { font-size:15px !important; }
-          .pt-magazine .blog-prose p { font-size:16px !important; line-height:1.7 !important; }
-          .pt-magazine .max-w-6xl.pb-12 { padding-bottom:28px !important; }
+          .pt-magazine .blog-prose p { font-size:16px !important; line-height:1.65 !important; }
         }
       `}</style>
 
-      <div className="border-b border-slate-200 bg-slate-50/70">
+      <div className="border-b border-gray-300 bg-white">
         <div
           className={`${pageClass} flex flex-wrap items-center justify-between gap-3 py-3`}
         >
@@ -767,7 +778,7 @@ function ArticleShell({
                   {crumb.to ? (
                     <Link
                       to={crumb.to}
-                      className={`rounded-sm transition-colors duration-200 hover:text-red-600 ${focusRing}`}
+                      className={`transition-colors duration-200 hover:text-gray-950 hover:underline ${focusRing}`}
                     >
                       {crumb.label}
                     </Link>
@@ -782,7 +793,7 @@ function ArticleShell({
           ) : (
             <Link
               to={backTo}
-              className={`group inline-flex items-center gap-2 rounded-sm text-xs font-semibold text-slate-500 transition-colors duration-200 hover:text-red-600 ${focusRing}`}
+              className={`group inline-flex items-center gap-2 text-xs font-semibold text-slate-500 transition-colors duration-200 hover:text-gray-950 ${focusRing}`}
             >
               <ArrowLeft
                 size={14}
@@ -796,20 +807,26 @@ function ArticleShell({
         </div>
       </div>
 
-      <div className={`${pageClass} pb-8 pt-4 sm:pt-5`}>
+      {/* OLD (commented): <div className={`${pageClass} pb-8 pt-4 sm:pt-5`}> */}
+      {/* NEW: one consistent top and bottom gap */}
+      <div className={`${pageClass} pb-6 pt-4`}>
         {/* No ad above the headline: the sidebar ad sits beside the article. */}
 
         {/* One column for header + body (same left edge), related news beside it */}
-        <div className="pt-article-grid mt-2 lg:mt-4">
+        {/* OLD (commented): <div className="pt-article-grid mt-2 lg:mt-4"> */}
+        {/* NEW: */}
+        <div className="pt-article-grid">
           <div ref={columnRef} className="pt-article-col">
             <header className="w-full text-left">
               {kicker && (
-                <div className="flex flex-wrap items-center justify-start gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-red-600">
+                <div className="flex flex-wrap items-center justify-start gap-2 text-[10px] font-bold uppercase tracking-[0.1em] text-gray-500">
                   {kicker}
                 </div>
               )}
 
-              <h1 className={`${kicker ? "mt-3" : "mt-0"} break-words font-serif text-2xl font-bold leading-[1.15] tracking-[-0.02em] text-slate-950 sm:text-3xl md:text-[34px]`}>
+              {/* OLD (commented): font-serif ... leading-[1.15] tracking-[-0.02em] */}
+              {/* NEW: sans-serif headline (see the <style> block above) */}
+              <h1 className={`${kicker ? "mt-2" : "mt-0"} break-words text-2xl font-extrabold leading-[1.1] tracking-tight text-gray-950 sm:text-3xl md:text-[34px]`}>
                 {title}
               </h1>
 
@@ -825,6 +842,7 @@ function ArticleShell({
               {meta}
             </header>
 
+            {/* OLD (commented): heading image under the header. Removed: no heading image on article pages.
             {heroImage && (
               <figure className="mt-6">
                 <img
@@ -834,8 +852,11 @@ function ArticleShell({
                 />
               </figure>
             )}
+            */}
 
-            <main className="mt-8 w-full min-w-0">
+            {/* OLD (commented): <main className="mt-8 w-full min-w-0"> */}
+            {/* NEW: smaller gap */}
+            <main className="mt-5 w-full min-w-0">
               {children}
 
               <ShareRow
@@ -847,16 +868,22 @@ function ArticleShell({
 
           {/* Related news with images */}
           {/* <aside ref={asideRef} className="pt-aside mt-8 w-full lg:mt-0"> */}
-          <aside ref={asideRef} className="pt-aside mt-10 w-full">
+          {/* OLD (commented): <aside ref={asideRef} className="pt-aside mt-10 w-full"> */}
+          {/* NEW: */}
+          <aside ref={asideRef} className="pt-aside mt-8 w-full">
             <div className="pt-aside-inner">{sidebar}</div>
           </aside>
         </div>
 
         {/* Related News: 4 across with images, full width below the article */}
-        {related && <div className="mt-10">{related}</div>}
+        {/* OLD (commented): {related && <div className="mt-10">{related}</div>} */}
+        {/* NEW: */}
+        {related && <div className="mt-8">{related}</div>}
 
         {/* Ad 2: bottom of the page, above the footer (no extra gap above it) */}
-        <div className="mt-6 [&>div]:!my-0">
+        {/* OLD (commented): <div className="mt-6 [&>div]:!my-0"> */}
+        {/* NEW: */}
+        <div className="mt-5 [&>div]:!my-0">
           <AdSenseUnit slot={adSlots.bottom} />
         </div>
       </div>
@@ -867,7 +894,7 @@ function ArticleShell({
 }
 
 /* =========================================================
-   PARAGRAPH HELPERS
+   PARAGRAPH HELPERS (unchanged)
    - A blank line starts a new paragraph.
    - Single line breaks inside a paragraph become spaces.
    - If a long block has no blank lines, it is split into
@@ -948,14 +975,20 @@ function BlogBody({
 
 function ArticleQuote({ text, by }: { text: string; by: string }) {
   return (
-    <blockquote className="my-7 rounded-r-xl border-l-4 border-red-600 bg-slate-50 px-5 py-4 not-italic">
-      <Quote size={16} className="mb-1.5 text-red-600" />
+    /* OLD (commented): <blockquote className="my-7 rounded-r-xl border-l-4 border-red-600 bg-slate-50 px-5 py-4 not-italic"> */
+    /* NEW: plain, thin black line, no background */
+    <blockquote className="my-5 border-l-2 border-gray-950 py-1 pl-4 not-italic">
+      {/* OLD (commented): <Quote size={16} className="mb-1.5 text-red-600" /> */}
+      {/* NEW: */}
+      <Quote size={14} className="mb-1.5 text-gray-400" />
 
-      <p className="font-serif text-lg font-semibold leading-7 text-slate-900 sm:text-xl sm:leading-8">
+      {/* OLD (commented): <p className="font-serif text-lg font-semibold leading-7 text-slate-900 sm:text-xl sm:leading-8"> */}
+      {/* NEW: */}
+      <p className="text-lg font-bold leading-snug tracking-tight text-gray-950 sm:text-xl">
         &ldquo;{text}&rdquo;
       </p>
 
-      <footer className="mt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">
+      <footer className="mt-2 text-[10px] font-bold uppercase tracking-[0.1em] text-gray-500">
         {by}
       </footer>
     </blockquote>
@@ -1024,41 +1057,51 @@ function MarketsPanel() {
   if (failed) return null;
 
   return (
+    /* OLD (commented): dark panel
     <section aria-label="Markets" className="rounded-sm bg-black p-4 text-white">
       <div className="flex items-center justify-between border-b border-white/20 pb-2">
-        <p className="text-[12px] font-bold uppercase tracking-[0.16em]">
+        <p className="text-[12px] font-bold uppercase tracking-[0.16em]">Markets</p>
+        <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">Indices</span>
+      </div>
+      rows used: divide-white/10, text-gray-100, text-gray-300, text-emerald-400, text-red-400
+    </section>
+    */
+    /* NEW: light bordered panel, square corners */
+    <section aria-label="Markets" className="border border-gray-300 p-4">
+      <div className="flex items-center justify-between border-b border-gray-300 pb-2">
+        <p className="text-[15px] font-bold tracking-tight text-gray-950">
           Markets
         </p>
 
-        <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+        <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-500">
           Indices
         </span>
       </div>
 
-      <div className="divide-y divide-white/10">
+      <div className="divide-y divide-gray-300">
         {rows.length === 0
           ? Array.from({ length: 4 }).map((_, i) => (
             <div key={i} className="flex items-center justify-between py-3">
-              <span className="h-3 w-20 animate-pulse rounded bg-white/10" />
-              <span className="h-3 w-24 animate-pulse rounded bg-white/10" />
+              <span className="h-3 w-20 animate-pulse bg-gray-200" />
+              <span className="h-3 w-24 animate-pulse bg-gray-200" />
             </div>
           ))
           : rows.map((row) => (
             <div
               key={row.symbol}
-              className="flex items-center justify-between py-3"
+              className="flex items-center justify-between py-2.5"
             >
-              <span className="text-[12px] font-semibold text-gray-100">
+              <span className="text-[13px] font-bold text-gray-950">
                 {row.symbol}
               </span>
 
               <span className="flex items-center gap-3">
-                <span className="text-[12px] tabular-nums text-gray-300">
+                <span className="text-[13px] tabular-nums text-gray-600">
                   {row.value}
                 </span>
 
                 <span
-                  className={`flex items-center gap-1 text-[11px] font-semibold tabular-nums ${row.up ? "text-emerald-400" : "text-red-400"
+                  className={`flex items-center gap-1 text-[11px] font-semibold tabular-nums ${row.up ? "text-emerald-600" : "text-red-600"
                     }`}
                 >
                   {row.up ? (
@@ -1075,7 +1118,7 @@ function MarketsPanel() {
 
       <Link
         to="/markets"
-        className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-white hover:underline"
+        className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.1em] text-gray-950 hover:underline"
       >
         View all markets
         <ArrowRight size={10} aria-hidden="true" />
@@ -1107,30 +1150,38 @@ function BlogSidebar({
 }) {
   if (relatedItems?.length) {
     return (
-      <div className="space-y-7">
+      /* OLD (commented): <div className="space-y-7"> */
+      /* NEW: */
+      <div className="space-y-5">
         <MarketsPanel />
 
         <AdSenseUnit slot={adSlots.top} side />
 
         <section aria-label="Related articles" className="border-t-[3px] border-slate-950 pt-3">
-          <p className="mb-4 font-sans text-[11px] font-bold uppercase leading-none tracking-[0.16em] text-slate-950">
+          {/* OLD (commented): <p className="mb-4 font-sans text-[11px] font-bold uppercase leading-none tracking-[0.16em] text-slate-950"> */}
+          {/* NEW: */}
+          <p className="mb-3 text-[13px] font-extrabold uppercase leading-none tracking-[0.04em] text-gray-950">
             {category ? `More in ${category}` : "More stories"}
           </p>
 
-          <ul className="divide-y divide-slate-200">
+          <ul className="divide-y divide-gray-300">
             {relatedItems.slice(0, 4).map((item) => (
               <li key={item.href} className="py-3 first:pt-0">
                 <Link
                   to={item.href}
-                  className={`group block rounded-sm ${focusRing}`}
+                  className={`group block ${focusRing}`}
                 >
-                  <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-red-600">
+                  {/* OLD (commented): <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-red-600"> */}
+                  {/* NEW: grey kicker */}
+                  <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-500">
                     {item.category}
                   </p>
-                  <h3 className="mt-1 break-words font-serif text-[15px] font-bold leading-snug text-slate-900 transition-colors duration-200 group-hover:text-red-700">
+                  {/* OLD (commented): <h3 className="mt-1 break-words font-serif text-[15px] font-bold leading-snug text-slate-900 transition-colors duration-200 group-hover:text-red-700"> */}
+                  {/* NEW: sans headline, hover = underline */}
+                  <h3 className="mt-1 break-words text-[15px] font-bold leading-[1.25] tracking-tight text-gray-950 group-hover:underline">
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-[10px] text-slate-400">
+                  <p className="mt-1 text-[11px] text-gray-400">
                     {formatIsoDate(item.date)}
                   </p>
                 </Link>
@@ -1205,7 +1256,11 @@ function ShareRow({
   }
 
   return (
-    <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-y border-slate-200 py-4">
+    /* OLD (commented): <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-y border-slate-200 py-4"> */
+    /* NEW: smaller gap */
+    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-y border-gray-300 py-3">
+      {/* OLD (commented): className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 transition-colors duration-200 hover:border-red-200 hover:bg-red-50 hover:text-red-700 ..." */}
+      {/* NEW: square button */}
       <button
         type="button"
         onClick={() => {
@@ -1225,7 +1280,7 @@ function ShareRow({
             );
           }
         }}
-        className={`inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 transition-colors duration-200 hover:border-red-200 hover:bg-red-50 hover:text-red-700 active:scale-[0.98] motion-reduce:active:scale-100 ${focusRing}`}
+        className={`inline-flex cursor-pointer items-center gap-2 border border-black px-4 py-2 text-[11px] font-bold uppercase tracking-[0.1em] text-black transition-colors duration-200 hover:bg-black hover:text-white active:scale-[0.98] motion-reduce:active:scale-100 ${focusRing}`}
       >
         <Share2 size={14} />
         Share this post
@@ -1237,7 +1292,7 @@ function ShareRow({
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Share on X"
-          className={`inline-flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition-colors duration-200 hover:bg-slate-100 hover:text-red-600 ${focusRing}`}
+          className={`inline-flex h-8 w-8 items-center justify-center text-xs font-bold transition-colors duration-200 hover:bg-gray-100 hover:text-gray-950 ${focusRing}`}
         >
           X
         </a>
@@ -1246,7 +1301,7 @@ function ShareRow({
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Share on LinkedIn"
-          className={`inline-flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition-colors duration-200 hover:bg-slate-100 hover:text-red-600 ${focusRing}`}
+          className={`inline-flex h-8 w-8 items-center justify-center text-xs font-bold transition-colors duration-200 hover:bg-gray-100 hover:text-gray-950 ${focusRing}`}
         >
           in
         </a>
@@ -1255,7 +1310,7 @@ function ShareRow({
           aria-label="Copy link"
           onClick={copyArticleLink}
           title={linkCopied ? "Link copied" : "Copy link"}
-          className={`inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors duration-200 hover:bg-slate-100 hover:text-red-600 ${focusRing} ${linkCopied ? "text-green-600" : ""}`}
+          className={`inline-flex h-8 w-8 items-center justify-center transition-colors duration-200 hover:bg-gray-100 hover:text-gray-950 ${focusRing} ${linkCopied ? "text-green-600" : ""}`}
         >
           {linkCopied ? <Check size={14} /> : <Link2 size={14} />}
         </button>
@@ -1266,7 +1321,7 @@ function ShareRow({
 
 /* =========================================================
    RELATED POSTS
-   Original card layout: boxed cards in a responsive grid.
+   Boxed cards removed: image, grey kicker, sans headline.
    Top spacing is kept tight so it follows the article directly.
 ========================================================= */
 
@@ -1296,13 +1351,17 @@ function RelatedPosts<
 
   return (
     <section aria-label="Related news" className="border-t-[3px] border-slate-950 pt-3">
-      <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-950">
+      {/* OLD (commented): <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-950"> */}
+      {/* NEW: */}
+      <h2 className="text-[13px] font-extrabold uppercase tracking-[0.04em] text-gray-950">
         Related News
       </h2>
 
-      <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {/* OLD (commented): <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"> */}
+      {/* NEW: smaller gaps */}
+      <div className="mt-3 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {items.slice(0, 4).map((item, index) => {
-          console.log("hereeee", item)
+          /* OLD (commented): console.log("hereeee", item) — debug line removed */
           const image = item.image;
           const date = item.publishedAt ?? item.time;
 
@@ -1310,27 +1369,31 @@ function RelatedPosts<
             <Link
               key={item.id ?? item.slug ?? index}
               to={getHref(item)}
-              className={`group block rounded-sm ${focusRing}`}
+              className={`group block ${focusRing}`}
             >
               {image ? (
                 <img
                   src={image}
                   alt=""
                   loading="lazy"
-                  className="aspect-[16/9] w-full rounded-sm bg-slate-100 object-cover"
+                  className="aspect-[16/10] w-full bg-gray-100 object-cover"
                 />
               ) : (
                 <div
                   aria-hidden="true"
-                  className="aspect-[16/9] w-full rounded-sm bg-slate-900"
+                  className="aspect-[16/10] w-full bg-gray-900"
                 />
               )}
 
-              <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.16em] text-red-600">
+              {/* OLD (commented): <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.16em] text-red-600"> */}
+              {/* NEW: grey kicker */}
+              <p className="mt-2.5 text-[10px] font-bold uppercase tracking-[0.1em] text-gray-500">
                 {item.category ?? "The Pride Times"}
               </p>
 
-              <h3 className="mt-1 break-words font-serif text-[17px] font-bold leading-snug text-slate-900 transition-colors duration-200 group-hover:text-red-700">
+              {/* OLD (commented): <h3 className="mt-1 break-words font-serif text-[17px] font-bold leading-snug text-slate-900 transition-colors duration-200 group-hover:text-red-700"> */}
+              {/* NEW: sans headline, hover = underline */}
+              <h3 className="mt-1 break-words text-[16px] font-bold leading-[1.2] tracking-tight text-gray-950 group-hover:underline">
                 {plainTitles
                   ? item.title
                   : formatBlogTitle(
@@ -1340,7 +1403,7 @@ function RelatedPosts<
               </h3>
 
               {date && (
-                <p className="mt-1 text-[11px] text-slate-400">
+                <p className="mt-1 text-[11px] text-gray-400">
                   {formatIsoDate(date)}
                 </p>
               )}
@@ -1457,7 +1520,7 @@ function HomepageBlog({
         bottom: isExpandedAdCategory ? "6810700989" : "8042854193",
       }}
       title={title}
-      heroImage={(article as { image?: string }).image}
+      /* OLD (commented): heroImage={(article as { image?: string }).image} — no heading image on article pages */
       dek={article.dek}
       meta={
         <BlogMeta
@@ -1536,13 +1599,13 @@ function DigestBlog({
       topRight={
         <Link
           to={digest.sectionPath}
-          className={`rounded-sm text-xs font-semibold text-slate-500 transition-colors duration-200 hover:text-red-600 ${focusRing}`}
+          className={`text-xs font-semibold text-slate-500 transition-colors duration-200 hover:text-gray-950 hover:underline ${focusRing}`}
         >
           More in {digest.sectionName}
         </Link>
       }
       title={article.title}
-      heroImage={(article as { image?: string }).image}
+      /* OLD (commented): heroImage={(article as { image?: string }).image} — no heading image on article pages */
       dek={
         <span className="font-medium text-slate-700">{digest.lede}</span>
       }
@@ -1835,11 +1898,15 @@ function renderArticle(id: string | undefined): ReactNode {
   /* ARTICLE NOT FOUND */
   return (
     <div className="mx-auto max-w-3xl px-4 py-24 text-center antialiased sm:px-6">
-      <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-red-600">
+      {/* OLD (commented): <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-red-600"> */}
+      {/* NEW: */}
+      <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-500">
         The Pride Times Blog
       </p>
 
-      <h1 className="mt-4 font-serif text-3xl font-bold tracking-tight text-slate-950">
+      {/* OLD (commented): <h1 className="mt-4 font-serif text-3xl font-bold tracking-tight text-slate-950"> */}
+      {/* NEW: */}
+      <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-gray-950">
         We couldn't find this post
       </h1>
 
@@ -1847,9 +1914,11 @@ function renderArticle(id: string | undefined): ReactNode {
         The post may have moved or its link may be outdated.
       </p>
 
+      {/* OLD (commented): className="... rounded-full bg-slate-950 px-5 py-3 text-xs font-semibold text-white ... hover:bg-red-600" */}
+      {/* NEW: */}
       <Link
         to="/"
-        className={`mt-7 inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-xs font-semibold text-white transition-colors duration-200 hover:bg-red-600 ${focusRing}`}
+        className={`mt-7 inline-flex items-center gap-2 border border-black bg-black px-5 py-3 text-[11px] font-bold uppercase tracking-[0.1em] text-white transition-colors duration-200 hover:bg-white hover:text-black ${focusRing}`}
       >
         <ArrowLeft size={14} />
         Back to home
