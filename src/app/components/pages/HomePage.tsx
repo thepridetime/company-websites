@@ -244,6 +244,7 @@ const sectionModules = digestSections
 const feedAll: DigestArticle[] = digestArticles.filter(
   (article) => !maEdition1Articles.some((item) => item.id === article.id)
 );
+const feedStories: DigestArticle[] = feedAll;
 
 const latestNewsTabs = [
   "All",
