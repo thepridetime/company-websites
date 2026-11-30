@@ -884,18 +884,18 @@ export function HomePage() {
                   </div>
                 </Link>
 
-                <div className="flex flex-col justify-start lg:col-span-5">
+                <div className="flex flex-col justify-between h-full lg:col-span-5">
                   {rest.length === 0 ? (
                     <p className="text-[12px] text-gray-400">
                       More stories coming soon.
                     </p>
                   ) : (
-                    <ul className="divide-y divide-gray-200">
+                    <ul className="flex flex-col justify-between h-full divide-y divide-gray-200">
                       {rest.map((story) => (
-                        <li key={story.id}>
+                        <li key={story.id} className="flex-1 flex flex-col justify-center py-2 first:pt-0 last:pb-0">
                           <Link
                             to={digestArticlePath(story)}
-                            className="group flex items-start gap-4 py-3.5 first:pt-0 last:pb-0"
+                            className="group flex items-start gap-4"
                           >
                             <div className="h-[76px] w-[110px] shrink-0 overflow-hidden rounded-md bg-gray-100">
                               <ImageWithFallback
