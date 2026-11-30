@@ -5,7 +5,6 @@ import { ArrowLeft, ArrowRight, Check, Clock, Link2, MapPin, Quote, Share2, Tren
 import { getQuotes } from "../../../services/marketApi";
 import { SaveArticleButton } from "./SaveArticleButton";
 import { ReadTracker } from "./ReadTracker";
-import { ReadingPromptPopup } from "./ReadingPromptPopup";
 import {
   TimeAgo,
   estimateReadTime,
@@ -908,8 +907,6 @@ function ArticleShell({
           <AdSenseUnit slot={adSlots.bottom} />
         </div>
       </div>
-
-      <ReadingPromptPopup />
     </article>
   );
 }

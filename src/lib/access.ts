@@ -2,8 +2,8 @@ import { supabase } from "./supabase";
 
 /* Save as src/lib/access.ts (same folder as supabase.ts). */
 
-/** Premium articles a Free user may open per calendar month. */
-export const FREE_PREMIUM_LIMIT = 3;
+/** Premium articles a Free user may open per calendar month (unlimited). */
+export const FREE_PREMIUM_LIMIT = 999999;
 
 export type ArticleRef = { title: string; category: string; path: string };
 
