@@ -962,7 +962,7 @@ function BlogBody({
           </section>
 
           {/* One in-article ad, after the first section */}
-          {index === 0 && <AdSenseUnit slot="6033028012" inArticle />}
+          {index === 0 && <AdSenseUnit slot="8042854193" inArticle />}
         </Fragment>
       ))}
     </div>
@@ -1001,14 +1001,20 @@ function ArticleQuote({ text, by }: { text: string; by: string }) {
    Tablet: side by side below the article. Mobile: stacked.
 ========================================================= */
 
+/* AdSense unit types (must match the code):
+   - 8042854193  In-article  -> only used with the inArticle prop
+   - 5373718974  Display     -> side ad (top)
+   - 6033028012  Display     -> side ad (top) for Manufacturing / Smart Cities / Supply Chain
+   - 6810700989  Display     -> bottom banner
+   - 5608262547  In-feed     -> not used here (needs in-feed code, not auto display) */
 type SideAdSlots = {
-  top: "5373718974" | "5608262547" | "6033028012";
-  bottom: "8042854193" | "6810700989";
+  top: "5373718974" | "6033028012";
+  bottom: "6810700989";
 };
 
 const defaultSideAdSlots: SideAdSlots = {
   top: "5373718974",
-  bottom: "8042854193",
+  bottom: "6810700989",
 };
 
 /* =========================================================
@@ -1516,8 +1522,8 @@ function HomepageBlog({
       backTo="/"
       backLabel="Home"
       adSlots={{
-        top: isExpandedAdCategory ? "5608262547" : "5373718974",
-        bottom: isExpandedAdCategory ? "6810700989" : "8042854193",
+        top: isExpandedAdCategory ? "6033028012" : "5373718974",
+        bottom: "6810700989",
       }}
       title={title}
       /* OLD (commented): heroImage={(article as { image?: string }).image} — no heading image on article pages */
@@ -1544,8 +1550,8 @@ function HomepageBlog({
           category={article.category}
           section={article.category}
           adSlots={{
-            top: isExpandedAdCategory ? "5608262547" : "5373718974",
-            bottom: isExpandedAdCategory ? "6810700989" : "8042854193",
+            top: isExpandedAdCategory ? "6033028012" : "5373718974",
+            bottom: "6810700989",
           }}
           relatedItems={related.map((item) => ({
             title: item.title,
@@ -1665,7 +1671,7 @@ function DigestBlog({
             )}
 
             {/* One in-article ad, after the second paragraph */}
-            {index === 1 && <AdSenseUnit slot="6033028012" inArticle />}
+            {index === 1 && <AdSenseUnit slot="8042854193" inArticle />}
           </Fragment>
         ))}
       </div>
