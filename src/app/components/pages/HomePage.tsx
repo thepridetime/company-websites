@@ -11,7 +11,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-import MagazineImg from "../../../imports/pt30image.png";
+const MagazineImg = "";
 
 import { getQuotes } from "../../../services/marketApi";
 import {

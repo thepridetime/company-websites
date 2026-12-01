@@ -417,7 +417,7 @@ export function StartupSuccessPage() {
           </section>
 
           <div className="mt-10">
-            <PrideTimesAd />
+            <PrideTimesAd variant="second" />
           </div>
 
           {/* =================================================
@@ -597,7 +597,7 @@ export function StartupSuccessPage() {
                   </div>
 
                   <div className="mt-8">
-                    <PrideTimesAd />
+                    <PrideTimesAd variant="second" />
                   </div>
                 </div>
               </div>
