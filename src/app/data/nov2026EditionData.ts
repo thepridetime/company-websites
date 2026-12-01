@@ -209,4 +209,108 @@ export const nov2026EditionArticles: SpecialArticle[] = [
       <p>In climate diplomacy, COP31 in Antalya, Türkiye (Nov 9–22) ended with the EU, UK, and climate-vulnerable nations rejecting the proposed Antalya Pact over weak fossil-fuel and finance language, while unveiling an electrification delivery package targeting 35% electricity in final energy by 2035.</p>
     `,
   },
+  {
+    id: "nov2026-anthropic-ipo-openai-funding",
+    section: "Startups",
+    category: "AI LABS & IPOS",
+    title: "Anthropic Raises $81.3B in Largest IPO Ever as OpenAI Closes $11B at $1.25T",
+    dek: "Anthropic debuted on Nasdaq as ANT at $83/share before touching $115, while OpenAI closed $11B below its initial $1.4T ask and DeepSeek raised ~$15B.",
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
+    author: "Marcus Vance",
+    publishedAt: "November 2026",
+    readTime: "4 min read",
+    highlights: [
+      "Anthropic priced 980M shares at $83 on Nov 18 ($81.3B), opening at $111.50 (+34%) on Nasdaq (ANT).",
+      "OpenAI closed ~$11B on Nov 6 at a $1.25T valuation; IPO expected in 2027.",
+      "DeepSeek raised ~¥100B (~$15B) on Oct 22; Character.AI filed for Chapter 11 with Disney bidding $20M.",
+    ],
+    keyFacts: [
+      { label: "Anthropic IPO", value: "$81.3B at $83/sh" },
+      { label: "OpenAI Valuation", value: "$1.25 Trillion" },
+      { label: "DeepSeek Round", value: "~$15B (Oct 22)" },
+    ],
+    bodyHtml: `
+      <p>Anthropic priced its landmark initial public offering on November 18 at $83 per share—above its $70–$78 range—selling roughly 980 million shares for $81.3 billion in the largest IPO on record. Trading on Nasdaq under ticker ANT began November 19, opening at $111.50 (+34%) and closing at $97.17 (+17%), alongside a $26 billion private placement.</p>
+      <p>Meanwhile, OpenAI reportedly closed about $11 billion on November 6 at a $1.25 trillion valuation, below the $1.4 trillion it initially sought, with a public listing expected in 2027.</p>
+      <p>Elsewhere in AI capital markets, DeepSeek completed a ~¥100B (~$15B) round backed by CATL and Tencent, while Character.AI filed for Chapter 11 bankruptcy on October 12 with Disney as lead bidder at $20 million.</p>
+    `,
+  },
+  {
+    id: "nov2026-big-tech-700b-capex-anxiety",
+    section: "Technology",
+    category: "BIG TECH & CAPEX",
+    title: "Big Tech Guides Over $700B in 2026 Capex, Turning Free Cash Flow Negative",
+    dek: "Alphabet, Amazon, Meta, and Microsoft reported surging AI cloud demand, but massive infrastructure spending hammered Alphabet (-13%) and Amazon (-7%).",
+    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+    author: "Priya Sharma",
+    publishedAt: "November 2026",
+    readTime: "4 min read",
+    highlights: [
+      "Amazon guided ~$220B capex (FCF ~-$42B); Alphabet guided $195–205B (FCF -$9.1B, shares -13%).",
+      "Microsoft guided ~$170B calendar 2026 capex with Azure +48%; Meta narrowed to $135–145B.",
+      "CoreWeave Q3 revenue surged 168% to $3.66B with a $132.5B backlog.",
+    ],
+    keyFacts: [
+      { label: "Combined Capex", value: ">$700B in 2026" },
+      { label: "Alphabet Drop", value: "-13% (~$500B value)" },
+      { label: "Azure Growth", value: "+48% YoY" },
+    ],
+    bodyHtml: `
+      <p>Between October 21 and 29, Amazon, Alphabet, Microsoft, and Meta delivered a unified message: AI cloud demand exceeds supply, but unprecedented infrastructure spending is consuming free cash flow.</p>
+      <p>Alphabet posted $127.6 billion in revenue (+25%) with Q3 capex of $51.4 billion and -$9.1 billion in free cash flow, sending shares down roughly 13% (~$500 billion in market value). Amazon guided to roughly $220 billion in 2026 capex with deeply negative free cash flow (~-$42 billion), dropping 7%.</p>
+      <p>Microsoft proved more resilient on $92.3 billion in revenue and 48% Azure growth, while Meta narrowed its 2026 capex outlook to $135–$145 billion.</p>
+    `,
+  },
+  {
+    id: "nov2026-binance-63b-crypto-heist",
+    section: "Technology",
+    category: "CYBERSECURITY & CRYPTO",
+    title: "FBI Attributes Record $6.3B Binance Crypto Heist to North Korea's TraderTraitor",
+    dek: "The largest cryptocurrency theft on record—traced to a compromised employee laptop—comes amid active zero-day exploits across SonicWall, Ivanti, GitLab, and VMware.",
+    image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1200&q=80",
+    author: "Marcus Vance",
+    publishedAt: "November 2026",
+    readTime: "4 min read",
+    highlights: [
+      "~$6.3B stolen from Binance in the largest crypto heist on record; FBI blamed North Korea's TraderTraitor.",
+      "Binance pledged to cover losses, noting the intrusion may have started via a compromised employee laptop.",
+      "21 cryptographers formed an incident review group on Nov 30 over unverified AI encryption-breaking rumors.",
+    ],
+    keyFacts: [
+      { label: "Stolen Amount", value: "~$6.3 Billion" },
+      { label: "Attribution", value: "TraderTraitor (FBI)" },
+      { label: "Zero-Days", value: "SonicWall, Ivanti, VMware" },
+    ],
+    bodyHtml: `
+      <p>Roughly $6.3 billion was stolen from Binance in the largest cryptocurrency heist on record. On November 1, the FBI attributed the attack to North Korea's TraderTraitor group—an allegation Pyongyang denied.</p>
+      <p>Binance stated it would cover customer losses and indicated the intrusion may have originated from a compromised employee laptop. Security researchers noted AI may be accelerating attacker workflows, though specific tooling remains unconfirmed.</p>
+      <p>Meanwhile, defenders raced to patch actively exploited zero-days in SonicWall SSL-VPN, Ivanti VPN, GitLab, and VMware, while 21 cryptographers formed an incident review group on November 30 to evaluate unverified rumors around AI and encryption.</p>
+    `,
+  },
+  {
+    id: "nov2026-trump-xi-shenzhen-chip-rule",
+    section: "World and Geopolitics",
+    category: "GEOPOLITICS & TRADE",
+    title: "US Restricts Remote AI Chip Access Ahead of Trump–Xi Meeting in Shenzhen",
+    dek: "A Nov 16 Commerce rule blocks Chinese firms from remotely accessing advanced US AI chips via third countries, days before Trump and Xi met at APEC.",
+    image: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80",
+    author: "Alexander Wright",
+    publishedAt: "November 2026",
+    readTime: "4 min read",
+    highlights: [
+      "Nov 16 US Commerce rule restricts Chinese remote access to advanced AI chips in third countries.",
+      "Trump and Xi met Nov 19 on the sidelines of APEC in Shenzhen, followed by a trilateral with Putin.",
+      "A US jury reportedly convicted Huawei of trade-secret theft and bank fraud on Nov 24.",
+    ],
+    keyFacts: [
+      { label: "Chip Rule", value: "Nov 16, 2026" },
+      { label: "Trump–Xi Summit", value: "Shenzhen (Nov 19)" },
+      { label: "Next Summit", value: "G20 Miami (Dec)" },
+    ],
+    bodyHtml: `
+      <p>On November 16, the U.S. Commerce Department issued a rule restricting Chinese companies from remotely accessing advanced U.S. AI chips through facilities in third countries, replacing a lapsed Biden-era policy. Beijing's foreign ministry condemned the move as an abuse of export controls.</p>
+      <p>Three days later, President Trump and President Xi Jinping met on the sidelines of APEC in Shenzhen—their third meeting this year—followed by a trilateral session with Vladimir Putin. Reports described the Trump–Xi meeting as warm ahead of December's G20 summit in Miami.</p>
+      <p>Separately, a U.S. jury reportedly convicted Huawei of trade-secret theft and bank fraud on November 24, while Italy reportedly fined Meta €805 million over Android photo handling.</p>
+    `,
+  },
 ];
