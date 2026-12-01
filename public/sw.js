@@ -1,5 +1,7 @@
 // The Pride Times - Service Worker for PWA Offline & Performance
-const CACHE_NAME = "pridetime-cache-v1";
+// OLD (commented): const CACHE_NAME = "pridetime-cache-v1";
+// NEW: bumped so every visitor drops the old cache and gets the fixed worker
+const CACHE_NAME = "pridetime-cache-v2";
 const STATIC_ASSETS = [
   "/",
   "/index.html",
@@ -9,6 +11,16 @@ const STATIC_ASSETS = [
   "/icons/android-chrome-512x512.png",
   "/icons/apple-touch-icon.png"
 ];
+
+// Files the browser and crawlers must always get fresh from the server
+// (never from cache, never replaced by index.html).
+const BYPASS_PATHS = ["/ads.txt", "/robots.txt", "/sitemap.xml", "/sw.js"];
+
+// NEW: always returns a real Response, so respondWith() never gets undefined.
+// (This was the cause of "Failed to convert value to 'Response'".)
+function offlineResponse() {
+  return new Response("", { status: 503, statusText: "Offline" });
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -52,13 +64,30 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // NEW: let ads.txt, robots.txt, sitemap.xml and sw.js go straight to the network
+  if (BYPASS_PATHS.includes(url.pathname)) return;
+
   // Network-first strategy with cache fallback for pages and navigation
   if (event.request.mode === "navigate") {
+    /* OLD (commented):
     event.respondWith(
       fetch(event.request)
         .catch(() => {
           return caches.match("/index.html") || caches.match(event.request);
         })
+    );
+    Problem: caches.match() returns a Promise (always truthy), so the "||"
+    fallback never ran, and if nothing was cached the result was undefined.
+    */
+    // NEW:
+    event.respondWith(
+      fetch(event.request).catch(async () => {
+        const cachedPage =
+          (await caches.match(event.request)) ||
+          (await caches.match("/index.html")) ||
+          (await caches.match("/"));
+        return cachedPage || offlineResponse();
+      })
     );
     return;
   }
@@ -68,6 +97,7 @@ self.addEventListener("fetch", (event) => {
     url.pathname.startsWith("/icons/") ||
     url.pathname.match(/\.(png|jpg|jpeg|svg|gif|webp|woff2?|ico)$/i)
   ) {
+    /* OLD (commented):
     event.respondWith(
       caches.match(event.request).then((cached) => {
         if (cached) return cached;
@@ -83,10 +113,32 @@ self.addEventListener("fetch", (event) => {
         });
       })
     );
+    Problem: if the network failed and nothing was cached, fetch() rejected
+    with no fallback.
+    */
+    // NEW:
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request)
+          .then((response) => {
+            if (!response || response.status !== 200 || response.type !== "basic") {
+              return response;
+            }
+            const responseToCache = response.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(event.request, responseToCache);
+            });
+            return response;
+          })
+          .catch(() => offlineResponse());
+      })
+    );
     return;
   }
 
   // Stale-while-revalidate for script and style bundles
+  /* OLD (commented):
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const fetchPromise = fetch(event.request).then((networkResponse) => {
@@ -98,6 +150,27 @@ self.addEventListener("fetch", (event) => {
         }
         return networkResponse;
       }).catch(() => cached);
+      return cached || fetchPromise;
+    })
+  );
+  Problem: ".catch(() => cached)" returned undefined when nothing was cached
+  and the network failed (for example when an ad blocker or the network
+  blocked the request).
+  */
+  // NEW:
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      const fetchPromise = fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const resClone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(event.request, resClone);
+            });
+          }
+          return networkResponse;
+        })
+        .catch(() => cached || offlineResponse());
       return cached || fetchPromise;
     })
   );
