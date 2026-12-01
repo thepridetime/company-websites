@@ -92,6 +92,7 @@ function AdSenseUnit({
 
   const { user, isLoading } = useAuth();
   const showAds = !isLoading && user?.tier !== "premium";
+    console.log("ads debug:", { user, isLoading, showAds }); 
   useEffect(() => {
     const el = insRef.current;
 

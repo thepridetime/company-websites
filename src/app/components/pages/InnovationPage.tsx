@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 
 import { getQuotes } from "../../../services/marketApi";
-import { PrideTimesAd } from "./HomePage";
+import { PrideTimesAd } from "../AdSenseSlots";
 import {
   defaultFeaturedInnovation,
   defaultTopInnovationStories,

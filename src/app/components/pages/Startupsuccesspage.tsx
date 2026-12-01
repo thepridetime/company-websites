@@ -4,7 +4,8 @@ import { ImageWithFallback } from "../figma/ImageWithFallback";
 import { Clock, ArrowRight, MapPin, ChevronRight } from "lucide-react";
 
 import { getQuotes } from "../../../services/marketApi";
-import { PrideTimesAd } from "./HomePage";
+//import { PrideTimesAd } from "../AdSenseSlots";
+import { PrideTimesAd } from "../AdSenseSlots";
 import {
   defaultFeaturedStartup,
   defaultStartupWatch,
