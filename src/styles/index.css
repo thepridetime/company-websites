@@ -3,3 +3,17 @@
 @import './theme.css';
 @import './homepage-redesign.css';
 @import './article.css';
+
+/* macOS Retina & iPhone/Mobile Friendly Defaults */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  padding-bottom: env(safe-area-inset-bottom);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}

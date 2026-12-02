@@ -86,16 +86,19 @@ function pushAd() {
 ========================================================= */
 
 export function PrideTimesAd({
-  variant,
+  variant = "first",
   className = "",
-}: AdSlotProps) {
+}: {
+  variant?: AdVariant | string;
+  className?: string;
+}) {
   const adRef =
     useRef<HTMLModElement | null>(null);
 
   const initializedRef = useRef(false);
   const [unfilled, setUnfilled] = useState(false);
 
-  const config = AD_CONFIG[variant];
+  const config = AD_CONFIG[variant as AdVariant] || AD_CONFIG.first;
 
   useEffect(() => {
     const element = adRef.current;
@@ -149,6 +152,9 @@ export function PrideTimesAd({
     */
 
     const frame = window.requestAnimationFrame(() => {
+      if (element.offsetWidth === 0) {
+        return;
+      }
       try {
         const windowWithAds =
           window as typeof window & {
