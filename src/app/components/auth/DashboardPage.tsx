@@ -42,6 +42,8 @@ import {
 import { unsaveArticle, listSavedArticles } from "../../../lib/savedArticles";
 import { clearReadingHistory, getReadingStats } from "../../../lib/readingHistory";
 import { downloadExecutiveReport } from "../../../lib/reportDownload";
+import { listAllArticles, type EditorialArticle } from "../../../lib/editorialApi";
+import { nov2026EditionArticles } from "../../data/nov2026EditionData";
 import { triggerAppInstallModal } from "../common/AppInstallPrompt";
 
 type ReadItem = {
@@ -181,6 +183,7 @@ export function DashboardPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [timeFilter, setTimeFilter] = useState("This Month");
+  const [latestStories, setLatestStories] = useState<EditorialArticle[]>([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -189,7 +192,7 @@ export function DashboardPage() {
       setDataLoading(true);
 
       const userId = user?.id || "guest";
-      const [saved, stats, nlRes, sessionRes] = await Promise.all([
+      const [saved, stats, nlRes, sessionRes, dbArticles] = await Promise.all([
         listSavedArticles(userId),
         getReadingStats(userId),
         user?.id
@@ -199,9 +202,14 @@ export function DashboardPage() {
               .eq("user_id", user.id)
           : Promise.resolve({ data: [] }),
         supabase.auth.getSession(),
+        listAllArticles({ status: "published" }),
       ]);
 
       if (cancelled) return;
+
+      if (dbArticles && dbArticles.length > 0) {
+        setLatestStories(dbArticles.slice(0, 4));
+      }
 
       const createdAt = sessionRes.data?.session?.user?.created_at;
       if (createdAt) {
@@ -566,7 +574,7 @@ export function DashboardPage() {
         <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto w-full">
           {/* Demo banner if guest */}
           {!isSignedIn && (
-            <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 px-4 py-2.5 rounded-sm bg-[#111111] text-white text-xs">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
                 <span>Viewing preview dashboard as <strong>{userDisplayName}</strong>.</span>
@@ -690,95 +698,92 @@ export function DashboardPage() {
                   </Link>
                 </div>
 
-                {/* News Grid (1 Featured + 3 Compact) */}
-                <div className="grid grid-cols-1 sm:grid-cols-12 gap-5">
-                  {/* Big Featured Story (7 cols) */}
-                  <div className="sm:col-span-7 group">
-                    <Link to="/breaking-news" className="block overflow-hidden rounded-xl bg-slate-50 border border-slate-100">
-                      <div className="relative aspect-[16/10] overflow-hidden">
-                        <img
-                          src="https://images.unsplash.com/photo-1517976487507-5b3b114f045c?auto=format&fit=crop&w=700&q=80"
-                          alt="Gaganyaan Mission Space Rocket"
-                          className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                        />
-                        <span className="absolute top-2.5 left-2.5 bg-[#e31b23] text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md shadow">
-                          Top Story
-                        </span>
-                      </div>
-                      <div className="p-3.5">
-                        <h3 className="font-serif font-bold text-slate-900 text-[15px] leading-snug group-hover:text-red-600 transition line-clamp-2">
-                          ISRO's Next Leap: Gaganyaan Mission a Step Closer to Reality
-                        </h3>
-                        <p className="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
-                          India's human spaceflight mission is on track, marking a new chapter in commercial space exploration.
-                        </p>
-                        <span className="text-[11px] text-slate-400 mt-2 block font-medium">
-                          6 min read &bull; Sep 5, 2026
-                        </span>
-                      </div>
-                    </Link>
-                  </div>
+                {/* News Grid (1 Featured + 3 Compact from DB / Oct-Nov 2026 Edition) */}
+                {(() => {
+                  const feed =
+                    latestStories.length > 0
+                      ? latestStories.map((s) => ({
+                          title: s.title,
+                          dek: s.subheadline,
+                          image: s.hero_image_url,
+                          readTime: s.read_time || "4 min read",
+                          date: s.published_at
+                            ? new Date(s.published_at).toLocaleDateString("en-US", {
+                                month: "short",
+                                day: "numeric",
+                                year: "numeric",
+                              })
+                            : "Nov 2026",
+                          path: `/news/${s.section_slug || "world"}/${s.slug}`,
+                        }))
+                      : nov2026EditionArticles.slice(0, 4).map((s) => ({
+                          title: s.title,
+                          dek: s.dek,
+                          image: s.image,
+                          readTime: s.readTime || "4 min read",
+                          date: s.publishedAt || "Nov 2026",
+                          path: `/article/${s.id}`,
+                        }));
+                  const hero = feed[0];
+                  const side = feed.slice(1, 4);
+                  if (!hero) return null;
 
-                  {/* 3 Compact Stacking Stories (5 cols) */}
-                  <div className="sm:col-span-5 flex flex-col justify-between gap-3">
-                    <Link
-                      to="/sustainability"
-                      className="group flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 transition border border-transparent hover:border-slate-100"
-                    >
-                      <img
-                        src="https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?auto=format&fit=crop&w=150&q=80"
-                        alt="Earth climate"
-                        className="w-14 h-14 rounded-lg object-cover shrink-0"
-                      />
-                      <div className="min-w-0">
-                        <h4 className="font-serif font-bold text-xs text-slate-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
-                          Climate Action Gets Global Push
-                        </h4>
-                        <span className="text-[10.5px] text-slate-400 mt-1 block">
-                          4 min read
-                        </span>
+                  return (
+                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-5">
+                      {/* Big Featured Story (7 cols) */}
+                      <div className="sm:col-span-7 group">
+                        <Link to={hero.path} className="block overflow-hidden rounded-sm bg-gray-50 border border-gray-200">
+                          <div className="relative aspect-[16/10] overflow-hidden">
+                            <img
+                              src={hero.image}
+                              alt={hero.title}
+                              className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                            />
+                            <span className="absolute top-2.5 left-2.5 bg-[#e31b23] text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-sm shadow">
+                              Top Story
+                            </span>
+                          </div>
+                          <div className="p-3.5">
+                            <h3 className="font-serif font-bold text-gray-950 text-[15px] leading-snug group-hover:text-red-600 transition line-clamp-2">
+                              {hero.title}
+                            </h3>
+                            <p className="text-xs text-gray-600 mt-1.5 line-clamp-2 leading-relaxed">
+                              {hero.dek}
+                            </p>
+                            <span className="text-[11px] text-gray-400 mt-2 block font-medium">
+                              {hero.readTime} &bull; {hero.date}
+                            </span>
+                          </div>
+                        </Link>
                       </div>
-                    </Link>
 
-                    <Link
-                      to="/sports"
-                      className="group flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 transition border border-transparent hover:border-slate-100"
-                    >
-                      <img
-                        src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=150&q=80"
-                        alt="Cricket stadium"
-                        className="w-14 h-14 rounded-lg object-cover shrink-0"
-                      />
-                      <div className="min-w-0">
-                        <h4 className="font-serif font-bold text-xs text-slate-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
-                          India Clinches Thrilling Win
-                        </h4>
-                        <span className="text-[10.5px] text-slate-400 mt-1 block">
-                          3 min read
-                        </span>
+                      {/* 3 Compact Stacking Stories (5 cols) */}
+                      <div className="sm:col-span-5 flex flex-col justify-between gap-3">
+                        {side.map((item) => (
+                          <Link
+                            key={item.path}
+                            to={item.path}
+                            className="group flex items-center gap-3 p-2 rounded-sm hover:bg-gray-50 transition border border-transparent hover:border-gray-200"
+                          >
+                            <img
+                              src={item.image}
+                              alt={item.title}
+                              className="w-14 h-14 rounded-sm object-cover shrink-0"
+                            />
+                            <div className="min-w-0">
+                              <h4 className="font-serif font-bold text-xs text-gray-950 leading-snug group-hover:text-red-600 transition line-clamp-2">
+                                {item.title}
+                              </h4>
+                              <span className="text-[10.5px] text-gray-400 mt-1 block">
+                                {item.readTime}
+                              </span>
+                            </div>
+                          </Link>
+                        ))}
                       </div>
-                    </Link>
-
-                    <Link
-                      to="/technology"
-                      className="group flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50 transition border border-transparent hover:border-slate-100"
-                    >
-                      <img
-                        src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=150&q=80"
-                        alt="AI computing chip"
-                        className="w-14 h-14 rounded-lg object-cover shrink-0"
-                      />
-                      <div className="min-w-0">
-                        <h4 className="font-serif font-bold text-xs text-slate-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
-                          AI Revolution Transforms Work
-                        </h4>
-                        <span className="text-[10.5px] text-slate-400 mt-1 block">
-                          5 min read
-                        </span>
-                      </div>
-                    </Link>
-                  </div>
-                </div>
+                    </div>
+                  );
+                })()}
               </section>
 
               {/* CARD: YOUR MAGAZINES (Horizontal Cover Capsules) */}
