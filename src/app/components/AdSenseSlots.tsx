@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type AdVariant =
   | "first"
@@ -93,6 +93,7 @@ export function PrideTimesAd({
     useRef<HTMLModElement | null>(null);
 
   const initializedRef = useRef(false);
+  const [unfilled, setUnfilled] = useState(false);
 
   const config = AD_CONFIG[variant];
 
@@ -102,6 +103,13 @@ export function PrideTimesAd({
     if (!element) {
       return;
     }
+
+    const observer = new MutationObserver(() => {
+      if (element.getAttribute("data-ad-status") === "unfilled") {
+        setUnfilled(true);
+      }
+    });
+    observer.observe(element, { attributes: true, attributeFilter: ["data-ad-status"] });
 
     /*
       React can render the component more than once.
@@ -163,8 +171,13 @@ export function PrideTimesAd({
 
     return () => {
       window.cancelAnimationFrame(frame);
+      observer.disconnect();
     };
   }, []);
+
+  if (unfilled) {
+    return null;
+  }
 
   /* =======================================================
      COMMON AD STYLE

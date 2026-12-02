@@ -42,6 +42,7 @@ import {
 } from "../../data/octEditionData";
 import { oct13EditionArticles } from "../../data/oct13EditionData";
 import { techLaunchArticles } from "../../data/techLaunchReport16OctData";
+import { PrideTimesAd as GuardedPrideTimesAd } from "../AdSenseSlots";
 import { nov2026EditionArticles } from "../../data/nov2026EditionData";
 
 /* =========================================================
@@ -781,6 +782,8 @@ export function HomePage() {
               </div>
             </aside>
           </section>
+
+          <GuardedPrideTimesAd variant="first" className="my-6" />
 
           {/* =================================================
               2. WEEKEND INTERVIEW — image left, story right
