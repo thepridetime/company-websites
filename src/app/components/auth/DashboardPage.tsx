@@ -280,9 +280,9 @@ export function DashboardPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#0b132b] flex items-center justify-center text-white text-sm">
+      <div className="min-h-screen bg-white flex items-center justify-center text-gray-900 text-sm">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-2 border-red-500 border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-2 border-[#e31b23] border-t-transparent rounded-full animate-spin" />
           <span>Loading your personalized dashboard…</span>
         </div>
       </div>
@@ -299,9 +299,9 @@ export function DashboardPage() {
   const goalPercent = Math.min(100, Math.round((currentReadCount / readGoalTotal) * 100));
 
   return (
-    <div className="min-h-screen bg-[#f3f4f8] text-slate-800 flex">
+    <div className="min-h-screen bg-white text-gray-950 flex">
       {/* ─────────────────────────────────────────────────────────────
-          1. LEFT SIDEBAR (Dark Navy Slate #0B132B)
+          1. LEFT SIDEBAR (Editorial Black #111111)
       ────────────────────────────────────────────────────────────── */}
       {/* Mobile Backdrop */}
       {sidebarOpen && (
@@ -312,7 +312,7 @@ export function DashboardPage() {
       )}
 
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-64 bg-[#0b132b] text-slate-300 flex flex-col justify-between p-5 transition-transform duration-300 ease-in-out lg:static lg:translate-x-0 ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-64 bg-[#111111] text-gray-300 flex flex-col justify-between p-5 border-r border-gray-800 transition-transform duration-300 ease-in-out lg:static lg:translate-x-0 ${
           sidebarOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full"
         }`}
       >
@@ -484,11 +484,11 @@ export function DashboardPage() {
       </aside>
 
       {/* ─────────────────────────────────────────────────────────────
-          2. MAIN CONTENT AREA (Light Canvas)
+          2. MAIN CONTENT AREA (Editorial White Canvas)
       ────────────────────────────────────────────────────────────── */}
-      <main className="flex-1 flex flex-col min-w-0 overflow-y-auto">
+      <main className="flex-1 flex flex-col min-w-0 overflow-y-auto bg-[#fafafa]">
         {/* Top Header Bar */}
-        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-200 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 flex-1 max-w-xl">
             <button
               type="button"
@@ -583,7 +583,7 @@ export function DashboardPage() {
           {/* ==========================================================
               3. HERO WELCOME BANNER CARD (Mockup matching)
           =========================================================== */}
-          <section className="relative overflow-hidden bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-7">
+          <section className="relative overflow-hidden bg-white rounded-sm border border-gray-200 p-6 sm:p-8">
             {/* Right decorative skyline illustration */}
             <div className="absolute right-0 top-0 bottom-0 w-1/2 hidden md:flex items-center justify-end overflow-hidden pointer-events-none">
               <img
