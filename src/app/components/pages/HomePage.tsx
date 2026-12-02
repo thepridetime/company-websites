@@ -148,6 +148,8 @@ const nov2026Mapped: OctEditionArticle[] = nov2026EditionArticles.map((a) => ({
   category: a.category,
   title: a.title,
   dek: a.dek,
+  lede: a.dek,
+  highlights: a.highlights,
   image: a.image,
   author: a.author || "The Pride Times Staff",
   publishedAt: a.publishedAt || "November 2026",
