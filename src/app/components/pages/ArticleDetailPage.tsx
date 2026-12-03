@@ -1476,7 +1476,7 @@ function SpecialBlog({
           updatedAt={(article as { updatedAt?: string }).updatedAt}
           readTime={estimateReadTime(
             article.dek,
-            ...article.sections.map((x) => x.heading + " " + x.body)
+            ...(article.sections ?? []).map((x) => x.heading + " " + x.body)
           )}
         />
       }
@@ -1507,7 +1507,7 @@ function SpecialBlog({
       }
     >
       <BlogBody
-        sections={article.sections}
+        sections={article.sections ?? []}
         category={article.category}
       />
     </ArticleShell>
@@ -1555,7 +1555,7 @@ function HomepageBlog({
           updatedAt={(article as { updatedAt?: string }).updatedAt}
           readTime={estimateReadTime(
             article.dek,
-            ...article.sections.map((x) => x.heading + " " + x.body)
+            ...(article.sections ?? []).map((x) => x.heading + " " + x.body)
           )}
         />
       }
@@ -1589,7 +1589,7 @@ function HomepageBlog({
       }
     >
       <BlogBody
-        sections={article.sections}
+        sections={article.sections ?? []}
         category={article.category}
       />
     </ArticleShell>
@@ -1643,7 +1643,7 @@ function DigestBlog({
           updatedAt={(article as { updatedAt?: string }).updatedAt}
           readTime={estimateReadTime(
             article.dek,
-            ...article.sections.map((x) => x.heading + " " + x.body)
+            ...(article.sections ?? []).map((x) => x.heading + " " + x.body)
           )}
         />
       }
@@ -1751,7 +1751,7 @@ function MagazineBlog({
 
   const readTime = estimateReadTime(
     dek,
-    ...article.sections.map((x) => x.heading + " " + x.body)
+    ...(article.sections ?? []).map((x) => x.heading + " " + x.body)
   );
 
   const keyFacts = isBusiness
@@ -1820,7 +1820,7 @@ function MagazineBlog({
       }
     >
       <BlogBody
-        sections={article.sections}
+        sections={article.sections ?? []}
         category={article.category}
       />
     </ArticleShell>
