@@ -1,5 +1,5 @@
 import { ImageWithFallback } from "../figma/ImageWithFallback";
-import AdSlot from "../AdSlot";
+import { PrideTimesAd } from "../AdSenseSlots";
 import {
   BookOpen,
   Download,
@@ -588,7 +588,7 @@ export function MagazinePage() {
       {/* =====================================================
           BLOOMBERG SPONSORED EDITORIAL AD BREAK
          ===================================================== */}
-      <AdSlot type="top" />
+      <PrideTimesAd variant="first" className="my-6" />
 
       {/* =====================================================
           2. ALL EDITIONS
@@ -871,7 +871,7 @@ export function MagazinePage() {
       {/* =====================================================
           BLOOMBERG FOOTER SPONSORED AD BREAK
          ===================================================== */}
-      <AdSlot type="bottom" />
+      <PrideTimesAd variant="second" className="my-6" />
 
       {/* =====================================================
           5. PREMIUM SUBSCRIPTION BANNER
