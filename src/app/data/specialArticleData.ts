@@ -3,6 +3,7 @@ declare module "*.png" {
   export default value;
 }
 
+import { dec2026EditionArticles } from "./dec2026EditionData";
 import { nov2026EditionArticles } from "./nov2026EditionData";
 import HC1Img from "../../imports/HC1.png";
 import HC2Img from "../../imports/HC2.png";
@@ -2672,6 +2673,7 @@ const sustainabilityEsgSpecialArticles: SpecialArticle[] =
   );
 
 export const specialArticles: SpecialArticle[] = [
+  ...dec2026EditionArticles,
   ...nov2026EditionArticles,
   ...healthcareArticles,
   ...healthcarePharmaSpecialArticles,

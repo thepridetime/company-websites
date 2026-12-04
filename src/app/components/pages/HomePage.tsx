@@ -44,6 +44,7 @@ import { oct13EditionArticles } from "../../data/oct13EditionData";
 import { techLaunchArticles } from "../../data/techLaunchReport16OctData";
 import { PrideTimesAd as GuardedPrideTimesAd } from "../AdSenseSlots";
 import { nov2026EditionArticles } from "../../data/nov2026EditionData";
+import { dec2026EditionArticles } from "../../data/dec2026EditionData";
 
 /* =========================================================
    TYPES
@@ -143,6 +144,23 @@ function claimStories<T extends { image: string }>(
   return out;
 }
 
+const dec2026Mapped: OctEditionArticle[] = dec2026EditionArticles.map((a) => ({
+  id: a.id,
+  section: a.section,
+  category: a.category,
+  title: a.title,
+  dek: a.dek,
+  lede: a.dek,
+  highlights: a.highlights,
+  image: a.image,
+  author: a.author || "The Pride Times Staff",
+  publishedAt: a.publishedAt || "December 2026",
+  readTime: a.readTime || "4 min read",
+  sourceUrl: `/article/${a.id}`,
+  body: a.highlights || [a.dek],
+  keyFacts: a.keyFacts,
+}));
+
 const nov2026Mapped: OctEditionArticle[] = nov2026EditionArticles.map((a) => ({
   id: a.id,
   section: a.section,
@@ -161,6 +179,7 @@ const nov2026Mapped: OctEditionArticle[] = nov2026EditionArticles.map((a) => ({
 }));
 
 const octoberStories: OctEditionArticle[] = [
+  ...dec2026Mapped,
   ...nov2026Mapped,
   ...techLaunchArticles,
   ...oct13EditionArticles,
