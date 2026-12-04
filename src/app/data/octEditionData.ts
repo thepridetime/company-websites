@@ -441,6 +441,7 @@ export const octEditionGlance: { indicator: string; figure: string; source: stri
   { indicator: "Nvidia data-center revenue (fiscal Q1 FY27)", figure: "$75.2 billion, +92%", source: "Gotrade; RexShares" },
   { indicator: "South Korea chip exports, September 2026", figure: "$60 billion record, +262% y/y", source: "Semiconductor Engineering" },
   { indicator: "Airbus vs Boeing deliveries, H1 2026", figure: "351 vs 307", source: "InsideFlyer" },
+  { indicator: "Global announced M&A, November 2026", figure: "$341 billion", source: "Bloomberg" },
   { indicator: "Global obesity drug market, 2025", figure: "$66 billion", source: "IQVIA via BNN Bloomberg" },
 ];
 
