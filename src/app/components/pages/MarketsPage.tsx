@@ -539,6 +539,17 @@ export function MarketsPage() {
                   <p className="mt-2 line-clamp-3 text-[13px] leading-[1.5] text-gray-500">
                     {editorsPick.lede}
                   </p>
+
+                  {editorsPick.highlights && editorsPick.highlights.length > 0 && (
+                    <ul className="mt-3 space-y-1 border-t border-gray-100 pt-2.5 text-[12px] text-gray-600">
+                      {editorsPick.highlights.slice(0, 3).map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-1.5">
+                          <span className="text-red-600 font-bold mt-0.5">•</span>
+                          <span className="line-clamp-2">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </Link>
             </div>
