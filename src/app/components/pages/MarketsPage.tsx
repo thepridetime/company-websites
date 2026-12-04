@@ -671,7 +671,7 @@ export function MarketsPage() {
               </div>
             )}
 
-            <p className="mt-8 border-t border-gray-200 pt-4 text-[11px] leading-[1.5] text-gray-400">
+            <p className="mt-5 border-t border-gray-200 pt-3 text-[11px] leading-[1.5] text-gray-400">
               {leadStory.editorNote}
             </p>
           </section>
@@ -680,7 +680,7 @@ export function MarketsPage() {
               SECOND ADVERTISEMENT
           ================================================= */}
 
-          <PrideTimesAd variant="second" className="my-8" />
+          <PrideTimesAd variant="second" className="my-5" />
 
           {/* =================================================
               NEWSLETTER CTA
