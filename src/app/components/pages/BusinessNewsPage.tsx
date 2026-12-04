@@ -876,25 +876,32 @@ export function BusinessNewsPage() {
               />
             </Link>
 
-            <div className="flex flex-col justify-center p-6 lg:col-span-6 lg:p-12">
+            <div className="flex flex-col justify-center p-5 lg:col-span-6 lg:p-6">
               <Kicker>{interviewStory.label}</Kicker>
 
               <Link to={interviewStory.href} className="group block">
-                <h2 className="mt-2 line-clamp-3 text-[28px] font-extrabold leading-[1.15] text-gray-950 group-hover:underline md:text-[32px]">
+                <h2 className="mt-2 line-clamp-3 text-[26px] font-extrabold leading-[1.15] text-gray-950 group-hover:underline md:text-[30px]">
                   {interviewStory.title}
                 </h2>
 
-                <p className="mt-3 line-clamp-3 text-[15px] leading-[1.55] text-gray-600">
+                <p className="mt-2.5 line-clamp-3 text-[14px] leading-[1.55] text-gray-600">
                   {interviewStory.lede}
                 </p>
               </Link>
 
-              <div className="mt-8 border-t border-gray-200 pt-6">
+              <div className="mt-4 space-y-2.5 border-t border-gray-200 pt-4">
                 <Link to={interviewRelated.href} className="group block">
-                  <span className="block text-[15px] font-bold leading-[1.3] text-gray-950 group-hover:underline line-clamp-2">
+                  <span className="block text-[14px] font-bold leading-[1.3] text-gray-950 group-hover:underline line-clamp-2">
                     {interviewRelated.title}
                   </span>
                 </Link>
+                {todaysNews.slice(0, 2).map((extra) => (
+                  <Link key={extra.id} to={extra.href} className="group block border-t border-gray-100 pt-2">
+                    <span className="block text-[13px] font-semibold leading-[1.3] text-gray-700 group-hover:text-black group-hover:underline line-clamp-1">
+                      {extra.title}
+                    </span>
+                  </Link>
+                ))}
               </div>
             </div>
           </section>
