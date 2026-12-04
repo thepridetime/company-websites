@@ -313,7 +313,7 @@ const magazinePreview = {
   title: "The 2026 Global Industry Outlook",
   subtitle:
     "Energy security, AI infrastructure, supply-chain resilience and the forces reshaping global business.",
-  image: MagazineImg,
+  image: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80",
 };
 
 /* ---------- Pride Times 30 ---------- */
