@@ -638,18 +638,28 @@ export function StartupSuccessPage() {
                 />
               </Link>
 
-              <div className="flex flex-col justify-center p-6 lg:col-span-6 lg:p-12">
+              <div className="flex flex-col justify-center p-5 lg:col-span-6 lg:p-6">
                 <Kicker>{deepDiveStory.category}</Kicker>
 
                 <Link to={storyHref(deepDiveStory)} className="group block">
-                  <h2 className="mt-2 line-clamp-3 text-[28px] font-extrabold leading-[1.15] text-gray-950 group-hover:underline md:text-[32px]">
+                  <h2 className="mt-2 line-clamp-3 text-[26px] font-extrabold leading-[1.15] text-gray-950 group-hover:underline md:text-[30px]">
                     {deepDiveStory.title}
                   </h2>
 
-                  <p className="mt-3 line-clamp-3 text-[15px] leading-[1.55] text-gray-600">
+                  <p className="mt-2.5 line-clamp-3 text-[14px] leading-[1.55] text-gray-600">
                     {deepDiveStory.summary}
                   </p>
                 </Link>
+
+                <div className="mt-4 space-y-2 border-t border-gray-200 pt-3">
+                  {trendingStories.slice(0, 3).map((extra) => (
+                    <Link key={extra.id} to={storyHref(extra)} className="group block border-b border-gray-100 pb-2 last:border-b-0 last:pb-0">
+                      <span className="block text-[13px] font-semibold leading-[1.3] text-gray-700 group-hover:text-black group-hover:underline line-clamp-1">
+                        {extra.title}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
               </div>
             </section>
           </section>
