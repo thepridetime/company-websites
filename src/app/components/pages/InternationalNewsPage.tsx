@@ -70,49 +70,15 @@ declare global {
   }
 }
 
-function PrideTimesAd({
-  slot,
-  format = "auto",
-  layout,
-  layoutKey,
-}: {
-  slot: string;
+import { PrideTimesAd as SharedPrideTimesAd } from "../AdSenseSlots";
+
+function PrideTimesAd(_props: {
+  slot?: string;
   format?: "auto" | "fluid";
   layout?: string;
   layoutKey?: string;
 }) {
-  useEffect(() => {
-    try {
-      window.adsbygoogle = window.adsbygoogle || [];
-      window.adsbygoogle.push({});
-    } catch (error) {
-      console.error("AdSense Error:", error);
-    }
-  }, []);
-
-  return (
-    <section
-      aria-label="Advertisement"
-      className="my-8 overflow-hidden border-y border-gray-100 bg-white py-4"
-    >
-      <div className="mb-2 text-center text-[8px] font-medium uppercase tracking-[0.2em] text-gray-400">
-        Advertisement
-      </div>
-
-      <div className="mx-auto w-full max-w-5xl overflow-hidden">
-        <ins
-          className="adsbygoogle"
-          style={{ display: "block" }}
-          data-ad-client="ca-pub-2331501617441941"
-          data-ad-slot={slot}
-          data-ad-format={format}
-          data-full-width-responsive={format === "auto" ? "true" : undefined}
-          data-ad-layout={layout}
-          data-ad-layout-key={layoutKey}
-        />
-      </div>
-    </section>
-  );
+  return <SharedPrideTimesAd variant="first" className="my-8" />;
 }
 
 /* =========================================================

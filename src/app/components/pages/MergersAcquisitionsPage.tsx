@@ -704,48 +704,15 @@ type AdSenseWindow = Window & {
   adsbygoogle?: unknown[];
 };
 
+import { PrideTimesAd as SharedPrideTimesAd } from "../AdSenseSlots";
+
 function MAAdSpace({
-  slot = "5373718974",
   inArticle = false,
 }: {
   slot?: "5373718974" | "8042854193";
   inArticle?: boolean;
 }) {
-  useEffect(() => {
-    try {
-      const adsWindow = window as AdSenseWindow;
-      adsWindow.adsbygoogle = adsWindow.adsbygoogle || [];
-      adsWindow.adsbygoogle.push({});
-    } catch (error) {
-      console.warn("AdSense could not initialize:", error);
-    }
-  }, []);
-
-  return (
-    <div className="w-full overflow-hidden border-y border-gray-200 bg-white py-4">
-      <p className="mb-2 text-center text-[9px] font-semibold uppercase tracking-[0.18em] text-gray-400">
-        Advertisement
-      </p>
-      <ins
-        className="adsbygoogle"
-        style={{
-          display: "block",
-          minHeight: inArticle ? "120px" : "90px",
-        }}
-        data-ad-client="ca-pub-2331501617441941"
-        data-ad-slot={slot}
-        {...(inArticle
-          ? {
-              "data-ad-layout": "in-article",
-              "data-ad-format": "fluid",
-            }
-          : {
-              "data-ad-format": "auto",
-              "data-full-width-responsive": "true",
-            })}
-      />
-    </div>
-  );
+  return <SharedPrideTimesAd variant={inArticle ? "third" : "second"} />;
 }
 
 function MAArticleDetail({ article }: { article: MAArticle }) {

@@ -224,53 +224,9 @@ type AdSlotProps = {
 };
 
 function AdSlot({
-  slot,
-  format = "auto",
-  layout,
-  layoutKey,
   className = "",
-  minHeight = 90,
 }: AdSlotProps) {
-  useEffect(() => {
-    try {
-      const w = window as Window & {
-        adsbygoogle?: unknown[];
-      };
-
-      w.adsbygoogle = w.adsbygoogle || [];
-      w.adsbygoogle.push({});
-    } catch {
-      // AdSense may be unavailable because of an ad blocker,
-      // development environment, consent settings, or no inventory.
-    }
-  }, []);
-
-  return (
-    <div className={`w-full overflow-hidden ${className}`}>
-      <div className="mb-1 text-center text-[7px] font-semibold uppercase tracking-[0.18em] text-gray-400">
-        Advertisement
-      </div>
-
-      <div className="w-full overflow-hidden" style={{ minHeight }}>
-        <ins
-          className="adsbygoogle"
-          style={{
-            display: "block",
-            width: "100%",
-            minHeight,
-          }}
-          data-ad-client="ca-pub-2331501617441941"
-          data-ad-slot={slot}
-          data-ad-format={format}
-          data-full-width-responsive={
-            format === "auto" ? "true" : undefined
-          }
-          data-ad-layout={layout}
-          data-ad-layout-key={layoutKey}
-        />
-      </div>
-    </div>
-  );
+  return <PrideTimesAd variant="second" className={className} />;
 }
 
 /* =========================================================

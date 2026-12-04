@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Link, Navigate, useParams } from "react-router";
-import { useAuth } from "../../context/AuthContext";
+import { PrideTimesAd as SharedPrideTimesAd } from "../AdSenseSlots";
 import { ArrowLeft, ArrowRight, Check, Clock, Link2, MapPin, Quote, Share2, TrendingDown, TrendingUp } from "lucide-react";
 import { getQuotes } from "../../../services/marketApi";
 import { SaveArticleButton } from "./SaveArticleButton";
@@ -117,54 +117,15 @@ function AdSenseUnit({
   if (side) {
     return (
       /* OLD (commented): className="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-2" */
-      /* NEW: square corners, grey line */
       <div className="flex h-full min-h-0 w-full flex-col overflow-hidden border border-gray-300 bg-white p-2">
-        <p className="mb-2 select-none text-center text-[9px] font-semibold uppercase tracking-[0.22em] text-slate-400">
-          Advertisement
-        </p>
-
-        {/* Fixed 250px on mobile/tablet; fills the available height on desktop */}
-        <div className="flex min-h-0 w-full flex-1 justify-center overflow-hidden">
-          <ins
-            ref={insRef}
-            className="adsbygoogle block h-[250px] w-[300px] max-w-full"
-            style={{ display: "block" }}
-            data-ad-client="ca-pub-2331501617441941"
-            data-ad-slot={slot}
-            data-ad-format="auto"
-            data-full-width-responsive="false"
-          />
-        </div>
+        <SharedPrideTimesAd variant="second" className="border-y-0 py-0" />
       </div>
     );
   }
 
   return (
-    /* OLD (commented): className="clear-both my-6 w-full overflow-hidden border-y border-slate-200 bg-white py-5" */
-    /* NEW: smaller gap (my-5, py-4) */
-    <div className="clear-both my-5 w-full overflow-hidden border-y border-gray-300 bg-white py-4">
-      <div className="mx-auto max-w-3xl px-3 sm:px-5">
-        <p className="mb-2 select-none text-center text-[9px] font-semibold uppercase tracking-[0.22em] text-slate-400">
-          Advertisement
-        </p>
-
-        <ins
-          ref={insRef}
-          className="adsbygoogle"
-          style={{ display: "block", width: "100%", minHeight: "90px" }}
-          data-ad-client="ca-pub-2331501617441941"
-          data-ad-slot={slot}
-          {...(inArticle
-            ? {
-              "data-ad-layout": "in-article",
-              "data-ad-format": "fluid",
-            }
-            : {
-              "data-ad-format": "auto",
-              "data-full-width-responsive": "true",
-            })}
-        />
-      </div>
+    <div className="clear-both my-5 w-full overflow-hidden">
+      <SharedPrideTimesAd variant={inArticle ? "third" : "first"} />
     </div>
   );
 }
