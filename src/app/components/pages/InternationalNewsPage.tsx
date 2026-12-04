@@ -731,17 +731,17 @@ export function InternationalNewsPage() {
               4. LATEST INTERNATIONAL NEWS — numbered list
           ================================================= */}
 
-          <section aria-label="Latest international news" className="mb-16">
+          <section aria-label="Latest international news" className="mb-8">
             <SectionHeader
               title="Latest International News"
               onClick={scrollToFeed}
               linkText="See all"
             />
 
-            <ol className="grid grid-cols-1 items-stretch gap-x-10 md:grid-cols-2 lg:grid-cols-3">
+            <ol className="grid grid-cols-1 items-stretch gap-x-6 md:grid-cols-2 lg:grid-cols-3">
               {allCards.slice(0, 6).map((story, index) => (
                 <li key={story.id} className="border-b border-gray-200">
-                  <Link to={story.path} className="group flex h-full gap-4 py-5">
+                  <Link to={story.path} className="group flex h-full gap-3 py-3">
                     <span className="w-6 shrink-0 text-[22px] font-extrabold leading-none tabular-nums text-gray-300">
                       {index + 1}
                     </span>
@@ -766,7 +766,7 @@ export function InternationalNewsPage() {
               5. GLOBAL MARKETS (shared component)
           ================================================= */}
 
-          <section aria-label="Global markets" className="mb-16">
+          <section aria-label="Global markets" className="mb-8">
             <SectionHeader
               title="Global Markets"
               link="/markets"
