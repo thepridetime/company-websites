@@ -1203,7 +1203,7 @@ export function HomePage() {
           ================================================= */}
 
           <section className="mb-16 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
-            <div className="bg-black p-6 text-white lg:col-span-5">
+            <div className="flex flex-col justify-between rounded-sm bg-black p-6 text-white lg:col-span-5">
               <div className="flex items-center justify-between border-b border-white/20 pb-2">
                 <h2 className="text-[13px] font-extrabold uppercase tracking-[0.04em]">
                   Markets
