@@ -256,20 +256,7 @@ export function MarketsPage() {
   return (
     <div className="min-h-screen bg-white font-sans text-gray-900 antialiased">
       <div className="w-full px-4 md:px-6 xl:px-8">
-        <main className="pb-16 pt-4 md:pt-6">
-          {/* =================================================
-              PAGE HEADING
-          ================================================= */}
-
-          <header className="mb-6 border-b border-gray-200 pb-4">
-            <h1 className="text-[36px] font-extrabold leading-[1.05] tracking-[-0.01em] text-gray-950 md:text-[44px]">
-              Markets
-            </h1>
-            <p className="mt-2 text-[13px] text-gray-500">
-              {octEditionMeta.edition} · {octEditionMeta.date}
-            </p>
-          </header>
-
+        <main className="pb-16 pt-2 md:pt-4">
           {/* =================================================
               1. TOP BAND — 3 columns
                  LEFT   : feature story + Related
