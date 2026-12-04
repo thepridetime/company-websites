@@ -1176,6 +1176,8 @@ export function HomePage() {
             </div>
           </section>
 
+          <GuardedPrideTimesAd variant="third" className="my-6" />
+
           {/* =================================================
               6. MARKETS + EDITOR'S PICK
           ================================================= */}

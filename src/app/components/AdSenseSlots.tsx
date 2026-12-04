@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 type AdVariant =
   | "first"
@@ -7,356 +7,125 @@ type AdVariant =
   | "fourth"
   | "fifth";
 
-type AdSlotConfig = {
-  slot: string;
-  format?: "auto" | "fluid";
-  layout?: string;
-  layoutKey?: string;
-  fullWidthResponsive?: boolean;
-};
-
 type AdSlotProps = {
-  variant: AdVariant;
+  variant?: AdVariant | string;
   className?: string;
 };
 
-/* =========================================================
-   PRIDE TIMES ADSENSE CONFIGURATION
-========================================================= */
-
-const ADSENSE_CLIENT = "ca-pub-2331501617441941";
-
-const AD_CONFIG: Record<AdVariant, AdSlotConfig> = {
+const ADSTERRA_BANNERS: Record<
+  AdVariant,
+  | { type: "iframe"; key: string; width: number; height: number; src: string }
+  | { type: "native"; containerId: string; src: string }
+> = {
   first: {
-    slot: "6033028012",
-    format: "auto",
-    fullWidthResponsive: true,
+    type: "iframe",
+    key: "e0f216752681fa2daf299024d4ae8f4d",
+    width: 728,
+    height: 90,
+    src: "https://bauval.org/22/e0f216752681fa2daf299024d4ae8f4d",
   },
-
   second: {
-    slot: "5373718974",
-    format: "auto",
-    fullWidthResponsive: true,
+    type: "iframe",
+    key: "433171847633df9a5794b966c18aa65e",
+    width: 468,
+    height: 60,
+    src: "https://bauval.org/22/433171847633df9a5794b966c18aa65e",
   },
-
   third: {
-    slot: "8042854193",
-    format: "fluid",
-    layout: "in-article",
+    type: "native",
+    containerId: "container-74109c0e1066c6a2e042451c45a91def",
+    src: "https://bauval.org/21/74109c0e1066c6a2e042451c45a91def",
   },
-
   fourth: {
-    slot: "5608262547",
-    format: "fluid",
-    layoutKey: "-ef+6k-30-ac+ty",
+    type: "native",
+    containerId: "container-74109c0e1066c6a2e042451c45a91def",
+    src: "https://bauval.org/21/74109c0e1066c6a2e042451c45a91def",
   },
-
   fifth: {
-    slot: "6810700989",
-    format: "auto",
-    fullWidthResponsive: true,
+    type: "iframe",
+    key: "e0f216752681fa2daf299024d4ae8f4d",
+    width: 728,
+    height: 90,
+    src: "https://bauval.org/22/e0f216752681fa2daf299024d4ae8f4d",
   },
 };
-
-/* =========================================================
-   GLOBAL ADSENSE INITIALIZATION
-========================================================= */
-
-function pushAd() {
-  try {
-    const windowWithAds =
-      window as typeof window & {
-        adsbygoogle?: unknown[];
-      };
-
-    windowWithAds.adsbygoogle =
-      windowWithAds.adsbygoogle || [];
-
-    windowWithAds.adsbygoogle.push({});
-  } catch (error) {
-    console.warn(
-      "Google AdSense initialization failed:",
-      error
-    );
-  }
-}
-
-/* =========================================================
-   SINGLE ADSENSE UNIT
-========================================================= */
 
 export function PrideTimesAd({
   variant = "first",
   className = "",
-}: {
-  variant?: AdVariant | string;
-  className?: string;
-}) {
-  const adRef =
-    useRef<HTMLModElement | null>(null);
-
-  const initializedRef = useRef(false);
-  const [unfilled, setUnfilled] = useState(false);
-
-  const config = AD_CONFIG[variant as AdVariant] || AD_CONFIG.first;
+}: AdSlotProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const config =
+    ADSTERRA_BANNERS[variant as AdVariant] || ADSTERRA_BANNERS.first;
 
   useEffect(() => {
-    const element = adRef.current;
+    const el = containerRef.current;
+    if (!el || el.dataset.adsterraLoaded === "true") return;
+    el.dataset.adsterraLoaded = "true";
 
-    if (!element) {
-      return;
+    if (config.type === "iframe") {
+      const optionsScript = document.createElement("script");
+      optionsScript.type = "text/javascript";
+      optionsScript.text = `atOptions = { 'key': '${config.key}', 'format': 'iframe', 'height': ${config.height}, 'width': ${config.width}, 'params': {} };`;
+
+      const invokeScript = document.createElement("script");
+      invokeScript.type = "text/javascript";
+      invokeScript.setAttribute("data-cfasync", "false");
+      invokeScript.src = config.src;
+      invokeScript.async = true;
+
+      el.appendChild(optionsScript);
+      el.appendChild(invokeScript);
+    } else {
+      const nativeScript = document.createElement("script");
+      nativeScript.type = "text/javascript";
+      nativeScript.setAttribute("data-cfasync", "false");
+      nativeScript.setAttribute("fetchpriority", "high");
+      nativeScript.async = true;
+      nativeScript.src = config.src;
+
+      const targetDiv = document.createElement("div");
+      targetDiv.id = config.containerId;
+
+      el.appendChild(nativeScript);
+      el.appendChild(targetDiv);
     }
-
-    const observer = new MutationObserver(() => {
-      if (element.getAttribute("data-ad-status") === "unfilled") {
-        setUnfilled(true);
-      }
-    });
-    observer.observe(element, { attributes: true, attributeFilter: ["data-ad-status"] });
-
-    /*
-      React can render the component more than once.
-
-      Google AdSense does NOT allow the same <ins>
-      element to be initialized multiple times.
-
-      Therefore we maintain our own initialization flag.
-    */
-
-    if (initializedRef.current) {
-      return;
-    }
-
-    /*
-      AdSense also places this attribute on an
-      initialized <ins> element.
-
-      Check it as an additional safety mechanism.
-    */
-
-    if (
-      element.getAttribute(
-        "data-adsbygoogle-status"
-      )
-    ) {
-      initializedRef.current = true;
-      return;
-    }
-
-    /*
-      Wait one frame.
-
-      This is important when React has just mounted
-      the <ins> element and the AdSense script is
-      already present in index.html.
-    */
-
-    const frame = window.requestAnimationFrame(() => {
-      if (element.offsetWidth === 0) {
-        return;
-      }
-      try {
-        const windowWithAds =
-          window as typeof window & {
-            adsbygoogle?: unknown[];
-          };
-
-        windowWithAds.adsbygoogle =
-          windowWithAds.adsbygoogle || [];
-
-        windowWithAds.adsbygoogle.push({});
-
-        initializedRef.current = true;
-      } catch (error) {
-        console.warn(
-          "AdSense initialization skipped:",
-          error
-        );
-      }
-    });
-
-    return () => {
-      window.cancelAnimationFrame(frame);
-      observer.disconnect();
-    };
-  }, []);
-
-  if (unfilled) {
-    return null;
-  }
-
-  /* =======================================================
-     COMMON AD STYLE
-  ======================================================= */
-
-  const adStyle: React.CSSProperties = {
-    display: "block",
-    width: "100%",
-  };
-
-  /* =======================================================
-     IN-ARTICLE FLUID AD
-  ======================================================= */
-
-  if (variant === "third") {
-    return (
-      <div
-        className={`w-full overflow-hidden bg-white ${className}`}
-        aria-label="Advertisement"
-      >
-        <div className="mb-2 text-center">
-          <span className="text-[8px] font-semibold uppercase tracking-[0.2em] text-gray-400">
-            Advertisement
-          </span>
-        </div>
-
-        <ins
-          ref={adRef}
-          className="adsbygoogle"
-          style={{
-            ...adStyle,
-            minHeight: "120px",
-            textAlign: "center",
-          }}
-          data-ad-layout="in-article"
-          data-ad-format="fluid"
-          data-ad-client={ADSENSE_CLIENT}
-          data-ad-slot={config.slot}
-        />
-      </div>
-    );
-  }
-
-  /* =======================================================
-     FOURTH FLUID AD
-  ======================================================= */
-
-  if (variant === "fourth") {
-    return (
-      <aside
-        className={`w-full overflow-hidden border border-gray-200 bg-white p-3 ${className}`}
-        aria-label="Advertisement"
-      >
-        <div className="mb-2 text-center">
-          <span className="text-[8px] font-semibold uppercase tracking-[0.2em] text-gray-400">
-            Advertisement
-          </span>
-        </div>
-
-        <ins
-          ref={adRef}
-          className="adsbygoogle"
-          style={{
-            ...adStyle,
-            minHeight: "180px",
-          }}
-          data-ad-format="fluid"
-          data-ad-layout-key={
-            config.layoutKey
-          }
-          data-ad-client={ADSENSE_CLIENT}
-          data-ad-slot={config.slot}
-        />
-      </aside>
-    );
-  }
-
-  /* =======================================================
-     STANDARD RESPONSIVE ADS
-  ======================================================= */
+  }, [config]);
 
   return (
     <div
-      className={`w-full overflow-hidden border-y border-gray-200 bg-white py-4 ${className}`}
+      className={`w-full overflow-x-auto border-y border-gray-200 bg-white py-4 ${className}`}
       aria-label="Advertisement"
     >
-      <div className="mb-3 text-center">
+      <div className="mb-2 text-center">
         <span className="text-[8px] font-semibold uppercase tracking-[0.2em] text-gray-400">
           Advertisement
         </span>
       </div>
-
-      <ins
-        ref={adRef}
-        className="adsbygoogle"
-        style={{
-          ...adStyle,
-          minHeight: "90px",
-        }}
-        data-ad-client={ADSENSE_CLIENT}
-        data-ad-slot={config.slot}
-        data-ad-format="auto"
-        data-full-width-responsive="true"
+      <div
+        ref={containerRef}
+        className="mx-auto flex min-h-[60px] w-full max-w-full items-center justify-center"
       />
     </div>
   );
 }
 
-/* =========================================================
-   OPTIONAL NAMED COMPONENTS
-========================================================= */
-
-export function PrideTimesFirstAd({
-  className = "",
-}: {
-  className?: string;
-}) {
-  return (
-    <PrideTimesAd
-      variant="first"
-      className={className}
-    />
-  );
+export function FirstAd({ className = "" }: { className?: string }) {
+  return <PrideTimesAd variant="first" className={className} />;
 }
 
-export function PrideTimesSecondAd({
-  className = "",
-}: {
-  className?: string;
-}) {
-  return (
-    <PrideTimesAd
-      variant="second"
-      className={className}
-    />
-  );
+export function SecondAd({ className = "" }: { className?: string }) {
+  return <PrideTimesAd variant="second" className={className} />;
 }
 
-export function PrideTimesThirdAd({
-  className = "",
-}: {
-  className?: string;
-}) {
-  return (
-    <PrideTimesAd
-      variant="third"
-      className={className}
-    />
-  );
+export function ThirdAd({ className = "" }: { className?: string }) {
+  return <PrideTimesAd variant="third" className={className} />;
 }
 
-export function PrideTimesFourthAd({
-  className = "",
-}: {
-  className?: string;
-}) {
-  return (
-    <PrideTimesAd
-      variant="fourth"
-      className={className}
-    />
-  );
+export function FourthAd({ className = "" }: { className?: string }) {
+  return <PrideTimesAd variant="fourth" className={className} />;
 }
 
-export function PrideTimesFifthAd({
-  className = "",
-}: {
-  className?: string;
-}) {
-  return (
-    <PrideTimesAd
-      variant="fifth"
-      className={className}
-    />
-  );
+export function FifthAd({ className = "" }: { className?: string }) {
+  return <PrideTimesAd variant="fifth" className={className} />;
 }
