@@ -65,10 +65,22 @@ const deepDiveStory = defaultTopStartupStories[1] ?? defaultStartupWatch;
 const categoryNames = Array.from(new Set(allStories.map((s) => s.category)));
 const newsTabs = ["All", ...categoryNames];
 
-const categoryGroups = categoryNames.map((name) => ({
-  name,
-  stories: allStories.filter((s) => s.category === name),
-}));
+const categoryGroups = categoryNames.map((name) => {
+  const base = allStories.filter((s) => s.category === name);
+  const seen = new Set(base.map((s) => s.id));
+  const padded = [...base];
+  for (const extra of allStories) {
+    if (padded.length >= 4) break;
+    if (!seen.has(extra.id)) {
+      seen.add(extra.id);
+      padded.push(extra);
+    }
+  }
+  return {
+    name,
+    stories: padded,
+  };
+});
 
 /* =========================================================
    SMALL UI PIECES (same look as the homepage)

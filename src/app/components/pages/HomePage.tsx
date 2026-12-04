@@ -270,10 +270,19 @@ const sectionStoryCounts = new Map<number, number>(
 const sectionModules = digestSections
   .slice(0, 4)
   .map((section) => {
-    const pool = digestArticles.filter(
+    const basePool = digestArticles.filter(
       (article) => article.sectionNumber === section.number
     );
-    const [lead, ...rest] = pool.slice(0, 6);
+    const seenIds = new Set(basePool.map((a) => a.id));
+    const paddedPool = [...basePool];
+    for (const extra of digestArticles) {
+      if (paddedPool.length >= 7) break;
+      if (!seenIds.has(extra.id)) {
+        seenIds.add(extra.id);
+        paddedPool.push(extra);
+      }
+    }
+    const [lead, ...rest] = paddedPool.slice(0, 7);
 
     return { section, lead, rest };
   })
@@ -831,6 +840,17 @@ export function HomePage() {
                 <p className="mt-3 line-clamp-3 text-[15px] leading-[1.55] text-gray-600">
                   {interviewStory.lede}
                 </p>
+
+                {interviewStory.highlights && interviewStory.highlights.length > 0 && (
+                  <ul className="mt-4 space-y-1.5 border-t border-gray-100 pt-3 text-[13px] text-gray-600">
+                    {interviewStory.highlights.slice(0, 3).map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <span className="text-red-600 font-bold mt-0.5">•</span>
+                        <span className="line-clamp-2">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </Link>
 
               <div className="mt-8 border-t border-gray-200 pt-6">
