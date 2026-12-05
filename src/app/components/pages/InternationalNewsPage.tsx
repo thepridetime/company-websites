@@ -858,11 +858,10 @@ export function InternationalNewsPage() {
                       key={tab}
                       type="button"
                       onClick={() => selectTab(tab)}
-                      className={`whitespace-nowrap text-[11px] font-bold uppercase tracking-wide transition-colors ${
-                        activeNewsTab === tab
+                      className={`whitespace-nowrap text-[11px] font-bold uppercase tracking-wide transition-colors ${activeNewsTab === tab
                           ? "border-b-2 border-black pb-1 text-black"
                           : "pb-1 text-gray-400 hover:text-gray-800"
-                      }`}
+                        }`}
                     >
                       {tab}
                     </button>

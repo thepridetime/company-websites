@@ -446,9 +446,8 @@ function logoFor(id: string) {
 function ChangeChip({ change, up }: { change: string; up: boolean }) {
   return (
     <span
-      className={`flex items-center gap-1 text-[11px] font-semibold tabular-nums ${
-        up ? "text-emerald-500" : "text-red-500"
-      }`}
+      className={`flex items-center gap-1 text-[11px] font-semibold tabular-nums ${up ? "text-emerald-500" : "text-red-500"
+        }`}
     >
       {up ? (
         <TrendingUp size={11} strokeWidth={2.25} />
@@ -643,7 +642,11 @@ export function BusinessNewsPage() {
   const interviewStory = corporateMoves[0];
   const interviewRelated = corporateMoves[1];
   const industryLead = octCards[0];
-  const industryRest = octCards.slice(1, 5);
+  const existingIds = new Set(octCards.map((c) => c.id));
+  const extraStories = [...latestNewsStories, ...corporateMoves].filter(
+    (s) => !existingIds.has(s.id)
+  );
+  const industryRest = [...octCards.slice(1), ...extraStories].slice(0, 4);
 
   return (
     <div className="min-h-screen bg-white font-sans text-gray-900 antialiased">
@@ -969,65 +972,68 @@ export function BusinessNewsPage() {
                 title={`${octEditionMeta.title} · ${octEditionMeta.edition} · ${octEditionMeta.date}`}
               />
 
-              <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
-                <Link
-                  to={industryLead.path}
-                  className="group flex h-full flex-col lg:col-span-7"
-                >
-                  <div className="overflow-hidden rounded-md bg-gray-100">
-                    <ImageWithFallback
-                      src={industryLead.image}
-                      alt={industryLead.title}
-                      className="aspect-[16/9] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                    />
-                  </div>
-
-                  <div className="mt-3">
-                    <Kicker>{industryLead.label}</Kicker>
-
-                    <h3 className="mt-1 line-clamp-2 text-[24px] font-extrabold leading-[1.15] text-gray-950 group-hover:underline md:text-[28px]">
-                      {industryLead.title}
-                    </h3>
-
-                    <p className="mt-2 line-clamp-2 text-[14px] leading-[1.5] text-gray-500">
-                      {industryLead.lede}
-                    </p>
-
-                    <div className="mt-2">
-                      <TimeStamp>{industryLead.when}</TimeStamp>
+              <div className="border-b border-gray-200 bg-white pb-6 pt-2">
+                <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-0">
+                  <Link
+                    to={industryLead.path}
+                    className="group flex flex-col lg:col-span-7 lg:border-r lg:border-gray-200 lg:pr-6"
+                  >
+                    <div className="overflow-hidden bg-gray-100">
+                      <ImageWithFallback
+                        src={industryLead.image}
+                        alt={industryLead.title}
+                        className="aspect-[16/9] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                      />
                     </div>
-                  </div>
-                </Link>
 
-                <div className="flex flex-col justify-center lg:col-span-5">
-                  <ul className="divide-y divide-gray-200">
-                    {industryRest.map((story) => (
-                      <li key={story.id}>
-                        <Link
-                          to={story.path}
-                          className="group flex items-start gap-5 py-6"
+                    <div className="mt-3.5">
+                      <Kicker>{industryLead.label}</Kicker>
+
+                      <h3 className="mt-1 line-clamp-2 font-serif text-[26px] font-bold leading-[1.12] text-gray-950 group-hover:underline md:text-[32px]">
+                        {industryLead.title}
+                      </h3>
+
+                      <p className="mt-2 line-clamp-2 text-[15px] leading-[1.45] text-gray-600">
+                        {industryLead.lede}
+                      </p>
+                    </div>
+                  </Link>
+
+                  <div className="lg:col-span-5 lg:pl-6">
+                    <ul className="flex h-full flex-col justify-between gap-4">
+                      {industryRest.map((story) => (
+                        <li
+                          key={story.id}
+                          className="border-b border-gray-200 pb-3.5 last:border-b-0 last:pb-0"
                         >
-                          <div className="h-[72px] w-[104px] shrink-0 overflow-hidden rounded-md bg-gray-100">
-                            <ImageWithFallback
-                              src={story.image}
-                              alt={story.title}
-                              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                          </div>
-
-                          <div className="min-w-0 flex-1">
-                            <h4 className="line-clamp-2 text-[16px] font-bold leading-[1.28] text-gray-950 group-hover:underline">
-                              {story.title}
-                            </h4>
-
-                            <div className="mt-1.5">
-                              <TimeStamp>{story.when}</TimeStamp>
+                          <Link
+                            to={story.path}
+                            className="group flex items-start gap-3.5"
+                          >
+                            <div className="aspect-[16/10] w-[160px] shrink-0 overflow-hidden bg-gray-100 sm:w-[190px]">
+                              <ImageWithFallback
+                                src={story.image}
+                                alt={story.title}
+                                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                              />
                             </div>
-                          </div>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+
+                            <div className="min-w-0 flex-1">
+                              <span className="block text-[10px] font-bold uppercase tracking-wider text-[#ED1C24]">
+                                {story.label}
+                              </span>
+                              <h4 className="mt-0.5 line-clamp-2 font-serif text-[16px] font-bold leading-[1.22] text-gray-950 group-hover:underline sm:text-[17px]">
+                                {story.title}
+                              </h4>
+                              <p className="mt-1 line-clamp-2 text-[12px] leading-[1.4] text-gray-600">
+                                {story.lede}
+                              </p>
+                            </div>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </div>
             </section>
@@ -1059,11 +1065,10 @@ export function BusinessNewsPage() {
                       key={tab}
                       type="button"
                       onClick={() => setActiveMarketTab(tab)}
-                      className={`text-[10px] font-semibold uppercase tracking-wide ${
-                        activeMarketTab === tab
-                          ? "text-white underline underline-offset-4"
-                          : "text-gray-500 hover:text-gray-200"
-                      }`}
+                      className={`text-[10px] font-semibold uppercase tracking-wide ${activeMarketTab === tab
+                        ? "text-white underline underline-offset-4"
+                        : "text-gray-500 hover:text-gray-200"
+                        }`}
                     >
                       {tab}
                     </button>
@@ -1204,28 +1209,38 @@ export function BusinessNewsPage() {
             {maLead && (
               <Link
                 to={maEdition1ArticlePath(maLead)}
-                className="group mb-12 grid grid-cols-1 items-center gap-8 lg:grid-cols-12"
+                className="group mb-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12"
               >
                 <div className="overflow-hidden rounded-md bg-gray-100 lg:col-span-7">
                   <ImageWithFallback
                     src={maLead.image}
                     alt={maLead.title}
-                    className="aspect-[16/9] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                    className="aspect-[16/9] max-h-[300px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
                   />
                 </div>
 
                 <div className="lg:col-span-5">
                   <Kicker>
-                    {maLead.section} · {maEdition1Meta.edition}
+                    {maLead.section} | {maEdition1Meta.edition}
                   </Kicker>
 
-                  <h3 className="mt-2 line-clamp-3 text-[28px] font-extrabold leading-[1.15] text-gray-950 group-hover:underline md:text-[32px]">
+                  <h3 className="mt-1.5 line-clamp-3 font-serif text-[26px] font-bold leading-[1.12] tracking-tight text-gray-950 group-hover:underline md:text-[32px]">
                     {maLead.title}
                   </h3>
 
-                  <p className="mt-3 line-clamp-3 text-[15px] leading-[1.55] text-gray-600">
+                  <p className="mt-3 line-clamp-4 font-serif text-[14px] leading-[1.55] text-gray-700">
                     {maLead.lede}
                   </p>
+
+                  <div className="mt-4 flex items-center gap-3 border-t border-gray-300 pt-3 text-[12px]">
+                    <span className="flex items-center gap-1.5 text-gray-600">
+                      <Clock size={13} /> 2 hours ago
+                    </span>
+                    <span className="text-gray-400">|</span>
+                    <span className="font-semibold text-[#b91c1c] group-hover:underline">
+                      Read More &rarr;
+                    </span>
+                  </div>
                 </div>
               </Link>
             )}
@@ -1258,34 +1273,34 @@ export function BusinessNewsPage() {
                           to={maEdition1ArticlePath(story)}
                           className="group flex h-full flex-col"
                         >
-                        <div className="overflow-hidden rounded-md bg-gray-100">
-                          <ImageWithFallback
-                            src={story.image}
-                            alt={story.title}
-                            className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                          />
-                        </div>
+                          <div className="overflow-hidden rounded-md bg-gray-100">
+                            <ImageWithFallback
+                              src={story.image}
+                              alt={story.title}
+                              className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            />
+                          </div>
 
-                        {chip && (
-                          <span className="mt-2.5 inline-block text-[11px] font-bold text-red-600">
-                            {chip.value}
-                          </span>
-                        )}
+                          {chip && (
+                            <span className="mt-2.5 inline-block text-[11px] font-bold text-red-600">
+                              {chip.value}
+                            </span>
+                          )}
 
-                        <h4 className="mt-1 line-clamp-2 text-[16px] font-bold leading-[1.28] text-gray-950 group-hover:underline">
-                          {story.title}
-                        </h4>
+                          <h4 className="mt-1 line-clamp-2 text-[16px] font-bold leading-[1.28] text-gray-950 group-hover:underline">
+                            {story.title}
+                          </h4>
 
-                        <p className="mt-2 line-clamp-2 text-[13px] leading-[1.5] text-gray-500">
-                          {story.lede}
-                        </p>
-                      </Link>
-                    );
-                  })}
+                          <p className="mt-2 line-clamp-2 text-[13px] leading-[1.5] text-gray-500">
+                            {story.lede}
+                          </p>
+                        </Link>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
 
             {/* DEAL STATUS TRACKER */}
 
@@ -1346,11 +1361,10 @@ export function BusinessNewsPage() {
                       key={tab}
                       type="button"
                       onClick={() => selectTab(tab)}
-                      className={`whitespace-nowrap text-[11px] font-bold uppercase tracking-wide transition-colors ${
-                        activeNewsTab === tab
-                          ? "border-b-2 border-black pb-1 text-black"
-                          : "pb-1 text-gray-400 hover:text-gray-800"
-                      }`}
+                      className={`whitespace-nowrap text-[11px] font-bold uppercase tracking-wide transition-colors ${activeNewsTab === tab
+                        ? "border-b-2 border-black pb-1 text-black"
+                        : "pb-1 text-gray-400 hover:text-gray-800"
+                        }`}
                     >
                       {tab}
                     </button>
@@ -1508,9 +1522,8 @@ export function BusinessNewsPage() {
                         </td>
                         <td className="px-3 py-2.5 text-right text-gray-700">{e.eps}</td>
                         <td
-                          className={`px-3 py-2.5 text-right ${
-                            e.status === "BEAT" ? "text-emerald-600" : "text-red-600"
-                          }`}
+                          className={`px-3 py-2.5 text-right ${e.status === "BEAT" ? "text-emerald-600" : "text-red-600"
+                            }`}
                         >
                           {e.beat}
                         </td>

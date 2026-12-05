@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router";
-import logoImg from "../../imports/logo.png";
+import { PrideLogo } from "./PrideLogo";
 
 /* =========================================================
    NAVIGATION ROWS
@@ -44,12 +44,7 @@ export function Footer() {
             className="transition-opacity hover:opacity-90 block mb-3 sm:mb-3.5"
             aria-label="The Pride Times Home"
           >
-            <img
-              src={logoImg}
-              alt="The Pride Times logo"
-              className="w-[58px] h-[58px] sm:w-[64px] sm:h-[64px] object-contain block mx-auto"
-              style={{ width: "64px", height: "64px" }}
-            />
+            <PrideLogo className="w-[58px] h-[58px] sm:w-[64px] sm:h-[64px] block mx-auto" />
           </Link>
 
           {/* Brand Name */}

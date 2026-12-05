@@ -80,6 +80,7 @@ import { NotificationSettingsPage } from "./components/auth/NotificationSettings
 import { PrivacyDataPage } from "./components/auth/PrivacyDataPage";
 import { SearchResultsPage } from "./context/SearchResultsPage";
 import { ScrollToTop } from "./components/ScrollToTop";
+import { RouteAdScripts } from "./components/RouteAdScripts";
 import { NewsroomDashboard } from "./components/admin/NewsroomDashboard";
 import { ArticleEditorPage } from "./components/admin/ArticleEditorPage";
 import { DynamicArticlePage } from "./components/pages/DynamicArticlePage";
@@ -129,6 +130,7 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter>
         <ScrollToTop />
+        <RouteAdScripts />
         <Routes>
 
           {/* ==================================================

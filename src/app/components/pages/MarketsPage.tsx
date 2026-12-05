@@ -70,9 +70,8 @@ type MarketItem = {
 function ChangeChip({ change, up }: { change: string; up: boolean }) {
   return (
     <span
-      className={`flex items-center gap-1 text-[11px] font-semibold tabular-nums ${
-        up ? "text-emerald-500" : "text-red-500"
-      }`}
+      className={`flex items-center gap-1 text-[11px] font-semibold tabular-nums ${up ? "text-emerald-500" : "text-red-500"
+        }`}
     >
       {up ? (
         <TrendingUp size={11} strokeWidth={2.25} />
@@ -344,11 +343,10 @@ export function MarketsPage() {
                         key={tab}
                         type="button"
                         onClick={() => setActiveMarketTab(tab)}
-                        className={`text-[10px] font-semibold uppercase tracking-wide ${
-                          activeMarketTab === tab
+                        className={`text-[10px] font-semibold uppercase tracking-wide ${activeMarketTab === tab
                             ? "text-white underline underline-offset-4"
                             : "text-gray-500 hover:text-gray-200"
-                        }`}
+                          }`}
                       >
                         {tab}
                       </button>
@@ -598,11 +596,10 @@ export function MarketsPage() {
                   key={tab}
                   type="button"
                   onClick={() => selectTab(tab)}
-                  className={`whitespace-nowrap text-[11px] font-bold uppercase tracking-wide transition-colors ${
-                    activeNewsTab === tab
+                  className={`whitespace-nowrap text-[11px] font-bold uppercase tracking-wide transition-colors ${activeNewsTab === tab
                       ? "border-b-2 border-black pb-1 text-black"
                       : "pb-1 text-gray-400 hover:text-gray-800"
-                  }`}
+                    }`}
                 >
                   {tab}
                 </button>

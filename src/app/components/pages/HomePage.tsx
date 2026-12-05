@@ -42,7 +42,6 @@ import {
 } from "../../data/octEditionData";
 import { oct13EditionArticles } from "../../data/oct13EditionData";
 import { techLaunchArticles } from "../../data/techLaunchReport16OctData";
-import { PrideTimesAd as GuardedPrideTimesAd } from "../AdSenseSlots";
 import { nov2026EditionArticles } from "../../data/nov2026EditionData";
 import { dec2026EditionArticles } from "../../data/dec2026EditionData";
 
@@ -811,7 +810,6 @@ export function HomePage() {
             </aside>
           </section>
 
-          <GuardedPrideTimesAd variant="first" className="my-6" />
 
           {/* =================================================
               2. WEEKEND INTERVIEW — image left, story right
@@ -825,7 +823,7 @@ export function HomePage() {
               <ImageWithFallback
                 src={interviewStory.image}
                 alt={interviewStory.title}
-                className="aspect-[16/9] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                className="aspect-[16/9] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02] lg:aspect-auto lg:h-full lg:min-h-[340px]"
               />
             </Link>
 
@@ -870,7 +868,7 @@ export function HomePage() {
               3. TRENDING NOW — 4 image cards
           ================================================= */}
 
-          <section className="mt-16 mb-16">
+          <section className="mt-10 mb-10">
             <SectionHeader title="Trending Now" link="/business-news" />
 
             <div className="grid grid-cols-1 items-stretch gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -910,7 +908,7 @@ export function HomePage() {
           ================================================= */}
 
           {sectionModules.map(({ section, lead, rest }) => (
-            <section key={section.slug} className="mb-16">
+            <section key={section.slug} className="mb-10">
               <SectionHeader
                 title={section.name}
                 link={section.path}
@@ -993,7 +991,7 @@ export function HomePage() {
               5. LATEST NEWS FEED + MAGAZINE
           ================================================= */}
 
-          <section aria-label="Latest news" className="mb-16">
+          <section aria-label="Latest news" className="mb-10">
             <SectionHeader
               title="Latest News · 16 October 2026"
               onClick={scrollToLatestFeed}
@@ -1196,13 +1194,12 @@ export function HomePage() {
             </div>
           </section>
 
-          <GuardedPrideTimesAd variant="third" className="my-6" />
 
           {/* =================================================
               6. MARKETS + EDITOR'S PICK
           ================================================= */}
 
-          <section className="mb-16 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
+          <section className="mb-10 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
             <div className="flex flex-col justify-between rounded-sm bg-black p-6 text-white lg:col-span-5">
               <div className="flex items-center justify-between border-b border-white/20 pb-2">
                 <h2 className="text-[13px] font-extrabold uppercase tracking-[0.04em]">
@@ -1496,7 +1493,7 @@ export function HomePage() {
             </details>
           </section>
 
-          <section className="mb-16">
+          <section className="mb-10">
             <SectionHeader title="Browse by Section" />
 
             <div className="grid grid-cols-1 items-stretch gap-x-8 sm:grid-cols-2 lg:grid-cols-5">

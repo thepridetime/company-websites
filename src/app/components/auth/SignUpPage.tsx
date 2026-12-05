@@ -14,7 +14,7 @@ import {
   BookMarked,
   ShieldCheck,
 } from "lucide-react";
-import logoImg from "../../../imports/logo.png";
+import { PrideLogo } from "../PrideLogo";
 import { supabase } from "../../../lib/supabase";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -186,7 +186,7 @@ export function SignUpPage() {
         <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-red-600/10 blur-3xl" />
 
         <Link to="/" className="flex items-center gap-3 relative z-10">
-          <img src={logoImg} alt="The Pride Times" className="h-10 w-auto object-contain" />
+          <PrideLogo className="h-10 w-10" />
           <span className="pt-logo text-xl tracking-wide" style={{ color: "#fff" }}>
             THE <span className="pt-logo-accent">PRIDE</span> TIMES
           </span>
@@ -215,7 +215,7 @@ export function SignUpPage() {
       <div className="flex-1 flex flex-col">
         <div className="lg:hidden bg-black py-3 px-6">
           <Link to="/" className="flex items-center gap-3">
-            <img src={logoImg} alt="The Pride Times" className="h-9 w-auto object-contain" />
+            <PrideLogo className="h-9 w-9" />
             <span className="pt-logo text-lg" style={{ color: "#fff" }}>
               THE <span className="pt-logo-accent">PRIDE</span> TIMES
             </span>

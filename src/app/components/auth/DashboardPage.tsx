@@ -32,7 +32,7 @@ import {
   Mail,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import logoImg from "../../../imports/logo.png";
+import { PrideLogo } from "../PrideLogo";
 import { supabase } from "../../../lib/supabase";
 import {
   NEWSLETTER_CATALOG,
@@ -328,7 +328,7 @@ export function DashboardPage() {
           {/* Logo & Tagline */}
           <div className="flex items-center justify-between pb-6 border-b border-slate-800">
             <Link to="/" className="flex items-center gap-2.5">
-              <img src={logoImg} alt="The Pride Times" className="h-8 w-auto object-contain brightness-110" />
+              <PrideLogo className="h-8 w-8" />
               <div>
                 <span className="font-serif font-bold text-white text-[17px] tracking-tight block leading-tight">
                   The Pride Times
@@ -471,9 +471,9 @@ export function DashboardPage() {
 
         {/* Go Premium Sidebar Widget */}
         <div className="mt-6 pt-4 border-t border-slate-800/80">
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-b from-slate-900 to-[#141d38] border border-amber-500/30 p-4 text-center shadow-lg">
-            <div className="w-9 h-9 mx-auto mb-2 flex items-center justify-center rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-400">
-              <Crown size={18} />
+          <div className="relative overflow-hidden rounded-sm bg-slate-900 border border-slate-700 p-4 text-center">
+            <div className="w-8 h-8 mx-auto mb-2 flex items-center justify-center rounded-sm bg-amber-400/10 border border-amber-400/30 text-amber-400">
+              <Crown size={16} />
             </div>
             <h4 className="font-bold text-white text-[13px] tracking-wide">
               Go Premium
@@ -483,7 +483,7 @@ export function DashboardPage() {
             </p>
             <Link
               to="/premium"
-              className="inline-flex items-center justify-center gap-1.5 w-full py-1.5 px-3 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-bold text-[11px] tracking-wide shadow-md hover:from-amber-300 hover:to-amber-400 transition"
+              className="inline-flex items-center justify-center gap-1.5 w-full py-1.5 px-3 rounded-sm bg-amber-400 text-slate-950 font-bold text-[11px] tracking-wide hover:bg-amber-300 transition"
             >
               Upgrade Now &rarr;
             </Link>
@@ -572,18 +572,15 @@ export function DashboardPage() {
 
         {/* Dashboard Canvas Container */}
         <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto w-full">
-          {/* Demo banner if guest */}
+          {/* Sign-in prompt if guest */}
           {!isSignedIn && (
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 px-4 py-2.5 rounded-sm bg-[#111111] text-white text-xs">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-                <span>Viewing preview dashboard as <strong>{userDisplayName}</strong>.</span>
-              </div>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 px-4 py-2.5 rounded-sm bg-gray-100 border border-gray-200 text-gray-800 text-xs">
+              <span>Sign in to sync your personal reading history and saved stories.</span>
               <Link
                 to="/login"
-                className="underline hover:text-amber-400 font-semibold"
+                className="underline hover:text-red-700 font-semibold"
               >
-                Sign In to sync your personal reading history &rarr;
+                Sign In &rarr;
               </Link>
             </div>
           )}
