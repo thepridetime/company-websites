@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Link, Navigate, useParams } from "react-router";
+import { useAuth } from "../../context/AuthContext";
 import { PrideTimesAd as SharedPrideTimesAd } from "../AdSenseSlots";
 import { ArrowLeft, ArrowRight, Check, Clock, Link2, MapPin, Quote, Share2, TrendingDown, TrendingUp } from "lucide-react";
 import { getQuotes } from "../../../services/marketApi";
