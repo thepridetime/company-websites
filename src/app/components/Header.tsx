@@ -292,7 +292,7 @@ export function Header() {
             className="flex items-center min-w-0 flex-shrink"
           >
             <div className="block min-w-0">
-              <div className="pt-logo text-3xl sm:text-[38px] lg:text-[46px] xl:text-[52px] whitespace-nowrap">
+              <div className="pt-logo text-[21px] sm:text-[38px] lg:text-[46px] xl:text-[52px] whitespace-nowrap">
                 THE{" "}
                 <span className="pt-logo-accent">
                   PRIDE
