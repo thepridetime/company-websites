@@ -913,15 +913,16 @@ function toParagraphs(text: string): string[] {
    (.blog-prose). The dek is shown once, in the header.
 ========================================================= */
 
-function BlogBody({
-  sections,
-  category,
-}: {
+function BlogBody({ sections, category, bodyHtml }: {
+  bodyHtml?: string;
   sections: BlogSection[];
   category: string;
   /** Kept for compatibility; the dek is already shown in the header. */
   intro?: string;
 }) {
+  if (bodyHtml && (!sections || sections.length === 0)) {
+    return <div className="blog-prose" dangerouslySetInnerHTML={{ __html: bodyHtml }} />;
+  }
   return (
     <div className="blog-prose">
       {sections.map((section, index) => (
@@ -1469,6 +1470,7 @@ function SpecialBlog({
       }
     >
       <BlogBody
+        bodyHtml={(article as { bodyHtml?: string }).bodyHtml}
         sections={article.sections ?? []}
         category={article.category}
       />
@@ -1551,6 +1553,7 @@ function HomepageBlog({
       }
     >
       <BlogBody
+        bodyHtml={(article as { bodyHtml?: string }).bodyHtml}
         sections={article.sections ?? []}
         category={article.category}
       />
@@ -1782,6 +1785,7 @@ function MagazineBlog({
       }
     >
       <BlogBody
+        bodyHtml={(article as { bodyHtml?: string }).bodyHtml}
         sections={article.sections ?? []}
         category={article.category}
       />

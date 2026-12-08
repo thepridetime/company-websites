@@ -1,5 +1,8 @@
+import HomeBanner from "./HomeBanner";
 import React from "react";
+//import { Link } from "react-router";
 import { Link } from "react-router";
+import GoogleAd from "./GoogleAd";
 import { PrideLogo } from "./PrideLogo";
 
 /* =========================================================
@@ -29,7 +32,8 @@ const secondaryNavRow = [
    FOOTER COMPONENT (CENTERED COMPOSITION)
 ========================================================= */
 
-export function Footer() {
+//export function Footer() {
+function FooterContent() {
   return (
     <footer className="w-full bg-[#000000] text-white">
       {/* =====================================================
@@ -175,6 +179,11 @@ export function Footer() {
       </div>
     </footer>
   );
+}
+
+//export default Footer;
+export function Footer() {
+  return <><HomeBanner /><FooterContent /></>;
 }
 
 export default Footer;

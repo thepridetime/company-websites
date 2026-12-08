@@ -298,7 +298,7 @@ export const energyArticles: SpecialArticle[] = [
       "What Meridian Partners' Spending Cut Says About Returns Versus Growth",
     dek: "Meridian Partners has also trimmed exploration budgets, choosing shareholder returns over volume growth. Two upstream companies making the same call is a signal worth reading carefully.",
     image:
-      "https://images.unsplash.com/photo-1581093458791-9d42e3c0c0d5?auto=format&fit=crop&w=1400&q=80",
+      "https://images.unsplash.com/photo-1516939884455-1445c8652f83?auto=format&fit=crop&w=1400&q=80",
     author: AUTHOR,
     publishedAt: DATE,
     readTime: "4 MIN READ",

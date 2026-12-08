@@ -1888,7 +1888,7 @@ const energyArticles: SpecialArticle[] = [
     category: "OIL AND GAS",
     title: "Americas Drive Non-OPEC+ Oil Growth With 1.4 mb/d Added in 2026",
     dek: "The supplied briefing identifies the U.S., Canada, Brazil, Guyana and Argentina as the leading sources of non-OPEC+ growth in 2026, adding 1.4 mb/d.",
-    image: "https://images.unsplash.com/photo-1581093458791-9d42e3c0c0d5?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1516939884455-1445c8652f83?auto=format&fit=crop&w=1200&q=80",
     author: "The Pride Times Editorial Desk",
     publishedAt: "2026-09-29T06:15:00Z",
     readTime: "5 min read",
