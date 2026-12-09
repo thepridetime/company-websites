@@ -11,6 +11,8 @@
    so it stays consistent with the rest of the publication.
 ───────────────────────────────────────────────────────── */
 
+import { Sparkles } from "lucide-react";
+
 const positions = [
   {
     title: "Senior Business Correspondent",

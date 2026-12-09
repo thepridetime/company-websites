@@ -2,8 +2,8 @@
 // Builds the "Download your data" PDF with no extra libraries.
 // Uses the built-in Helvetica font, so characters outside basic English/European
 // Latin are replaced with "?" in the PDF.
-import { supabase } from "./supabase";
-import { NEWSLETTER_CATALOG } from "./newsletterPreferences";
+import { supabase } from "../../lib/supabase";
+import { NEWSLETTER_CATALOG } from "../../lib/newsletterPreferences";
 
 export type ExportData = {
   exported_at: string;

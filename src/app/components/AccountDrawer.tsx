@@ -109,7 +109,7 @@ export function AccountDrawer({ open, onClose }: AccountDrawerProps) {
                   For You
                 </Link>
                 <Link
-                  to="/notifications"
+                  to="/dashboard/notifications"
                   onClick={onClose}
                   className="block py-3.5 text-[14px] font-semibold text-white hover:text-gray-300"
                 >
@@ -200,7 +200,7 @@ export function AccountDrawer({ open, onClose }: AccountDrawerProps) {
                 Access more premium news alerts and other member perks.
               </p>
               <Link
-                to={user ? "/notifications" : "/login"}
+                to={user ? "/dashboard/notifications" : "/login"}
                 onClick={onClose}
                 className="mt-5 block w-full rounded bg-[#0073e6] py-2.5 text-center text-[13px] font-semibold text-white hover:bg-blue-600"
               >
