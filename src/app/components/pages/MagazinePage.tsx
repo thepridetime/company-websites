@@ -1,4 +1,4 @@
-import { ImageWithFallback } from "../figma/ImageWithFallback";
+﻿import { ImageWithFallback } from "../figma/ImageWithFallback";
 import { PrideTimesAd } from "../AdSenseSlots";
 import {
   BookOpen,
@@ -47,23 +47,6 @@ function SH({
     className?: string;
   }>;
 }) {
-  const [carouselIndex, setCarouselIndex] = useState(0);
-
-  useEffect(() => {
-    if (filteredIssues.length <= 2) return;
-    const timer = setInterval(() => {
-      setCarouselIndex((prev) => (prev + 1) % (filteredIssues.length - 1));
-    }, 3000);
-    return () => clearInterval(timer);
-  }, [filteredIssues.length]);
-
-  const pinnedCover = filteredIssues[0];
-  const rotatingPool = filteredIssues.slice(1);
-  const visibleRotating =
-    rotatingPool.length <= 3
-      ? rotatingPool
-      : [0, 1, 2].map((offset) => rotatingPool[(carouselIndex + offset) % rotatingPool.length]);
-
   return (
     <div className="mb-5 flex items-center justify-between border-b-2 border-black pb-2">
       <div className="flex items-center gap-2">
@@ -487,21 +470,48 @@ export function MagazinePage() {
   };
 
   const [carouselIndex, setCarouselIndex] = useState(0);
+  const [isTransitioning, setIsTransitioning] = useState(true);
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(3);
 
   useEffect(() => {
-    if (filteredIssues.length <= 2) return;
-    const timer = setInterval(() => {
-      setCarouselIndex((prev) => (prev + 1) % (filteredIssues.length - 1));
-    }, 3000);
-    return () => clearInterval(timer);
-  }, [filteredIssues.length]);
+    const updateCount = () => {
+      if (window.innerWidth >= 1024) setVisibleCount(3);
+      else if (window.innerWidth >= 640) setVisibleCount(2);
+      else setVisibleCount(1);
+    };
+    updateCount();
+    window.addEventListener("resize", updateCount);
+    return () => window.removeEventListener("resize", updateCount);
+  }, []);
 
-  const pinnedCover = filteredIssues[0];
-  const rotatingPool = filteredIssues.slice(1);
-  const visibleRotating =
-    rotatingPool.length <= 3
-      ? rotatingPool
-      : [0, 1, 2].map((offset) => rotatingPool[(carouselIndex + offset) % rotatingPool.length]);
+  useEffect(() => {
+    setIsTransitioning(false);
+    setCarouselIndex(0);
+  }, [activeFilter]);
+
+  useEffect(() => {
+    if (isCarouselPaused || filteredIssues.length <= visibleCount) return;
+    const timer = setInterval(() => {
+      setIsTransitioning(true);
+      setCarouselIndex((prev) =>
+        prev >= filteredIssues.length ? 0 : prev + 1
+      );
+    }, 2800);
+    return () => clearInterval(timer);
+  }, [isCarouselPaused, filteredIssues.length, visibleCount]);
+
+  const carouselTrack =
+    filteredIssues.length > visibleCount
+      ? [...filteredIssues, ...filteredIssues.slice(0, visibleCount)]
+      : filteredIssues;
+
+  const handleCarouselTransitionEnd = () => {
+    if (carouselIndex >= filteredIssues.length) {
+      setIsTransitioning(false);
+      setCarouselIndex(0);
+    }
+  };
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 md:px-6">
@@ -676,9 +686,177 @@ export function MagazinePage() {
 
       </section>
 
+      {/* =====================================================
+          2. ALL EDITIONS — LEFT AD CARD + RIGHT SLIDING CAROUSEL
+         ===================================================== */}
+
+      <section id="all-editions" className="mb-14 scroll-mt-24">
+
+        <div className="mb-4 flex items-center justify-between border-b-2 border-black pb-2">
+          <div className="flex items-center gap-2">
+            <BookOpen size={16} className="text-gray-700" />
+            <h2 className="font-serif text-2xl font-normal text-gray-900 md:text-3xl">
+              All Editions
+            </h2>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {filteredIssues.length > visibleCount && (
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  aria-label="Previous magazine editions"
+                  onClick={() => {
+                    setIsTransitioning(true);
+                    setCarouselIndex((prev) =>
+                      prev <= 0 ? filteredIssues.length - 1 : prev - 1
+                    );
+                  }}
+                  className="flex h-7 w-7 items-center justify-center border border-gray-300 bg-white text-gray-700 transition-colors hover:border-black hover:text-black cursor-pointer"
+                >
+                  <ChevronLeft size={14} />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next magazine editions"
+                  onClick={() => {
+                    setIsTransitioning(true);
+                    setCarouselIndex((prev) =>
+                      prev >= filteredIssues.length ? 0 : prev + 1
+                    );
+                  }}
+                  className="flex h-7 w-7 items-center justify-center border border-gray-300 bg-white text-gray-700 transition-colors hover:border-black hover:text-black cursor-pointer"
+                >
+                  <ChevronRight size={14} />
+                </button>
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={showAllEditions}
+              className="group flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-red-600 transition-colors hover:text-red-700 cursor-pointer"
+            >
+              <span>View All Editions</span>
+              <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
+            </button>
+          </div>
+        </div>
+
+        <p className="mb-5 max-w-2xl text-xs text-gray-500 md:text-sm">
+          Explore our magazine archive featuring business, technology, healthcare, manufacturing, leadership and more.
+        </p>
+
+        {/* Filter Row */}
+        <div className="mb-6 flex flex-wrap items-center gap-2">
+          {["All Editions", "Business", "Technology", "Healthcare", "Leadership"].map((filter) => {
+            const isActive = activeFilter === filter;
+            return (
+              <button
+                key={filter}
+                type="button"
+                onClick={() => setActiveFilter(filter)}
+                className={`px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  isActive
+                    ? "bg-black text-white shadow-sm"
+                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                }`}
+              >
+                {filter}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* 1 Dedicated Sponsored Ad Card (Left) + 3 Smoothly Sliding Covers (Right) */}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-4 lg:items-stretch">
+          {/* Left Dedicated Ad Card */}
+          <Link
+            to="/advertise"
+            className="group relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-[2px] border border-zinc-800 bg-[#0b1220] p-5 text-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+          >
+            <ImageWithFallback
+              src={ptGlobalMarkets}
+              alt="Advertise in The Pride Times"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30 transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b1220] via-[#0b1220]/75 to-[#0b1220]/60" />
+
+            <div className="relative z-10 flex items-center justify-between">
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-400">
+                The Pride Times
+              </span>
+              <span className="rounded-[2px] border border-white/20 bg-black/60 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-gray-200">
+                Sponsored Ad
+              </span>
+            </div>
+
+            <div className="relative z-10 my-auto py-4">
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-red-400">
+                Executive Spotlight
+              </p>
+              <h3 className="mt-2 font-serif text-xl font-bold leading-snug text-white xl:text-2xl">
+                Put Your Brand on Our Global Cover
+              </h3>
+              <p className="mt-2.5 text-xs leading-relaxed text-gray-300">
+                Reach 2M+ CEOs, institutional investors, and global decision-makers across print and digital editions.
+              </p>
+            </div>
+
+            <div className="relative z-10">
+              <span className="inline-flex w-full items-center justify-center gap-1.5 bg-[#b91c1c] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors group-hover:bg-red-700">
+                <span>Book Ad Placement</span>
+                <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+              </span>
+            </div>
+          </Link>
+
+          {/* Right 3-Card Smooth Horizontal Sliding Track */}
+          <div
+            className="overflow-hidden lg:col-span-3"
+            onMouseEnter={() => setIsCarouselPaused(true)}
+            onMouseLeave={() => setIsCarouselPaused(false)}
+          >
+            <div className="-mx-2 overflow-hidden">
+              <div
+                onTransitionEnd={handleCarouselTransitionEnd}
+                className="flex"
+                style={{
+                  width: `${(carouselTrack.length / visibleCount) * 100}%`,
+                  transform: `translateX(-${(carouselIndex / carouselTrack.length) * 100}%)`,
+                  transition: isTransitioning
+                    ? "transform 700ms cubic-bezier(0.22, 1, 0.36, 1)"
+                    : "none",
+                }}
+              >
+                {carouselTrack.map((issue, idx) => (
+                  <div
+                    key={`${issue.id}-${idx}`}
+                    className="flex-shrink-0 px-2"
+                    style={{ width: `${100 / carouselTrack.length}%` }}
+                  >
+                    <div
+                      onClick={() => openArticle(issue)}
+                      title={issue.headline}
+                      className="group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-[2px] bg-zinc-950 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                    >
+                      <ImageWithFallback
+                        src={issue.image}
+                        alt={issue.headline}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
 
       {/* =====================================================
-          2B. TOP EXECUTIVES (2-COLUMN EDITORIAL + LIST)
+          3. TOP EXECUTIVES (2-COLUMN EDITORIAL + LIST)
          ===================================================== */}
       <section className="mb-14 border-t border-gray-200 pt-8">
         <div className="mb-5">
@@ -887,311 +1065,6 @@ export function MagazinePage() {
       <PrideTimesAd variant="first" className="my-6" />
 
       {/* =====================================================
-          2. ALL EDITIONS
-         ===================================================== */}
-
-      <section id="all-editions" className="mb-16 scroll-mt-24">
-
-        <div className="mb-4 flex items-center justify-between border-b-2 border-black pb-2">
-          <div className="flex items-center gap-2">
-            <BookOpen size={16} className="text-gray-700" />
-            <h2 className="font-serif text-2xl font-normal text-gray-900 md:text-3xl">
-              All Editions
-            </h2>
-          </div>
-
-          <button
-            type="button"
-            onClick={showAllEditions}
-            className="group flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-red-600 transition-colors hover:text-red-700 cursor-pointer"
-          >
-            <span>View All Editions</span>
-            <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
-          </button>
-        </div>
-
-        <p className="mb-5 max-w-2xl text-xs text-gray-500 md:text-sm">
-          Explore our magazine archive featuring business, technology, healthcare, manufacturing, leadership and more.
-        </p>
-
-        {/* Filter Row */}
-        <div className="mb-7 flex flex-wrap items-center gap-2">
-          {["All Editions", "Business", "Technology", "Healthcare", "Leadership"].map((filter) => {
-            const isActive = activeFilter === filter;
-            const [carouselIndex, setCarouselIndex] = useState(0);
-
-  useEffect(() => {
-    if (filteredIssues.length <= 2) return;
-    const timer = setInterval(() => {
-      setCarouselIndex((prev) => (prev + 1) % (filteredIssues.length - 1));
-    }, 3000);
-    return () => clearInterval(timer);
-  }, [filteredIssues.length]);
-
-  const pinnedCover = filteredIssues[0];
-  const rotatingPool = filteredIssues.slice(1);
-  const visibleRotating =
-    rotatingPool.length <= 3
-      ? rotatingPool
-      : [0, 1, 2].map((offset) => rotatingPool[(carouselIndex + offset) % rotatingPool.length]);
-
-  return (
-              <button
-                key={filter}
-                type="button"
-                onClick={() => setActiveFilter(filter)}
-                className={`px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                  isActive
-                    ? "bg-black text-white shadow-sm"
-                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                }`}
-              >
-                {filter}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* 1 Pinned Left + 3 Auto-Rotating Covers Right */}
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {pinnedCover && (
-            <div
-              key={pinnedCover.id}
-              className="group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-sm bg-zinc-950 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-              onClick={() => openArticle(pinnedCover)}
-              title={pinnedCover.headline}
-            >
-              <ImageWithFallback
-                src={pinnedCover.image}
-                alt={pinnedCover.headline}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            </div>
-          )}
-          {visibleRotating.map((issue) => (
-            <div
-              key={issue.id}
-              className="group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-sm bg-zinc-950 shadow-md transition-all duration-500 hover:-translate-y-1 hover:shadow-xl"
-              onClick={() => openArticle(issue)}
-              title={issue.headline}
-            >
-              <ImageWithFallback
-                src={issue.image}
-                alt={issue.headline}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            </div>
-          ))}
-        </div>
-
-      </section>
-
-
-      {/* =====================================================
-          2B. TOP EXECUTIVES (2-COLUMN EDITORIAL + LIST)
-         ===================================================== */}
-      <section className="mb-14 border-t border-gray-200 pt-8">
-        <div className="mb-5">
-          <span className="inline-block bg-[#b91c1c] px-4 py-1 text-[12px] font-bold tracking-wide text-white">
-            Top Executives
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left Lead Executive */}
-          <div className="lg:col-span-5">
-            <h3 className="font-serif text-[22px] font-bold leading-[1.25] text-[#991b1b]">
-              Azhak Abad | Founder &amp; CEO, Axis Elevate
-            </h3>
-            <p className="mt-2 text-[11px] font-medium text-gray-500">
-              Featured Executive Profile &bull; Global Edition
-            </p>
-            <p className="mt-3 text-[13.5px] leading-[1.65] text-gray-600">
-              Azhak Abad is leading Axis Elevate&apos;s push into enterprise AI
-              digital growth, helping mid-market and global brands modernize
-              their automation pipelines, customer acquisition, and executive
-              decision systems.
-            </p>
-          </div>
-
-          {/* Right 4 Stacked Story Rows */}
-          <div className="divide-y divide-gray-200 lg:col-span-7">
-            {[
-              {
-                cat: "Leadership / Innovation",
-                title: "Mahindra Unveils 26-Vehicle Roadmap, Vows 'Attack Mode' Growth",
-                dek: "A bold multi-year electrification and SUV expansion plan across global markets.",
-                img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80",
-                path: "/business-news",
-              },
-              {
-                cat: "Business / Digital Assets",
-                title: "World Bank Cuts 2026 Global Growth Forecast to 2.5%",
-                dek: "Trade friction and tighter capital conditions weigh on emerging-market momentum.",
-                img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=400&q=80",
-                path: "/markets",
-              },
-              {
-                cat: "Business / Industry",
-                title: "Global Aluminium Output at Risk Amid Petroleum Coke Shortage",
-                dek: "Supply bottlenecks in industrial inputs threaten smelting margins across Asia and Europe.",
-                img: "https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?auto=format&fit=crop&w=400&q=80",
-                path: "/manufacturing",
-              },
-              {
-                cat: "Business / Industry",
-                title: "Aramco CEO Warns 1 Billion Barrels of Lost Oil Will Slow Recovery",
-                dek: "Energy executives flag tight spare capacity as demand rebounds into 2027.",
-                img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80",
-                path: "/energy",
-              },
-            ].map((item) => (
-              <Link
-                key={item.title}
-                to={item.path}
-                className="group flex items-start justify-between gap-4 py-3.5 first:pt-0 last:pb-0"
-              >
-                <div className="min-w-0 flex-1">
-                  <span className="text-[11px] font-medium text-gray-500">
-                    {item.cat}
-                  </span>
-                  <h4 className="mt-0.5 line-clamp-2 font-serif text-[15px] font-bold leading-snug text-[#991b1b] group-hover:underline">
-                    {item.title}
-                  </h4>
-                  <p className="mt-1 line-clamp-2 text-[12px] text-gray-500">
-                    {item.dek}
-                  </p>
-                </div>
-                <div className="aspect-[16/10] w-[110px] shrink-0 overflow-hidden bg-gray-100 sm:w-[130px]">
-                  <ImageWithFallback
-                    src={item.img}
-                    alt={item.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================
-          2C. LEADERS INSIGHTS (SPOTLIGHT SIDEBAR + GRID)
-         ===================================================== */}
-      <section className="mb-14">
-        <div className="mb-5">
-          <span className="inline-block bg-[#b91c1c] px-4 py-1 text-[12px] font-bold tracking-wide text-white">
-            Leaders Insights
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left: Join the Spotlight Card */}
-          <aside className="flex flex-col justify-between bg-[#fdf6ef] p-5 lg:col-span-3">
-            <div>
-              <div className="mx-auto aspect-[3/4] w-full max-w-[200px] overflow-hidden shadow-md">
-                <ImageWithFallback
-                  src={heroArticle.image}
-                  alt={heroArticle.headline}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <h3 className="mt-5 font-serif text-[20px] font-bold leading-tight text-[#991b1b]">
-                Join the Spotlight
-              </h3>
-              <p className="mt-2 text-[12px] leading-relaxed text-gray-700">
-                Become a part of a fast-growing digital &amp; media powerhouse.
-                Share your brand story with a wide network of business owners
-                and key decision-makers.
-              </p>
-            </div>
-
-            <Link
-              to="/advertise"
-              className="mt-5 inline-block w-fit bg-[#b91c1c] px-5 py-2 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-red-800"
-            >
-              Book Now
-            </Link>
-          </aside>
-
-          {/* Right: Feature Box + 4-Column Mini Cards */}
-          <div className="space-y-6 lg:col-span-9">
-            <Link
-              to="/technology"
-              className="group grid grid-cols-1 items-center gap-5 border border-[#b91c1c]/60 bg-white sm:grid-cols-12"
-            >
-              <div className="overflow-hidden bg-gray-900 sm:col-span-5">
-                <ImageWithFallback
-                  src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80"
-                  alt="Quantum Computing Breakthrough"
-                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="p-4 sm:col-span-7 sm:pr-6">
-                <span className="text-[11px] font-medium text-gray-500">
-                  Success Stories &bull; Entrepreneurs
-                </span>
-                <h3 className="mt-1 font-serif text-[20px] font-bold leading-snug text-[#991b1b] group-hover:underline">
-                  German Startup Launches Room-Temperature Quantum Computers: A
-                  Breakthrough in Accessible Quantum Technology
-                </h3>
-                <p className="mt-2 line-clamp-3 text-[12.5px] leading-relaxed text-gray-600">
-                  A German deep-tech startup has made headlines with
-                  room-temperature quantum systems, marking a major milestone
-                  for commercial enterprise computing.
-                </p>
-              </div>
-            </Link>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                {
-                  cat: "Top Story / Success Stories",
-                  title: "Bain Capital Sells Entire Kioxia Stake After 4,000% Surge",
-                  img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80",
-                  path: "/mergers-acquisitions",
-                },
-                {
-                  cat: "Technology / Business",
-                  title: "Microsoft Cuts 4,800 Jobs, Plans to Slash 20% of Xbox Workforce",
-                  img: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=500&q=80",
-                  path: "/technology",
-                },
-                {
-                  cat: "Leadership / Innovation",
-                  title: "Mahindra Unveils 26-Vehicle Roadmap, Vows 'Attack Mode' Growth",
-                  img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80",
-                  path: "/business-news",
-                },
-                {
-                  cat: "Business / Digital Assets",
-                  title: "World Bank Cuts 2026 Global Growth Forecast to 2.5%",
-                  img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=500&q=80",
-                  path: "/markets",
-                },
-              ].map((card) => (
-                <Link key={card.title} to={card.path} className="group block">
-                  <div className="aspect-[16/10] overflow-hidden bg-gray-100">
-                    <ImageWithFallback
-                      src={card.img}
-                      alt={card.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <span className="mt-2 block text-[10px] font-medium text-gray-500">
-                    {card.cat}
-                  </span>
-                  <h4 className="mt-0.5 line-clamp-3 font-serif text-[13.5px] font-bold leading-snug text-[#991b1b] group-hover:underline">
-                    {card.title}
-                  </h4>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================
           3. PREMIUM EXCLUSIVE CONTENT
          ===================================================== */}
 
@@ -1292,211 +1165,6 @@ export function MagazinePage() {
 
       </section>
 
-
-      {/* =====================================================
-          2B. TOP EXECUTIVES (2-COLUMN EDITORIAL + LIST)
-         ===================================================== */}
-      <section className="mb-14 border-t border-gray-200 pt-8">
-        <div className="mb-5">
-          <span className="inline-block bg-[#b91c1c] px-4 py-1 text-[12px] font-bold tracking-wide text-white">
-            Top Executives
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left Lead Executive */}
-          <div className="lg:col-span-5">
-            <h3 className="font-serif text-[22px] font-bold leading-[1.25] text-[#991b1b]">
-              Azhak Abad | Founder &amp; CEO, Axis Elevate
-            </h3>
-            <p className="mt-2 text-[11px] font-medium text-gray-500">
-              Featured Executive Profile &bull; Global Edition
-            </p>
-            <p className="mt-3 text-[13.5px] leading-[1.65] text-gray-600">
-              Azhak Abad is leading Axis Elevate&apos;s push into enterprise AI
-              digital growth, helping mid-market and global brands modernize
-              their automation pipelines, customer acquisition, and executive
-              decision systems.
-            </p>
-          </div>
-
-          {/* Right 4 Stacked Story Rows */}
-          <div className="divide-y divide-gray-200 lg:col-span-7">
-            {[
-              {
-                cat: "Leadership / Innovation",
-                title: "Mahindra Unveils 26-Vehicle Roadmap, Vows 'Attack Mode' Growth",
-                dek: "A bold multi-year electrification and SUV expansion plan across global markets.",
-                img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80",
-                path: "/business-news",
-              },
-              {
-                cat: "Business / Digital Assets",
-                title: "World Bank Cuts 2026 Global Growth Forecast to 2.5%",
-                dek: "Trade friction and tighter capital conditions weigh on emerging-market momentum.",
-                img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=400&q=80",
-                path: "/markets",
-              },
-              {
-                cat: "Business / Industry",
-                title: "Global Aluminium Output at Risk Amid Petroleum Coke Shortage",
-                dek: "Supply bottlenecks in industrial inputs threaten smelting margins across Asia and Europe.",
-                img: "https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?auto=format&fit=crop&w=400&q=80",
-                path: "/manufacturing",
-              },
-              {
-                cat: "Business / Industry",
-                title: "Aramco CEO Warns 1 Billion Barrels of Lost Oil Will Slow Recovery",
-                dek: "Energy executives flag tight spare capacity as demand rebounds into 2027.",
-                img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80",
-                path: "/energy",
-              },
-            ].map((item) => (
-              <Link
-                key={item.title}
-                to={item.path}
-                className="group flex items-start justify-between gap-4 py-3.5 first:pt-0 last:pb-0"
-              >
-                <div className="min-w-0 flex-1">
-                  <span className="text-[11px] font-medium text-gray-500">
-                    {item.cat}
-                  </span>
-                  <h4 className="mt-0.5 line-clamp-2 font-serif text-[15px] font-bold leading-snug text-[#991b1b] group-hover:underline">
-                    {item.title}
-                  </h4>
-                  <p className="mt-1 line-clamp-2 text-[12px] text-gray-500">
-                    {item.dek}
-                  </p>
-                </div>
-                <div className="aspect-[16/10] w-[110px] shrink-0 overflow-hidden bg-gray-100 sm:w-[130px]">
-                  <ImageWithFallback
-                    src={item.img}
-                    alt={item.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================
-          2C. LEADERS INSIGHTS (SPOTLIGHT SIDEBAR + GRID)
-         ===================================================== */}
-      <section className="mb-14">
-        <div className="mb-5">
-          <span className="inline-block bg-[#b91c1c] px-4 py-1 text-[12px] font-bold tracking-wide text-white">
-            Leaders Insights
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left: Join the Spotlight Card */}
-          <aside className="flex flex-col justify-between bg-[#fdf6ef] p-5 lg:col-span-3">
-            <div>
-              <div className="mx-auto aspect-[3/4] w-full max-w-[200px] overflow-hidden shadow-md">
-                <ImageWithFallback
-                  src={heroArticle.image}
-                  alt={heroArticle.headline}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <h3 className="mt-5 font-serif text-[20px] font-bold leading-tight text-[#991b1b]">
-                Join the Spotlight
-              </h3>
-              <p className="mt-2 text-[12px] leading-relaxed text-gray-700">
-                Become a part of a fast-growing digital &amp; media powerhouse.
-                Share your brand story with a wide network of business owners
-                and key decision-makers.
-              </p>
-            </div>
-
-            <Link
-              to="/advertise"
-              className="mt-5 inline-block w-fit bg-[#b91c1c] px-5 py-2 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-red-800"
-            >
-              Book Now
-            </Link>
-          </aside>
-
-          {/* Right: Feature Box + 4-Column Mini Cards */}
-          <div className="space-y-6 lg:col-span-9">
-            <Link
-              to="/technology"
-              className="group grid grid-cols-1 items-center gap-5 border border-[#b91c1c]/60 bg-white sm:grid-cols-12"
-            >
-              <div className="overflow-hidden bg-gray-900 sm:col-span-5">
-                <ImageWithFallback
-                  src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80"
-                  alt="Quantum Computing Breakthrough"
-                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="p-4 sm:col-span-7 sm:pr-6">
-                <span className="text-[11px] font-medium text-gray-500">
-                  Success Stories &bull; Entrepreneurs
-                </span>
-                <h3 className="mt-1 font-serif text-[20px] font-bold leading-snug text-[#991b1b] group-hover:underline">
-                  German Startup Launches Room-Temperature Quantum Computers: A
-                  Breakthrough in Accessible Quantum Technology
-                </h3>
-                <p className="mt-2 line-clamp-3 text-[12.5px] leading-relaxed text-gray-600">
-                  A German deep-tech startup has made headlines with
-                  room-temperature quantum systems, marking a major milestone
-                  for commercial enterprise computing.
-                </p>
-              </div>
-            </Link>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                {
-                  cat: "Top Story / Success Stories",
-                  title: "Bain Capital Sells Entire Kioxia Stake After 4,000% Surge",
-                  img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80",
-                  path: "/mergers-acquisitions",
-                },
-                {
-                  cat: "Technology / Business",
-                  title: "Microsoft Cuts 4,800 Jobs, Plans to Slash 20% of Xbox Workforce",
-                  img: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=500&q=80",
-                  path: "/technology",
-                },
-                {
-                  cat: "Leadership / Innovation",
-                  title: "Mahindra Unveils 26-Vehicle Roadmap, Vows 'Attack Mode' Growth",
-                  img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80",
-                  path: "/business-news",
-                },
-                {
-                  cat: "Business / Digital Assets",
-                  title: "World Bank Cuts 2026 Global Growth Forecast to 2.5%",
-                  img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=500&q=80",
-                  path: "/markets",
-                },
-              ].map((card) => (
-                <Link key={card.title} to={card.path} className="group block">
-                  <div className="aspect-[16/10] overflow-hidden bg-gray-100">
-                    <ImageWithFallback
-                      src={card.img}
-                      alt={card.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <span className="mt-2 block text-[10px] font-medium text-gray-500">
-                    {card.cat}
-                  </span>
-                  <h4 className="mt-0.5 line-clamp-3 font-serif text-[13.5px] font-bold leading-snug text-[#991b1b] group-hover:underline">
-                    {card.title}
-                  </h4>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* =====================================================
           4. SPECIAL REPORTS & RESEARCH
          ===================================================== */}
@@ -1573,211 +1241,6 @@ export function MagazinePage() {
           ))}
         </div>
 
-      </section>
-
-
-      {/* =====================================================
-          2B. TOP EXECUTIVES (2-COLUMN EDITORIAL + LIST)
-         ===================================================== */}
-      <section className="mb-14 border-t border-gray-200 pt-8">
-        <div className="mb-5">
-          <span className="inline-block bg-[#b91c1c] px-4 py-1 text-[12px] font-bold tracking-wide text-white">
-            Top Executives
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left Lead Executive */}
-          <div className="lg:col-span-5">
-            <h3 className="font-serif text-[22px] font-bold leading-[1.25] text-[#991b1b]">
-              Azhak Abad | Founder &amp; CEO, Axis Elevate
-            </h3>
-            <p className="mt-2 text-[11px] font-medium text-gray-500">
-              Featured Executive Profile &bull; Global Edition
-            </p>
-            <p className="mt-3 text-[13.5px] leading-[1.65] text-gray-600">
-              Azhak Abad is leading Axis Elevate&apos;s push into enterprise AI
-              digital growth, helping mid-market and global brands modernize
-              their automation pipelines, customer acquisition, and executive
-              decision systems.
-            </p>
-          </div>
-
-          {/* Right 4 Stacked Story Rows */}
-          <div className="divide-y divide-gray-200 lg:col-span-7">
-            {[
-              {
-                cat: "Leadership / Innovation",
-                title: "Mahindra Unveils 26-Vehicle Roadmap, Vows 'Attack Mode' Growth",
-                dek: "A bold multi-year electrification and SUV expansion plan across global markets.",
-                img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80",
-                path: "/business-news",
-              },
-              {
-                cat: "Business / Digital Assets",
-                title: "World Bank Cuts 2026 Global Growth Forecast to 2.5%",
-                dek: "Trade friction and tighter capital conditions weigh on emerging-market momentum.",
-                img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=400&q=80",
-                path: "/markets",
-              },
-              {
-                cat: "Business / Industry",
-                title: "Global Aluminium Output at Risk Amid Petroleum Coke Shortage",
-                dek: "Supply bottlenecks in industrial inputs threaten smelting margins across Asia and Europe.",
-                img: "https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?auto=format&fit=crop&w=400&q=80",
-                path: "/manufacturing",
-              },
-              {
-                cat: "Business / Industry",
-                title: "Aramco CEO Warns 1 Billion Barrels of Lost Oil Will Slow Recovery",
-                dek: "Energy executives flag tight spare capacity as demand rebounds into 2027.",
-                img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80",
-                path: "/energy",
-              },
-            ].map((item) => (
-              <Link
-                key={item.title}
-                to={item.path}
-                className="group flex items-start justify-between gap-4 py-3.5 first:pt-0 last:pb-0"
-              >
-                <div className="min-w-0 flex-1">
-                  <span className="text-[11px] font-medium text-gray-500">
-                    {item.cat}
-                  </span>
-                  <h4 className="mt-0.5 line-clamp-2 font-serif text-[15px] font-bold leading-snug text-[#991b1b] group-hover:underline">
-                    {item.title}
-                  </h4>
-                  <p className="mt-1 line-clamp-2 text-[12px] text-gray-500">
-                    {item.dek}
-                  </p>
-                </div>
-                <div className="aspect-[16/10] w-[110px] shrink-0 overflow-hidden bg-gray-100 sm:w-[130px]">
-                  <ImageWithFallback
-                    src={item.img}
-                    alt={item.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================
-          2C. LEADERS INSIGHTS (SPOTLIGHT SIDEBAR + GRID)
-         ===================================================== */}
-      <section className="mb-14">
-        <div className="mb-5">
-          <span className="inline-block bg-[#b91c1c] px-4 py-1 text-[12px] font-bold tracking-wide text-white">
-            Leaders Insights
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left: Join the Spotlight Card */}
-          <aside className="flex flex-col justify-between bg-[#fdf6ef] p-5 lg:col-span-3">
-            <div>
-              <div className="mx-auto aspect-[3/4] w-full max-w-[200px] overflow-hidden shadow-md">
-                <ImageWithFallback
-                  src={heroArticle.image}
-                  alt={heroArticle.headline}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <h3 className="mt-5 font-serif text-[20px] font-bold leading-tight text-[#991b1b]">
-                Join the Spotlight
-              </h3>
-              <p className="mt-2 text-[12px] leading-relaxed text-gray-700">
-                Become a part of a fast-growing digital &amp; media powerhouse.
-                Share your brand story with a wide network of business owners
-                and key decision-makers.
-              </p>
-            </div>
-
-            <Link
-              to="/advertise"
-              className="mt-5 inline-block w-fit bg-[#b91c1c] px-5 py-2 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-red-800"
-            >
-              Book Now
-            </Link>
-          </aside>
-
-          {/* Right: Feature Box + 4-Column Mini Cards */}
-          <div className="space-y-6 lg:col-span-9">
-            <Link
-              to="/technology"
-              className="group grid grid-cols-1 items-center gap-5 border border-[#b91c1c]/60 bg-white sm:grid-cols-12"
-            >
-              <div className="overflow-hidden bg-gray-900 sm:col-span-5">
-                <ImageWithFallback
-                  src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80"
-                  alt="Quantum Computing Breakthrough"
-                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="p-4 sm:col-span-7 sm:pr-6">
-                <span className="text-[11px] font-medium text-gray-500">
-                  Success Stories &bull; Entrepreneurs
-                </span>
-                <h3 className="mt-1 font-serif text-[20px] font-bold leading-snug text-[#991b1b] group-hover:underline">
-                  German Startup Launches Room-Temperature Quantum Computers: A
-                  Breakthrough in Accessible Quantum Technology
-                </h3>
-                <p className="mt-2 line-clamp-3 text-[12.5px] leading-relaxed text-gray-600">
-                  A German deep-tech startup has made headlines with
-                  room-temperature quantum systems, marking a major milestone
-                  for commercial enterprise computing.
-                </p>
-              </div>
-            </Link>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                {
-                  cat: "Top Story / Success Stories",
-                  title: "Bain Capital Sells Entire Kioxia Stake After 4,000% Surge",
-                  img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80",
-                  path: "/mergers-acquisitions",
-                },
-                {
-                  cat: "Technology / Business",
-                  title: "Microsoft Cuts 4,800 Jobs, Plans to Slash 20% of Xbox Workforce",
-                  img: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=500&q=80",
-                  path: "/technology",
-                },
-                {
-                  cat: "Leadership / Innovation",
-                  title: "Mahindra Unveils 26-Vehicle Roadmap, Vows 'Attack Mode' Growth",
-                  img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80",
-                  path: "/business-news",
-                },
-                {
-                  cat: "Business / Digital Assets",
-                  title: "World Bank Cuts 2026 Global Growth Forecast to 2.5%",
-                  img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=500&q=80",
-                  path: "/markets",
-                },
-              ].map((card) => (
-                <Link key={card.title} to={card.path} className="group block">
-                  <div className="aspect-[16/10] overflow-hidden bg-gray-100">
-                    <ImageWithFallback
-                      src={card.img}
-                      alt={card.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <span className="mt-2 block text-[10px] font-medium text-gray-500">
-                    {card.cat}
-                  </span>
-                  <h4 className="mt-0.5 line-clamp-3 font-serif text-[13.5px] font-bold leading-snug text-[#991b1b] group-hover:underline">
-                    {card.title}
-                  </h4>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* =====================================================
@@ -1861,210 +1324,6 @@ export function MagazinePage() {
 
       )}
 
-
-      {/* =====================================================
-          2B. TOP EXECUTIVES (2-COLUMN EDITORIAL + LIST)
-         ===================================================== */}
-      <section className="mb-14 border-t border-gray-200 pt-8">
-        <div className="mb-5">
-          <span className="inline-block bg-[#b91c1c] px-4 py-1 text-[12px] font-bold tracking-wide text-white">
-            Top Executives
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left Lead Executive */}
-          <div className="lg:col-span-5">
-            <h3 className="font-serif text-[22px] font-bold leading-[1.25] text-[#991b1b]">
-              Azhak Abad | Founder &amp; CEO, Axis Elevate
-            </h3>
-            <p className="mt-2 text-[11px] font-medium text-gray-500">
-              Featured Executive Profile &bull; Global Edition
-            </p>
-            <p className="mt-3 text-[13.5px] leading-[1.65] text-gray-600">
-              Azhak Abad is leading Axis Elevate&apos;s push into enterprise AI
-              digital growth, helping mid-market and global brands modernize
-              their automation pipelines, customer acquisition, and executive
-              decision systems.
-            </p>
-          </div>
-
-          {/* Right 4 Stacked Story Rows */}
-          <div className="divide-y divide-gray-200 lg:col-span-7">
-            {[
-              {
-                cat: "Leadership / Innovation",
-                title: "Mahindra Unveils 26-Vehicle Roadmap, Vows 'Attack Mode' Growth",
-                dek: "A bold multi-year electrification and SUV expansion plan across global markets.",
-                img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80",
-                path: "/business-news",
-              },
-              {
-                cat: "Business / Digital Assets",
-                title: "World Bank Cuts 2026 Global Growth Forecast to 2.5%",
-                dek: "Trade friction and tighter capital conditions weigh on emerging-market momentum.",
-                img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=400&q=80",
-                path: "/markets",
-              },
-              {
-                cat: "Business / Industry",
-                title: "Global Aluminium Output at Risk Amid Petroleum Coke Shortage",
-                dek: "Supply bottlenecks in industrial inputs threaten smelting margins across Asia and Europe.",
-                img: "https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?auto=format&fit=crop&w=400&q=80",
-                path: "/manufacturing",
-              },
-              {
-                cat: "Business / Industry",
-                title: "Aramco CEO Warns 1 Billion Barrels of Lost Oil Will Slow Recovery",
-                dek: "Energy executives flag tight spare capacity as demand rebounds into 2027.",
-                img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80",
-                path: "/energy",
-              },
-            ].map((item) => (
-              <Link
-                key={item.title}
-                to={item.path}
-                className="group flex items-start justify-between gap-4 py-3.5 first:pt-0 last:pb-0"
-              >
-                <div className="min-w-0 flex-1">
-                  <span className="text-[11px] font-medium text-gray-500">
-                    {item.cat}
-                  </span>
-                  <h4 className="mt-0.5 line-clamp-2 font-serif text-[15px] font-bold leading-snug text-[#991b1b] group-hover:underline">
-                    {item.title}
-                  </h4>
-                  <p className="mt-1 line-clamp-2 text-[12px] text-gray-500">
-                    {item.dek}
-                  </p>
-                </div>
-                <div className="aspect-[16/10] w-[110px] shrink-0 overflow-hidden bg-gray-100 sm:w-[130px]">
-                  <ImageWithFallback
-                    src={item.img}
-                    alt={item.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================
-          2C. LEADERS INSIGHTS (SPOTLIGHT SIDEBAR + GRID)
-         ===================================================== */}
-      <section className="mb-14">
-        <div className="mb-5">
-          <span className="inline-block bg-[#b91c1c] px-4 py-1 text-[12px] font-bold tracking-wide text-white">
-            Leaders Insights
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left: Join the Spotlight Card */}
-          <aside className="flex flex-col justify-between bg-[#fdf6ef] p-5 lg:col-span-3">
-            <div>
-              <div className="mx-auto aspect-[3/4] w-full max-w-[200px] overflow-hidden shadow-md">
-                <ImageWithFallback
-                  src={heroArticle.image}
-                  alt={heroArticle.headline}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <h3 className="mt-5 font-serif text-[20px] font-bold leading-tight text-[#991b1b]">
-                Join the Spotlight
-              </h3>
-              <p className="mt-2 text-[12px] leading-relaxed text-gray-700">
-                Become a part of a fast-growing digital &amp; media powerhouse.
-                Share your brand story with a wide network of business owners
-                and key decision-makers.
-              </p>
-            </div>
-
-            <Link
-              to="/advertise"
-              className="mt-5 inline-block w-fit bg-[#b91c1c] px-5 py-2 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-red-800"
-            >
-              Book Now
-            </Link>
-          </aside>
-
-          {/* Right: Feature Box + 4-Column Mini Cards */}
-          <div className="space-y-6 lg:col-span-9">
-            <Link
-              to="/technology"
-              className="group grid grid-cols-1 items-center gap-5 border border-[#b91c1c]/60 bg-white sm:grid-cols-12"
-            >
-              <div className="overflow-hidden bg-gray-900 sm:col-span-5">
-                <ImageWithFallback
-                  src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80"
-                  alt="Quantum Computing Breakthrough"
-                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="p-4 sm:col-span-7 sm:pr-6">
-                <span className="text-[11px] font-medium text-gray-500">
-                  Success Stories &bull; Entrepreneurs
-                </span>
-                <h3 className="mt-1 font-serif text-[20px] font-bold leading-snug text-[#991b1b] group-hover:underline">
-                  German Startup Launches Room-Temperature Quantum Computers: A
-                  Breakthrough in Accessible Quantum Technology
-                </h3>
-                <p className="mt-2 line-clamp-3 text-[12.5px] leading-relaxed text-gray-600">
-                  A German deep-tech startup has made headlines with
-                  room-temperature quantum systems, marking a major milestone
-                  for commercial enterprise computing.
-                </p>
-              </div>
-            </Link>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                {
-                  cat: "Top Story / Success Stories",
-                  title: "Bain Capital Sells Entire Kioxia Stake After 4,000% Surge",
-                  img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80",
-                  path: "/mergers-acquisitions",
-                },
-                {
-                  cat: "Technology / Business",
-                  title: "Microsoft Cuts 4,800 Jobs, Plans to Slash 20% of Xbox Workforce",
-                  img: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=500&q=80",
-                  path: "/technology",
-                },
-                {
-                  cat: "Leadership / Innovation",
-                  title: "Mahindra Unveils 26-Vehicle Roadmap, Vows 'Attack Mode' Growth",
-                  img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80",
-                  path: "/business-news",
-                },
-                {
-                  cat: "Business / Digital Assets",
-                  title: "World Bank Cuts 2026 Global Growth Forecast to 2.5%",
-                  img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=500&q=80",
-                  path: "/markets",
-                },
-              ].map((card) => (
-                <Link key={card.title} to={card.path} className="group block">
-                  <div className="aspect-[16/10] overflow-hidden bg-gray-100">
-                    <ImageWithFallback
-                      src={card.img}
-                      alt={card.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <span className="mt-2 block text-[10px] font-medium text-gray-500">
-                    {card.cat}
-                  </span>
-                  <h4 className="mt-0.5 line-clamp-3 font-serif text-[13.5px] font-bold leading-snug text-[#991b1b] group-hover:underline">
-                    {card.title}
-                  </h4>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* =====================================================
           ARTICLE MODAL
