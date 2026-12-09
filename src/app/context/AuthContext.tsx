@@ -33,8 +33,8 @@ interface AuthContextType {
   upgradeToPremoium: () => void;
   refreshTier: () => Promise<void>;
   resetPassword: (
-  email: string
-) => Promise<{ success: boolean; error?: string }>;
+    email: string
+  ) => Promise<{ success: boolean; error?: string }>;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -187,7 +187,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           const flag = `pt_signin_alert:${session.user.id}`;
           if (!window.sessionStorage.getItem(flag)) {
             window.sessionStorage.setItem(flag, "1");
-            supabase.functions.invoke("notify-admin", { body: {} }).catch(() => {});
+            supabase.functions.invoke("notify-admin", { body: {} }).catch(() => { });
           }
         }
       } catch {
@@ -199,132 +199,132 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signIn = async (email: string, password: string) => {
-  setIsLoading(true);
+    setIsLoading(true);
 
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email,
-    password,
-  });
-
-  setIsLoading(false);
-
-  if (error) {
-    return {
-      success: false,
-      error: error.message,
-    };
-  }
-
-  if (data.user) {
-    setUser({
-      id: data.user.id,
-      name: data.user.user_metadata?.name || "User",
-      email: data.user.email || "",
-      tier: "free",
-      joinedDate: "",
-      country: "",
-      savedArticles: 0,
-      readingStreak: 0,
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
     });
 
-    return { success: true };
-  }
+    setIsLoading(false);
 
-  return {
-    success: false,
-    error: "Login failed",
-  };
-};
-const signUp = async (
-  email: string,
-  password: string,
-  metadata?: Record<string, unknown>
-) => {
-  setIsLoading(true);
+    if (error) {
+      return {
+        success: false,
+        error: error.message,
+      };
+    }
 
-  const { data, error } = await supabase.auth.signUp({
-    email,
-    password,
-    options: {
-      emailRedirectTo: `${window.location.origin}/login`,
-      data: metadata,
-    },
-  });
+    if (data.user) {
+      setUser({
+        id: data.user.id,
+        name: data.user.user_metadata?.name || "User",
+        email: data.user.email || "",
+        tier: "free",
+        joinedDate: "",
+        country: "",
+        savedArticles: 0,
+        readingStreak: 0,
+      });
 
-  setIsLoading(false);
+      return { success: true };
+    }
 
-  if (error) {
     return {
       success: false,
-      error: error.message,
+      error: "Login failed",
     };
-  }
-
-  // If the project has email confirmation disabled, Supabase returns an
-  // active session immediately — sign the user in right away instead of
-  // making them wait on a confirmation email that was never sent.
-  if (data.session && data.user) {
-    setUser({
-      id: data.user.id,
-      name: (metadata?.name as string) || data.user.email?.split("@")[0] || "User",
-      email: data.user.email || "",
-      tier: "free",
-      joinedDate: "",
-      country: (metadata?.country as string) || "",
-      savedArticles: 0,
-      readingStreak: 0,
-    });
-    return { success: true, needsEmailConfirmation: false };
-  }
-
-  return { success: true, needsEmailConfirmation: true };
-};
-
-const resetPassword = async (email: string) => {
-  const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${window.location.origin}/reset-password`,
-  });
-
-  if (error) {
-    return {
-      success: false,
-      error: error.message,
-    };
-  }
-
-  return {
-    success: true,
   };
-};
-const signInWithGoogle = async () => {
-  const origin = window.location.origin.replace(/\/$/, "");
-  const redirectTo = `${origin}/dashboard`;
+  const signUp = async (
+    email: string,
+    password: string,
+    metadata?: Record<string, unknown>
+  ) => {
+    setIsLoading(true);
 
-  const { error } = await supabase.auth.signInWithOAuth({
-    provider: "google",
-    options: {
-      /* Must be listed under Supabase > Authentication > URL Configuration
-         > Redirect URLs (for localhost AND the live domain). */
-      redirectTo,
-      queryParams: {
-        access_type: "offline",
-        prompt: "select_account",
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: `${window.location.origin}/login`,
+        data: metadata,
       },
-    },
-  });
+    });
 
-  if (error) {
-    return { success: false, error: error.message };
-  }
+    setIsLoading(false);
 
-  // The browser now leaves for Google; nothing more to do here.
-  return { success: true };
-};
+    if (error) {
+      return {
+        success: false,
+        error: error.message,
+      };
+    }
+
+    // If the project has email confirmation disabled, Supabase returns an
+    // active session immediately — sign the user in right away instead of
+    // making them wait on a confirmation email that was never sent.
+    if (data.session && data.user) {
+      setUser({
+        id: data.user.id,
+        name: (metadata?.name as string) || data.user.email?.split("@")[0] || "User",
+        email: data.user.email || "",
+        tier: "free",
+        joinedDate: "",
+        country: (metadata?.country as string) || "",
+        savedArticles: 0,
+        readingStreak: 0,
+      });
+      return { success: true, needsEmailConfirmation: false };
+    }
+
+    return { success: true, needsEmailConfirmation: true };
+  };
+
+  const resetPassword = async (email: string) => {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+
+    if (error) {
+      return {
+        success: false,
+        error: error.message,
+      };
+    }
+
+    return {
+      success: true,
+    };
+  };
+  const signInWithGoogle = async () => {
+    const origin = window.location.origin.replace(/\/$/, "");
+    const redirectTo = `${origin}/dashboard`;
+
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        /* Must be listed under Supabase > Authentication > URL Configuration
+           > Redirect URLs (for localhost AND the live domain). */
+        redirectTo,
+        queryParams: {
+          access_type: "offline",
+          prompt: "select_account",
+        },
+      },
+    });
+
+    if (error) {
+      return { success: false, error: error.message };
+    }
+
+    // The browser now leaves for Google; nothing more to do here.
+    return { success: true };
+  };
 
   const signOut = async () => {
-  await supabase.auth.signOut();
-  setUser(null);
-};
+    await supabase.auth.signOut();
+    setUser(null);
+  };
 
   const upgradeToPremoium = () => {
     if (user) setTierState({ userId: user.id, tier: "premium" });
@@ -332,21 +332,21 @@ const signInWithGoogle = async () => {
 
   return (
     <AuthContext.Provider
-  value={{
-    user: userWithTier,
-    isSignedIn: !!user,
-    isLoading: isLoading || !tierReady,
-    signIn,
-    signUp,
-    signInWithGoogle,
-    authError,
-    clearAuthError: () => setAuthError(""),
-    resetPassword,
-    signOut,
-    upgradeToPremoium,
-    refreshTier,
-  }}
->
+      value={{
+        user: userWithTier,
+        isSignedIn: !!user,
+        isLoading: isLoading || !tierReady,
+        signIn,
+        signUp,
+        signInWithGoogle,
+        authError,
+        clearAuthError: () => setAuthError(""),
+        resetPassword,
+        signOut,
+        upgradeToPremoium,
+        refreshTier,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

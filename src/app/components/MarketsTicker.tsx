@@ -409,10 +409,22 @@ export function MarketsTicker() {
         <div
           role="navigation"
           aria-label="Site menu"
-          className="absolute inset-x-0 top-full z-50 max-h-[80vh] overflow-y-auto border-t-2 border-[#ED1C24] bg-black text-white shadow-2xl"
+          className="absolute inset-x-0 top-full z-50 max-h-[82vh] overflow-y-auto overscroll-contain border-t-2 border-b-2 border-[#ED1C24] bg-black pb-6 text-white shadow-2xl"
         >
           <div className="pt-container">
-            <div className="grid grid-cols-2 gap-x-8 gap-y-8 py-8 lg:grid-cols-5">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/15 bg-black py-3 lg:hidden">
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-white">
+                Sections &amp; Markets
+              </span>
+              <button
+                type="button"
+                onClick={closeMenu}
+                className="rounded border border-white/25 px-2.5 py-1 text-[11px] font-semibold text-gray-200 hover:border-white hover:text-white"
+              >
+                Close &times;
+              </button>
+            </div>
+            <div className="grid grid-cols-1 gap-x-6 gap-y-6 py-5 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-8 sm:py-8 lg:grid-cols-5">
               {/* Link columns */}
 
               {megaMenuColumns.map((column) => (

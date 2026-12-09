@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router";
 import { useAuth } from "../../context/AuthContext";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { downloadExecutiveReport } from "../../../lib/reportDownload";
 
 import AxisImg from "../../../imports/Axis03.png";
@@ -47,6 +47,23 @@ function SH({
     className?: string;
   }>;
 }) {
+  const [carouselIndex, setCarouselIndex] = useState(0);
+
+  useEffect(() => {
+    if (filteredIssues.length <= 2) return;
+    const timer = setInterval(() => {
+      setCarouselIndex((prev) => (prev + 1) % (filteredIssues.length - 1));
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [filteredIssues.length]);
+
+  const pinnedCover = filteredIssues[0];
+  const rotatingPool = filteredIssues.slice(1);
+  const visibleRotating =
+    rotatingPool.length <= 3
+      ? rotatingPool
+      : [0, 1, 2].map((offset) => rotatingPool[(carouselIndex + offset) % rotatingPool.length]);
+
   return (
     <div className="mb-5 flex items-center justify-between border-b-2 border-black pb-2">
       <div className="flex items-center gap-2">
@@ -255,6 +272,63 @@ Future leadership will require a combination of technical understanding, strateg
 The Pride Times examines the people and ideas influencing this new era of business.
 `,
   },
+  {
+    id: 5,
+    month: "May 2026",
+    editionLabel: "MAY 2026",
+    headline:
+      "AI Infrastructure & Neural Architecture: Inside the Enterprise Shift",
+    dek: "How executive teams are scaling autonomous systems and data pipelines.",
+    image: ErikaImg1,
+    images: [ErikaImg1, ErikaImg2, ErikaImg],
+    premium: false,
+    category: "Business",
+    author: "The Pride Times Enterprise Desk",
+    readTime: "9 min read",
+    content: `
+Enterprise software and AI infrastructure are converging faster than any previous computing cycle.
+
+This special edition examines how global boards and chief technology officers are turning model capabilities into measurable operational leverage.
+`,
+  },
+  {
+    id: 6,
+    month: "April 2026",
+    editionLabel: "APRIL 2026",
+    headline:
+      "Fintech Frontiers: Rebuilding Cross-Border Payments for Emerging Markets",
+    dek: "Digital rails, financial inclusion, and the next wave of banking innovation.",
+    image: TribePayImg,
+    images: [TribePayImg, EddieImg, TribeImg],
+    premium: false,
+    category: "Leadership",
+    author: "The Pride Times Finance Desk",
+    readTime: "10 min read",
+    content: `
+Cross-border settlement and mobile-first banking are unlocking growth across high-velocity emerging economies.
+
+Founders and regulators share how modern payment infrastructure is expanding access for millions of unbanked households and SMEs.
+`,
+  },
+  {
+    id: 7,
+    month: "March 2026",
+    editionLabel: "MARCH 2026",
+    headline:
+      "Sustainable Livelihoods & Global Impact: Building Resilient Communities",
+    dek: "Vocational empowerment, green infrastructure, and long-term regional growth.",
+    image: EyeslImg2,
+    images: [EyeslImg2, EyeslImg1],
+    premium: false,
+    category: "Healthcare",
+    author: "The Pride Times Global Affairs Desk",
+    readTime: "8 min read",
+    content: `
+Long-term economic resilience depends on local capability, youth training, and sustainable environmental stewardship.
+
+This issue profiles community-led initiatives transforming regional education and clean development programs.
+`,
+  },
 ];
 
 /* =========================================================
@@ -411,6 +485,23 @@ export function MagazinePage() {
       .getElementById("all-editions")
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
+
+  const [carouselIndex, setCarouselIndex] = useState(0);
+
+  useEffect(() => {
+    if (filteredIssues.length <= 2) return;
+    const timer = setInterval(() => {
+      setCarouselIndex((prev) => (prev + 1) % (filteredIssues.length - 1));
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [filteredIssues.length]);
+
+  const pinnedCover = filteredIssues[0];
+  const rotatingPool = filteredIssues.slice(1);
+  const visibleRotating =
+    rotatingPool.length <= 3
+      ? rotatingPool
+      : [0, 1, 2].map((offset) => rotatingPool[(carouselIndex + offset) % rotatingPool.length]);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 md:px-6">
@@ -585,6 +676,211 @@ export function MagazinePage() {
 
       </section>
 
+
+      {/* =====================================================
+          2B. TOP EXECUTIVES (2-COLUMN EDITORIAL + LIST)
+         ===================================================== */}
+      <section className="mb-14 border-t border-gray-200 pt-8">
+        <div className="mb-5">
+          <span className="inline-block bg-[#b91c1c] px-4 py-1 text-[12px] font-bold tracking-wide text-white">
+            Top Executives
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          {/* Left Lead Executive */}
+          <div className="lg:col-span-5">
+            <h3 className="font-serif text-[22px] font-bold leading-[1.25] text-[#991b1b]">
+              Azhak Abad | Founder &amp; CEO, Axis Elevate
+            </h3>
+            <p className="mt-2 text-[11px] font-medium text-gray-500">
+              Featured Executive Profile &bull; Global Edition
+            </p>
+            <p className="mt-3 text-[13.5px] leading-[1.65] text-gray-600">
+              Azhak Abad is leading Axis Elevate&apos;s push into enterprise AI
+              digital growth, helping mid-market and global brands modernize
+              their automation pipelines, customer acquisition, and executive
+              decision systems.
+            </p>
+          </div>
+
+          {/* Right 4 Stacked Story Rows */}
+          <div className="divide-y divide-gray-200 lg:col-span-7">
+            {[
+              {
+                cat: "Leadership / Innovation",
+                title: "Mahindra Unveils 26-Vehicle Roadmap, Vows 'Attack Mode' Growth",
+                dek: "A bold multi-year electrification and SUV expansion plan across global markets.",
+                img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80",
+                path: "/business-news",
+              },
+              {
+                cat: "Business / Digital Assets",
+                title: "World Bank Cuts 2026 Global Growth Forecast to 2.5%",
+                dek: "Trade friction and tighter capital conditions weigh on emerging-market momentum.",
+                img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=400&q=80",
+                path: "/markets",
+              },
+              {
+                cat: "Business / Industry",
+                title: "Global Aluminium Output at Risk Amid Petroleum Coke Shortage",
+                dek: "Supply bottlenecks in industrial inputs threaten smelting margins across Asia and Europe.",
+                img: "https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?auto=format&fit=crop&w=400&q=80",
+                path: "/manufacturing",
+              },
+              {
+                cat: "Business / Industry",
+                title: "Aramco CEO Warns 1 Billion Barrels of Lost Oil Will Slow Recovery",
+                dek: "Energy executives flag tight spare capacity as demand rebounds into 2027.",
+                img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80",
+                path: "/energy",
+              },
+            ].map((item) => (
+              <Link
+                key={item.title}
+                to={item.path}
+                className="group flex items-start justify-between gap-4 py-3.5 first:pt-0 last:pb-0"
+              >
+                <div className="min-w-0 flex-1">
+                  <span className="text-[11px] font-medium text-gray-500">
+                    {item.cat}
+                  </span>
+                  <h4 className="mt-0.5 line-clamp-2 font-serif text-[15px] font-bold leading-snug text-[#991b1b] group-hover:underline">
+                    {item.title}
+                  </h4>
+                  <p className="mt-1 line-clamp-2 text-[12px] text-gray-500">
+                    {item.dek}
+                  </p>
+                </div>
+                <div className="aspect-[16/10] w-[110px] shrink-0 overflow-hidden bg-gray-100 sm:w-[130px]">
+                  <ImageWithFallback
+                    src={item.img}
+                    alt={item.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================
+          2C. LEADERS INSIGHTS (SPOTLIGHT SIDEBAR + GRID)
+         ===================================================== */}
+      <section className="mb-14">
+        <div className="mb-5">
+          <span className="inline-block bg-[#b91c1c] px-4 py-1 text-[12px] font-bold tracking-wide text-white">
+            Leaders Insights
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* Left: Join the Spotlight Card */}
+          <aside className="flex flex-col justify-between bg-[#fdf6ef] p-5 lg:col-span-3">
+            <div>
+              <div className="mx-auto aspect-[3/4] w-full max-w-[200px] overflow-hidden shadow-md">
+                <ImageWithFallback
+                  src={heroArticle.image}
+                  alt={heroArticle.headline}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <h3 className="mt-5 font-serif text-[20px] font-bold leading-tight text-[#991b1b]">
+                Join the Spotlight
+              </h3>
+              <p className="mt-2 text-[12px] leading-relaxed text-gray-700">
+                Become a part of a fast-growing digital &amp; media powerhouse.
+                Share your brand story with a wide network of business owners
+                and key decision-makers.
+              </p>
+            </div>
+
+            <Link
+              to="/advertise"
+              className="mt-5 inline-block w-fit bg-[#b91c1c] px-5 py-2 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-red-800"
+            >
+              Book Now
+            </Link>
+          </aside>
+
+          {/* Right: Feature Box + 4-Column Mini Cards */}
+          <div className="space-y-6 lg:col-span-9">
+            <Link
+              to="/technology"
+              className="group grid grid-cols-1 items-center gap-5 border border-[#b91c1c]/60 bg-white sm:grid-cols-12"
+            >
+              <div className="overflow-hidden bg-gray-900 sm:col-span-5">
+                <ImageWithFallback
+                  src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80"
+                  alt="Quantum Computing Breakthrough"
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-4 sm:col-span-7 sm:pr-6">
+                <span className="text-[11px] font-medium text-gray-500">
+                  Success Stories &bull; Entrepreneurs
+                </span>
+                <h3 className="mt-1 font-serif text-[20px] font-bold leading-snug text-[#991b1b] group-hover:underline">
+                  German Startup Launches Room-Temperature Quantum Computers: A
+                  Breakthrough in Accessible Quantum Technology
+                </h3>
+                <p className="mt-2 line-clamp-3 text-[12.5px] leading-relaxed text-gray-600">
+                  A German deep-tech startup has made headlines with
+                  room-temperature quantum systems, marking a major milestone
+                  for commercial enterprise computing.
+                </p>
+              </div>
+            </Link>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  cat: "Top Story / Success Stories",
+                  title: "Bain Capital Sells Entire Kioxia Stake After 4,000% Surge",
+                  img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80",
+                  path: "/mergers-acquisitions",
+                },
+                {
+                  cat: "Technology / Business",
+                  title: "Microsoft Cuts 4,800 Jobs, Plans to Slash 20% of Xbox Workforce",
+                  img: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=500&q=80",
+                  path: "/technology",
+                },
+                {
+                  cat: "Leadership / Innovation",
+                  title: "Mahindra Unveils 26-Vehicle Roadmap, Vows 'Attack Mode' Growth",
+                  img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80",
+                  path: "/business-news",
+                },
+                {
+                  cat: "Business / Digital Assets",
+                  title: "World Bank Cuts 2026 Global Growth Forecast to 2.5%",
+                  img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=500&q=80",
+                  path: "/markets",
+                },
+              ].map((card) => (
+                <Link key={card.title} to={card.path} className="group block">
+                  <div className="aspect-[16/10] overflow-hidden bg-gray-100">
+                    <ImageWithFallback
+                      src={card.img}
+                      alt={card.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <span className="mt-2 block text-[10px] font-medium text-gray-500">
+                    {card.cat}
+                  </span>
+                  <h4 className="mt-0.5 line-clamp-3 font-serif text-[13.5px] font-bold leading-snug text-[#991b1b] group-hover:underline">
+                    {card.title}
+                  </h4>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* =====================================================
           BLOOMBERG SPONSORED EDITORIAL AD BREAK
          ===================================================== */}
@@ -622,7 +918,24 @@ export function MagazinePage() {
         <div className="mb-7 flex flex-wrap items-center gap-2">
           {["All Editions", "Business", "Technology", "Healthcare", "Leadership"].map((filter) => {
             const isActive = activeFilter === filter;
-            return (
+            const [carouselIndex, setCarouselIndex] = useState(0);
+
+  useEffect(() => {
+    if (filteredIssues.length <= 2) return;
+    const timer = setInterval(() => {
+      setCarouselIndex((prev) => (prev + 1) % (filteredIssues.length - 1));
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [filteredIssues.length]);
+
+  const pinnedCover = filteredIssues[0];
+  const rotatingPool = filteredIssues.slice(1);
+  const visibleRotating =
+    rotatingPool.length <= 3
+      ? rotatingPool
+      : [0, 1, 2].map((offset) => rotatingPool[(carouselIndex + offset) % rotatingPool.length]);
+
+  return (
               <button
                 key={filter}
                 type="button"
@@ -639,54 +952,243 @@ export function MagazinePage() {
           })}
         </div>
 
-        {/* 4-Column Grid (Bloomberg Card Proportions) */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {filteredIssues.map((issue) => (
+        {/* 1 Pinned Left + 3 Auto-Rotating Covers Right */}
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {pinnedCover && (
+            <div
+              key={pinnedCover.id}
+              className="group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-sm bg-zinc-950 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+              onClick={() => openArticle(pinnedCover)}
+              title={pinnedCover.headline}
+            >
+              <ImageWithFallback
+                src={pinnedCover.image}
+                alt={pinnedCover.headline}
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+          )}
+          {visibleRotating.map((issue) => (
             <div
               key={issue.id}
-              className="group flex cursor-pointer flex-col border border-gray-100 bg-white p-3 shadow-sm transition-all duration-300 hover:border-gray-300 hover:shadow-md"
+              className="group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-sm bg-zinc-950 shadow-md transition-all duration-500 hover:-translate-y-1 hover:shadow-xl"
               onClick={() => openArticle(issue)}
+              title={issue.headline}
             >
-              {/* Magazine Cover */}
-              <div className="relative aspect-[3/4] overflow-hidden border border-gray-200 bg-zinc-950 shadow-inner">
-                <ImageWithFallback
-                  src={issue.image}
-                  alt={issue.headline}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-
-              {/* Information below cover */}
-              <div className="mt-3 flex items-center justify-between">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#ED1C24]">
-                  {issue.editionLabel}
-                </span>
-                <span className="text-[10px] font-sans font-medium uppercase tracking-wider text-gray-400">
-                  {issue.category}
-                </span>
-              </div>
-
-              <h3 className="mt-1.5 line-clamp-3 font-serif text-base font-bold leading-snug text-gray-900 transition-colors group-hover:text-[#ED1C24]">
-                {issue.headline}
-              </h3>
-
-              <p className="mt-1 line-clamp-2 text-xs font-sans text-gray-500 leading-relaxed">
-                {issue.dek}
-              </p>
-
-              <div className="mt-3 flex items-center justify-between border-t border-gray-100 pt-2.5 text-[#ED1C24]">
-                <span className="text-[10px] font-bold uppercase tracking-wider">
-                  Read Issue
-                </span>
-                <ArrowRight
-                  size={12}
-                  className="transition-transform group-hover:translate-x-1"
-                />
-              </div>
+              <ImageWithFallback
+                src={issue.image}
+                alt={issue.headline}
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
             </div>
           ))}
         </div>
 
+      </section>
+
+
+      {/* =====================================================
+          2B. TOP EXECUTIVES (2-COLUMN EDITORIAL + LIST)
+         ===================================================== */}
+      <section className="mb-14 border-t border-gray-200 pt-8">
+        <div className="mb-5">
+          <span className="inline-block bg-[#b91c1c] px-4 py-1 text-[12px] font-bold tracking-wide text-white">
+            Top Executives
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          {/* Left Lead Executive */}
+          <div className="lg:col-span-5">
+            <h3 className="font-serif text-[22px] font-bold leading-[1.25] text-[#991b1b]">
+              Azhak Abad | Founder &amp; CEO, Axis Elevate
+            </h3>
+            <p className="mt-2 text-[11px] font-medium text-gray-500">
+              Featured Executive Profile &bull; Global Edition
+            </p>
+            <p className="mt-3 text-[13.5px] leading-[1.65] text-gray-600">
+              Azhak Abad is leading Axis Elevate&apos;s push into enterprise AI
+              digital growth, helping mid-market and global brands modernize
+              their automation pipelines, customer acquisition, and executive
+              decision systems.
+            </p>
+          </div>
+
+          {/* Right 4 Stacked Story Rows */}
+          <div className="divide-y divide-gray-200 lg:col-span-7">
+            {[
+              {
+                cat: "Leadership / Innovation",
+                title: "Mahindra Unveils 26-Vehicle Roadmap, Vows 'Attack Mode' Growth",
+                dek: "A bold multi-year electrification and SUV expansion plan across global markets.",
+                img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80",
+                path: "/business-news",
+              },
+              {
+                cat: "Business / Digital Assets",
+                title: "World Bank Cuts 2026 Global Growth Forecast to 2.5%",
+                dek: "Trade friction and tighter capital conditions weigh on emerging-market momentum.",
+                img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=400&q=80",
+                path: "/markets",
+              },
+              {
+                cat: "Business / Industry",
+                title: "Global Aluminium Output at Risk Amid Petroleum Coke Shortage",
+                dek: "Supply bottlenecks in industrial inputs threaten smelting margins across Asia and Europe.",
+                img: "https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?auto=format&fit=crop&w=400&q=80",
+                path: "/manufacturing",
+              },
+              {
+                cat: "Business / Industry",
+                title: "Aramco CEO Warns 1 Billion Barrels of Lost Oil Will Slow Recovery",
+                dek: "Energy executives flag tight spare capacity as demand rebounds into 2027.",
+                img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80",
+                path: "/energy",
+              },
+            ].map((item) => (
+              <Link
+                key={item.title}
+                to={item.path}
+                className="group flex items-start justify-between gap-4 py-3.5 first:pt-0 last:pb-0"
+              >
+                <div className="min-w-0 flex-1">
+                  <span className="text-[11px] font-medium text-gray-500">
+                    {item.cat}
+                  </span>
+                  <h4 className="mt-0.5 line-clamp-2 font-serif text-[15px] font-bold leading-snug text-[#991b1b] group-hover:underline">
+                    {item.title}
+                  </h4>
+                  <p className="mt-1 line-clamp-2 text-[12px] text-gray-500">
+                    {item.dek}
+                  </p>
+                </div>
+                <div className="aspect-[16/10] w-[110px] shrink-0 overflow-hidden bg-gray-100 sm:w-[130px]">
+                  <ImageWithFallback
+                    src={item.img}
+                    alt={item.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================
+          2C. LEADERS INSIGHTS (SPOTLIGHT SIDEBAR + GRID)
+         ===================================================== */}
+      <section className="mb-14">
+        <div className="mb-5">
+          <span className="inline-block bg-[#b91c1c] px-4 py-1 text-[12px] font-bold tracking-wide text-white">
+            Leaders Insights
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* Left: Join the Spotlight Card */}
+          <aside className="flex flex-col justify-between bg-[#fdf6ef] p-5 lg:col-span-3">
+            <div>
+              <div className="mx-auto aspect-[3/4] w-full max-w-[200px] overflow-hidden shadow-md">
+                <ImageWithFallback
+                  src={heroArticle.image}
+                  alt={heroArticle.headline}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <h3 className="mt-5 font-serif text-[20px] font-bold leading-tight text-[#991b1b]">
+                Join the Spotlight
+              </h3>
+              <p className="mt-2 text-[12px] leading-relaxed text-gray-700">
+                Become a part of a fast-growing digital &amp; media powerhouse.
+                Share your brand story with a wide network of business owners
+                and key decision-makers.
+              </p>
+            </div>
+
+            <Link
+              to="/advertise"
+              className="mt-5 inline-block w-fit bg-[#b91c1c] px-5 py-2 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-red-800"
+            >
+              Book Now
+            </Link>
+          </aside>
+
+          {/* Right: Feature Box + 4-Column Mini Cards */}
+          <div className="space-y-6 lg:col-span-9">
+            <Link
+              to="/technology"
+              className="group grid grid-cols-1 items-center gap-5 border border-[#b91c1c]/60 bg-white sm:grid-cols-12"
+            >
+              <div className="overflow-hidden bg-gray-900 sm:col-span-5">
+                <ImageWithFallback
+                  src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80"
+                  alt="Quantum Computing Breakthrough"
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-4 sm:col-span-7 sm:pr-6">
+                <span className="text-[11px] font-medium text-gray-500">
+                  Success Stories &bull; Entrepreneurs
+                </span>
+                <h3 className="mt-1 font-serif text-[20px] font-bold leading-snug text-[#991b1b] group-hover:underline">
+                  German Startup Launches Room-Temperature Quantum Computers: A
+                  Breakthrough in Accessible Quantum Technology
+                </h3>
+                <p className="mt-2 line-clamp-3 text-[12.5px] leading-relaxed text-gray-600">
+                  A German deep-tech startup has made headlines with
+                  room-temperature quantum systems, marking a major milestone
+                  for commercial enterprise computing.
+                </p>
+              </div>
+            </Link>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  cat: "Top Story / Success Stories",
+                  title: "Bain Capital Sells Entire Kioxia Stake After 4,000% Surge",
+                  img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80",
+                  path: "/mergers-acquisitions",
+                },
+                {
+                  cat: "Technology / Business",
+                  title: "Microsoft Cuts 4,800 Jobs, Plans to Slash 20% of Xbox Workforce",
+                  img: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=500&q=80",
+                  path: "/technology",
+                },
+                {
+                  cat: "Leadership / Innovation",
+                  title: "Mahindra Unveils 26-Vehicle Roadmap, Vows 'Attack Mode' Growth",
+                  img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80",
+                  path: "/business-news",
+                },
+                {
+                  cat: "Business / Digital Assets",
+                  title: "World Bank Cuts 2026 Global Growth Forecast to 2.5%",
+                  img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=500&q=80",
+                  path: "/markets",
+                },
+              ].map((card) => (
+                <Link key={card.title} to={card.path} className="group block">
+                  <div className="aspect-[16/10] overflow-hidden bg-gray-100">
+                    <ImageWithFallback
+                      src={card.img}
+                      alt={card.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <span className="mt-2 block text-[10px] font-medium text-gray-500">
+                    {card.cat}
+                  </span>
+                  <h4 className="mt-0.5 line-clamp-3 font-serif text-[13.5px] font-bold leading-snug text-[#991b1b] group-hover:underline">
+                    {card.title}
+                  </h4>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* =====================================================
@@ -790,6 +1292,211 @@ export function MagazinePage() {
 
       </section>
 
+
+      {/* =====================================================
+          2B. TOP EXECUTIVES (2-COLUMN EDITORIAL + LIST)
+         ===================================================== */}
+      <section className="mb-14 border-t border-gray-200 pt-8">
+        <div className="mb-5">
+          <span className="inline-block bg-[#b91c1c] px-4 py-1 text-[12px] font-bold tracking-wide text-white">
+            Top Executives
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          {/* Left Lead Executive */}
+          <div className="lg:col-span-5">
+            <h3 className="font-serif text-[22px] font-bold leading-[1.25] text-[#991b1b]">
+              Azhak Abad | Founder &amp; CEO, Axis Elevate
+            </h3>
+            <p className="mt-2 text-[11px] font-medium text-gray-500">
+              Featured Executive Profile &bull; Global Edition
+            </p>
+            <p className="mt-3 text-[13.5px] leading-[1.65] text-gray-600">
+              Azhak Abad is leading Axis Elevate&apos;s push into enterprise AI
+              digital growth, helping mid-market and global brands modernize
+              their automation pipelines, customer acquisition, and executive
+              decision systems.
+            </p>
+          </div>
+
+          {/* Right 4 Stacked Story Rows */}
+          <div className="divide-y divide-gray-200 lg:col-span-7">
+            {[
+              {
+                cat: "Leadership / Innovation",
+                title: "Mahindra Unveils 26-Vehicle Roadmap, Vows 'Attack Mode' Growth",
+                dek: "A bold multi-year electrification and SUV expansion plan across global markets.",
+                img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80",
+                path: "/business-news",
+              },
+              {
+                cat: "Business / Digital Assets",
+                title: "World Bank Cuts 2026 Global Growth Forecast to 2.5%",
+                dek: "Trade friction and tighter capital conditions weigh on emerging-market momentum.",
+                img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=400&q=80",
+                path: "/markets",
+              },
+              {
+                cat: "Business / Industry",
+                title: "Global Aluminium Output at Risk Amid Petroleum Coke Shortage",
+                dek: "Supply bottlenecks in industrial inputs threaten smelting margins across Asia and Europe.",
+                img: "https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?auto=format&fit=crop&w=400&q=80",
+                path: "/manufacturing",
+              },
+              {
+                cat: "Business / Industry",
+                title: "Aramco CEO Warns 1 Billion Barrels of Lost Oil Will Slow Recovery",
+                dek: "Energy executives flag tight spare capacity as demand rebounds into 2027.",
+                img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80",
+                path: "/energy",
+              },
+            ].map((item) => (
+              <Link
+                key={item.title}
+                to={item.path}
+                className="group flex items-start justify-between gap-4 py-3.5 first:pt-0 last:pb-0"
+              >
+                <div className="min-w-0 flex-1">
+                  <span className="text-[11px] font-medium text-gray-500">
+                    {item.cat}
+                  </span>
+                  <h4 className="mt-0.5 line-clamp-2 font-serif text-[15px] font-bold leading-snug text-[#991b1b] group-hover:underline">
+                    {item.title}
+                  </h4>
+                  <p className="mt-1 line-clamp-2 text-[12px] text-gray-500">
+                    {item.dek}
+                  </p>
+                </div>
+                <div className="aspect-[16/10] w-[110px] shrink-0 overflow-hidden bg-gray-100 sm:w-[130px]">
+                  <ImageWithFallback
+                    src={item.img}
+                    alt={item.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================
+          2C. LEADERS INSIGHTS (SPOTLIGHT SIDEBAR + GRID)
+         ===================================================== */}
+      <section className="mb-14">
+        <div className="mb-5">
+          <span className="inline-block bg-[#b91c1c] px-4 py-1 text-[12px] font-bold tracking-wide text-white">
+            Leaders Insights
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* Left: Join the Spotlight Card */}
+          <aside className="flex flex-col justify-between bg-[#fdf6ef] p-5 lg:col-span-3">
+            <div>
+              <div className="mx-auto aspect-[3/4] w-full max-w-[200px] overflow-hidden shadow-md">
+                <ImageWithFallback
+                  src={heroArticle.image}
+                  alt={heroArticle.headline}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <h3 className="mt-5 font-serif text-[20px] font-bold leading-tight text-[#991b1b]">
+                Join the Spotlight
+              </h3>
+              <p className="mt-2 text-[12px] leading-relaxed text-gray-700">
+                Become a part of a fast-growing digital &amp; media powerhouse.
+                Share your brand story with a wide network of business owners
+                and key decision-makers.
+              </p>
+            </div>
+
+            <Link
+              to="/advertise"
+              className="mt-5 inline-block w-fit bg-[#b91c1c] px-5 py-2 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-red-800"
+            >
+              Book Now
+            </Link>
+          </aside>
+
+          {/* Right: Feature Box + 4-Column Mini Cards */}
+          <div className="space-y-6 lg:col-span-9">
+            <Link
+              to="/technology"
+              className="group grid grid-cols-1 items-center gap-5 border border-[#b91c1c]/60 bg-white sm:grid-cols-12"
+            >
+              <div className="overflow-hidden bg-gray-900 sm:col-span-5">
+                <ImageWithFallback
+                  src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80"
+                  alt="Quantum Computing Breakthrough"
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-4 sm:col-span-7 sm:pr-6">
+                <span className="text-[11px] font-medium text-gray-500">
+                  Success Stories &bull; Entrepreneurs
+                </span>
+                <h3 className="mt-1 font-serif text-[20px] font-bold leading-snug text-[#991b1b] group-hover:underline">
+                  German Startup Launches Room-Temperature Quantum Computers: A
+                  Breakthrough in Accessible Quantum Technology
+                </h3>
+                <p className="mt-2 line-clamp-3 text-[12.5px] leading-relaxed text-gray-600">
+                  A German deep-tech startup has made headlines with
+                  room-temperature quantum systems, marking a major milestone
+                  for commercial enterprise computing.
+                </p>
+              </div>
+            </Link>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  cat: "Top Story / Success Stories",
+                  title: "Bain Capital Sells Entire Kioxia Stake After 4,000% Surge",
+                  img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80",
+                  path: "/mergers-acquisitions",
+                },
+                {
+                  cat: "Technology / Business",
+                  title: "Microsoft Cuts 4,800 Jobs, Plans to Slash 20% of Xbox Workforce",
+                  img: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=500&q=80",
+                  path: "/technology",
+                },
+                {
+                  cat: "Leadership / Innovation",
+                  title: "Mahindra Unveils 26-Vehicle Roadmap, Vows 'Attack Mode' Growth",
+                  img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80",
+                  path: "/business-news",
+                },
+                {
+                  cat: "Business / Digital Assets",
+                  title: "World Bank Cuts 2026 Global Growth Forecast to 2.5%",
+                  img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=500&q=80",
+                  path: "/markets",
+                },
+              ].map((card) => (
+                <Link key={card.title} to={card.path} className="group block">
+                  <div className="aspect-[16/10] overflow-hidden bg-gray-100">
+                    <ImageWithFallback
+                      src={card.img}
+                      alt={card.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <span className="mt-2 block text-[10px] font-medium text-gray-500">
+                    {card.cat}
+                  </span>
+                  <h4 className="mt-0.5 line-clamp-3 font-serif text-[13.5px] font-bold leading-snug text-[#991b1b] group-hover:underline">
+                    {card.title}
+                  </h4>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* =====================================================
           4. SPECIAL REPORTS & RESEARCH
          ===================================================== */}
@@ -866,6 +1573,211 @@ export function MagazinePage() {
           ))}
         </div>
 
+      </section>
+
+
+      {/* =====================================================
+          2B. TOP EXECUTIVES (2-COLUMN EDITORIAL + LIST)
+         ===================================================== */}
+      <section className="mb-14 border-t border-gray-200 pt-8">
+        <div className="mb-5">
+          <span className="inline-block bg-[#b91c1c] px-4 py-1 text-[12px] font-bold tracking-wide text-white">
+            Top Executives
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          {/* Left Lead Executive */}
+          <div className="lg:col-span-5">
+            <h3 className="font-serif text-[22px] font-bold leading-[1.25] text-[#991b1b]">
+              Azhak Abad | Founder &amp; CEO, Axis Elevate
+            </h3>
+            <p className="mt-2 text-[11px] font-medium text-gray-500">
+              Featured Executive Profile &bull; Global Edition
+            </p>
+            <p className="mt-3 text-[13.5px] leading-[1.65] text-gray-600">
+              Azhak Abad is leading Axis Elevate&apos;s push into enterprise AI
+              digital growth, helping mid-market and global brands modernize
+              their automation pipelines, customer acquisition, and executive
+              decision systems.
+            </p>
+          </div>
+
+          {/* Right 4 Stacked Story Rows */}
+          <div className="divide-y divide-gray-200 lg:col-span-7">
+            {[
+              {
+                cat: "Leadership / Innovation",
+                title: "Mahindra Unveils 26-Vehicle Roadmap, Vows 'Attack Mode' Growth",
+                dek: "A bold multi-year electrification and SUV expansion plan across global markets.",
+                img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80",
+                path: "/business-news",
+              },
+              {
+                cat: "Business / Digital Assets",
+                title: "World Bank Cuts 2026 Global Growth Forecast to 2.5%",
+                dek: "Trade friction and tighter capital conditions weigh on emerging-market momentum.",
+                img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=400&q=80",
+                path: "/markets",
+              },
+              {
+                cat: "Business / Industry",
+                title: "Global Aluminium Output at Risk Amid Petroleum Coke Shortage",
+                dek: "Supply bottlenecks in industrial inputs threaten smelting margins across Asia and Europe.",
+                img: "https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?auto=format&fit=crop&w=400&q=80",
+                path: "/manufacturing",
+              },
+              {
+                cat: "Business / Industry",
+                title: "Aramco CEO Warns 1 Billion Barrels of Lost Oil Will Slow Recovery",
+                dek: "Energy executives flag tight spare capacity as demand rebounds into 2027.",
+                img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80",
+                path: "/energy",
+              },
+            ].map((item) => (
+              <Link
+                key={item.title}
+                to={item.path}
+                className="group flex items-start justify-between gap-4 py-3.5 first:pt-0 last:pb-0"
+              >
+                <div className="min-w-0 flex-1">
+                  <span className="text-[11px] font-medium text-gray-500">
+                    {item.cat}
+                  </span>
+                  <h4 className="mt-0.5 line-clamp-2 font-serif text-[15px] font-bold leading-snug text-[#991b1b] group-hover:underline">
+                    {item.title}
+                  </h4>
+                  <p className="mt-1 line-clamp-2 text-[12px] text-gray-500">
+                    {item.dek}
+                  </p>
+                </div>
+                <div className="aspect-[16/10] w-[110px] shrink-0 overflow-hidden bg-gray-100 sm:w-[130px]">
+                  <ImageWithFallback
+                    src={item.img}
+                    alt={item.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================
+          2C. LEADERS INSIGHTS (SPOTLIGHT SIDEBAR + GRID)
+         ===================================================== */}
+      <section className="mb-14">
+        <div className="mb-5">
+          <span className="inline-block bg-[#b91c1c] px-4 py-1 text-[12px] font-bold tracking-wide text-white">
+            Leaders Insights
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* Left: Join the Spotlight Card */}
+          <aside className="flex flex-col justify-between bg-[#fdf6ef] p-5 lg:col-span-3">
+            <div>
+              <div className="mx-auto aspect-[3/4] w-full max-w-[200px] overflow-hidden shadow-md">
+                <ImageWithFallback
+                  src={heroArticle.image}
+                  alt={heroArticle.headline}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <h3 className="mt-5 font-serif text-[20px] font-bold leading-tight text-[#991b1b]">
+                Join the Spotlight
+              </h3>
+              <p className="mt-2 text-[12px] leading-relaxed text-gray-700">
+                Become a part of a fast-growing digital &amp; media powerhouse.
+                Share your brand story with a wide network of business owners
+                and key decision-makers.
+              </p>
+            </div>
+
+            <Link
+              to="/advertise"
+              className="mt-5 inline-block w-fit bg-[#b91c1c] px-5 py-2 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-red-800"
+            >
+              Book Now
+            </Link>
+          </aside>
+
+          {/* Right: Feature Box + 4-Column Mini Cards */}
+          <div className="space-y-6 lg:col-span-9">
+            <Link
+              to="/technology"
+              className="group grid grid-cols-1 items-center gap-5 border border-[#b91c1c]/60 bg-white sm:grid-cols-12"
+            >
+              <div className="overflow-hidden bg-gray-900 sm:col-span-5">
+                <ImageWithFallback
+                  src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80"
+                  alt="Quantum Computing Breakthrough"
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-4 sm:col-span-7 sm:pr-6">
+                <span className="text-[11px] font-medium text-gray-500">
+                  Success Stories &bull; Entrepreneurs
+                </span>
+                <h3 className="mt-1 font-serif text-[20px] font-bold leading-snug text-[#991b1b] group-hover:underline">
+                  German Startup Launches Room-Temperature Quantum Computers: A
+                  Breakthrough in Accessible Quantum Technology
+                </h3>
+                <p className="mt-2 line-clamp-3 text-[12.5px] leading-relaxed text-gray-600">
+                  A German deep-tech startup has made headlines with
+                  room-temperature quantum systems, marking a major milestone
+                  for commercial enterprise computing.
+                </p>
+              </div>
+            </Link>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  cat: "Top Story / Success Stories",
+                  title: "Bain Capital Sells Entire Kioxia Stake After 4,000% Surge",
+                  img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80",
+                  path: "/mergers-acquisitions",
+                },
+                {
+                  cat: "Technology / Business",
+                  title: "Microsoft Cuts 4,800 Jobs, Plans to Slash 20% of Xbox Workforce",
+                  img: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=500&q=80",
+                  path: "/technology",
+                },
+                {
+                  cat: "Leadership / Innovation",
+                  title: "Mahindra Unveils 26-Vehicle Roadmap, Vows 'Attack Mode' Growth",
+                  img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80",
+                  path: "/business-news",
+                },
+                {
+                  cat: "Business / Digital Assets",
+                  title: "World Bank Cuts 2026 Global Growth Forecast to 2.5%",
+                  img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=500&q=80",
+                  path: "/markets",
+                },
+              ].map((card) => (
+                <Link key={card.title} to={card.path} className="group block">
+                  <div className="aspect-[16/10] overflow-hidden bg-gray-100">
+                    <ImageWithFallback
+                      src={card.img}
+                      alt={card.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <span className="mt-2 block text-[10px] font-medium text-gray-500">
+                    {card.cat}
+                  </span>
+                  <h4 className="mt-0.5 line-clamp-3 font-serif text-[13.5px] font-bold leading-snug text-[#991b1b] group-hover:underline">
+                    {card.title}
+                  </h4>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* =====================================================
@@ -948,6 +1860,211 @@ export function MagazinePage() {
         </section>
 
       )}
+
+
+      {/* =====================================================
+          2B. TOP EXECUTIVES (2-COLUMN EDITORIAL + LIST)
+         ===================================================== */}
+      <section className="mb-14 border-t border-gray-200 pt-8">
+        <div className="mb-5">
+          <span className="inline-block bg-[#b91c1c] px-4 py-1 text-[12px] font-bold tracking-wide text-white">
+            Top Executives
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          {/* Left Lead Executive */}
+          <div className="lg:col-span-5">
+            <h3 className="font-serif text-[22px] font-bold leading-[1.25] text-[#991b1b]">
+              Azhak Abad | Founder &amp; CEO, Axis Elevate
+            </h3>
+            <p className="mt-2 text-[11px] font-medium text-gray-500">
+              Featured Executive Profile &bull; Global Edition
+            </p>
+            <p className="mt-3 text-[13.5px] leading-[1.65] text-gray-600">
+              Azhak Abad is leading Axis Elevate&apos;s push into enterprise AI
+              digital growth, helping mid-market and global brands modernize
+              their automation pipelines, customer acquisition, and executive
+              decision systems.
+            </p>
+          </div>
+
+          {/* Right 4 Stacked Story Rows */}
+          <div className="divide-y divide-gray-200 lg:col-span-7">
+            {[
+              {
+                cat: "Leadership / Innovation",
+                title: "Mahindra Unveils 26-Vehicle Roadmap, Vows 'Attack Mode' Growth",
+                dek: "A bold multi-year electrification and SUV expansion plan across global markets.",
+                img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80",
+                path: "/business-news",
+              },
+              {
+                cat: "Business / Digital Assets",
+                title: "World Bank Cuts 2026 Global Growth Forecast to 2.5%",
+                dek: "Trade friction and tighter capital conditions weigh on emerging-market momentum.",
+                img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=400&q=80",
+                path: "/markets",
+              },
+              {
+                cat: "Business / Industry",
+                title: "Global Aluminium Output at Risk Amid Petroleum Coke Shortage",
+                dek: "Supply bottlenecks in industrial inputs threaten smelting margins across Asia and Europe.",
+                img: "https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?auto=format&fit=crop&w=400&q=80",
+                path: "/manufacturing",
+              },
+              {
+                cat: "Business / Industry",
+                title: "Aramco CEO Warns 1 Billion Barrels of Lost Oil Will Slow Recovery",
+                dek: "Energy executives flag tight spare capacity as demand rebounds into 2027.",
+                img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80",
+                path: "/energy",
+              },
+            ].map((item) => (
+              <Link
+                key={item.title}
+                to={item.path}
+                className="group flex items-start justify-between gap-4 py-3.5 first:pt-0 last:pb-0"
+              >
+                <div className="min-w-0 flex-1">
+                  <span className="text-[11px] font-medium text-gray-500">
+                    {item.cat}
+                  </span>
+                  <h4 className="mt-0.5 line-clamp-2 font-serif text-[15px] font-bold leading-snug text-[#991b1b] group-hover:underline">
+                    {item.title}
+                  </h4>
+                  <p className="mt-1 line-clamp-2 text-[12px] text-gray-500">
+                    {item.dek}
+                  </p>
+                </div>
+                <div className="aspect-[16/10] w-[110px] shrink-0 overflow-hidden bg-gray-100 sm:w-[130px]">
+                  <ImageWithFallback
+                    src={item.img}
+                    alt={item.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================
+          2C. LEADERS INSIGHTS (SPOTLIGHT SIDEBAR + GRID)
+         ===================================================== */}
+      <section className="mb-14">
+        <div className="mb-5">
+          <span className="inline-block bg-[#b91c1c] px-4 py-1 text-[12px] font-bold tracking-wide text-white">
+            Leaders Insights
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* Left: Join the Spotlight Card */}
+          <aside className="flex flex-col justify-between bg-[#fdf6ef] p-5 lg:col-span-3">
+            <div>
+              <div className="mx-auto aspect-[3/4] w-full max-w-[200px] overflow-hidden shadow-md">
+                <ImageWithFallback
+                  src={heroArticle.image}
+                  alt={heroArticle.headline}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <h3 className="mt-5 font-serif text-[20px] font-bold leading-tight text-[#991b1b]">
+                Join the Spotlight
+              </h3>
+              <p className="mt-2 text-[12px] leading-relaxed text-gray-700">
+                Become a part of a fast-growing digital &amp; media powerhouse.
+                Share your brand story with a wide network of business owners
+                and key decision-makers.
+              </p>
+            </div>
+
+            <Link
+              to="/advertise"
+              className="mt-5 inline-block w-fit bg-[#b91c1c] px-5 py-2 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-red-800"
+            >
+              Book Now
+            </Link>
+          </aside>
+
+          {/* Right: Feature Box + 4-Column Mini Cards */}
+          <div className="space-y-6 lg:col-span-9">
+            <Link
+              to="/technology"
+              className="group grid grid-cols-1 items-center gap-5 border border-[#b91c1c]/60 bg-white sm:grid-cols-12"
+            >
+              <div className="overflow-hidden bg-gray-900 sm:col-span-5">
+                <ImageWithFallback
+                  src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80"
+                  alt="Quantum Computing Breakthrough"
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-4 sm:col-span-7 sm:pr-6">
+                <span className="text-[11px] font-medium text-gray-500">
+                  Success Stories &bull; Entrepreneurs
+                </span>
+                <h3 className="mt-1 font-serif text-[20px] font-bold leading-snug text-[#991b1b] group-hover:underline">
+                  German Startup Launches Room-Temperature Quantum Computers: A
+                  Breakthrough in Accessible Quantum Technology
+                </h3>
+                <p className="mt-2 line-clamp-3 text-[12.5px] leading-relaxed text-gray-600">
+                  A German deep-tech startup has made headlines with
+                  room-temperature quantum systems, marking a major milestone
+                  for commercial enterprise computing.
+                </p>
+              </div>
+            </Link>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  cat: "Top Story / Success Stories",
+                  title: "Bain Capital Sells Entire Kioxia Stake After 4,000% Surge",
+                  img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80",
+                  path: "/mergers-acquisitions",
+                },
+                {
+                  cat: "Technology / Business",
+                  title: "Microsoft Cuts 4,800 Jobs, Plans to Slash 20% of Xbox Workforce",
+                  img: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=500&q=80",
+                  path: "/technology",
+                },
+                {
+                  cat: "Leadership / Innovation",
+                  title: "Mahindra Unveils 26-Vehicle Roadmap, Vows 'Attack Mode' Growth",
+                  img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80",
+                  path: "/business-news",
+                },
+                {
+                  cat: "Business / Digital Assets",
+                  title: "World Bank Cuts 2026 Global Growth Forecast to 2.5%",
+                  img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=500&q=80",
+                  path: "/markets",
+                },
+              ].map((card) => (
+                <Link key={card.title} to={card.path} className="group block">
+                  <div className="aspect-[16/10] overflow-hidden bg-gray-100">
+                    <ImageWithFallback
+                      src={card.img}
+                      alt={card.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <span className="mt-2 block text-[10px] font-medium text-gray-500">
+                    {card.cat}
+                  </span>
+                  <h4 className="mt-0.5 line-clamp-3 font-serif text-[13.5px] font-bold leading-snug text-[#991b1b] group-hover:underline">
+                    {card.title}
+                  </h4>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* =====================================================
           ARTICLE MODAL

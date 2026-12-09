@@ -12,6 +12,7 @@ import {
 import { useAuth } from "../context/AuthContext";
 import { searchIndex } from "../data/searchIndex";
 import { AppInstallPrompt } from "./common/AppInstallPrompt";
+import { AccountDrawer } from "./AccountDrawer";
 
 /* =========================================================
    PRIMARY NAVIGATION
@@ -43,6 +44,7 @@ export function Header() {
   const [searchQuery, setSearchQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [accountDrawerOpen, setAccountDrawerOpen] = useState(false);
   const [editionOpen, setEditionOpen] = useState(false);
   const [edition, setEdition] = useState("Asia Edition");
 
@@ -292,7 +294,7 @@ export function Header() {
             className="flex items-center min-w-0 flex-shrink"
           >
             <div className="block min-w-0">
-              <div className="pt-logo text-[21px] sm:text-[38px] lg:text-[46px] xl:text-[52px] whitespace-nowrap">
+              <div className="pt-logo !text-[17px] sm:!text-[38px] lg:!text-[46px] xl:!text-[52px] whitespace-nowrap">
                 THE{" "}
                 <span className="pt-logo-accent">
                   PRIDE
@@ -449,17 +451,7 @@ export function Header() {
               <>
                 {/* Sign In / Dashboard */}
 
-                <Link
-                  to="/dashboard"
-                  className="pt-account-btn flex items-center justify-center transition-colors hover:bg-gray-50"
-                  aria-label="Account Dashboard"
-                  title="User Dashboard"
-                >
-                  <User
-                    size={18}
-                    className="text-gray-700"
-                  />
-                </Link>
+                <button type="button" onClick={() => setAccountDrawerOpen(true)} className="pt-account-btn flex items-center justify-center transition-colors hover:bg-gray-50" aria-label="Account" title="Account & Notifications"><User size={19} strokeWidth={1.6} /></button>
 
                 {/* Subscribe */}
 
@@ -686,6 +678,7 @@ export function Header() {
         )}
         </div>
       )}
+    <AccountDrawer open={accountDrawerOpen} onClose={() => setAccountDrawerOpen(false)} />
     </header>
   );
 }

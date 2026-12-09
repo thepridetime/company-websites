@@ -63,7 +63,7 @@ type SavedItem = {
 const DEMO_USER = {
   id: "demo-user",
   name: "B Ray",
-  email: "b.ray@thepridetimes.com",
+  email: "reader@thepridetimes.com",
   tier: "premium" as const,
   avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
 };
@@ -1179,7 +1179,7 @@ export function DashboardPage() {
                   </h2>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <Link
                     to="/dashboard/profile"
                     className="p-3 rounded-xl border border-slate-200/90 hover:border-slate-900 hover:bg-slate-50 transition flex items-center gap-2.5 text-xs font-semibold text-slate-800"

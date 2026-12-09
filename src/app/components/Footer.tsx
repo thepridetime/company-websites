@@ -131,7 +131,7 @@ function FooterContent() {
                     // className="pt-footer-sep text-[#454545] select-none hidden sm:inline"
                     // style={{ margin: "0 18px", color: "#454545" }}
                     className={`pt-footer-sep mx-1.5 select-none text-[#454545] sm:mx-[18px] ${
-                      index % 3 === 2 ? "hidden sm:inline" : "inline"
+                      "hidden sm:inline"
                     }`}
                     aria-hidden="true"
                   >
@@ -146,8 +146,7 @@ function FooterContent() {
 
           {/* Second Row */}
           <nav
-            // className="flex flex-wrap items-center justify-center text-[14px] sm:text-[14.5px] text-[#8B9BB3]"
-            className="flex flex-wrap items-center justify-center gap-y-3 text-[14px] sm:gap-0 sm:text-[14.5px] text-[#8B9BB3]"
+            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 text-[13.5px] sm:gap-0 sm:text-[14.5px] text-[#8B9BB3]"
             aria-label="Secondary footer navigation"
           >
             {secondaryNavRow.map((link, index) => (
@@ -155,18 +154,14 @@ function FooterContent() {
                 <Link
                   to={link.path}
                   className="hover:text-[#ED1C24] transition-colors duration-150 whitespace-nowrap px-1 py-0.5"
-                  style={{ color: "#8B9BB3", fontSize: "14.5px" }}
+                  style={{ color: "#8B9BB3", fontSize: "12.5px" }}
                 >
                   {link.label}
                 </Link>
 
                 {index < secondaryNavRow.length - 1 && (
                   <span
-                    // className="pt-footer-sep text-[#454545] select-none hidden sm:inline"
-                    // style={{ margin: "0 18px", color: "#454545" }}
-                    className={`pt-footer-sep mx-1.5 select-none text-[#454545] sm:mx-[18px] ${
-                      index % 3 === 2 ? "hidden sm:inline" : "inline"
-                    }`}
+                    className="pt-footer-sep hidden sm:inline mx-[18px] select-none text-[#454545]"
                     aria-hidden="true"
                   >
                     |
