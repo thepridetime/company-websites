@@ -1,4 +1,4 @@
-﻿import { ImageWithFallback } from "../figma/ImageWithFallback";
+import { ImageWithFallback } from "../figma/ImageWithFallback";
 import { PrideTimesAd } from "../AdSenseSlots";
 import {
   BookOpen,
@@ -514,7 +514,7 @@ export function MagazinePage() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 md:px-6">
+    <div className="mx-auto max-w-[1380px] px-4 py-8 sm:px-6 lg:px-10">
 
       {/* =====================================================
           MAGAZINE HEADER (BLOOMBERG EDITORIAL STYLE)
@@ -742,12 +742,12 @@ export function MagazinePage() {
           </div>
         </div>
 
-        <p className="mb-5 max-w-2xl text-xs text-gray-500 md:text-sm">
+        <p className="mb-5 max-w-3xl text-sm text-gray-600 md:text-base">
           Explore our magazine archive featuring business, technology, healthcare, manufacturing, leadership and more.
         </p>
 
         {/* Filter Row */}
-        <div className="mb-6 flex flex-wrap items-center gap-2">
+        <div className="mb-7 flex flex-wrap items-center gap-2.5">
           {["All Editions", "Business", "Technology", "Healthcare", "Leadership"].map((filter) => {
             const isActive = activeFilter === filter;
             return (
@@ -755,7 +755,7 @@ export function MagazinePage() {
                 key={filter}
                 type="button"
                 onClick={() => setActiveFilter(filter)}
-                className={`px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-5 py-2 text-xs font-semibold transition-colors cursor-pointer sm:text-sm ${
                   isActive
                     ? "bg-black text-white shadow-sm"
                     : "bg-gray-100 text-gray-700 hover:bg-gray-200"
@@ -768,11 +768,11 @@ export function MagazinePage() {
         </div>
 
         {/* 1 Dedicated Sponsored Ad Card (Left) + 3 Smoothly Sliding Covers (Right) */}
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-4 lg:items-stretch">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-4 lg:items-stretch">
           {/* Left Dedicated Ad Card */}
           <Link
             to="/advertise"
-            className="group relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-[2px] border border-zinc-800 bg-[#0b1220] p-5 text-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+            className="group relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-[2px] border border-zinc-800 bg-[#0b1220] p-6 text-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
           >
             <ImageWithFallback
               src={ptGlobalMarkets}
@@ -782,30 +782,30 @@ export function MagazinePage() {
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b1220] via-[#0b1220]/75 to-[#0b1220]/60" />
 
             <div className="relative z-10 flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-400">
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-400">
                 The Pride Times
               </span>
-              <span className="rounded-[2px] border border-white/20 bg-black/60 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-gray-200">
+              <span className="rounded-[2px] border border-white/20 bg-black/60 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gray-200">
                 Sponsored Ad
               </span>
             </div>
 
             <div className="relative z-10 my-auto py-4">
-              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-red-400">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-red-400">
                 Executive Spotlight
               </p>
-              <h3 className="mt-2 font-serif text-xl font-bold leading-snug text-white xl:text-2xl">
+              <h3 className="mt-2 font-serif text-2xl font-bold leading-snug text-white xl:text-[26px]">
                 Put Your Brand on Our Global Cover
               </h3>
-              <p className="mt-2.5 text-xs leading-relaxed text-gray-300">
+              <p className="mt-3 text-sm leading-relaxed text-gray-300">
                 Reach 2M+ CEOs, institutional investors, and global decision-makers across print and digital editions.
               </p>
             </div>
 
             <div className="relative z-10">
-              <span className="inline-flex w-full items-center justify-center gap-1.5 bg-[#b91c1c] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors group-hover:bg-red-700">
+              <span className="inline-flex w-full items-center justify-center gap-1.5 bg-[#b91c1c] px-4 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors group-hover:bg-red-700 sm:text-sm">
                 <span>Book Ad Placement</span>
-                <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
               </span>
             </div>
           </Link>
@@ -859,8 +859,8 @@ export function MagazinePage() {
           3. TOP EXECUTIVES (2-COLUMN EDITORIAL + LIST)
          ===================================================== */}
       <section className="mb-14 border-t border-gray-200 pt-8">
-        <div className="mb-5">
-          <span className="inline-block bg-[#b91c1c] px-4 py-1 text-[12px] font-bold tracking-wide text-white">
+        <div className="mb-6">
+          <span className="inline-block bg-[#b91c1c] px-5 py-1.5 text-[13px] font-bold tracking-wide text-white">
             Top Executives
           </span>
         </div>
@@ -868,13 +868,13 @@ export function MagazinePage() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left Lead Executive */}
           <div className="lg:col-span-5">
-            <h3 className="font-serif text-[22px] font-bold leading-[1.25] text-[#991b1b]">
+            <h3 className="font-serif text-2xl font-bold leading-[1.25] text-[#991b1b] sm:text-[26px]">
               Azhak Abad | Founder &amp; CEO, Axis Elevate
             </h3>
-            <p className="mt-2 text-[11px] font-medium text-gray-500">
+            <p className="mt-2.5 text-xs font-medium text-gray-500">
               Featured Executive Profile &bull; Global Edition
             </p>
-            <p className="mt-3 text-[13.5px] leading-[1.65] text-gray-600">
+            <p className="mt-3.5 text-[15px] leading-[1.7] text-gray-700">
               Azhak Abad is leading Axis Elevate&apos;s push into enterprise AI
               digital growth, helping mid-market and global brands modernize
               their automation pipelines, customer acquisition, and executive
@@ -920,17 +920,17 @@ export function MagazinePage() {
                 className="group flex items-start justify-between gap-4 py-3.5 first:pt-0 last:pb-0"
               >
                 <div className="min-w-0 flex-1">
-                  <span className="text-[11px] font-medium text-gray-500">
+                  <span className="text-xs font-medium text-gray-500">
                     {item.cat}
                   </span>
-                  <h4 className="mt-0.5 line-clamp-2 font-serif text-[15px] font-bold leading-snug text-[#991b1b] group-hover:underline">
+                  <h4 className="mt-1 line-clamp-2 font-serif text-[17px] font-bold leading-snug text-[#991b1b] group-hover:underline">
                     {item.title}
                   </h4>
-                  <p className="mt-1 line-clamp-2 text-[12px] text-gray-500">
+                  <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-gray-600">
                     {item.dek}
                   </p>
                 </div>
-                <div className="aspect-[16/10] w-[110px] shrink-0 overflow-hidden bg-gray-100 sm:w-[130px]">
+                <div className="aspect-[16/10] w-[125px] shrink-0 overflow-hidden bg-gray-100 sm:w-[155px]">
                   <ImageWithFallback
                     src={item.img}
                     alt={item.title}
@@ -947,27 +947,27 @@ export function MagazinePage() {
           2C. LEADERS INSIGHTS (SPOTLIGHT SIDEBAR + GRID)
          ===================================================== */}
       <section className="mb-14">
-        <div className="mb-5">
-          <span className="inline-block bg-[#b91c1c] px-4 py-1 text-[12px] font-bold tracking-wide text-white">
+        <div className="mb-6">
+          <span className="inline-block bg-[#b91c1c] px-5 py-1.5 text-[13px] font-bold tracking-wide text-white">
             Leaders Insights
           </span>
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Left: Join the Spotlight Card */}
-          <aside className="flex flex-col justify-between bg-[#fdf6ef] p-5 lg:col-span-3">
+          <aside className="flex flex-col justify-between bg-[#fdf6ef] p-6 lg:col-span-3">
             <div>
-              <div className="mx-auto aspect-[3/4] w-full max-w-[200px] overflow-hidden shadow-md">
+              <div className="mx-auto aspect-[3/4] w-full max-w-[230px] overflow-hidden shadow-md">
                 <ImageWithFallback
                   src={heroArticle.image}
                   alt={heroArticle.headline}
                   className="h-full w-full object-cover"
                 />
               </div>
-              <h3 className="mt-5 font-serif text-[20px] font-bold leading-tight text-[#991b1b]">
+              <h3 className="mt-5 font-serif text-[22px] font-bold leading-tight text-[#991b1b]">
                 Join the Spotlight
               </h3>
-              <p className="mt-2 text-[12px] leading-relaxed text-gray-700">
+              <p className="mt-2.5 text-[13.5px] leading-relaxed text-gray-700">
                 Become a part of a fast-growing digital &amp; media powerhouse.
                 Share your brand story with a wide network of business owners
                 and key decision-makers.
@@ -976,7 +976,7 @@ export function MagazinePage() {
 
             <Link
               to="/advertise"
-              className="mt-5 inline-block w-fit bg-[#b91c1c] px-5 py-2 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-red-800"
+              className="mt-5 inline-block w-fit bg-[#b91c1c] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-red-800"
             >
               Book Now
             </Link>
@@ -986,7 +986,7 @@ export function MagazinePage() {
           <div className="space-y-6 lg:col-span-9">
             <Link
               to="/technology"
-              className="group grid grid-cols-1 items-center gap-5 border border-[#b91c1c]/60 bg-white sm:grid-cols-12"
+              className="group grid grid-cols-1 items-center gap-6 border border-[#b91c1c]/60 bg-white sm:grid-cols-12"
             >
               <div className="overflow-hidden bg-gray-900 sm:col-span-5">
                 <ImageWithFallback
@@ -995,15 +995,15 @@ export function MagazinePage() {
                   className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-              <div className="p-4 sm:col-span-7 sm:pr-6">
-                <span className="text-[11px] font-medium text-gray-500">
+              <div className="p-5 sm:col-span-7 sm:pr-7">
+                <span className="text-xs font-medium text-gray-500">
                   Success Stories &bull; Entrepreneurs
                 </span>
-                <h3 className="mt-1 font-serif text-[20px] font-bold leading-snug text-[#991b1b] group-hover:underline">
+                <h3 className="mt-1.5 font-serif text-[22px] font-bold leading-snug text-[#991b1b] group-hover:underline sm:text-[24px]">
                   German Startup Launches Room-Temperature Quantum Computers: A
                   Breakthrough in Accessible Quantum Technology
                 </h3>
-                <p className="mt-2 line-clamp-3 text-[12.5px] leading-relaxed text-gray-600">
+                <p className="mt-2.5 line-clamp-3 text-[14px] leading-relaxed text-gray-600">
                   A German deep-tech startup has made headlines with
                   room-temperature quantum systems, marking a major milestone
                   for commercial enterprise computing.
@@ -1046,10 +1046,10 @@ export function MagazinePage() {
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
-                  <span className="mt-2 block text-[10px] font-medium text-gray-500">
+                  <span className="mt-2.5 block text-[11px] font-medium text-gray-500">
                     {card.cat}
                   </span>
-                  <h4 className="mt-0.5 line-clamp-3 font-serif text-[13.5px] font-bold leading-snug text-[#991b1b] group-hover:underline">
+                  <h4 className="mt-1 line-clamp-3 font-serif text-[15px] font-bold leading-snug text-[#991b1b] group-hover:underline">
                     {card.title}
                   </h4>
                 </Link>
