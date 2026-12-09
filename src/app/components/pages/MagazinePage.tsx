@@ -4,6 +4,7 @@ import {
   BookOpen,
   Download,
   Crown,
+  ChevronLeft,
   ChevronRight,
   Play,
   FileText,
