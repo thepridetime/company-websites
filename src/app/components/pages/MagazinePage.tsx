@@ -33,6 +33,7 @@ import TribeImg from "../../../imports/TribePay.png";
 import TribePayImg from "../../../imports/TribePay04.png";
 import ceoJensenHuang from "../../../imports/ceo-jensen-huang.png";
 import ptGlobalMarkets from "../../../imports/pt-global-markets.png";
+import Faiz from "../../../imports/Faiz-Anwer.png";
 
 /* =========================================================
    SECTION HEADER
@@ -70,70 +71,28 @@ function SH({
 const Articles = [
   {
     id: 1,
-    month: "September 2026",
-    editionLabel: "SEPTEMBER 2026",
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
     headline:
-      "The Global Business Issue 2026: The Forces Reshaping Business, Technology and the World Economy",
-    dek: "The forces transforming global business, technology and the world economy.",
-    image: AxisImg,
+      "Entrepreneur | Business Growth & Technology Strategist",
+    dek: "Founder, Techno Brainz | CoFounder, Founder Yatra",
+    image: Faiz,
     premium: false,
     category: "Business",
     author: "The Pride Times Editorial Desk",
     readTime: "12 min read",
     content: `
-The world economy is entering a new phase defined by artificial intelligence, changing supply chains, technological competition, energy transformation and a rapidly evolving global business environment.
+In an increasingly interconnected business landscape, the distinction between technology, marketing and entrepreneurship is becoming less defined. Businesses no longer compete solely on the strength of their products or services; they compete on their ability to innovate, adapt, build visibility and translate opportunities into sustainable growth. Working at this intersection is Faiz Anwer, an entrepreneur and Business Growth & Technology Strategist, and the founder of Techno Brainz.
+Since establishing technobrainz.in in 2022, Faiz has been building a business ecosystem around technology, digital transformation, marketing and strategic business development. His approach extends beyond conventional marketing practices, focusing instead on how organisations can align technology, customer acquisition, brand positioning and execution to create measurable business outcomes.
 
-The September 2026 edition of The Pride Times examines the forces that are changing how companies operate, how investors evaluate opportunities and how governments compete for economic influence.
+His entrepreneurial journey reflects a broader understanding of how businesses evolve. From digital marketing and technology solutions to brand development, performance campaigns, web and application development, and AI-powered automation, his work revolves around one central question: how can businesses turn their potential into practical, scalable opportunities?
+A significant dimension of his professional journey lies in connecting academia with industry. Through workshops, institutional collaborations and professional training engagements, Faiz has worked with students and educational institutions across India, bringing industry-oriented perspectives into classrooms. His focus is on bridging the gap between academic knowledge and real-world business requirements, particularly in emerging areas such as artificial intelligence, digital marketing, entrepreneurship, search technologies and business innovation.
+For management students, technology learners and aspiring entrepreneurs, this intersection is increasingly important. Understanding business is no longer limited to textbooks, just as understanding technology is no longer restricted to technical professionals. The future belongs to individuals who can connect strategy with execution, ideas with markets, and innovation with commercial viability.
+Beyond education, Faiz is equally interested in the evolving startup ecosystem. He believes early-stage founders need more than encouragement and investment; they need access to the right strategic thinking, technology infrastructure, market positioning and customer acquisition capabilities. This philosophy informs his interest in collaborating with startup incubators, emerging ventures and established businesses seeking to strengthen their market presence.
+His perspective on entrepreneurship is grounded in execution rather than terminology. A compelling idea becomes a business only when it finds its audience, establishes credibility and develops a sustainable operating model.
 
-GLOBAL BUSINESS IN A CHANGING WORLD
-
-Businesses are increasingly required to operate across multiple economic and technological environments. Supply-chain resilience, digital infrastructure and access to skilled talent have become strategic priorities rather than secondary considerations.
-
-Artificial intelligence is also changing the structure of corporate decision-making. Companies are moving beyond experimentation and beginning to integrate AI into research, customer operations, software development, manufacturing and financial analysis.
-
-THE AI ECONOMY
-
-The rapid expansion of artificial intelligence is creating new markets while transforming established industries.
-
-Technology companies are investing heavily in computing infrastructure, data centers, semiconductor capacity and enterprise AI platforms. At the same time, businesses outside the traditional technology sector are adopting AI tools to improve productivity and automate repetitive workflows.
-
-The long-term economic impact will depend not only on computing power but also on how effectively organizations integrate AI into their existing processes.
-
-INDIA'S GLOBAL BUSINESS ROLE
-
-India continues to attract international attention because of its large consumer market, expanding digital infrastructure, technology workforce and growing manufacturing ambitions.
-
-Indian companies are increasingly participating in global technology, financial services, healthcare and manufacturing markets.
-
-The next stage of India's development will depend on productivity growth, infrastructure investment, education, innovation and the ability of businesses to compete internationally.
-
-THE NEW MANUFACTURING LANDSCAPE
-
-Manufacturing is being transformed by automation, robotics, electric vehicles, advanced materials and digitally connected factories.
-
-Companies are reassessing where products are manufactured and how components move across international supply networks.
-
-This has created opportunities for countries that can combine competitive costs with reliable infrastructure and skilled workers.
-
-ENERGY AND THE NEXT INDUSTRIAL CYCLE
-
-Energy remains central to economic growth.
-
-The expansion of renewable energy, battery storage, electric mobility and advanced power infrastructure is creating new investment opportunities while forcing traditional energy companies to rethink their strategies.
-
-The transition will not happen uniformly across markets. Different countries will follow different energy pathways depending on resources, infrastructure and economic priorities.
-
-WHAT COMES NEXT
-
-The coming years will be defined by the interaction between technology, capital, energy and geopolitics.
-
-For companies, adaptability will increasingly become a core competitive advantage.
-
-For investors, understanding structural changes rather than short-term headlines will remain important.
-
-For governments, the ability to build infrastructure, develop talent and encourage innovation will influence economic competitiveness.
-
-The Pride Times September 2026 edition explores these developments through business analysis, technology reporting, leadership perspectives and global economic trends.
+As artificial intelligence reshapes industries and traditional business models undergo rapid transformation, Faiz sees an opportunity to build stronger bridges between education, technology and enterprise. His larger ambition is to contribute to an ecosystem where institutions develop industry-ready talent, startups gain access to practical growth capabilities, and businesses embrace technology as a strategic advantage.
+For Faiz Anwer, the future of business is not about choosing between marketing, technology or entrepreneurship. It is about understanding how all three work together to create meaningful growth.
 `,
   },
 
@@ -518,7 +477,7 @@ export function MagazinePage() {
     <div className="mx-auto max-w-[1380px] px-4 py-8 sm:px-6 lg:px-10">
 
       {/* =====================================================
-          MAGAZINE HEADER (BLOOMBERG EDITORIAL STYLE)
+          MAGAZINE HEADER (EDITORIAL STYLE)
          ===================================================== */}
 
       <div className="mb-8 border-b-2 border-black pb-4">
@@ -555,9 +514,6 @@ export function MagazinePage() {
         </div>
       </div>
 
-      {/* =====================================================
-          1. LATEST ISSUE (BLOOMBERG FLAGSHIP LEAD)
-         ===================================================== */}
 
       <section className="mb-10">
 
@@ -601,17 +557,15 @@ export function MagazinePage() {
               </p>
 
               <h2 className="font-serif text-3xl font-bold leading-[1.12] text-white md:text-5xl">
-                The Global Business Issue 2026
+                Entrepreneur | Business Growth & Technology Strategist
               </h2>
 
               <p className="mt-3 font-serif text-base italic text-gray-300 md:text-xl">
-                The Forces Reshaping Business, Technology and the World Economy
-              </p>
+                Faiz Anwer - Founder, Techno Brainz | Co-Founder, Founder Yatra
+             </p>
 
               <p className="mt-4 text-xs font-sans leading-relaxed text-gray-400 md:text-sm border-t border-zinc-800 pt-4">
-                The September 2026 edition of The Pride Times delivers rigorous, data-driven journalism examining shifting supply chains, AI-driven corporate transformation, and economic realignment across US, European, and Asian markets.
-              </p>
-
+               For Faiz Anwer, the future of business is not about choosing between marketing, technology or entrepreneurship. It is about understanding how all three work together to create meaningful growth.              </p>
               <div className="mt-5 flex flex-wrap items-center gap-3 text-xs text-gray-400">
                 <span className="flex items-center gap-1.5 text-gray-300 font-medium">
                   <Clock size={13} className="text-[#ED1C24]" />
@@ -631,14 +585,6 @@ export function MagazinePage() {
                 >
                   Read Digital Edition
                   <ArrowRight size={14} />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => downloadReport(heroArticle.headline)}
-                  className="border border-zinc-700 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-zinc-400 hover:bg-white/5 cursor-pointer"
-                >
-                  Download Executive Brief (PDF)
                 </button>
               </div>
             </div>
