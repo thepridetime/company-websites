@@ -34,6 +34,7 @@ import TribePayImg from "../../../imports/TribePay04.png";
 import ceoJensenHuang from "../../../imports/ceo-jensen-huang.png";
 import ptGlobalMarkets from "../../../imports/pt-global-markets.png";
 import Faiz from "../../../imports/Faiz-Anwer.png";
+import uf from "../../../imports/uf.png";
 
 /* =========================================================
    SECTION HEADER
@@ -95,8 +96,7 @@ As artificial intelligence reshapes industries and traditional business models u
 For Faiz Anwer, the future of business is not about choosing between marketing, technology or entrepreneurship. It is about understanding how all three work together to create meaningful growth.
 `,
   },
-
-  {
+{
     id: 2,
     month: "August 2026",
     editionLabel: "AUGUST 2026",
@@ -132,6 +132,34 @@ The healthcare industry is moving toward more personalized approaches to treatme
 
 Instead of relying exclusively on generalized therapies, researchers are exploring treatments designed around individual biological characteristics.
 
+The combination of biotechnology, AI and advanced diagnostics could become one of the defining healthcare trends of the coming decade.
+`,
+  },
+
+  {
+    id: 8,
+    month: "August 2026",
+    editionLabel: "AUGUST 2026",
+    headline:
+      "Daniel Otieno: Giving Every Learner a Voice Through Artificial Intelligence",
+    dek: "Every child deserves the opportunity to learn, to be understood, and to reach their full potential. Technology should open doors not create barriers.",
+    image: uf,
+    images: uf,
+    premium: false,
+    category: "Technology",
+    author: "The Pride Times Health Desk",
+    readTime: "10 min read",
+    content: `
+From gene editing to advanced diagnostics, researchers are developing technologies that could change how diseases are detected, treated and prevented.
+Gene-editing technologies have created new possibilities for treating diseases associated with specific genetic mutations. The field continues to evolve as researchers work on improving precision, safety and accessibility.
+
+DIGITAL HEALTH
+Artificial intelligence is increasingly being used to analyze medical data, support diagnostics and accelerate research.
+Healthcare organizations are also adopting digital systems that allow patients and clinicians to access information more efficiently.
+
+THE FUTURE OF MEDICINE
+The healthcare industry is moving toward more personalized approaches to treatment.
+Instead of relying exclusively on generalized therapies, researchers are exploring treatments designed around individual biological characteristics.
 The combination of biotechnology, AI and advanced diagnostics could become one of the defining healthcare trends of the coming decade.
 `,
   },
