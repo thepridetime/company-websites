@@ -69,7 +69,7 @@ export function DynamicArticlePage() {
   const paragraphs = article.content.split(/\n\n+/).filter(Boolean);
 
   return (
-    <main className="min-h-screen bg-white text-gray-900 font-sans pb-20">
+    <main className="bg-white text-gray-900 font-sans pb-10">
       <ReadTracker title={article.title} category={article.section_slug} />
 
       {/* Top Breadcrumb Header */}
@@ -204,11 +204,6 @@ export function DynamicArticlePage() {
           })}
         </div>
 
-        {/* In-article Ad slot */}
-        <div className="my-10">
-          <PrideTimesAd variant="second" />
-        </div>
-
         {/* Tags */}
         {article.tags && article.tags.length > 0 && (
           <div className="mt-8 pt-6 border-t border-gray-200">
@@ -228,6 +223,25 @@ export function DynamicArticlePage() {
             </div>
           </div>
         )}
+
+        {/* End-of-article Ad & Continue Reading (above footer, mobile + desktop responsive) */}
+        <div className="mt-8 border-t border-gray-200 pt-6">
+          <PrideTimesAd variant="second" className="!my-0" />
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4 text-xs">
+            <Link
+              to={`/${article.section_slug}`}
+              className="font-bold uppercase tracking-wider text-[#dc2626] hover:underline"
+            >
+              More in {article.section_slug.replace("-", " ")} →
+            </Link>
+            <Link
+              to="/magazine"
+              className="font-semibold text-gray-600 hover:text-black"
+            >
+              Explore All Magazine Editions →
+            </Link>
+          </div>
+        </div>
       </article>
     </main>
   );

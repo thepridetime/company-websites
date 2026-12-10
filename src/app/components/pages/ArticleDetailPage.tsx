@@ -93,7 +93,6 @@ function AdSenseUnit({
 
   const { user, isLoading } = useAuth();
   const showAds = !isLoading && user?.tier !== "premium";
-    console.log("ads debug:", { user, isLoading, showAds }); 
   useEffect(() => {
     const el = insRef.current;
 
@@ -654,7 +653,7 @@ function ArticleShell({
   useFitSidebar(columnRef, asideRef);
 
   return (
-    <article className="pt-magazine min-h-screen bg-white text-slate-900 antialiased">
+    <article className="pt-magazine bg-white text-slate-900 antialiased">
 
       <style>{`
         /* OLD: font-family Arial; colour #202124; red kicker; serif headline and body */
@@ -825,17 +824,15 @@ function ArticleShell({
               {meta}
             </header>
 
-            {/* OLD (commented): heading image under the header. Removed: no heading image on article pages.
             {heroImage && (
-              <figure className="mt-6">
+              <figure className="mt-5 overflow-hidden rounded-[2px] border border-slate-200 bg-slate-100">
                 <img
                   src={heroImage}
-                  alt=""
-                  className="aspect-[16/9] w-full rounded-sm object-cover"
+                  alt={share.title}
+                  className="aspect-[16/9] max-h-[460px] w-full object-cover"
                 />
               </figure>
             )}
-            */}
 
             {/* OLD (commented): <main className="mt-8 w-full min-w-0"> */}
             {/* NEW: smaller gap */}
