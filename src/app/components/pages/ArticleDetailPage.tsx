@@ -657,7 +657,7 @@ function ArticleShell({
 
       <style>{`
         /* OLD: font-family Arial; colour #202124; red kicker; serif headline and body */
-        .pt-magazine { --g-sm:12px; --g-md:20px; --g-lg:32px; background:#fff !important; color:#111827 !important; font-family:Arial,Helvetica,sans-serif !important; }
+        .pt-magazine { --g-sm:15px; --g-md:24px; --g-lg:32px; background:#fff !important; color:#111827 !important; font-family:Arial,Helvetica,sans-serif !important; }
         .pt-magazine * { box-sizing:border-box; }
         .pt-magazine .max-w-6xl { max-width:1240px !important; padding-left:clamp(16px,3vw,42px) !important; padding-right:clamp(16px,3vw,42px) !important; }
         /* OLD: border-color #e4e7eb */
