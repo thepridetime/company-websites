@@ -21,6 +21,7 @@ import { Link } from "react-router";
 import { useAuth } from "../../context/AuthContext";
 import { useState, useEffect } from "react";
 import { downloadExecutiveReport } from "../../../lib/reportDownload";
+import { createPortal } from "react-dom";
 
 import AxisImg from "../../../imports/Axis03.png";
 import ErikaImg from "../../../imports/Erika.png";
@@ -144,7 +145,7 @@ The combination of biotechnology, AI and advanced diagnostics could become one o
       "Daniel Otieno: Giving Every Learner a Voice Through Artificial Intelligence",
     dek: "Every child deserves the opportunity to learn, to be understood, and to reach their full potential. Technology should open doors not create barriers.",
     image: uf,
-    images: uf,
+    images: [uf],
     premium: false,
     category: "Technology",
     author: "The Pride Times Health Desk",
@@ -489,10 +490,29 @@ export function MagazinePage() {
     return () => clearInterval(timer);
   }, [isCarouselPaused, filteredIssues.length, visibleCount]);
 
+        useEffect(() => {
+    if (!selectedArticle) return;
+    const y = window.scrollY;
+    const b = document.body.style;
+    const prev = { position: b.position, top: b.top, width: b.width, overflow: b.overflow };
+    b.position = "fixed";
+    b.top = `-${y}px`;
+    b.width = "100%";
+    b.overflow = "hidden";
+    return () => {
+      b.position = prev.position;
+      b.top = prev.top;
+      b.width = prev.width;
+      b.overflow = prev.overflow;
+      window.scrollTo(0, y);
+    };
+  }, [selectedArticle]);
+
   const carouselTrack =
     filteredIssues.length > visibleCount
       ? [...filteredIssues, ...filteredIssues.slice(0, visibleCount)]
       : filteredIssues;
+   
 
   const handleCarouselTransitionEnd = () => {
     if (carouselIndex >= filteredIssues.length) {
@@ -1304,9 +1324,9 @@ export function MagazinePage() {
           ARTICLE MODAL
          ===================================================== */}
 
-      {selectedArticle && (
+           {selectedArticle && createPortal(
 
-        <div className="fixed inset-0 z-[9999] overflow-y-auto bg-black/70">
+        <div className="fixed inset-0 z-[9999] overflow-y-auto overflow-x-hidden overscroll-contain bg-black/70">
 
           <div className="relative mx-auto min-h-screen max-w-5xl bg-white">
 
@@ -1324,39 +1344,16 @@ export function MagazinePage() {
                 IMAGE VIEWER
                ================================================= */}
 
-            <div
-              className="relative overflow-auto bg-black"
-              onWheel={(event) => {
-
-                event.preventDefault();
-
-                if (event.deltaY < 0) {
-                  setZoom((value) =>
-                    Math.min(value + 0.1, 5)
-                  );
-                } else {
-                  setZoom((value) =>
-                    Math.max(value - 0.1, 1)
-                  );
-                }
-
-              }}
-            >
-
-              <img
-                src={
-                  selectedArticle.images
-                    ? selectedArticle.images[currentImage]
-                    : selectedArticle.image
-                }
-                alt={selectedArticle.headline}
-                className="max-h-[700px] w-full object-contain transition-transform duration-200"
-                style={{
-                  transform: `scale(${zoom})`,
-                  transformOrigin: "center center",
-                }}
-              />
-
+                       <div className="relative bg-black">
+  <img
+    src={
+      Array.isArray(selectedArticle.images)
+        ? selectedArticle.images[currentImage]
+        : selectedArticle.image
+    }
+    alt={selectedArticle.headline}
+    className="mx-auto block h-auto max-h-[85vh] w-full object-contain"
+  />
               {/* IMAGE NAVIGATION */}
 
               {selectedArticle.images &&
@@ -1445,8 +1442,8 @@ export function MagazinePage() {
 
           </div>
 
-        </div>
-
+               </div>,
+        document.body
       )}
 
     </div>
