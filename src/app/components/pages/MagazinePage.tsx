@@ -204,23 +204,50 @@ The combination of biotechnology, AI and advanced diagnostics could become one o
     images: [uf],
     premium: false,
     category: "Technology",
-    author: "The Pride Times Health Desk",
-    readTime: "10 min read",
+    author: "The Pride Times Editorial Desk",
+    readTime: "4 min read",
     content: `
-From gene editing to advanced diagnostics, researchers are developing technologies that could change how diseases are detected, treated and prevented.
-Gene-editing technologies have created new possibilities for treating diseases associated with specific genetic mutations. The field continues to evolve as researchers work on improving precision, safety and accessibility.
+"Every child deserves the opportunity to learn, to be understood, and to reach their full potential. Technology should open doors not create barriers."
 
-DIGITAL HEALTH
-Artificial intelligence is increasingly being used to analyze medical data, support diagnostics and accelerate research.
-Healthcare organizations are also adopting digital systems that allow patients and clinicians to access information more efficiently.
+Some innovations begin in research laboratories. Others are born in boardrooms. For Daniel Otieno, innovation began in the classroom.
 
-THE FUTURE OF MEDICINE
-The healthcare industry is moving toward more personalized approaches to treatment.
-Instead of relying exclusively on generalized therapies, researchers are exploring treatments designed around individual biological characteristics.
-The combination of biotechnology, AI and advanced diagnostics could become one of the defining healthcare trends of the coming decade.
+For more than twenty years, Daniel has dedicated his life to one mission: helping every learner discover their potential. His journey started in 2005 after completing his Primary Teacher's Certificate, when he walked into his first classroom with a passion for teaching and a determination to make a lasting difference in the lives of children.
+
+Teaching quickly became more than a career it became his life's purpose.
+
+Believing that effective educators never stop learning, Daniel continued his own academic journey while teaching full-time. In 2013, he earned a Bachelor of Education (Arts) from the University of Nairobi, strengthening both his professional knowledge and his conviction that education remains the most powerful tool for transforming lives and communities.
+
+Throughout his career, Daniel has served in government schools, leading private schools, and international institutions, giving him a unique perspective on the diverse educational needs of learners. His experience spans teaching Mathematics, Science, Geography, Global Perspectives, and other key subjects, while also serving as a homeroom teacher, preparing learners for Cambridge Checkpoint assessments, mentoring students, and supporting whole-school academic excellence. Today, he teaches within the international curriculum, where he continues to inspire learners through innovative, student-centered teaching practices.
+
+Yet despite working in different schools and educational systems, Daniel noticed one challenge that remained unchanged.
+
+He encountered countless intelligent, creative, and capable learners who struggled with reading and writing not because they lacked ability, but because traditional teaching methods were not designed for the way they learned. Many of these learners had dyslexia. Watching gifted children lose confidence simply because they learned differently left a lasting impression on him.
+
+Instead of accepting this as an unavoidable reality, Daniel asked himself a simple but powerful question:
+
+"What if technology could adapt to the learner instead of expecting the learner to adapt to technology?"
+
+That question became the foundation of Ufahamu.ai, an educational technology company he founded and now leads as Founder and Chief Executive Officer.
+
+Ufahamu.ai is a voice-first learning support platform designed specifically for learners and students with dyslexia while improving literacy for all learners. Built on the power of artificial intelligence and natural voice interaction, the platform enables learners to communicate, read, and learn in ways that match their individual strengths. By reducing barriers associated with reading and writing, Ufahamu.ai empowers learners to build confidence, improve literacy, and achieve academic success.
+
+The platform reflects Daniel's unwavering belief that every learner deserves to be heard. Rather than forcing learners to conform to technology, Ufahamu.ai adapts to each learner's unique needs through personalized support, intelligent feedback, and accessible learning experiences. It also provides teachers and parents with practical tools to better support learners both inside and outside the classroom.
+
+Daniel firmly believes that artificial intelligence is not here to replace teachers. Instead, it should empower educators by providing personalized learning support that allows teachers to focus on what matters most mentoring, inspiring, and nurturing every learner. His vision is an education system where technology enhances human connection rather than replacing it.
+
+His commitment to innovation is matched by an unwavering commitment to lifelong learning. Throughout his career, Daniel has continuously invested in professional development, completing training in AI literacy, educational leadership, safeguarding, digital literacy, coding and robotics, monitoring and evaluation, mental health awareness, and the Cambridge curriculum. These experiences have enabled him to bridge the worlds of education and technology while ensuring that innovation remains grounded in the real needs of learners and teachers.
+
+Today, Daniel continues to balance two complementary roles: classroom educator and educational technology entrepreneur. Remaining actively engaged in teaching ensures that every innovation developed through Ufahamu.ai is informed by authentic classroom experience and the everyday realities faced by teachers, learners, and parents.
+
+Looking ahead, Daniel envisions Ufahamu.ai transforming literacy education not only in Kenya but across Africa and the world. His ambition is to see every learner regardless of learning differences—gain equal access to quality education through inclusive, voice-powered artificial intelligence. He believes Africa has the talent, creativity, and determination to build world-class educational technologies capable of solving global challenges.
+
+From a young teacher beginning his career in 2005 to an educator, innovator, and CEO, Daniel Otieno's journey is a story of resilience, continuous learning, and purposeful leadership. It demonstrates that true innovation is born not from technology alone, but from compassion, experience, and the courage to solve problems that matter.
+
+Today, Daniel is not simply teaching lessons in a classroom he is helping shape the future of education. Through Ufahamu.ai, he is giving learners a voice, empowering teachers with intelligent tools, improving literacy, and proving that when education and artificial intelligence work together, every learner has the opportunity to succeed.
+
+"When we give every learner a voice, we don't just improve literacy we unlock human potential. That is the future I am committed to building."
 `,
   },
-
   {
     id: 3,
     month: "July 2026",
