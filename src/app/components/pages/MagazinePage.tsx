@@ -852,7 +852,7 @@ export function MagazinePage() {
         </div>
 
         {/* 1 Dedicated Sponsored Ad Card (Left) + 3 Smoothly Sliding Covers (Right) */}
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-4 lg:items-stretch">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-5 lg:items-stretch">
           {/* Left Dedicated Ad Card 
           <Link
             to="/advertise"
@@ -896,7 +896,7 @@ export function MagazinePage() {
 
           {/* Right 3-Card Smooth Horizontal Sliding Track */}
           <div
-            className="overflow-hidden lg:col-span-4"
+            className="overflow-hidden lg:col-span-5"
             onMouseEnter={() => setIsCarouselPaused(true)}
             onMouseLeave={() => setIsCarouselPaused(false)}
           >
