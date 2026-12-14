@@ -103,19 +103,74 @@ For Faiz Anwer, the future of business is not about choosing between marketing, 
     id: 10,
     month: "December 2026",
     editionLabel: "DECEMBER 2026",
-    headline: "Jawahar B Lalla",
-    dek: "Technology & IT Consultant / Writer/Speaker/ Blogger/ Podcaster/ Digital Influencer.",
+    headline:
+      "WHO WILL FINANCE THE BILLION-DOLLAR AI REVOLUTION AND WHO WILL PROFIT FROM IT?",
+    dek: "Technology Advisor | Speaker | AI Business Consultant",
     image: JawaharImg,
     images: [JawaharImg],
     premium: false,
     category: "Technology",
-    author: "The Pride Times Editorial Desk",
-    readTime: "1 min read",
+    author: "Jawahar B. Lalla",
+    readTime: "10 min read",
     content: `
-I'm Jawahar B Lalla, leveraging 40+ years of senior management, sales, and business development expertise in the tech and IT sectors to drive growth. Currently, I guide top multinational corporations in India towards innovative Go-to-Market strategies and cutting-edge technological projects. As a Technology & IT Consultant, Writer, Blogger, Podcaster, Speaker, Event Judge, and Digital Influencer, my mission is to empower mentor & inspire.
+Written by Jawahar B. Author Lalla
+Technology Advisor | Speaker | AI Business Consultant
+The AI industry, amidst the surge in investments, confronts a crucial challenge regarding profitability, productivity, affordability, accountability, and sustainable human progress. Artificial Intelligence has emerged as one of the most transformative technological and economic phenomena of our generation. Governments are investing in AI national strategies, technology companies are dedicating unprecedented capital to AI infrastructure, investors are assigning extraordinary valuations to AI firms, and companies across different industries are striving to incorporate AI into their operations. The narrative is compelling: AI will transform industries, redefine productivity, accelerate innovation, reshape employment, and create entirely new markets and job opportunities. Beneath the optimism lies a fundamental question that merits far greater scrutiny:
+Who will bear the cost of the AI revolution-and who will benefit from it? Investments are on a staggering scale. However, investment alone does not ensure economic success. Technological advancements do not automatically translate into profitable enterprises. The capacity to build highly sophisticated AI systems does not ensure that customers can afford to deploy them at scale due to rising raw material costs.
 
-𝒥𝒶𝓌𝒶𝒽𝒶𝓇 𝐵. 𝐿𝒶𝓁𝓁𝒶
-Technology & IT Consultant / Writer/Speaker/ Blogger/ Podcaster/ Digital Influencer.
+The AI industry is at a critical juncture where the dialogue must progress-from the current emphasis on capability and capital investment to new priorities like commercial viability, measurable value, sustainable economics, and accountability. The earlier output was found to be invalid due to the absence of the id. Now, it's corrected as follows. The debate now centers on the investment boom versus the actual returns that can be measured.
+AI is attracting enormous capital investments globally, encompassing semiconductor manufacturing, hyper scale data centers, foundation models, cloud infrastructure, enterprise applications, and AI-enabled startups. Yet, the pressing question is: how many of these investments have resulted in measurable economic returns?
+
+What impact has it had on incremental revenue, operating-margin improvement, tangible productivity gains, cost reductions, or sustainable cash flow? One has to wait and watch the developments. The business case for AI in enterprises should not be confined to experimentation, pilot projects, proof-of-concepts, or impressive demonstrations. The business case must be evaluated against business outcomes, illustrating success stories and ROIs. Organizations must establish statutory guidelines and processes before deploying AI, then measure the improvements that follow. The relevant metrics could include reduced processing time, improved accuracy, lower operational costs, better customer experience, and faster decision-making, enhanced revenue generation, or improved business resilience along with the correct usage and count of AI Tokens. The differentiation between AI adoption and AI value creation is critical. An organization could deploy many AI tools and still find it difficult to establish whether the investment has provided meaningful commercial benefits. In contrast, a concentrated AI implementation in a specific workflow can generate significant value without drawing attention. The industry needs to move beyond counting AI deployments and begin measuring the economic value they create for country society and clients.
+Can AI businesses be considered commercially sustainable? The AI ecosystem is distinguished by immense capital needs, fierce competition, and rapidly changing business models.
+
+Millions of rupees are essential for establishing top-notch AI data centers. To advance research, talent, computing infrastructure, model training, inference capacity, data acquisition, and customer acquisition, many companies are making heavy investments. Although commercial opportunities are still emerging, the cost base is growing significantly due to geopolitical situations and inflation.
+
+It's vital to distinguish between market leadership, revenue growth, and profitability. Impressive revenue growth may occur even as a company requires substantial capital to maintain operations. A high valuation could indicate anticipated AI dominance, market expansion, technological leadership, and strategic importance rather than present-day profitability. Investors, boards, and business leaders must conduct a proper valuation of the underlying economics of AI investments. What are the delivery costs for each AI service? How do costs adjust with growing usage? Do customer revenues sufficiently cover compute, infrastructure, energy, research, talent, depreciation, and financing costs? Can gross margins be improved in a sustainable way? Are AI businesses constructing sustainable economic models-or are they functioning in a context where ongoing investment is necessary to stay competitively positioned? These questions are not designed to hinder AI innovation. They are important to determine if the industry can sustain it. The escalating cost of the AI infrastructure race. AI involves more than just software. A substantial physical and economic infrastructure underpins every intelligent application. Advanced semiconductors, high-performance computing, servers, data centers, networking equipment, cooling systems, electricity, land, water, construction capacity, and skilled technical resources are all required for the AI revolution.
+
+The rising need for computational power is putting more pressure on the affordability and supply of these resources.
+
+The success of AI relies heavily on the strategic importance of semiconductor supply chains.
+
+Capital-intensive, technologically complex, and geographically focused, advanced chip manufacturing poses unique challenges. Data-center development requires a large investment, as well as access to power, reliable connectivity, cooling capacity, and appropriate locations. Keeping up with today's real estate prices is a considerable challenge. Emerging as a particularly important consideration is pure renewable energy. The expansion of AI workloads raises concerns about electricity consumption and the availability of reliable, affordable energy, which could impact the pace and economics of AI deployments. The issue is no longer just about developing AI. The focus has shifted to whether AI can be developed, deployed, and operated at a sustainable scale in terms of economy, environment, and strategy. The AI industry must confront the implications of land use, water consumption, critical minerals, electronic waste, supply-chain resilience, and the environmental footprint of computing infrastructure. These are not minor sustainability issues. Central to the long-term cost structure of AI are these elements. Providers versus customers: the affordability dilemma.
+Perhaps one of the biggest commercial challenges for AI is the gap between provider economics and customer expectations. To stay competitive, AI companies must recover major investments in infrastructure, research, talent, model development, energy, and operations.
+
+At the same time, companies expect AI to cut costs, increase productivity, enhance operational efficiency, offer better customer experiences, and deliver quicker business outcomes. This leads to a challenging commercial scenario. Should AI infrastructure and service costs continue to climb, how will AI service providers ensure competitive pricing? Should AI vendors increase prices to safeguard margins, will enterprises keep expanding their adoption? Should providers lower prices to speed up market penetration, will they sustain profitability? The answers to these questions need to be considered while calculating the costs of AI projects. And if customers are promised significant productivity gains, where will these gains ultimately appear-in lower operating expenses, increased margins, improved revenue, reduced headcount requirements, greater business capacity, or a combination of these?
+
+The AI market should aim for greater transparency in relating AI costs to the value it generates. The most successful AI ventures in the long run might not be those with the most powerful models but those with the most economically appealing outcomes. AI valuations: understanding expectations versus actual fundamentals
+Global interest has surged regarding the valuation of leading AI companies. Private AI firms, including Anthropic and other leading entities, are garnering substantial attention from investors, strategic partners, and technology ecosystems. These valuations might encompass technological prowess, market potential, intellectual property, customer traction, strategic positioning, revenue growth prospects, and potential future market dominance. Valuation, however, does not necessarily mean profitability. It doesn't assure long-term commercial sustainability. The main question is whether these valuations can be underpinned by durable revenue streams, defensible competitive advantages, strong customer retention, scalable economics, and sustainable cash generation. AI is clearly a strategic technology. However, strategic importance does not eliminate the need for financial discipline. As the market matures, evidence that AI businesses can convert technological leadership into sustainable commercial performance will be increasingly demanded by investors-not just projections.
+
+Ownership and accountability have become intricate issues in the realm of intellectual property.
+Complex questions regarding intellectual property, ownership, attribution, data rights, and liability have emerged due to AI. Who claims ownership over AI-generated content, software, designs, research, or business outputs? Incorporating copyrighted content, confidential information, proprietary datasets, or protected intellectual property along with cyber-attacks into AI-generated material raises significant questions. When AI systems generate inaccurate recommendations, lead to financial losses, compromise privacy, discriminate against individuals, or influence consequential business decisions, who is responsible?
+
+The significance of these questions rises as AI shifts from being experimental to becoming integral to critical business operations. It's not enough just to establish legal frameworks. Internal policies from organizations should clearly cover data usage, model selection, human oversight, output validation, security, transparency, and accountability. An accountability vacuum in AI, where responsibility is shared among vendors, users, developers, and customers, must be avoided so that someone remains answerable. Trust needs to be integrated into the AI lifecycle, not treated as an afterthought. The governance, cybersecurity, and risk landscape
+The quick development of AI is broadening both its potential benefits and its risks. AI's role in cybersecurity includes identifying threats, analyzing anomalies, automating defensive actions, and enabling faster organizational responses. However, the same technology can be misused to scale sophisticated cyber-attacks, generate deceptive content, automate fraud, manipulate information, and exploit vulnerabilities. With AI-driven misinformation growing in sophistication, it brings up serious concerns regarding public discourse integrity, trust in institutions, and distinguishing authentic information from synthetic content. Autonomous and agentic systems add another layer of complexity.
+
+As AI systems evolve to execute tasks, interact with applications, provide recommendations, and initiate actions, it is crucial for organizations to define permissions, operational boundaries, escalation procedures, and human intervention protocols. Governance challenges are becoming more pressing. Are safeguards being developed by regulators, policymakers, businesses, and technology providers at a pace that matches technological progress? Can present regulatory frameworks adequately handle the risks emerging from AI? How can we achieve a balance between innovation and the interests of privacy, security, transparency, competition, consumer protection, and national interests? The objective should not involve unnecessarily slowing down innovation. The focus should be on ensuring innovation advances with responsible controls and a clear understanding of its potential consequences.
+
+AI's geopolitical dimension.
+
+Artificial intelligence is now more than just a corporate technology project. It is increasingly seen as a key aspect of national competitiveness, economic security, and geopolitical influence. Nations are vying to lead in semiconductor manufacturing, advanced computing, AI research, talent, data infrastructure, energy capacity, and strategic applications. The competition has implications for global supply chains, trade, national security, technology sovereignty, and international cooperation. A limited number of companies and regions holding critical AI capabilities raises concerns about access, dependency, and resilience. Will AI create a more evenly distributed global technological opportunity, or will it deepen the divide between those with and without access to advanced computing? Is it possible that AI infrastructure will become a strategic asset comparable to energy, telecommunications, and industrial capacity? The economic and political consequences of these advancements will reach far beyond the technology sector. Human dimension: productivity, employment, and opportunity
+One of the most important dimensions of the AI debate today is its impact on people and layoffs. AI has the potential to enhance human capabilities, automate repetitive tasks, improve access to knowledge, accelerate research, and enable individuals and organizations to accomplish more. However, the transition will not be uniform. Select jobs will undergo evolution.
+
+Automation will handle certain tasks. Emerging industries and roles may arise. Skills that already exist will become more valuable, while some others may need to be reinvented substantially. The important question is how organizations, governments, educational institutions, and individuals can prepare for this change.
+
+Should we be putting more effort into reskilling, AI literacy, critical thinking, creativity, domain expertise, and human-machine collaboration? Are organizations truly augmenting people with AI-or is it merely a cost-cutting tool? Are we ensuring that new entrants can develop key skills and gain experience in an AI-oriented workplace? You shouldn't assess productivity gains solely through efficiency metrics. They should also be assessed for their impact on employee capability, job quality, innovation, accessibility, and economic opportunity. The future of work should be deliberately shaped-not left entirely to market forces and technological developments. The final test: sustainable human progress
+The AI world is at a significant crossroads. On one side is a remarkable promise: scientific breakthroughs, medical advances, improved education, smarter industries, better public services, new business models, and enhanced human productivity. On the other hand, we must confront a growing set of economic, environmental, ethical, geopolitical, and societal questions that cannot be ignored. We must ask ourselves whether the world has enough energy, water, land, critical minerals, semiconductor capacity, infrastructure, and financial resources to sustain the trajectory of AI development.
+
+The question is whether AI's benefits will be widely shared, if its costs will stay affordable, if its risks can be handled responsibly, and if its development will truly aid human welfare. The focus should shift from a story centered solely on investment announcements, high valuations, benchmark models, and technological showmanship. It requires a trustworthy plan that links innovation with commercial viability, measurable productivity, responsible governance, resilient infrastructure, and human advancement.
+
+Les dÃ©fis que les leaders de l'IA ne peuvent plus reporter. A collective effort from technology leaders, policymakers, governments, investors, enterprise executives, and AI innovators is essential to address fundamental questions.
+How does the capital invested in AI translate into actual economic returns? What AI business models demonstrate profitability and sustainability? Can the costs of infrastructure, energy, and computing decline enough to enable large-scale AI affordability? How will AI providers ensure customer value delivery while keeping commercially viable margins? Is the current valuation of AI supported by fundamentals, or is it largely driven by future expectations? In cases of AI-generated harm, who owns the intellectual property, and who is accountable? Is the development of governance, regulation, cybersecurity, and safety progressing rapidly? Can AI infrastructure be scaled without causing unsustainable environmental and resource pressures? How will AI influence employment, skills, opportunities, and the future talent pipeline? Who ultimately benefits from the AI revolution-and who incurs its economic and societal costs? A credible roadmap, along with transparency and accountability, is essential.
+L'IA est trop importante pour Ãªtre ignorÃ©e comme un simple phÃ©nomÃ¨ne de mode. Equally, it cannot be accepted uncritically based on hype alone.
+
+AI's future shouldn't be judged solely by investment amounts, the size of the infrastructure being built, the number of parameters in a model, or the valuation of tech companies. Sustainable profitability, demonstrable productivity, affordability, innovation, resilience, responsible governance, environmental sustainability, and its impact on humanity are the true measures. AI has demonstrated its ability to mobilize massive capital and accelerate technological advancements at an extraordinary pace. The next task is to demonstrate that it can translate this capability into sustainable economic value. That is the billion-dollar question-and it might become a trillion-dollar question.
+
+Is our current trajectory for AI development geared towards fostering sustainable human progress, or are we inadvertently setting the stage for an economic, technological, and geopolitical race with unforeseen long-term costs? It's time for AI policymakers, governments, technology leaders, investors, and industry leaders to provide answers to these critical questions with facts, transparency, accountability, and a clear roadmap. The future requires more than just promises. It calls for genuine answers. - says Jawahar B. Lalla, the insightful
+AI Business Consultant | Technology Advisor | Keynote Speaker Get to know the Author. With over 40 years in the Technology & IT industry, Mr. Jawahar Lalla is a seasoned AI business consultant & keynote speaker, industry expert, Digital Influencer, Podcaster, Book reviewer, and professional business consultant. He brings deep insight into industry trends, global economics, and technology evolution as a senior management executive, writer, blogger, and digital influencer. He has written articles for various Indian and international publications and is often invited to be a keynote speaker and panel judge at conferences and seminars. Mr. Lalla, a prolific co-author, has contributed to over 450 anthology books and is active as a blogger, podcaster, public speaker, and even a model.
+
+Jawaharlallalla3573's channel on YouTube features interviews, reviews, and podcasts.
+As a digital influencer with over 200,000+ connections across social media platforms, he promotes numerous brands.
 `,
   },
     {
@@ -128,7 +183,7 @@ Technology & IT Consultant / Writer/Speaker/ Blogger/ Podcaster/ Digital Influen
     images: [PureingoImg],
     premium: false,
     category: "Business",
-    author: "The Pride Times Editorial Desk",
+    author: "Rijvan, Founder of Pureingo Masala",
     readTime: "2 min read",
     content: `
 The story behind Pureingo Masala, a homegrown Indian spice brand built around a simple idea: bringing back the natural aroma, flavour and purity of everyday spices.
@@ -204,7 +259,7 @@ The combination of biotechnology, AI and advanced diagnostics could become one o
     images: [uf],
     premium: false,
     category: "Technology",
-    author: "The Pride Times Editorial Desk",
+    author: "Daniel Otieno, Founder & CEO of Ufahamu.ai",
     readTime: "4 min read",
     content: `
 "Every child deserves the opportunity to learn, to be understood, and to reach their full potential. Technology should open doors not create barriers."
@@ -848,7 +903,7 @@ export function MagazinePage() {
 
         {/* 1 Dedicated Sponsored Ad Card (Left) + 3 Smoothly Sliding Covers (Right) */}
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-4 lg:items-stretch">
-          {/* Left Dedicated Ad Card */}
+          {/* Left Dedicated Ad Card 
           <Link
             to="/advertise"
             className="group relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-[2px] border border-zinc-800 bg-[#0b1220] p-6 text-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
@@ -887,15 +942,15 @@ export function MagazinePage() {
                 <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
               </span>
             </div>
-          </Link>
+          </Link> */}
 
           {/* Right 3-Card Smooth Horizontal Sliding Track */}
           <div
-            className="overflow-hidden lg:col-span-3"
+            className="overflow-hidden lg:col-span-4"
             onMouseEnter={() => setIsCarouselPaused(true)}
             onMouseLeave={() => setIsCarouselPaused(false)}
           >
-            <div className="-mx-2 overflow-hidden">
+            <div className="-mx-3 overflow-hidden">
               <div
                 onTransitionEnd={handleCarouselTransitionEnd}
                 className="flex"
@@ -1513,14 +1568,18 @@ export function MagazinePage() {
               </div>
 
               {selectedArticle.content && (
-
-                <div className="mt-8 whitespace-pre-line text-base leading-8 text-gray-700">
-
-                  {selectedArticle.content}
-
-                </div>
-
-              )}
+  <div className="mt-8 text-base leading-7 text-gray-700">
+    {selectedArticle.content
+      .split("\n")
+      .map((line: string) => line.trim())
+      .filter(Boolean)
+      .map((line: string, i: number) => (
+        <p key={i} className="mb-3">
+          {line}
+        </p>
+      ))}
+  </div>
+)}
 
             </div>
 
