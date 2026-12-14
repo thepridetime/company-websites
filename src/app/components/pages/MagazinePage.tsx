@@ -36,7 +36,8 @@ import ceoJensenHuang from "../../../imports/ceo-jensen-huang.png";
 import ptGlobalMarkets from "../../../imports/pt-global-markets.png";
 import Faiz from "../../../imports/Faiz-Anwer.png";
 import uf from "../../../imports/uf.png";
-
+import PureingoImg from "../../../imports/Cover-Magazine.png";
+import JawaharImg from "../../../imports/Jawahar-Lalla.png";
 /* =========================================================
    SECTION HEADER
    ========================================================= */
@@ -71,6 +72,7 @@ function SH({
    ========================================================= */
 
 const Articles = [
+  
   {
     id: 1,
     month: "December 2026",
@@ -95,6 +97,60 @@ His perspective on entrepreneurship is grounded in execution rather than termino
 
 As artificial intelligence reshapes industries and traditional business models undergo rapid transformation, Faiz sees an opportunity to build stronger bridges between education, technology and enterprise. His larger ambition is to contribute to an ecosystem where institutions develop industry-ready talent, startups gain access to practical growth capabilities, and businesses embrace technology as a strategic advantage.
 For Faiz Anwer, the future of business is not about choosing between marketing, technology or entrepreneurship. It is about understanding how all three work together to create meaningful growth.
+`,
+  },
+    {
+    id: 10,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline: "Jawahar B Lalla",
+    dek: "Technology & IT Consultant / Writer/Speaker/ Blogger/ Podcaster/ Digital Influencer.",
+    image: JawaharImg,
+    images: [JawaharImg],
+    premium: false,
+    category: "Technology",
+    author: "The Pride Times Editorial Desk",
+    readTime: "1 min read",
+    content: `
+I'm Jawahar B Lalla, leveraging 40+ years of senior management, sales, and business development expertise in the tech and IT sectors to drive growth. Currently, I guide top multinational corporations in India towards innovative Go-to-Market strategies and cutting-edge technological projects. As a Technology & IT Consultant, Writer, Blogger, Podcaster, Speaker, Event Judge, and Digital Influencer, my mission is to empower mentor & inspire.
+
+𝒥𝒶𝓌𝒶𝒽𝒶𝓇 𝐵. 𝐿𝒶𝓁𝓁𝒶
+Technology & IT Consultant / Writer/Speaker/ Blogger/ Podcaster/ Digital Influencer.
+`,
+  },
+    {
+    id: 9,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline: "I Just Wanted the Masala to Taste Like Masala",
+    dek: "The story behind Pureingo Masala, a homegrown Indian spice brand built around a simple idea: bringing back the natural aroma, flavour and purity of everyday spices.",
+    image: PureingoImg,
+    images: [PureingoImg],
+    premium: false,
+    category: "Business",
+    author: "The Pride Times Editorial Desk",
+    readTime: "2 min read",
+    content: `
+The story behind Pureingo Masala, a homegrown Indian spice brand built around a simple idea: bringing back the natural aroma, flavour and purity of everyday spices.
+
+My name is Rijvan, and I am the founder of Pureingo Masala.
+I didn't start this business with a detailed business plan or some grand entrepreneurial vision. It began with something much simpler, something most Indian households might relate to.
+
+You open a packet of masala, add it to the kadhai, and wait for that familiar aroma. But sometimes, it just isn't there. The colour looks right, but the flavour feels flat. You add a little more, hoping it will make a difference, but somehow the food still doesn't taste the way it should.
+
+Anyone who has grown up eating home-cooked Indian food knows what I am talking about.
+
+Good turmeric has a distinct earthy aroma. Fresh red chilli brings both colour and flavour. And when you open a packet of freshly ground garam masala, its fragrance should be noticeable even before it reaches the pan.
+
+Spices are delicate. Excessive heat during processing can affect their natural fragrance and flavour. A fine powder might look perfectly uniform, but that alone doesn't tell you whether the spice has retained its original qualities.
+
+For me, quality isn't just about how a product looks when someone opens the packet. It's about what happens when that person starts cooking with it.
+
+It was never about making something unnecessarily complicated.
+
+I just wanted the masala to taste like masala.
+
+Pureingo Masala — Pure Taste. Real Spices.
 `,
   },
 {
@@ -301,6 +357,7 @@ Long-term economic resilience depends on local capability, youth training, and s
 This issue profiles community-led initiatives transforming regional education and clean development programs.
 `,
   },
+  
 ];
 
 /* =========================================================
