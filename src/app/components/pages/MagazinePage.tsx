@@ -1,4 +1,4 @@
-import { ImageWithFallback } from "../figma/ImageWithFallback";
+﻿import { ImageWithFallback } from "../figma/ImageWithFallback";
 import { PrideTimesAd } from "../AdSenseSlots";
 import {
   BookOpen,
@@ -38,6 +38,11 @@ import Faiz from "../../../imports/Faiz-Anwer.png";
 import uf from "../../../imports/uf.png";
 import PureingoImg from "../../../imports/Cover-Magazine.png";
 import JawaharImg from "../../../imports/Jawahar-Lalla.png";
+import ufahamuLogo from "../../../imports/ufahamu-logo.jpg";
+import danielStage1 from "../../../imports/daniel-otieno-stage1.jpg";
+import danielStage2 from "../../../imports/daniel-otieno-stage2.jpg";
+import danielMic from "../../../imports/daniel-otieno-mic.jpg";
+import danielPortrait from "../../../imports/daniel-otieno-portrait.jpg";
 /* =========================================================
    SECTION HEADER
    ========================================================= */
@@ -103,19 +108,64 @@ For Faiz Anwer, the future of business is not about choosing between marketing, 
     id: 10,
     month: "December 2026",
     editionLabel: "DECEMBER 2026",
-    headline: "Jawahar B Lalla",
-    dek: "Technology & IT Consultant / Writer/Speaker/ Blogger/ Podcaster/ Digital Influencer.",
+    headline: "Who Will Finance the Billion-Dollar AI Revolution and Who Will Profit From It?",
+    dek: "Jawahar B. Lalla — Technology & IT Consultant / Writer / Speaker / Blogger / Podcaster / Digital Influencer.",
     image: JawaharImg,
     images: [JawaharImg],
     premium: false,
     category: "Technology",
-    author: "The Pride Times Editorial Desk",
-    readTime: "1 min read",
+    author: "Jawahar B. Lalla • Technology Advisor & AI Business Consultant",
+    readTime: "12 min read",
     content: `
-I'm Jawahar B Lalla, leveraging 40+ years of senior management, sales, and business development expertise in the tech and IT sectors to drive growth. Currently, I guide top multinational corporations in India towards innovative Go-to-Market strategies and cutting-edge technological projects. As a Technology & IT Consultant, Writer, Blogger, Podcaster, Speaker, Event Judge, and Digital Influencer, my mission is to empower mentor & inspire.
+I'm Jawahar B Lalla, leveraging 40+ years of senior management, sales, and business development expertise in the tech and IT sectors to drive growth. Currently, I guide top multinational corporations in India towards innovative Go-to-Market strategies and cutting-edge technological projects. As a Technology & IT Consultant, Writer, Blogger, Podcaster, Speaker, Event Judge, and Digital Influencer, my mission is to empower, mentor & inspire.
 
-𝒥𝒶𝓌𝒶𝒽𝒶𝓇 𝐵. 𝐿𝒶𝓁𝓁𝒶
-Technology & IT Consultant / Writer/Speaker/ Blogger/ Podcaster/ Digital Influencer.
+WHO WILL FINANCE THE BILLION-DOLLAR AI REVOLUTION AND WHO WILL PROFIT FROM IT?
+
+The AI industry, amidst the surge in investments, confronts a crucial challenge regarding profitability, productivity, affordability, accountability, and sustainable human progress. Artificial Intelligence has emerged as one of the most transformative technological and economic phenomena of our generation. Governments are investing in AI national strategies, technology companies are dedicating unprecedented capital to AI infrastructure, investors are assigning extraordinary valuations to AI firms, and companies across different industries are striving to incorporate AI into their operations. The narrative is compelling: AI will transform industries, redefine productivity, accelerate innovation, reshape employment, and create entirely new markets and job opportunities.
+
+Beneath the optimism lies a fundamental question that merits far greater scrutiny: Who will bear the cost of the AI revolution — and who will benefit from it? Investments are on a staggering scale. However, investment alone does not ensure economic success. Technological advancements do not automatically translate into profitable enterprises. The capacity to build highly sophisticated AI systems does not ensure that customers can afford to deploy them at scale due to rising raw material costs.
+
+The AI industry is at a critical juncture where the dialogue must progress from the current emphasis on capability and capital investment to new priorities like commercial viability, measurable value, sustainable economics, and accountability. The debate now centers on the investment boom versus the actual returns that can be measured.
+
+AI is attracting enormous capital investments globally, encompassing semiconductor manufacturing, hyperscale data centers, foundation models, cloud infrastructure, enterprise applications, and AI-enabled startups. Yet, the pressing question is: how many of these investments have resulted in measurable economic returns?
+
+MEASURING REAL ENTERPRISE VALUE
+
+What impact has it had on incremental revenue, operating-margin improvement, tangible productivity gains, cost reductions, or sustainable cash flow? One has to wait and watch the developments. The business case for AI in enterprises should not be confined to experimentation, pilot projects, proof-of-concepts, or impressive demonstrations. The business case must be evaluated against business outcomes, illustrating success stories and ROIs. Organizations must establish statutory guidelines and processes before deploying AI, then measure the improvements that follow. The relevant metrics could include reduced processing time, improved accuracy, lower operational costs, better customer experience, faster decision-making, enhanced revenue generation, or improved business resilience along with the correct usage and count of AI Tokens.
+
+The differentiation between AI adoption and AI value creation is critical. An organization could deploy many AI tools and still find it difficult to establish whether the investment has provided meaningful commercial benefits. In contrast, a concentrated AI implementation in a specific workflow can generate significant value without drawing attention. The industry needs to move beyond counting AI deployments and begin measuring the economic value they create for country, society, and clients.
+
+ARE AI BUSINESSES COMMERCIALLY SUSTAINABLE?
+
+The AI ecosystem is distinguished by immense capital needs, fierce competition, and rapidly changing business models. Establishing top-notch AI data centers requires massive capital. To advance research, talent, computing infrastructure, model training, inference capacity, data acquisition, and customer acquisition, many companies are making heavy investments. Although commercial opportunities are still emerging, the cost base is growing significantly due to geopolitical situations and inflation.
+
+It is vital to distinguish between market leadership, revenue growth, and profitability. Impressive revenue growth may occur even as a company requires substantial capital to maintain operations. A high valuation could indicate anticipated AI dominance, market expansion, technological leadership, and strategic importance rather than present-day profitability. Investors, boards, and business leaders must conduct a proper valuation of the underlying economics of AI investments: What are the delivery costs for each AI service? How do costs adjust with growing usage? Do customer revenues sufficiently cover compute, infrastructure, energy, research, talent, depreciation, and financing costs? Can gross margins be improved in a sustainable way?
+
+THE ESCALATING COST OF THE AI INFRASTRUCTURE RACE
+
+AI involves more than just software. A substantial physical and economic infrastructure underpins every intelligent application. Advanced semiconductors, high-performance computing, servers, data centers, networking equipment, cooling systems, electricity, land, water, construction capacity, and skilled technical resources are all required for the AI revolution. The rising need for computational power is putting more pressure on the affordability and supply of these resources.
+
+The success of AI relies heavily on the strategic importance of semiconductor supply chains. Data-center development requires a large investment, as well as access to power, reliable connectivity, cooling capacity, and appropriate locations. Keeping up with real estate prices is a considerable challenge, and pure renewable energy has emerged as an essential consideration. The AI industry must confront the implications of land use, water consumption, critical minerals, electronic waste, supply-chain resilience, and the environmental footprint of computing infrastructure.
+
+PROVIDERS VERSUS CUSTOMERS: THE AFFORDABILITY DILEMMA
+
+Perhaps one of the biggest commercial challenges for AI is the gap between provider economics and customer expectations. To stay competitive, AI companies must recover major investments in infrastructure, research, talent, model development, energy, and operations. At the same time, companies expect AI to cut costs, increase productivity, enhance operational efficiency, offer better customer experiences, and deliver quicker business outcomes. The most successful AI ventures in the long run might not be those with the most powerful models, but those with the most economically appealing outcomes.
+
+AI VALUATIONS, IP OWNERSHIP & GOVERNANCE
+
+Global interest has surged regarding the valuation of leading AI companies. Valuation, however, does not necessarily mean profitability or assure long-term commercial sustainability. As the market matures, evidence that AI businesses can convert technological leadership into sustainable commercial performance will be increasingly demanded by investors — not just projections.
+
+Complex questions regarding intellectual property, ownership, attribution, data rights, and liability have also emerged. Internal policies from organizations should clearly cover data usage, model selection, human oversight, output validation, security, transparency, and accountability. Trust needs to be integrated into the AI lifecycle, not treated as an afterthought. As autonomous and agentic systems evolve to execute tasks and initiate actions, organizations must define permissions, operational boundaries, escalation procedures, and human intervention protocols.
+
+GEOPOLITICS, WORKFORCE & SUSTAINABLE HUMAN PROGRESS
+
+Artificial intelligence is now increasingly seen as a key aspect of national competitiveness, economic security, and geopolitical influence. Nations are vying to lead in semiconductor manufacturing, advanced computing, AI research, talent, data infrastructure, and energy capacity. At the same time, one of the most important dimensions of the AI debate is its impact on people and work. Automation will handle certain tasks while emerging roles arise — making reskilling, AI literacy, critical thinking, creativity, domain expertise, and human-machine collaboration essential.
+
+AI has demonstrated its ability to mobilize massive capital and accelerate technological advancements at an extraordinary pace. The next task is to demonstrate that it can translate this capability into sustainable economic value. Sustainable profitability, demonstrable productivity, affordability, innovation, resilience, responsible governance, environmental sustainability, and its impact on humanity are the true measures.
+
+ABOUT THE AUTHOR
+
+With over 40 years in the Technology & IT industry, Mr. Jawahar B. Lalla is a seasoned AI Business Consultant, Technology Advisor, Keynote Speaker, Digital Influencer, Podcaster, and Book Reviewer. He has written articles for numerous Indian and international publications, contributed to over 450 anthology books, and connects with over 200,000+ followers across social media platforms.
 `,
   },
     {
@@ -195,13 +245,13 @@ The combination of biotechnology, AI and advanced diagnostics could become one o
 
   {
     id: 8,
-    month: "August 2026",
-    editionLabel: "AUGUST 2026",
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
     headline:
       "Daniel Otieno: Giving Every Learner a Voice Through Artificial Intelligence",
-    dek: "Every child deserves the opportunity to learn, to be understood, and to reach their full potential. Technology should open doors not create barriers.",
+    dek: "Every child deserves the opportunity to learn, to be understood, and to reach their full potential. Technology should open doors, not create barriers.",
     image: uf,
-    images: [uf],
+    images: [uf, danielPortrait, danielStage1, danielStage2, danielMic, ufahamuLogo],
     premium: false,
     category: "Technology",
     author: "The Pride Times Editorial Desk",
