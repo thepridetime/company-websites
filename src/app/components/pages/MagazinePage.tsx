@@ -547,10 +547,10 @@ export function MagazinePage() {
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const [carouselIndex, setCarouselIndex] = useState(0);
+  { /*const [carouselIndex, setCarouselIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(true);
   const [isCarouselPaused, setIsCarouselPaused] = useState(false);
-  const [visibleCount, setVisibleCount] = useState(3);
+  const [visibleCount, setVisibleCount] = useState(3); 
 
   useEffect(() => {
     const updateCount = () => {
@@ -577,9 +577,9 @@ export function MagazinePage() {
       );
     }, 2800);
     return () => clearInterval(timer);
-  }, [isCarouselPaused, filteredIssues.length, visibleCount]);
+  }, [isCarouselPaused, filteredIssues.length, visibleCount]); */}
 
-        useEffect(() => {
+        useEffect(() => { 
     if (!selectedArticle) return;
     const y = window.scrollY;
     const b = document.body.style;
@@ -597,7 +597,7 @@ export function MagazinePage() {
     };
   }, [selectedArticle]);
 
-  const carouselTrack =
+ {/* const carouselTrack =
     filteredIssues.length > visibleCount
       ? [...filteredIssues, ...filteredIssues.slice(0, visibleCount)]
       : filteredIssues;
@@ -608,7 +608,7 @@ export function MagazinePage() {
       setIsTransitioning(false);
       setCarouselIndex(0);
     }
-  };
+  };*/}
 
   return (
     <div className="mx-auto max-w-[1380px] px-4 py-8 sm:px-6 lg:px-10">
@@ -785,7 +785,7 @@ export function MagazinePage() {
           </div>
 
           <div className="flex items-center gap-3">
-            {filteredIssues.length > visibleCount && (
+             { /*{filteredIssues.length > visibleCount && (
               <div className="flex items-center gap-1">
                 <button
                   type="button"
@@ -814,7 +814,8 @@ export function MagazinePage() {
                   <ChevronRight size={14} />
                 </button>
               </div>
-            )}
+            )} */}
+
             <button
               type="button"
               onClick={showAllEditions}
@@ -852,7 +853,7 @@ export function MagazinePage() {
         </div>
 
         {/* 1 Dedicated Sponsored Ad Card (Left) + 3 Smoothly Sliding Covers (Right) */}
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-5 lg:items-stretch">
+        
           {/* Left Dedicated Ad Card 
           <Link
             to="/advertise"
@@ -894,9 +895,10 @@ export function MagazinePage() {
             </div>
           </Link> */}
 
-          {/* Right 3-Card Smooth Horizontal Sliding Track */}
+          {/* Right 3-Card Smooth Horizontal Sliding Track 
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3 lg:items-stretch">
           <div
-            className="overflow-hidden lg:col-span-5"
+            className="overflow-hidden lg:col-span-3"
             onMouseEnter={() => setIsCarouselPaused(true)}
             onMouseLeave={() => setIsCarouselPaused(false)}
           >
@@ -934,7 +936,29 @@ export function MagazinePage() {
               </div>
             </div>
           </div>
-        </div>
+        </div> */}
+        {/* Magazine Grid */}
+<div className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
+  {filteredIssues.map((issue) => (
+    <div
+      key={issue.id}
+      onClick={() => openArticle(issue)}
+      title={issue.headline}
+      className="group cursor-pointer overflow-hidden bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+    >
+      <div className="aspect-[3/4] w-full overflow-hidden bg-zinc-950">
+        <ImageWithFallback
+          src={issue.image}
+          alt={issue.headline}
+          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+        />
+      </div>
+      <div className="flex h-12 items-center justify-center border-b-2 border-[#ED1C24] bg-[#e6e6e6]">
+        <span className="text-xs font-bold text-gray-900">{issue.month}</span>
+      </div>
+    </div>
+  ))}
+</div>
 
       </section>
 
