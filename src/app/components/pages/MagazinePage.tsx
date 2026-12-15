@@ -288,6 +288,37 @@ Daniel firmly believes that artificial intelligence is not here to replace teach
 `,
   },
 
+{
+  id: 11,
+  month: "December 2026",
+  editionLabel: "DECEMBER 2026",
+  headline: "Mr. Sidharth Dash: Inspiring the Next Generation of Media Professionals",
+  dek: "Transforming Journalism Education Through Practical Learning, Creativity and Mentorship",
+  image: SidharthDashImg,
+  images: [SidharthDashImg],
+  premium: false,
+  category: "Education",
+  author: "The Pride Times Editorial Desk",
+  readTime: "5 min read",
+  content: `
+In an evolving media landscape, educators play a vital role in shaping responsible, skilled, and creative communication professionals. **Mr. Sidharth Dash**, Guest Faculty in the Department of Journalism and Mass Communication at Government Women's College, Balangir, Odisha, is contributing to this journey through his commitment to practical and student-centred education.
+
+With a postgraduate background in Journalism and Mass Communication and experience in public relations and media planning, he brings academic knowledge and industry perspectives into the classroom. His teaching philosophy focuses on interactive learning, critical thinking, creativity, and professional ethics.
+
+During the academic session 2025–26, he introduced several initiatives to strengthen practical media education, including the *Women's Broadcasting Campus* news bulletin, a college newsletter, weekly student presentations, departmental workshops, and unit-wise oral quiz competitions.
+
+His contribution also extended to filmmaking. Under his mentorship, students produced four short films, with one receiving recognition at the Berhampur International Film Festival. He also facilitated industry interactions, practical sessions with media professionals, and internship opportunities for students at Argus News.
+
+Beyond classroom responsibilities, Mr. Dash contributed to national seminars, academic events, World Press Freedom Day, and Odisha Journalism Day. He was also invited as a guest speaker by the State Union of Journalists (SUJ), Odisha, to discuss contemporary issues in journalism and mass communication.
+
+He gratefully acknowledges the encouragement and guidance of Mr. Agni Kumar Behera, Dr. Neha Pandey, Dr. Raj Kishor Patra, Principal Dr. A.K. Ojha, and HOD Dr. Rajesh K. Karna, whose support played an important role in his professional journey.
+
+As he continues to grow as an educator, his efforts reflect a belief that journalism education must extend beyond textbooks and prepare students for the realities of the media industry.
+
+**His journey represents an important message: the future of journalism begins with educators who inspire young minds to think critically, create confidently, and communicate responsibly.**
+  `,
+},
+
   {
     id: 3,
     month: "July 2026",
@@ -367,67 +398,7 @@ Future leadership will require a combination of technical understanding, strateg
 The Pride Times examines the people and ideas influencing this new era of business.
 `,
   },
-  {
-    id: 11,
-    month: "December 2026",
-    editionLabel: "DECEMBER 2026",
-    headline:
-      "Global Corporate, Technology & Industry Report — December 2026 Edition",
-    dek: "Sidharth Dash, CEO of Dash Enterprises | Global macro, Fed tightening, AI capex super-cycle, record mega-deals, and 2027 industry outlook.",
-    image: SidharthDashImg,
-    images: [SidharthDashImg],
-    premium: false,
-    category: "Business",
-    author: "The Pride Times Research & Editorial Desk",
-    readTime: "11 min read",
-    content: `
-Prepared December 15, 2026 · Based on public reporting through mid-December 2026.
-
-THE MAIN TAKEAWAYS
-
-Growth is resilient, inflation is sticky. The OECD raised its 2026 global growth forecast to 3.2% (from 2.9% in September) and sees 3.3% in both 2027 and 2028. Inflation, driven by energy and food, has forced central banks to tighten rather than ease.
-
-The Fed is hiking. On December 9 the US Federal Reserve raised rates a quarter point to 4.00%–4.25%, its second hike of 2026, and signaled two more in 2027.
-
-AI is both the engine and the biggest risk. Big Tech capex is on track for roughly $800 billion this year and is expected to rise in 2027, but it is no longer covered by operating cash flow, and investors are now asking who will finance it.
-
-Dealmaking is at or near record value. Mega-deals (over $10 billion) are driving 2026 M&A toward a record, even as the number of deals falls. Two of the largest IPOs ever, SpaceX in June and Anthropic in November, were completed this year.
-
-Energy is the swing factor. Oil has fallen from wartime peaks above $120 to roughly $90 a barrel as Gulf exports recover, but tanker attacks and mines in the Strait of Hormuz continue.
-
-Trade policy remains unsettled. After the US Supreme Court struck down the IEEPA tariffs in February, Washington has moved to rebuild its tariff wall through other legal authorities. The US–China truce expires January 10 and the president has said it will be extended.
-
-1. MACRO AND MARKET BACKDROP
-
-The OECD's December 4 Economic Outlook ("Growth Holds, but with Thinner Buffers") notes that the world economy absorbed the energy shock better than expected thanks to alternative supply routes, inventory drawdowns, fiscal support, and strong AI-related investment — though oil inventories and EU gas storage have been run down. The OECD projects US growth of 2.5% in 2026, easing to 2.4% in 2027 and 2.2% in 2028.
-
-Chair Kevin Warsh's Federal Reserve voted 12–0 on December 9 to lift the federal funds target range to 4.00%–4.25%. The median projection now shows the policy rate at about 4.6% at the end of 2027, with the Fed's median for 2026 PCE inflation at 3.7%. Meanwhile, the S&P 500 closed at 7,066.17 on December 11, Dow at 48,993.88, and Nasdaq Composite at 23,587.96.
-
-Brent crude settled at $89.89 on December 7 and moved back above $90 on December 10, while China's economy grew 4.5% year on year in Q3 with November exports up 30.2% (lifting its 11-month trade surplus to $1.16 trillion) even as domestic retail sales slowed to 0.5%.
-
-2. TECHNOLOGY: AI CAPEX, NVIDIA & THE MEMORY SHORTAGE
-
-Microsoft, Alphabet, Amazon, and Meta spent about $207 billion on data centers, chips, and equipment in Q3 (versus $112 billion a year earlier), with total 2026 spending by the top five hyperscalers estimated at $800–$828 billion and projected near $1.3 trillion in 2027. Because operating cash flow no longer covers this spending, bond issuance has become central, while physical constraints (power, labor, materials) bind alongside capital.
-
-In November, Anthropic priced the largest IPO in history ($81.3 billion at a ~$1.5 trillion valuation, trading on Nasdaq under ANT), surpassing SpaceX's $75 billion June debut. Meanwhile, AI demand has triggered a historic memory-chip shortage across Samsung, SK hynix, and Micron, pushing DRAM prices to records while squeezing phone and PC shipments. On December 8, Microsoft Vice Chair Brad Smith urged Congress to pass comprehensive AI safety legislation in the first half of 2027.
-
-3. CORPORATE NEWS: DEALS, LISTINGS & RESTRUCTURINGS
-
-LSEG data showed $2.85 trillion of M&A deals announced in H1 (strongest since 1980) and $3.9 trillion for the first nine months (Mergermarket: $4.44 trillion), led by mega-deals above $10 billion (~$1.98 trillion, up 50% YoY). Major transactions include Sanofi–Insmed ($41B), Sun Pharma–Organon ($11.75B), GSK–Nuvalent ($10.6B), and SpaceX's reported $60B acquisition of Anysphere, alongside corporate break-ups at Honeywell and Comcast (NBCUniversal spin-off).
-
-4. INDUSTRY-BY-INDUSTRY OUTLOOK
-
-• Energy & Utilities: Gulf exports are recovering toward pre-war levels, but Strait of Hormuz shipping security remains fragile while grid capacity is the binding constraint for AI data centers.
-• Automotive & EVs: Gasoline-only vehicles fell below half of global new-vehicle sales for the first time in H1 2026, with EV registrations surging in Europe and BYD overtaking Tesla in EV volume.
-• Banking & Private Credit: Higher-for-longer rates and rising yields are testing private-credit borrowers, even as investment banking benefits from record deal fees and Indian bank credit growth runs near 18% YoY.
-• Pharmaceuticals & Healthcare: Obesity and oncology drive growth (Eli Lilly's Mounjaro reached $10.7B and Zepbound $5.4B in Q3), alongside $92B in H1 China-originated drug asset licensing.
-• Retail & Consumer: Black Friday retail sales rose 5.8% YoY (Mastercard SpendingPulse), consumer confidence climbed to 103.3 in November, and AI-referred retail traffic roughly doubled YoY.
-
-5. RISKS & WHAT TO WATCH IN 2027
-
-Key signposts include bond-market appetite for hyperscaler AI capex, the January 27 Fed meeting, the January 10 US–China tariff truce expiry and Section 301 proposals, Gulf tanker security, private-credit redemptions, memory-chip supply constraints, and OpenAI's potential 2027 listing.
-`,
-  },
+  
 
 ];
 
