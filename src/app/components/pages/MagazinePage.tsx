@@ -43,6 +43,7 @@ import danielStage1 from "../../../imports/daniel-otieno-stage1.jpg";
 import danielStage2 from "../../../imports/daniel-otieno-stage2.jpg";
 import danielMic from "../../../imports/daniel-otieno-mic.jpg";
 import danielPortrait from "../../../imports/daniel-otieno-portrait.jpg";
+import SidharthDashImg from "../../../imports/Sidharth-Dash.jpg";
 /* =========================================================
    SECTION HEADER
    ========================================================= */
@@ -77,7 +78,7 @@ function SH({
    ========================================================= */
 
 const Articles = [
-  
+
   {
     id: 1,
     month: "December 2026",
@@ -104,26 +105,71 @@ As artificial intelligence reshapes industries and traditional business models u
 For Faiz Anwer, the future of business is not about choosing between marketing, technology or entrepreneurship. It is about understanding how all three work together to create meaningful growth.
 `,
   },
-    {
+  {
     id: 10,
     month: "December 2026",
     editionLabel: "DECEMBER 2026",
-    headline: "Jawahar B Lalla",
-    dek: "Technology & IT Consultant / Writer/Speaker/ Blogger/ Podcaster/ Digital Influencer.",
+    headline: "Who Will Finance the Billion-Dollar AI Revolution and Who Will Profit From It?",
+    dek: "Jawahar B. Lalla — Technology & IT Consultant / Writer / Speaker / Blogger / Podcaster / Digital Influencer.",
     image: JawaharImg,
     images: [JawaharImg],
     premium: false,
     category: "Technology",
-    author: "The Pride Times Editorial Desk",
-    readTime: "1 min read",
+    author: "Jawahar B. Lalla • Technology Advisor & AI Business Consultant",
+    readTime: "12 min read",
     content: `
-I'm Jawahar B Lalla, leveraging 40+ years of senior management, sales, and business development expertise in the tech and IT sectors to drive growth. Currently, I guide top multinational corporations in India towards innovative Go-to-Market strategies and cutting-edge technological projects. As a Technology & IT Consultant, Writer, Blogger, Podcaster, Speaker, Event Judge, and Digital Influencer, my mission is to empower mentor & inspire.
+I'm Jawahar B Lalla, leveraging 40+ years of senior management, sales, and business development expertise in the tech and IT sectors to drive growth. Currently, I guide top multinational corporations in India towards innovative Go-to-Market strategies and cutting-edge technological projects. As a Technology & IT Consultant, Writer, Blogger, Podcaster, Speaker, Event Judge, and Digital Influencer, my mission is to empower, mentor & inspire.
 
-𝒥𝒶𝓌𝒶𝒽𝒶𝓇 𝐵. 𝐿𝒶𝓁𝓁𝒶
-Technology & IT Consultant / Writer/Speaker/ Blogger/ Podcaster/ Digital Influencer.
+WHO WILL FINANCE THE BILLION-DOLLAR AI REVOLUTION AND WHO WILL PROFIT FROM IT?
+
+The AI industry, amidst the surge in investments, confronts a crucial challenge regarding profitability, productivity, affordability, accountability, and sustainable human progress. Artificial Intelligence has emerged as one of the most transformative technological and economic phenomena of our generation. Governments are investing in AI national strategies, technology companies are dedicating unprecedented capital to AI infrastructure, investors are assigning extraordinary valuations to AI firms, and companies across different industries are striving to incorporate AI into their operations. The narrative is compelling: AI will transform industries, redefine productivity, accelerate innovation, reshape employment, and create entirely new markets and job opportunities.
+
+Beneath the optimism lies a fundamental question that merits far greater scrutiny: Who will bear the cost of the AI revolution — and who will benefit from it? Investments are on a staggering scale. However, investment alone does not ensure economic success. Technological advancements do not automatically translate into profitable enterprises. The capacity to build highly sophisticated AI systems does not ensure that customers can afford to deploy them at scale due to rising raw material costs.
+
+The AI industry is at a critical juncture where the dialogue must progress from the current emphasis on capability and capital investment to new priorities like commercial viability, measurable value, sustainable economics, and accountability. The debate now centers on the investment boom versus the actual returns that can be measured.
+
+AI is attracting enormous capital investments globally, encompassing semiconductor manufacturing, hyperscale data centers, foundation models, cloud infrastructure, enterprise applications, and AI-enabled startups. Yet, the pressing question is: how many of these investments have resulted in measurable economic returns?
+
+MEASURING REAL ENTERPRISE VALUE
+
+What impact has it had on incremental revenue, operating-margin improvement, tangible productivity gains, cost reductions, or sustainable cash flow? One has to wait and watch the developments. The business case for AI in enterprises should not be confined to experimentation, pilot projects, proof-of-concepts, or impressive demonstrations. The business case must be evaluated against business outcomes, illustrating success stories and ROIs. Organizations must establish statutory guidelines and processes before deploying AI, then measure the improvements that follow. The relevant metrics could include reduced processing time, improved accuracy, lower operational costs, better customer experience, faster decision-making, enhanced revenue generation, or improved business resilience along with the correct usage and count of AI Tokens.
+
+The differentiation between AI adoption and AI value creation is critical. An organization could deploy many AI tools and still find it difficult to establish whether the investment has provided meaningful commercial benefits. In contrast, a concentrated AI implementation in a specific workflow can generate significant value without drawing attention. The industry needs to move beyond counting AI deployments and begin measuring the economic value they create for country, society, and clients.
+
+ARE AI BUSINESSES COMMERCIALLY SUSTAINABLE?
+
+The AI ecosystem is distinguished by immense capital needs, fierce competition, and rapidly changing business models. Establishing top-notch AI data centers requires massive capital. To advance research, talent, computing infrastructure, model training, inference capacity, data acquisition, and customer acquisition, many companies are making heavy investments. Although commercial opportunities are still emerging, the cost base is growing significantly due to geopolitical situations and inflation.
+
+It is vital to distinguish between market leadership, revenue growth, and profitability. Impressive revenue growth may occur even as a company requires substantial capital to maintain operations. A high valuation could indicate anticipated AI dominance, market expansion, technological leadership, and strategic importance rather than present-day profitability. Investors, boards, and business leaders must conduct a proper valuation of the underlying economics of AI investments: What are the delivery costs for each AI service? How do costs adjust with growing usage? Do customer revenues sufficiently cover compute, infrastructure, energy, research, talent, depreciation, and financing costs? Can gross margins be improved in a sustainable way?
+
+THE ESCALATING COST OF THE AI INFRASTRUCTURE RACE
+
+AI involves more than just software. A substantial physical and economic infrastructure underpins every intelligent application. Advanced semiconductors, high-performance computing, servers, data centers, networking equipment, cooling systems, electricity, land, water, construction capacity, and skilled technical resources are all required for the AI revolution. The rising need for computational power is putting more pressure on the affordability and supply of these resources.
+
+The success of AI relies heavily on the strategic importance of semiconductor supply chains. Data-center development requires a large investment, as well as access to power, reliable connectivity, cooling capacity, and appropriate locations. Keeping up with real estate prices is a considerable challenge, and pure renewable energy has emerged as an essential consideration. The AI industry must confront the implications of land use, water consumption, critical minerals, electronic waste, supply-chain resilience, and the environmental footprint of computing infrastructure.
+
+PROVIDERS VERSUS CUSTOMERS: THE AFFORDABILITY DILEMMA
+
+Perhaps one of the biggest commercial challenges for AI is the gap between provider economics and customer expectations. To stay competitive, AI companies must recover major investments in infrastructure, research, talent, model development, energy, and operations. At the same time, companies expect AI to cut costs, increase productivity, enhance operational efficiency, offer better customer experiences, and deliver quicker business outcomes. The most successful AI ventures in the long run might not be those with the most powerful models, but those with the most economically appealing outcomes.
+
+AI VALUATIONS, IP OWNERSHIP & GOVERNANCE
+
+Global interest has surged regarding the valuation of leading AI companies. Valuation, however, does not necessarily mean profitability or assure long-term commercial sustainability. As the market matures, evidence that AI businesses can convert technological leadership into sustainable commercial performance will be increasingly demanded by investors — not just projections.
+
+Complex questions regarding intellectual property, ownership, attribution, data rights, and liability have also emerged. Internal policies from organizations should clearly cover data usage, model selection, human oversight, output validation, security, transparency, and accountability. Trust needs to be integrated into the AI lifecycle, not treated as an afterthought. As autonomous and agentic systems evolve to execute tasks and initiate actions, organizations must define permissions, operational boundaries, escalation procedures, and human intervention protocols.
+
+GEOPOLITICS, WORKFORCE & SUSTAINABLE HUMAN PROGRESS
+
+Artificial intelligence is now increasingly seen as a key aspect of national competitiveness, economic security, and geopolitical influence. Nations are vying to lead in semiconductor manufacturing, advanced computing, AI research, talent, data infrastructure, and energy capacity. At the same time, one of the most important dimensions of the AI debate is its impact on people and work. Automation will handle certain tasks while emerging roles arise — making reskilling, AI literacy, critical thinking, creativity, domain expertise, and human-machine collaboration essential.
+
+AI has demonstrated its ability to mobilize massive capital and accelerate technological advancements at an extraordinary pace. The next task is to demonstrate that it can translate this capability into sustainable economic value. Sustainable profitability, demonstrable productivity, affordability, innovation, resilience, responsible governance, environmental sustainability, and its impact on humanity are the true measures.
+
+ABOUT THE AUTHOR
+
+With over 40 years in the Technology & IT industry, Mr. Jawahar B. Lalla is a seasoned AI Business Consultant, Technology Advisor, Keynote Speaker, Digital Influencer, Podcaster, and Book Reviewer. He has written articles for numerous Indian and international publications, contributed to over 450 anthology books, and connects with over 200,000+ followers across social media platforms.
 `,
   },
-    {
+  {
     id: 9,
     month: "December 2026",
     editionLabel: "DECEMBER 2026",
@@ -133,7 +179,7 @@ Technology & IT Consultant / Writer/Speaker/ Blogger/ Podcaster/ Digital Influen
     images: [PureingoImg],
     premium: false,
     category: "Business",
-    author: "Rijvan, Founder of Pureingo Masala",
+    author: "The Pride Times Editorial Desk",
     readTime: "2 min read",
     content: `
 The story behind Pureingo Masala, a homegrown Indian spice brand built around a simple idea: bringing back the natural aroma, flavour and purity of everyday spices.
@@ -158,7 +204,7 @@ I just wanted the masala to taste like masala.
 Pureingo Masala — Pure Taste. Real Spices.
 `,
   },
-{
+  {
     id: 2,
     month: "August 2026",
     editionLabel: "AUGUST 2026",
@@ -209,50 +255,39 @@ The combination of biotechnology, AI and advanced diagnostics could become one o
     images: [uf, danielPortrait, danielStage1, danielStage2, danielMic, ufahamuLogo],
     premium: false,
     category: "Technology",
-    author: "Daniel Otieno, Founder & CEO of Ufahamu.ai",
-    readTime: "4 min read",
+    author: "The Pride Times Education & AI Desk",
+    readTime: "9 min read",
     content: `
-"Every child deserves the opportunity to learn, to be understood, and to reach their full potential. Technology should open doors not create barriers."
+"Every child deserves the opportunity to learn, to be understood, and to reach their full potential. Technology should open doors, not create barriers."
 
-Some innovations begin in research laboratories. Others are born in boardrooms. For Daniel Otieno, innovation began in the classroom.
+Some innovations begin in research laboratories. Others are born in boardrooms. For Daniel Otieno Odhiambo, innovation began in the classroom.
 
-For more than twenty years, Daniel has dedicated his life to one mission: helping every learner discover their potential. His journey started in 2005 after completing his Primary Teacher's Certificate, when he walked into his first classroom with a passion for teaching and a determination to make a lasting difference in the lives of children.
+For more than twenty years, Daniel has dedicated his life to one mission: helping every learner discover their potential. His journey started in 2005 after completing his Primary Teacher's Certificate at Garissa Teacher's Training College, when he walked into his first classroom with a passion for teaching and a determination to make a lasting difference in the lives of children. In 2013, he earned a Bachelor of Education from the University of Nairobi, strengthening both his professional knowledge and his conviction that education remains the most powerful tool for transforming lives and communities.
 
-Teaching quickly became more than a career it became his life's purpose.
+Throughout his career, Daniel has served across government schools with the Teachers Service Commission as well as leading private and international institutions — including Juja Preparatory and Senior Schools, Riara International School, and Moi Educational Centre — teaching Mathematics, Science, Geography, coding and robotics, and Global Perspectives within the Cambridge international curriculum.
 
-Believing that effective educators never stop learning, Daniel continued his own academic journey while teaching full-time. In 2013, he earned a Bachelor of Education (Arts) from the University of Nairobi, strengthening both his professional knowledge and his conviction that education remains the most powerful tool for transforming lives and communities.
+THE GAP HE COULDN'T IGNORE
 
-Throughout his career, Daniel has served in government schools, leading private schools, and international institutions, giving him a unique perspective on the diverse educational needs of learners. His experience spans teaching Mathematics, Science, Geography, Global Perspectives, and other key subjects, while also serving as a homeroom teacher, preparing learners for Cambridge Checkpoint assessments, mentoring students, and supporting whole-school academic excellence. Today, he teaches within the international curriculum, where he continues to inspire learners through innovative, student-centered teaching practices.
+Yet despite working in different schools and educational systems, Daniel noticed one challenge that remained unchanged. He encountered countless intelligent, creative, and capable learners who struggled with reading and writing — not because they lacked ability, but because traditional, text-heavy teaching methods were never built for how their brains processed language. Many of these learners had dyslexia.
 
-Yet despite working in different schools and educational systems, Daniel noticed one challenge that remained unchanged.
+Instead of accepting this as an unavoidable reality, Daniel asked himself a simple but powerful question: "What if technology could adapt to the learner instead of expecting the learner to adapt to technology?"
 
-He encountered countless intelligent, creative, and capable learners who struggled with reading and writing not because they lacked ability, but because traditional teaching methods were not designed for the way they learned. Many of these learners had dyslexia. Watching gifted children lose confidence simply because they learned differently left a lasting impression on him.
+BUILDING UFAHAMU.AI
 
-Instead of accepting this as an unavoidable reality, Daniel asked himself a simple but powerful question:
+That question became the foundation of Ufahamu.ai, an educational technology company he founded and leads as Founder and Chief Executive Officer. Rooted in the Swahili word for understanding and comprehension, Ufahamu.ai is a voice-first learning support platform designed specifically for dyslexic learners while improving literacy for all students.
 
-"What if technology could adapt to the learner instead of expecting the learner to adapt to technology?"
+Built on artificial intelligence and natural voice interaction, the platform enables learners to communicate, read, and learn in ways that match their individual strengths. Rather than forcing learners to conform to text-heavy systems, Ufahamu.ai adapts to each learner through personalized support, intelligent feedback, and accessible learning experiences — while giving teachers and parents practical tools to support students inside and outside the classroom.
 
-That question became the foundation of Ufahamu.ai, an educational technology company he founded and now leads as Founder and Chief Executive Officer.
+"Every learner deserves a way in," Daniel explains. "For a long time, that way in was assumed to be the same for everyone — read the page, write the answer. Ufahamu.ai exists because that assumption was always wrong."
 
-Ufahamu.ai is a voice-first learning support platform designed specifically for learners and students with dyslexia while improving literacy for all learners. Built on the power of artificial intelligence and natural voice interaction, the platform enables learners to communicate, read, and learn in ways that match their individual strengths. By reducing barriers associated with reading and writing, Ufahamu.ai empowers learners to build confidence, improve literacy, and achieve academic success.
+FROM THE CHALKBOARD TO THE CLOUD
 
-The platform reflects Daniel's unwavering belief that every learner deserves to be heard. Rather than forcing learners to conform to technology, Ufahamu.ai adapts to each learner's unique needs through personalized support, intelligent feedback, and accessible learning experiences. It also provides teachers and parents with practical tools to better support learners both inside and outside the classroom.
+Daniel firmly believes that artificial intelligence is not here to replace teachers, but to empower educators so they can focus on mentoring, inspiring, and nurturing every learner. Remaining actively engaged in classroom teaching ensures that every innovation developed through Ufahamu.ai is informed by authentic classroom experience.
 
-Daniel firmly believes that artificial intelligence is not here to replace teachers. Instead, it should empower educators by providing personalized learning support that allows teachers to focus on what matters most mentoring, inspiring, and nurturing every learner. His vision is an education system where technology enhances human connection rather than replacing it.
-
-His commitment to innovation is matched by an unwavering commitment to lifelong learning. Throughout his career, Daniel has continuously invested in professional development, completing training in AI literacy, educational leadership, safeguarding, digital literacy, coding and robotics, monitoring and evaluation, mental health awareness, and the Cambridge curriculum. These experiences have enabled him to bridge the worlds of education and technology while ensuring that innovation remains grounded in the real needs of learners and teachers.
-
-Today, Daniel continues to balance two complementary roles: classroom educator and educational technology entrepreneur. Remaining actively engaged in teaching ensures that every innovation developed through Ufahamu.ai is informed by authentic classroom experience and the everyday realities faced by teachers, learners, and parents.
-
-Looking ahead, Daniel envisions Ufahamu.ai transforming literacy education not only in Kenya but across Africa and the world. His ambition is to see every learner regardless of learning differences—gain equal access to quality education through inclusive, voice-powered artificial intelligence. He believes Africa has the talent, creativity, and determination to build world-class educational technologies capable of solving global challenges.
-
-From a young teacher beginning his career in 2005 to an educator, innovator, and CEO, Daniel Otieno's journey is a story of resilience, continuous learning, and purposeful leadership. It demonstrates that true innovation is born not from technology alone, but from compassion, experience, and the courage to solve problems that matter.
-
-Today, Daniel is not simply teaching lessons in a classroom he is helping shape the future of education. Through Ufahamu.ai, he is giving learners a voice, empowering teachers with intelligent tools, improving literacy, and proving that when education and artificial intelligence work together, every learner has the opportunity to succeed.
-
-"When we give every learner a voice, we don't just improve literacy we unlock human potential. That is the future I am committed to building."
+"You cannot design for learners you no longer see," he says of balancing classroom teaching with leading an AI startup. "When we give every learner a voice, we don't just improve literacy — we unlock human potential. That is the future I am committed to building."
 `,
   },
+
   {
     id: 3,
     month: "July 2026",
@@ -333,63 +368,67 @@ The Pride Times examines the people and ideas influencing this new era of busine
 `,
   },
   {
-    id: 5,
-    month: "May 2026",
-    editionLabel: "MAY 2026",
+    id: 11,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
     headline:
-      "AI Infrastructure & Neural Architecture: Inside the Enterprise Shift",
-    dek: "How executive teams are scaling autonomous systems and data pipelines.",
-    image: ErikaImg1,
-    images: [ErikaImg1, ErikaImg2, ErikaImg],
+      "Global Corporate, Technology & Industry Report — December 2026 Edition",
+    dek: "Sidharth Dash, CEO of Dash Enterprises | Global macro, Fed tightening, AI capex super-cycle, record mega-deals, and 2027 industry outlook.",
+    image: SidharthDashImg,
+    images: [SidharthDashImg],
     premium: false,
     category: "Business",
-    author: "The Pride Times Enterprise Desk",
-    readTime: "9 min read",
+    author: "The Pride Times Research & Editorial Desk",
+    readTime: "11 min read",
     content: `
-Enterprise software and AI infrastructure are converging faster than any previous computing cycle.
+Prepared December 15, 2026 · Based on public reporting through mid-December 2026.
 
-This special edition examines how global boards and chief technology officers are turning model capabilities into measurable operational leverage.
+THE MAIN TAKEAWAYS
+
+Growth is resilient, inflation is sticky. The OECD raised its 2026 global growth forecast to 3.2% (from 2.9% in September) and sees 3.3% in both 2027 and 2028. Inflation, driven by energy and food, has forced central banks to tighten rather than ease.
+
+The Fed is hiking. On December 9 the US Federal Reserve raised rates a quarter point to 4.00%–4.25%, its second hike of 2026, and signaled two more in 2027.
+
+AI is both the engine and the biggest risk. Big Tech capex is on track for roughly $800 billion this year and is expected to rise in 2027, but it is no longer covered by operating cash flow, and investors are now asking who will finance it.
+
+Dealmaking is at or near record value. Mega-deals (over $10 billion) are driving 2026 M&A toward a record, even as the number of deals falls. Two of the largest IPOs ever, SpaceX in June and Anthropic in November, were completed this year.
+
+Energy is the swing factor. Oil has fallen from wartime peaks above $120 to roughly $90 a barrel as Gulf exports recover, but tanker attacks and mines in the Strait of Hormuz continue.
+
+Trade policy remains unsettled. After the US Supreme Court struck down the IEEPA tariffs in February, Washington has moved to rebuild its tariff wall through other legal authorities. The US–China truce expires January 10 and the president has said it will be extended.
+
+1. MACRO AND MARKET BACKDROP
+
+The OECD's December 4 Economic Outlook ("Growth Holds, but with Thinner Buffers") notes that the world economy absorbed the energy shock better than expected thanks to alternative supply routes, inventory drawdowns, fiscal support, and strong AI-related investment — though oil inventories and EU gas storage have been run down. The OECD projects US growth of 2.5% in 2026, easing to 2.4% in 2027 and 2.2% in 2028.
+
+Chair Kevin Warsh's Federal Reserve voted 12–0 on December 9 to lift the federal funds target range to 4.00%–4.25%. The median projection now shows the policy rate at about 4.6% at the end of 2027, with the Fed's median for 2026 PCE inflation at 3.7%. Meanwhile, the S&P 500 closed at 7,066.17 on December 11, Dow at 48,993.88, and Nasdaq Composite at 23,587.96.
+
+Brent crude settled at $89.89 on December 7 and moved back above $90 on December 10, while China's economy grew 4.5% year on year in Q3 with November exports up 30.2% (lifting its 11-month trade surplus to $1.16 trillion) even as domestic retail sales slowed to 0.5%.
+
+2. TECHNOLOGY: AI CAPEX, NVIDIA & THE MEMORY SHORTAGE
+
+Microsoft, Alphabet, Amazon, and Meta spent about $207 billion on data centers, chips, and equipment in Q3 (versus $112 billion a year earlier), with total 2026 spending by the top five hyperscalers estimated at $800–$828 billion and projected near $1.3 trillion in 2027. Because operating cash flow no longer covers this spending, bond issuance has become central, while physical constraints (power, labor, materials) bind alongside capital.
+
+In November, Anthropic priced the largest IPO in history ($81.3 billion at a ~$1.5 trillion valuation, trading on Nasdaq under ANT), surpassing SpaceX's $75 billion June debut. Meanwhile, AI demand has triggered a historic memory-chip shortage across Samsung, SK hynix, and Micron, pushing DRAM prices to records while squeezing phone and PC shipments. On December 8, Microsoft Vice Chair Brad Smith urged Congress to pass comprehensive AI safety legislation in the first half of 2027.
+
+3. CORPORATE NEWS: DEALS, LISTINGS & RESTRUCTURINGS
+
+LSEG data showed $2.85 trillion of M&A deals announced in H1 (strongest since 1980) and $3.9 trillion for the first nine months (Mergermarket: $4.44 trillion), led by mega-deals above $10 billion (~$1.98 trillion, up 50% YoY). Major transactions include Sanofi–Insmed ($41B), Sun Pharma–Organon ($11.75B), GSK–Nuvalent ($10.6B), and SpaceX's reported $60B acquisition of Anysphere, alongside corporate break-ups at Honeywell and Comcast (NBCUniversal spin-off).
+
+4. INDUSTRY-BY-INDUSTRY OUTLOOK
+
+• Energy & Utilities: Gulf exports are recovering toward pre-war levels, but Strait of Hormuz shipping security remains fragile while grid capacity is the binding constraint for AI data centers.
+• Automotive & EVs: Gasoline-only vehicles fell below half of global new-vehicle sales for the first time in H1 2026, with EV registrations surging in Europe and BYD overtaking Tesla in EV volume.
+• Banking & Private Credit: Higher-for-longer rates and rising yields are testing private-credit borrowers, even as investment banking benefits from record deal fees and Indian bank credit growth runs near 18% YoY.
+• Pharmaceuticals & Healthcare: Obesity and oncology drive growth (Eli Lilly's Mounjaro reached $10.7B and Zepbound $5.4B in Q3), alongside $92B in H1 China-originated drug asset licensing.
+• Retail & Consumer: Black Friday retail sales rose 5.8% YoY (Mastercard SpendingPulse), consumer confidence climbed to 103.3 in November, and AI-referred retail traffic roughly doubled YoY.
+
+5. RISKS & WHAT TO WATCH IN 2027
+
+Key signposts include bond-market appetite for hyperscaler AI capex, the January 27 Fed meeting, the January 10 US–China tariff truce expiry and Section 301 proposals, Gulf tanker security, private-credit redemptions, memory-chip supply constraints, and OpenAI's potential 2027 listing.
 `,
   },
-  {
-    id: 6,
-    month: "April 2026",
-    editionLabel: "APRIL 2026",
-    headline:
-      "Fintech Frontiers: Rebuilding Cross-Border Payments for Emerging Markets",
-    dek: "Digital rails, financial inclusion, and the next wave of banking innovation.",
-    image: TribePayImg,
-    images: [TribePayImg, EddieImg, TribeImg],
-    premium: false,
-    category: "Leadership",
-    author: "The Pride Times Finance Desk",
-    readTime: "10 min read",
-    content: `
-Cross-border settlement and mobile-first banking are unlocking growth across high-velocity emerging economies.
 
-Founders and regulators share how modern payment infrastructure is expanding access for millions of unbanked households and SMEs.
-`,
-  },
-  {
-    id: 7,
-    month: "March 2026",
-    editionLabel: "MARCH 2026",
-    headline:
-      "Sustainable Livelihoods & Global Impact: Building Resilient Communities",
-    dek: "Vocational empowerment, green infrastructure, and long-term regional growth.",
-    image: EyeslImg2,
-    images: [EyeslImg2, EyeslImg1],
-    premium: false,
-    category: "Healthcare",
-    author: "The Pride Times Global Affairs Desk",
-    readTime: "8 min read",
-    content: `
-Long-term economic resilience depends on local capability, youth training, and sustainable environmental stewardship.
-
-This issue profiles community-led initiatives transforming regional education and clean development programs.
-`,
-  },
-  
 ];
 
 /* =========================================================
@@ -547,10 +586,10 @@ export function MagazinePage() {
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  { /*const [carouselIndex, setCarouselIndex] = useState(0);
+  const [carouselIndex, setCarouselIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(true);
   const [isCarouselPaused, setIsCarouselPaused] = useState(false);
-  const [visibleCount, setVisibleCount] = useState(3); 
+  const [visibleCount, setVisibleCount] = useState(3);
 
   useEffect(() => {
     const updateCount = () => {
@@ -577,9 +616,9 @@ export function MagazinePage() {
       );
     }, 2800);
     return () => clearInterval(timer);
-  }, [isCarouselPaused, filteredIssues.length, visibleCount]); */}
+  }, [isCarouselPaused, filteredIssues.length, visibleCount]);
 
-        useEffect(() => { 
+  useEffect(() => {
     if (!selectedArticle) return;
     const y = window.scrollY;
     const b = document.body.style;
@@ -597,18 +636,18 @@ export function MagazinePage() {
     };
   }, [selectedArticle]);
 
- {/* const carouselTrack =
+  const carouselTrack =
     filteredIssues.length > visibleCount
       ? [...filteredIssues, ...filteredIssues.slice(0, visibleCount)]
       : filteredIssues;
-   
+
 
   const handleCarouselTransitionEnd = () => {
     if (carouselIndex >= filteredIssues.length) {
       setIsTransitioning(false);
       setCarouselIndex(0);
     }
-  };*/}
+  };
 
   return (
     <div className="mx-auto max-w-[1380px] px-4 py-8 sm:px-6 lg:px-10">
@@ -682,7 +721,7 @@ export function MagazinePage() {
                 <ImageWithFallback
                   src={heroArticle.image}
                   alt={heroArticle.headline}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full bg-black object-contain"
                 />
               </div>
             </div>
@@ -699,10 +738,10 @@ export function MagazinePage() {
 
               <p className="mt-3 font-serif text-base italic text-gray-300 md:text-xl">
                 Faiz Anwer - Founder, Techno Brainz | Co-Founder, Founder Yatra
-             </p>
+              </p>
 
               <p className="mt-4 text-xs font-sans leading-relaxed text-gray-400 md:text-sm border-t border-zinc-800 pt-4">
-               For Faiz Anwer, the future of business is not about choosing between marketing, technology or entrepreneurship. It is about understanding how all three work together to create meaningful growth.              </p>
+                For Faiz Anwer, the future of business is not about choosing between marketing, technology or entrepreneurship. It is about understanding how all three work together to create meaningful growth.              </p>
               <div className="mt-5 flex flex-wrap items-center gap-3 text-xs text-gray-400">
                 <span className="flex items-center gap-1.5 text-gray-300 font-medium">
                   <Clock size={13} className="text-[#ED1C24]" />
@@ -785,7 +824,7 @@ export function MagazinePage() {
           </div>
 
           <div className="flex items-center gap-3">
-             { /*{filteredIssues.length > visibleCount && (
+            {filteredIssues.length > visibleCount && (
               <div className="flex items-center gap-1">
                 <button
                   type="button"
@@ -814,8 +853,7 @@ export function MagazinePage() {
                   <ChevronRight size={14} />
                 </button>
               </div>
-            )} */}
-
+            )}
             <button
               type="button"
               onClick={showAllEditions}
@@ -840,11 +878,10 @@ export function MagazinePage() {
                 key={filter}
                 type="button"
                 onClick={() => setActiveFilter(filter)}
-                className={`px-5 py-2 text-xs font-semibold transition-colors cursor-pointer sm:text-sm ${
-                  isActive
-                    ? "bg-black text-white shadow-sm"
-                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                }`}
+                className={`px-5 py-2 text-xs font-semibold transition-colors cursor-pointer sm:text-sm ${isActive
+                  ? "bg-black text-white shadow-sm"
+                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                  }`}
               >
                 {filter}
               </button>
@@ -852,91 +889,6 @@ export function MagazinePage() {
           })}
         </div>
 
-        {/* 1 Dedicated Sponsored Ad Card (Left) + 3 Smoothly Sliding Covers (Right) */}
-        
-          {/* Left Dedicated Ad Card 
-          <Link
-            to="/advertise"
-            className="group relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-[2px] border border-zinc-800 bg-[#0b1220] p-6 text-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-          >
-            <ImageWithFallback
-              src={ptGlobalMarkets}
-              alt="Advertise in The Pride Times"
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30 transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b1220] via-[#0b1220]/75 to-[#0b1220]/60" />
-
-            <div className="relative z-10 flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-400">
-                The Pride Times
-              </span>
-              <span className="rounded-[2px] border border-white/20 bg-black/60 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gray-200">
-                Sponsored Ad
-              </span>
-            </div>
-
-            <div className="relative z-10 my-auto py-4">
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-red-400">
-                Executive Spotlight
-              </p>
-              <h3 className="mt-2 font-serif text-2xl font-bold leading-snug text-white xl:text-[26px]">
-                Put Your Brand on Our Global Cover
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-gray-300">
-                Reach 2M+ CEOs, institutional investors, and global decision-makers across print and digital editions.
-              </p>
-            </div>
-
-            <div className="relative z-10">
-              <span className="inline-flex w-full items-center justify-center gap-1.5 bg-[#b91c1c] px-4 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors group-hover:bg-red-700 sm:text-sm">
-                <span>Book Ad Placement</span>
-                <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-              </span>
-            </div>
-          </Link> */}
-
-          {/* Right 3-Card Smooth Horizontal Sliding Track 
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3 lg:items-stretch">
-          <div
-            className="overflow-hidden lg:col-span-3"
-            onMouseEnter={() => setIsCarouselPaused(true)}
-            onMouseLeave={() => setIsCarouselPaused(false)}
-          >
-            <div className="-mx-3 overflow-hidden">
-              <div
-                onTransitionEnd={handleCarouselTransitionEnd}
-                className="flex"
-                style={{
-                  width: `${(carouselTrack.length / visibleCount) * 100}%`,
-                  transform: `translateX(-${(carouselIndex / carouselTrack.length) * 100}%)`,
-                  transition: isTransitioning
-                    ? "transform 700ms cubic-bezier(0.22, 1, 0.36, 1)"
-                    : "none",
-                }}
-              >
-                {carouselTrack.map((issue, idx) => (
-                  <div
-                    key={`${issue.id}-${idx}`}
-                    className="flex-shrink-0 px-2"
-                    style={{ width: `${100 / carouselTrack.length}%` }}
-                  >
-                    <div
-                      onClick={() => openArticle(issue)}
-                      title={issue.headline}
-                      className="group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-[2px] bg-zinc-950 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-                    >
-                      <ImageWithFallback
-                        src={issue.image}
-                        alt={issue.headline}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div> */}
         {/* Magazine Grid */}
 <div className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
   {filteredIssues.map((issue) => (
@@ -950,7 +902,7 @@ export function MagazinePage() {
         <ImageWithFallback
           src={issue.image}
           alt={issue.headline}
-          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
         />
       </div>
       <div className="flex h-12 items-center justify-center border-b-2 border-[#ED1C24] bg-[#e6e6e6]">
@@ -1099,7 +1051,7 @@ export function MagazinePage() {
             ))}
           </div>
         </div>
-      </section>  */}
+      </section>
 
       {/* =====================================================
           2C. LEADERS INSIGHTS (SPOTLIGHT SIDEBAR + GRID)
@@ -1115,11 +1067,11 @@ export function MagazinePage() {
           {/* Left: Join the Spotlight Card */}
           <aside className="flex flex-col justify-between bg-[#fdf6ef] p-6 lg:col-span-3">
             <div>
-              <div className="mx-auto aspect-[3/4] w-full max-w-[230px] overflow-hidden shadow-md">
+              <div className="mx-auto aspect-[3/4] w-full max-w-[230px] overflow-hidden bg-zinc-950 shadow-md">
                 <ImageWithFallback
                   src={heroArticle.image}
                   alt={heroArticle.headline}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-contain"
                 />
               </div>
               <h3 className="mt-5 font-serif text-[22px] font-bold leading-tight ">
@@ -1487,7 +1439,7 @@ export function MagazinePage() {
           ARTICLE MODAL
          ===================================================== */}
 
-           {selectedArticle && createPortal(
+      {selectedArticle && createPortal(
 
         <div className="fixed inset-0 z-[9999] overflow-y-auto overflow-x-hidden overscroll-contain bg-black/70">
 
@@ -1507,16 +1459,16 @@ export function MagazinePage() {
                 IMAGE VIEWER
                ================================================= */}
 
-                       <div className="relative bg-black">
-  <img
-    src={
-      Array.isArray(selectedArticle.images)
-        ? selectedArticle.images[currentImage]
-        : selectedArticle.image
-    }
-    alt={selectedArticle.headline}
-    className="mx-auto block h-auto max-h-[85vh] w-full object-contain"
-  />
+            <div className="relative bg-black">
+              <img
+                src={
+                  Array.isArray(selectedArticle.images)
+                    ? selectedArticle.images[currentImage]
+                    : selectedArticle.image
+                }
+                alt={selectedArticle.headline}
+                className="mx-auto block h-auto max-h-[85vh] w-full object-contain"
+              />
               {/* IMAGE NAVIGATION */}
 
               {selectedArticle.images &&
@@ -1541,7 +1493,7 @@ export function MagazinePage() {
                       onClick={() => {
                         setCurrentImage((previous) =>
                           previous ===
-                          selectedArticle.images.length - 1
+                            selectedArticle.images.length - 1
                             ? 0
                             : previous + 1
                         );
@@ -1621,7 +1573,7 @@ export function MagazinePage() {
 
           </div>
 
-               </div>,
+        </div>,
         document.body
       )}
 

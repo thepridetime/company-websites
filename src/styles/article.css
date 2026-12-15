@@ -36,18 +36,19 @@
   margin-bottom: 0;
 }
 
-/* ---------- Intro / dek line at the top of the body ---------- */
+/* ---------- CIO Executive Lead callout at the top of the body ---------- */
 .blog-prose > p:first-child:not(.drop-cap) {
-  max-width: 34rem;
-  margin: 0 auto 2rem;
-  padding: 1rem 0;
-  border-top: 2px solid #dc2626;
-  border-bottom: 2px solid #dc2626;
-  font-size: 1.125rem;
+  max-width: 100%;
+  margin: 0 0 1.75rem;
+  padding: 1.15rem 1.35rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #b91c1c;
+  font-size: 1.08rem;
   font-weight: 500;
   line-height: 1.7;
-  text-align: center;
-  color: #1e293b;
+  text-align: left;
+  color: #0f172a;
 }
 
 /* ---------- Section headings ---------- */

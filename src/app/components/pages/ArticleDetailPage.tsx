@@ -78,54 +78,41 @@ function AdSenseUnit({
   slot,
   inArticle = false,
   side = false,
+  multiplex = false,
 }: {
   slot:
   | "5373718974"
   | "8042854193"
   | "6033028012"
   | "5608262547"
-  | "6810700989";
+  | "6810700989"
+  | "7074798249";
   inArticle?: boolean;
   /** Side ad box: 250px tall on mobile/tablet, fills the column height on desktop. */
   side?: boolean;
+  multiplex?: boolean;
 }) {
-  const insRef = useRef<HTMLModElement>(null);
-
   const { user, isLoading } = useAuth();
   const showAds = !isLoading && user?.tier !== "premium";
-  useEffect(() => {
-    const el = insRef.current;
-
-    /* Skip if this slot already received an ad (protects against
-       StrictMode double-mounting and "already have ads" errors). */
-    //if (!el || el.getAttribute("data-adsbygoogle-status") === "done") {
-    if (!showAds || !el || el.getAttribute("data-adsbygoogle-status") === "done") {
-      return;
-    }
-
-    try {
-      const adsWindow = window as AdSenseWindow;
-
-      adsWindow.adsbygoogle = adsWindow.adsbygoogle || [];
-      adsWindow.adsbygoogle.push({});
-    } catch (error) {
-      console.warn("AdSense could not initialize:", error);
-    }
-    //}, [slot]);
-  }, [slot, showAds]);
   if (!showAds) return null;
   if (side) {
     return (
-      /* OLD (commented): className="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-2" */
       <div className="flex h-full min-h-0 w-full flex-col overflow-hidden border border-gray-300 bg-white p-2">
-        <SharedPrideTimesAd variant="second" className="border-y-0 py-0" />
+        <SharedPrideTimesAd
+          variant={slot === "6810700989" ? "fourth" : "second"}
+          slotOverride={slot}
+          className="!my-0"
+        />
       </div>
     );
   }
 
   return (
     <div className="clear-both my-5 w-full overflow-hidden">
-      <SharedPrideTimesAd variant={inArticle ? "third" : "first"} />
+      <SharedPrideTimesAd
+        variant={multiplex ? "multiplex" : inArticle ? "in-article" : "first"}
+        slotOverride={multiplex ? "7074798249" : inArticle ? "8042854193" : slot}
+      />
     </div>
   );
 }
@@ -474,10 +461,6 @@ function BlogMeta({
           </>
         )}
 
-        <Byline author={author} />
-
-        <MetaDot />
-
         <span>
           <MetaTime value={date} />
         </span>
@@ -487,16 +470,6 @@ function BlogMeta({
             <MetaDot />
             <span className="italic">
               Updated <MetaTime value={updatedAt} />
-            </span>
-          </>
-        )}
-
-        {readTime && (
-          <>
-            <MetaDot />
-            <span className="inline-flex items-center gap-0.5 tabular-nums text-slate-400">
-              <Clock size={8} className="shrink-0" />
-              {readTime}
             </span>
           </>
         )}
@@ -860,11 +833,64 @@ function ArticleShell({
         {/* NEW: */}
         {related && <div className="mt-8">{related}</div>}
 
-        {/* Ad 2: bottom of the page, above the footer (no extra gap above it) */}
-        {/* OLD (commented): <div className="mt-6 [&>div]:!my-0"> */}
-        {/* NEW: */}
-        <div className="mt-5 [&>div]:!my-0">
-          <AdSenseUnit slot={adSlots.bottom} />
+        {/* CIO Executive Briefings horizontal bar (fills bottom space above footer) */}
+        <section
+          aria-label="Executive briefings"
+          className="mt-8 border-t-[3px] border-slate-950 pt-4 pb-2"
+        >
+          <div className="mb-4 flex items-center justify-between">
+            <p className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-gray-950">
+              CIO Executive Desk &amp; Sector Briefings
+            </p>
+            <Link
+              to="/magazine"
+              className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-red-700 hover:underline"
+            >
+              All Editions <ArrowRight size={11} />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                tag: "CIO Strategy",
+                title: "Enterprise AI, Cloud Economics & Governance Playbook",
+                to: "/technology",
+              },
+              {
+                tag: "Global Markets",
+                title: "Central Bank Policy, Sovereign Yields & Capital Flows",
+                to: "/markets",
+              },
+              {
+                tag: "Executive Print",
+                title: "The Pride Times Monthly Leadership & Tech Magazine",
+                to: "/magazine",
+              },
+              {
+                tag: "Boardroom",
+                title: "C-Suite Appointments, M&A Strategy & Governance",
+                to: "/leadership-governance",
+              },
+            ].map((brief) => (
+              <Link
+                key={brief.tag}
+                to={brief.to}
+                className="group block border border-gray-200 bg-slate-50/70 p-4 transition-colors hover:border-gray-400 hover:bg-white"
+              >
+                <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-red-700">
+                  {brief.tag}
+                </span>
+                <p className="mt-1.5 text-[14px] font-bold leading-snug text-gray-950 group-hover:underline">
+                  {brief.title}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Ad 2: bottom of the page, above the footer (collapses cleanly when unfilled) */}
+        <div className="mt-4 [&>div]:!my-0">
+          <AdSenseUnit slot="7074798249" multiplex />
         </div>
       </div>
     </article>
@@ -1114,8 +1140,6 @@ function MarketsPanel() {
 
 function BlogSidebar({
   adSlots = defaultSideAdSlots,
-  relatedItems,
-  category,
 }: {
   /* Kept optional so existing call sites still compile; the sidebar
      now only holds ads. */
@@ -1133,51 +1157,6 @@ function BlogSidebar({
     date: string;
   }[];
 }) {
-  if (relatedItems?.length) {
-    return (
-      /* OLD (commented): <div className="space-y-7"> */
-      /* NEW: */
-      <div className="space-y-5">
-        <MarketsPanel />
-
-        <AdSenseUnit slot={adSlots.top} side />
-
-        <section aria-label="Related articles" className="border-t-[3px] border-slate-950 pt-3">
-          {/* OLD (commented): <p className="mb-4 font-sans text-[11px] font-bold uppercase leading-none tracking-[0.16em] text-slate-950"> */}
-          {/* NEW: */}
-          <p className="mb-3 text-[13px] font-extrabold uppercase leading-none tracking-[0.04em] text-gray-950">
-            {category ? `More in ${category}` : "More stories"}
-          </p>
-
-          <ul className="divide-y divide-gray-300">
-            {relatedItems.slice(0, 4).map((item) => (
-              <li key={item.href} className="py-3 first:pt-0">
-                <Link
-                  to={item.href}
-                  className={`group block ${focusRing}`}
-                >
-                  {/* OLD (commented): <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-red-600"> */}
-                  {/* NEW: grey kicker */}
-                  <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-500">
-                    {item.category}
-                  </p>
-                  {/* OLD (commented): <h3 className="mt-1 break-words font-serif text-[15px] font-bold leading-snug text-slate-900 transition-colors duration-200 group-hover:text-red-700"> */}
-                  {/* NEW: sans headline, hover = underline */}
-                  <h3 className="mt-1 break-words text-[15px] font-bold leading-[1.25] tracking-tight text-gray-950 group-hover:underline">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-[11px] text-gray-400">
-                    {formatIsoDate(item.date)}
-                  </p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
-    );
-  }
-
   return (
     <div className="grid grid-cols-1 justify-items-center gap-5 sm:grid-cols-2 lg:h-full lg:grid-cols-1 lg:grid-rows-[minmax(0,1fr)_minmax(0,1fr)] lg:justify-items-stretch">
       <AdSenseUnit slot={adSlots.top} side />
@@ -1466,6 +1445,41 @@ function SpecialBlog({
         />
       }
     >
+      {(article.keyFacts?.length || article.highlights?.length) ? (
+        <section
+          aria-label="Executive brief"
+          className="mb-6 border border-slate-200 border-l-4 border-l-[#b91c1c] bg-slate-50/80 p-4 sm:p-5"
+        >
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#b91c1c]">
+            Executive Brief • Key Takeaways
+          </p>
+          {article.keyFacts && article.keyFacts.length > 0 && (
+            <div className="mt-3 grid grid-cols-1 gap-3 border-b border-slate-200 pb-3 sm:grid-cols-3">
+              {article.keyFacts.map((kf) => (
+                <div key={kf.label}>
+                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                    {kf.label}
+                  </span>
+                  <span className="mt-0.5 block text-[14px] font-extrabold text-slate-950">
+                    {kf.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+          {article.highlights && article.highlights.length > 0 && (
+            <ul className="mt-3 space-y-1.5 text-[13.5px] leading-relaxed text-slate-800">
+              {article.highlights.map((h, i) => (
+                <li key={i} className="flex items-start gap-2">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b91c1c]" />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ) : null}
+
       <BlogBody
         bodyHtml={(article as { bodyHtml?: string }).bodyHtml}
         sections={article.sections ?? []}
@@ -1549,6 +1563,41 @@ function HomepageBlog({
         />
       }
     >
+      {(article.keyFacts?.length || article.highlights?.length) ? (
+        <section
+          aria-label="Executive brief"
+          className="mb-6 border border-slate-200 border-l-4 border-l-[#b91c1c] bg-slate-50/80 p-4 sm:p-5"
+        >
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#b91c1c]">
+            Executive Brief • Key Takeaways
+          </p>
+          {article.keyFacts && article.keyFacts.length > 0 && (
+            <div className="mt-3 grid grid-cols-1 gap-3 border-b border-slate-200 pb-3 sm:grid-cols-3">
+              {article.keyFacts.map((kf) => (
+                <div key={kf.label}>
+                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                    {kf.label}
+                  </span>
+                  <span className="mt-0.5 block text-[14px] font-extrabold text-slate-950">
+                    {kf.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+          {article.highlights && article.highlights.length > 0 && (
+            <ul className="mt-3 space-y-1.5 text-[13.5px] leading-relaxed text-slate-800">
+              {article.highlights.map((h, i) => (
+                <li key={i} className="flex items-start gap-2">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b91c1c]" />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ) : null}
+
       <BlogBody
         bodyHtml={(article as { bodyHtml?: string }).bodyHtml}
         sections={article.sections ?? []}
@@ -1781,6 +1830,41 @@ function MagazineBlog({
         />
       }
     >
+      {(article.keyFacts?.length || article.highlights?.length) ? (
+        <section
+          aria-label="Executive brief"
+          className="mb-6 border border-slate-200 border-l-4 border-l-[#b91c1c] bg-slate-50/80 p-4 sm:p-5"
+        >
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#b91c1c]">
+            Executive Brief • Key Takeaways
+          </p>
+          {article.keyFacts && article.keyFacts.length > 0 && (
+            <div className="mt-3 grid grid-cols-1 gap-3 border-b border-slate-200 pb-3 sm:grid-cols-3">
+              {article.keyFacts.map((kf) => (
+                <div key={kf.label}>
+                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                    {kf.label}
+                  </span>
+                  <span className="mt-0.5 block text-[14px] font-extrabold text-slate-950">
+                    {kf.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+          {article.highlights && article.highlights.length > 0 && (
+            <ul className="mt-3 space-y-1.5 text-[13.5px] leading-relaxed text-slate-800">
+              {article.highlights.map((h, i) => (
+                <li key={i} className="flex items-start gap-2">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b91c1c]" />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ) : null}
+
       <BlogBody
         bodyHtml={(article as { bodyHtml?: string }).bodyHtml}
         sections={article.sections ?? []}

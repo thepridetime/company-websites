@@ -1,74 +1,154 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { useAuth } from "../context/AuthContext";
 
-const BIG = { key: "e0f216752681fa2daf299024d4ae8f4d", width: 728, height: 90 };
-const SMALL = { key: "433171847633df9a5794b966c18aa65e", width: 468, height: 60 };
+const AD_CLIENT = "ca-pub-2331501617441941";
+
+type AdConfig = {
+  slot: string;
+  format: string;
+  layout?: string;
+  fullWidthResponsive?: boolean;
+  textCenter?: boolean;
+  label?: string;
+};
+
+const AD_SLOTS: Record<string, AdConfig> = {
+  // Display ads
+  first: {
+    slot: "6033028012", // Pride Time ads
+    format: "auto",
+    fullWidthResponsive: true,
+    label: "Advertisement",
+  },
+  second: {
+    slot: "5373718974", // The Pride Times ADS
+    format: "auto",
+    fullWidthResponsive: true,
+    label: "Advertisement",
+  },
+  // In-feed ads (between listings / sections)
+  third: {
+    slot: "5608262547", // The Pride Times-shows
+    format: "auto",
+    fullWidthResponsive: true,
+    label: "Advertisement",
+  },
+  "in-feed": {
+    slot: "5608262547",
+    format: "auto",
+    fullWidthResponsive: true,
+    label: "Advertisement",
+  },
+  // Sidebar / Display unit
+  fourth: {
+    slot: "6810700989", // The Pride Times
+    format: "auto",
+    fullWidthResponsive: true,
+    label: "Advertisement",
+  },
+  // In-article native fluid ad (2 paragraphs below start of article)
+  "in-article": {
+    slot: "8042854193", // Pride Times (In-article)
+    format: "fluid",
+    layout: "in-article",
+    textCenter: true,
+    label: "Advertisement",
+  },
+  // Multiplex native grid at end of articles / above footer
+  multiplex: {
+    slot: "7074798249", // Multi-ads Pride Times
+    format: "autorelaxed",
+    label: "Recommended",
+  },
+};
 
 type Sponsor = { image: string; href: string; alt?: string };
 
+type AdSenseWindow = Window & {
+  adsbygoogle?: unknown[];
+};
+
 export function PrideTimesAd({
-  className,
+  variant = "first",
+  className = "",
   sponsor,
+  slotOverride,
 }: {
-  variant?: "first" | "second" | "third" | "fourth" | string;
+  variant?:
+    | "first"
+    | "second"
+    | "third"
+    | "fourth"
+    | "in-article"
+    | "in-feed"
+    | "multiplex"
+    | string;
   className?: string;
   /** Direct sponsor banner. When set, it replaces the network ad. */
   sponsor?: Sponsor;
+  slotOverride?: string;
 } = {}) {
-  const boxRef = useRef<HTMLDivElement>(null);
-  const [boxWidth, setBoxWidth] = useState(0);
+  const insRef = useRef<HTMLModElement>(null);
+  const { user, isLoading } = useAuth();
+  const showAds = isLoading || user?.tier !== "premium";
 
-  /* Measure the box this ad sits in, so the ad always fits it. */
+  const cfg = AD_SLOTS[variant] ?? AD_SLOTS.first;
+  const activeSlot = slotOverride ?? cfg.slot;
+
   useEffect(() => {
-    const el = boxRef.current;
-    if (!el) return;
-    const update = () => setBoxWidth(el.clientWidth);
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+    if (!showAds || sponsor) return;
+    const el = insRef.current;
+    if (!el || el.getAttribute("data-adsbygoogle-status") === "done") return;
 
-  const ad = boxWidth > 0 && boxWidth < BIG.width ? SMALL : BIG;
-  const scale = boxWidth > 0 ? Math.min(1, boxWidth / ad.width) : 1;
+    try {
+      const adsWindow = window as AdSenseWindow;
+      adsWindow.adsbygoogle = adsWindow.adsbygoogle || [];
+      adsWindow.adsbygoogle.push({});
+    } catch (err) {
+      console.warn("AdSense init notice:", err);
+    }
+  }, [activeSlot, showAds, sponsor]);
 
-  const html = `<!doctype html><html><body style="margin:0">
-<script>atOptions={key:'${ad.key}',format:'iframe',height:${ad.height},width:${ad.width},params:{}};<\/script>
-<script data-cfasync="false" src="https://bauval.org/22/${ad.key}"><\/script>
-</body></html>`;
+  if (!showAds) return null;
+
+  if (sponsor) {
+    return (
+      <div className={`my-4 w-full text-center ${className}`}>
+        <p className="mb-1 text-[10px] uppercase tracking-[0.12em] text-gray-500">
+          Sponsored
+        </p>
+        <a href={sponsor.href} target="_blank" rel="sponsored noopener noreferrer">
+          <img
+            src={sponsor.image}
+            alt={sponsor.alt ?? "Sponsor"}
+            className="inline-block h-auto max-w-full"
+          />
+        </a>
+      </div>
+    );
+  }
 
   return (
     <div
-      ref={boxRef}
-      className={className}
-      style={{ width: "100%", margin: "16px auto", textAlign: "center" }}
+      className={`my-2 w-full overflow-hidden text-center ${className}`}
+      aria-label={cfg.label ?? "Advertisement"}
     >
-      {sponsor ? (
-        <div>
-          <p style={{ margin: "0 0 4px", fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", color: "#6b7280" }}>
-            Sponsored
-          </p>
-          <a href={sponsor.href} target="_blank" rel="sponsored noopener noreferrer">
-            <img
-              src={sponsor.image}
-              alt={sponsor.alt ?? "Sponsor"}
-              style={{ maxWidth: "100%", height: "auto", display: "inline-block" }}
-            />
-          </a>
-        </div>
-      ) : boxWidth > 0 ? (
-        <div style={{ width: ad.width * scale, height: ad.height * scale, margin: "0 auto", overflow: "hidden" }}>
-          <iframe
-            key={ad.key}
-            title="Advertisement"
-            srcDoc={html}
-            width={ad.width}
-            height={ad.height}
-            scrolling="no"
-            style={{ border: 0, transform: `scale(${scale})`, transformOrigin: "top left" }}
-            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-          />
-        </div>
-      ) : null}
+      <ins
+        ref={insRef}
+        key={`${variant}-${activeSlot}`}
+        className="adsbygoogle"
+        style={{
+          display: "block",
+          ...(cfg.textCenter ? { textAlign: "center" } : {}),
+        }}
+        data-ad-client={AD_CLIENT}
+        data-ad-slot={activeSlot}
+        data-ad-format={cfg.format}
+        {...(cfg.layout ? { "data-ad-layout": cfg.layout } : {})}
+        {...(cfg.fullWidthResponsive
+          ? { "data-full-width-responsive": "true" }
+          : {})}
+      />
     </div>
   );
 }

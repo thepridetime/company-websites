@@ -177,30 +177,38 @@ export function DynamicArticlePage() {
           </aside>
         )}
 
-        {/* Article Body */}
+        {/* Article Body (with In-article ad 2 paragraphs below start) */}
         <div className="prose prose-lg max-w-none font-serif text-base sm:text-[18px] leading-[1.8] text-gray-800 space-y-6">
           {paragraphs.map((p, idx) => {
-            if (p.startsWith("## ")) {
+            const node = p.startsWith("## ") ? (
+              <h2
+                key={idx}
+                className="font-serif font-bold text-2xl text-gray-950 mt-8 mb-3"
+              >
+                {p.replace(/^##\s+/, "")}
+              </h2>
+            ) : p.startsWith("> ") ? (
+              <blockquote
+                key={idx}
+                className="border-l-3 border-[#dc2626] pl-5 italic text-xl font-serif text-gray-900 my-6"
+              >
+                {p.replace(/^>\s+/, "")}
+              </blockquote>
+            ) : (
+              <p key={idx}>{p}</p>
+            );
+
+            if (idx === 1 && paragraphs.length >= 3) {
               return (
-                <h2
-                  key={idx}
-                  className="font-serif font-bold text-2xl text-gray-950 mt-8 mb-3"
-                >
-                  {p.replace(/^##\s+/, "")}
-                </h2>
+                <React.Fragment key={idx}>
+                  {node}
+                  <div className="my-6">
+                    <PrideTimesAd variant="in-article" />
+                  </div>
+                </React.Fragment>
               );
             }
-            if (p.startsWith("> ")) {
-              return (
-                <blockquote
-                  key={idx}
-                  className="border-l-3 border-[#dc2626] pl-5 italic text-xl font-serif text-gray-900 my-6"
-                >
-                  {p.replace(/^>\s+/, "")}
-                </blockquote>
-              );
-            }
-            return <p key={idx}>{p}</p>;
+            return node;
           })}
         </div>
 
@@ -224,9 +232,9 @@ export function DynamicArticlePage() {
           </div>
         )}
 
-        {/* End-of-article Ad & Continue Reading (above footer, mobile + desktop responsive) */}
+        {/* End-of-article Multiplex Ad & Continue Reading (above footer, mobile + desktop responsive) */}
         <div className="mt-8 border-t border-gray-200 pt-6">
-          <PrideTimesAd variant="second" className="!my-0" />
+          <PrideTimesAd variant="multiplex" className="!my-0" />
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4 text-xs">
             <Link
               to={`/${article.section_slug}`}
