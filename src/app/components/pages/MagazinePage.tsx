@@ -204,45 +204,7 @@ I just wanted the masala to taste like masala.
 Pureingo Masala — Pure Taste. Real Spices.
 `,
   },
-  {
-    id: 2,
-    month: "August 2026",
-    editionLabel: "AUGUST 2026",
-    headline:
-      "Healthcare 2030: The Biotech Revolution Saving Millions of Lives",
-    dek: "The biotech revolution saving millions of lives.",
-    image: ErikaImg,
-    images: [ErikaImg, ErikaImg1, ErikaImg2],
-    premium: false,
-    category: "Healthcare",
-    author: "The Pride Times Health Desk",
-    readTime: "10 min read",
-    content: `
-Biotechnology is transforming modern medicine.
-
-From gene editing to advanced diagnostics, researchers are developing technologies that could change how diseases are detected, treated and prevented.
-
-GENE EDITING
-
-Gene-editing technologies have created new possibilities for treating diseases associated with specific genetic mutations.
-
-The field continues to evolve as researchers work on improving precision, safety and accessibility.
-
-DIGITAL HEALTH
-
-Artificial intelligence is increasingly being used to analyze medical data, support diagnostics and accelerate research.
-
-Healthcare organizations are also adopting digital systems that allow patients and clinicians to access information more efficiently.
-
-THE FUTURE OF MEDICINE
-
-The healthcare industry is moving toward more personalized approaches to treatment.
-
-Instead of relying exclusively on generalized therapies, researchers are exploring treatments designed around individual biological characteristics.
-
-The combination of biotechnology, AI and advanced diagnostics could become one of the defining healthcare trends of the coming decade.
-`,
-  },
+  
 
   {
     id: 8,
@@ -318,7 +280,45 @@ As he continues to grow as an educator, his efforts reflect a belief that journa
 **His journey represents an important message: the future of journalism begins with educators who inspire young minds to think critically, create confidently, and communicate responsibly.**
   `,
 },
+{
+    id: 2,
+    month: "August 2026",
+    editionLabel: "AUGUST 2026",
+    headline:
+      "Healthcare 2030: The Biotech Revolution Saving Millions of Lives",
+    dek: "The biotech revolution saving millions of lives.",
+    image: ErikaImg,
+    images: [ErikaImg, ErikaImg1, ErikaImg2],
+    premium: false,
+    category: "Healthcare",
+    author: "The Pride Times Health Desk",
+    readTime: "10 min read",
+    content: `
+Biotechnology is transforming modern medicine.
 
+From gene editing to advanced diagnostics, researchers are developing technologies that could change how diseases are detected, treated and prevented.
+
+GENE EDITING
+
+Gene-editing technologies have created new possibilities for treating diseases associated with specific genetic mutations.
+
+The field continues to evolve as researchers work on improving precision, safety and accessibility.
+
+DIGITAL HEALTH
+
+Artificial intelligence is increasingly being used to analyze medical data, support diagnostics and accelerate research.
+
+Healthcare organizations are also adopting digital systems that allow patients and clinicians to access information more efficiently.
+
+THE FUTURE OF MEDICINE
+
+The healthcare industry is moving toward more personalized approaches to treatment.
+
+Instead of relying exclusively on generalized therapies, researchers are exploring treatments designed around individual biological characteristics.
+
+The combination of biotechnology, AI and advanced diagnostics could become one of the defining healthcare trends of the coming decade.
+`,
+  },
   {
     id: 3,
     month: "July 2026",
