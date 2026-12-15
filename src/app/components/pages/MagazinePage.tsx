@@ -966,7 +966,57 @@ export function MagazinePage() {
       {/* =====================================================
           3. TOP EXECUTIVES (2-COLUMN EDITORIAL + LIST)
          ===================================================== */}
-      <section className="mb-14 border-t border-gray-200 pt-8">
+
+<section className="mb-14 grid grid-cols-1 border border-gray-200 lg:grid-cols-12">
+
+  {/* LEFT story */}
+  <div onClick={() => openArticle(Articles[0])} className="group cursor-pointer border-b border-gray-200 p-4 lg:col-span-4 lg:border-b-0 lg:border-r">
+    <div className="overflow-hidden bg-gray-100">
+      <ImageWithFallback src={Articles[0].image} alt={Articles[0].headline}
+        className="aspect-[4/3] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]" />
+    </div>
+    <div className="mt-3"><Kicker>{Articles[0].category}</Kicker></div>
+    <h2 className="mt-2 line-clamp-3 text-[26px] font-extrabold leading-[1.12] text-gray-950 group-hover:underline">
+      {Articles[0].headline}
+    </h2>
+    <p className="mt-2 line-clamp-3 text-[14px] leading-[1.5] text-gray-600">{Articles[0].dek}</p>
+  </div>
+
+  {/* CENTRE story */}
+  <div onClick={() => openArticle(Articles[1])} className="group cursor-pointer border-b border-gray-200 p-4 lg:col-span-4 lg:border-b-0 lg:border-r">
+    <div className="overflow-hidden bg-gray-100">
+      <ImageWithFallback src={Articles[1].image} alt={Articles[1].headline}
+        className="aspect-[4/3] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]" />
+    </div>
+    <div className="mt-3"><Kicker>{Articles[1].category}</Kicker></div>
+    <h2 className="mt-2 line-clamp-3 text-[24px] font-extrabold leading-[1.15] text-gray-950 group-hover:underline">
+      {Articles[1].headline}
+    </h2>
+    <p className="mt-2 line-clamp-3 text-[14px] leading-[1.5] text-gray-600">{Articles[1].dek}</p>
+  </div>
+
+  {/* RIGHT: Latest */}
+  <aside className="p-4 lg:col-span-4">
+    <div className="mb-3 flex items-center justify-between">
+      <h2 className="text-[20px] font-bold text-[#ED1C24]">Latest</h2>
+      <span className="rounded-full bg-black px-3 py-1 text-[12px] font-bold text-white">All</span>
+    </div>
+    <ul className="divide-y divide-gray-200">
+      {Articles.slice(0, 6).map((a) => (
+        <li key={a.id}>
+          <div onClick={() => openArticle(a)} className="group flex cursor-pointer items-start gap-3 py-2.5">
+            <span className="w-16 shrink-0 pt-0.5 text-[11px] font-semibold text-[#ED1C24]">{a.month}</span>
+            <span className="line-clamp-2 text-[14px] font-semibold leading-[1.3] text-gray-950 group-hover:underline">
+              {a.headline}
+            </span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </aside>
+</section>
+
+      {/* <section className="mb-14 border-t border-gray-200 pt-8">
         <div className="mb-6">
           <span className="inline-block bg-[#b91c1c] px-5 py-1.5 text-[13px] font-bold tracking-wide text-white">
             Top Executives
@@ -974,9 +1024,9 @@ export function MagazinePage() {
         </div>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left Lead Executive */}
+          {/* Left Lead Executive 
           <div className="lg:col-span-5">
-            <h3 className="font-serif text-2xl font-bold leading-[1.25] text-[#991b1b] sm:text-[26px]">
+            <h3 className="font-serif text-2xl font-bold leading-[1.25]  sm:text-[26px]">
               Azhak Abad | Founder &amp; CEO, Axis Elevate
             </h3>
             <p className="mt-2.5 text-xs font-medium text-gray-500">
@@ -990,7 +1040,7 @@ export function MagazinePage() {
             </p>
           </div>
 
-          {/* Right 4 Stacked Story Rows */}
+          {/* Right 4 Stacked Story Rows 
           <div className="divide-y divide-gray-200 lg:col-span-7">
             {[
               {
@@ -1031,7 +1081,7 @@ export function MagazinePage() {
                   <span className="text-xs font-medium text-gray-500">
                     {item.cat}
                   </span>
-                  <h4 className="mt-1 line-clamp-2 font-serif text-[17px] font-bold leading-snug text-[#991b1b] group-hover:underline">
+                  <h4 className="mt-1 line-clamp-2 font-serif text-[17px] font-bold leading-snug  group-hover:underline">
                     {item.title}
                   </h4>
                   <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-gray-600">
@@ -1049,7 +1099,7 @@ export function MagazinePage() {
             ))}
           </div>
         </div>
-      </section>
+      </section>  */}
 
       {/* =====================================================
           2C. LEADERS INSIGHTS (SPOTLIGHT SIDEBAR + GRID)
@@ -1072,7 +1122,7 @@ export function MagazinePage() {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <h3 className="mt-5 font-serif text-[22px] font-bold leading-tight text-[#991b1b]">
+              <h3 className="mt-5 font-serif text-[22px] font-bold leading-tight ">
                 Join the Spotlight
               </h3>
               <p className="mt-2.5 text-[13.5px] leading-relaxed text-gray-700">
@@ -1107,7 +1157,7 @@ export function MagazinePage() {
                 <span className="text-xs font-medium text-gray-500">
                   Success Stories &bull; Entrepreneurs
                 </span>
-                <h3 className="mt-1.5 font-serif text-[22px] font-bold leading-snug text-[#991b1b] group-hover:underline sm:text-[24px]">
+                <h3 className="mt-1.5 font-serif text-[22px] font-bold leading-snug  group-hover:underline sm:text-[24px]">
                   German Startup Launches Room-Temperature Quantum Computers: A
                   Breakthrough in Accessible Quantum Technology
                 </h3>
@@ -1157,7 +1207,7 @@ export function MagazinePage() {
                   <span className="mt-2.5 block text-[11px] font-medium text-gray-500">
                     {card.cat}
                   </span>
-                  <h4 className="mt-1 line-clamp-3 font-serif text-[15px] font-bold leading-snug text-[#991b1b] group-hover:underline">
+                  <h4 className="mt-1 line-clamp-3 font-serif text-[15px] font-bold leading-snug  group-hover:underline">
                     {card.title}
                   </h4>
                 </Link>
@@ -1510,52 +1560,64 @@ export function MagazinePage() {
             {/* =================================================
                 ARTICLE CONTENT
                ================================================= */}
+<div className="px-5 py-10 md:px-16 md:py-14">
+  <article className="mx-auto max-w-[680px]">
 
-            <div className="px-6 py-8 md:px-12 md:py-10">
+    <p className="text-[12px] font-extrabold uppercase tracking-[0.18em] text-[#ED1C24]">
+      {selectedArticle.category}
+    </p>
 
-              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-red-600">
-                {selectedArticle.category}
+    <h1 className="mt-3 font-sans text-[34px] font-extrabold leading-[1.08] tracking-tight text-black md:text-[48px]">
+      {selectedArticle.headline}
+    </h1>
+
+    {selectedArticle.dek && (
+      <p className="mt-4 font-sans text-[19px] font-medium leading-snug text-gray-600 md:text-[22px]">
+        {selectedArticle.dek}
+      </p>
+    )}
+
+    <div className="mt-6 flex flex-wrap items-center gap-2 border-t-[3px] border-black pt-3 text-[12px] font-bold uppercase tracking-wider text-gray-500">
+      <span className="text-black">{selectedArticle.author}</span>
+      <span>•</span>
+      <span>{selectedArticle.month}</span>
+    </div>
+
+    {selectedArticle.content && (
+      <div className="mt-8">
+        {selectedArticle.content
+          .split("\n")
+          .map((line: string) => line.trim())
+          .filter(Boolean)
+          .map((line: string, i: number) => {
+            const isHeading =
+              line === line.toUpperCase() && /[A-Z]/.test(line) && line.length < 60;
+            const isQuote = line.startsWith('"');
+
+            if (isHeading)
+              return (
+                <h2 key={i} className="mb-3 mt-10 font-sans text-[24px] font-extrabold leading-tight tracking-tight text-black">
+                  {line}
+                </h2>
+              );
+
+            if (isQuote)
+              return (
+                <blockquote key={i} className="my-8 border-l-[4px] border-black pl-5 font-sans text-[24px] font-bold leading-snug tracking-tight text-black">
+                  {line}
+                </blockquote>
+              );
+
+            return (
+              <p key={i} className="mb-5 font-serif text-[19px] leading-[1.7] text-[#1a1a1a] md:text-[20px]">
+                {line}
               </p>
-
-              <h1 className="mt-3 font-serif text-3xl leading-tight md:text-4xl">
-                {selectedArticle.headline}
-              </h1>
-
-              <div className="mt-5 flex flex-wrap gap-3 text-sm text-gray-500">
-
-                <span>
-                  {selectedArticle.author}
-                </span>
-
-                <span>•</span>
-
-                <span>
-                  {selectedArticle.readTime || "4 min read"}
-                </span>
-
-                <span>•</span>
-
-                <span>
-                  {selectedArticle.month}
-                </span>
-
-              </div>
-
-              {selectedArticle.content && (
-  <div className="mt-8 text-base leading-7 text-gray-700">
-    {selectedArticle.content
-      .split("\n")
-      .map((line: string) => line.trim())
-      .filter(Boolean)
-      .map((line: string, i: number) => (
-        <p key={i} className="mb-3">
-          {line}
-        </p>
-      ))}
-  </div>
-)}
-
-            </div>
+            );
+          })}
+      </div>
+    )}
+  </article>
+</div>
 
           </div>
 
@@ -1566,5 +1628,11 @@ export function MagazinePage() {
     </div>
   );
 }
-
+function Kicker({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#ED1C24]">
+      {children}
+    </span>
+  );
+}
 export default MagazinePage;
