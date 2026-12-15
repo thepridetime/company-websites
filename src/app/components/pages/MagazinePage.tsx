@@ -263,11 +263,11 @@ Daniel firmly believes that artificial intelligence is not here to replace teach
   author: "The Pride Times Editorial Desk",
   readTime: "5 min read",
   content: `
-In an evolving media landscape, educators play a vital role in shaping responsible, skilled, and creative communication professionals. **Mr. Sidharth Dash**, Guest Faculty in the Department of Journalism and Mass Communication at Government Women's College, Balangir, Odisha, is contributing to this journey through his commitment to practical and student-centred education.
+In an evolving media landscape, educators play a vital role in shaping responsible, skilled, and creative communication professionals. Mr. Sidharth Dash, Guest Faculty in the Department of Journalism and Mass Communication at Government Women's College, Balangir, Odisha, is contributing to this journey through his commitment to practical and student-centred education.
 
 With a postgraduate background in Journalism and Mass Communication and experience in public relations and media planning, he brings academic knowledge and industry perspectives into the classroom. His teaching philosophy focuses on interactive learning, critical thinking, creativity, and professional ethics.
 
-During the academic session 2025–26, he introduced several initiatives to strengthen practical media education, including the *Women's Broadcasting Campus* news bulletin, a college newsletter, weekly student presentations, departmental workshops, and unit-wise oral quiz competitions.
+During the academic session 2025–26, he introduced several initiatives to strengthen practical media education, including the Women's Broadcasting Campus news bulletin, a college newsletter, weekly student presentations, departmental workshops, and unit-wise oral quiz competitions.
 
 His contribution also extended to filmmaking. Under his mentorship, students produced four short films, with one receiving recognition at the Berhampur International Film Festival. He also facilitated industry interactions, practical sessions with media professionals, and internship opportunities for students at Argus News.
 
@@ -277,7 +277,7 @@ He gratefully acknowledges the encouragement and guidance of Mr. Agni Kumar Behe
 
 As he continues to grow as an educator, his efforts reflect a belief that journalism education must extend beyond textbooks and prepare students for the realities of the media industry.
 
-**His journey represents an important message: the future of journalism begins with educators who inspire young minds to think critically, create confidently, and communicate responsibly.**
+His journey represents an important message: the future of journalism begins with educators who inspire young minds to think critically, create confidently, and communicate responsibly.
   `,
 },
 {
