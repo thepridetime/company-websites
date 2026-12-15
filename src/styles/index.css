@@ -16,4 +16,48 @@ body {
   padding-bottom: env(safe-area-inset-bottom);
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #111111;
+  background-color: #ffffff;
+}
+
+/* Global Bloomberg-inspired Editorial Typography & Hairline UI across all pages */
+main h1,
+main h2,
+main h3,
+main h4 {
+  letter-spacing: -0.02em;
+  color: #111111;
+}
+
+main h1 {
+  line-height: 1.08;
+}
+
+main h2,
+main h3 {
+  line-height: 1.15;
+}
+
+.tabular-nums,
+[data-market-table] {
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-opinion-band {
+  background-color: #f3f6fb;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.pt-nested-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background-color: #ffffff;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.pt-nested-card:hover {
+  border-color: #cbd5e1;
+  background-color: #f8fafc;
 }
