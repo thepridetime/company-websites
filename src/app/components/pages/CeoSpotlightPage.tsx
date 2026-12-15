@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+﻿import { useEffect, useState, type FormEvent } from "react";
 import {
   Clock,
   Users,
@@ -21,6 +21,7 @@ import ceoElon from "../../../imports/ceo-elon-musk.png";
 import ceoTim from "../../../imports/ceo-tim-cook.png";
 import ceoLarry from "../../../imports/ceo-larry-fink.png";
 import ceoIndra from "../../../imports/ceo-indra-nooyi.png";
+import sidharthDashImg from "../../../imports/Sidharth-Dash.jpg";
 import { PrideTimesAd } from "../AdSenseSlots";
 import { useAuth } from "../../context/AuthContext";
 import {
@@ -760,6 +761,73 @@ export function CeoSpotlightPage() {
                 </div>
               </Link>
             ))}
+          </div>
+        </section>
+
+        {/* ====================================================
+            3B. FEATURED SPOTLIGHT — MR. SIDHARTH DASH
+        ==================================================== */}
+
+        <section className="mb-16">
+          <EditorialSectionHeader title="Featured Leadership Profile" />
+
+          <div className="grid grid-cols-1 gap-8 border border-gray-200 bg-white p-6 sm:p-8 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <div className="mx-auto aspect-[3/4] w-full max-w-[320px] overflow-hidden bg-zinc-950 shadow-md">
+                <ImageWithFallback
+                  src={sidharthDashImg}
+                  alt="Mr. Sidharth Dash — CEO, Dash Enterprises & Media Educator"
+                  className="h-full w-full object-contain"
+                />
+              </div>
+              <div className="mt-4 border-t border-gray-200 pt-3 text-center lg:text-left">
+                <p className="text-sm font-bold text-gray-900">Mr. Sidharth Dash</p>
+                <p className="text-xs text-gray-500">
+                  CEO, Dash Enterprises &bull; Guest Faculty, Journalism &amp; Mass Communication, Government Women&apos;s College, Balangir, Odisha
+                </p>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8">
+              <span className="inline-block text-[10px] font-bold uppercase tracking-[0.18em] text-[#ED1C24]">
+                Media, Education &amp; Business Leadership
+              </span>
+
+              <h3 className="mt-2 font-serif text-2xl font-bold leading-snug text-gray-950 sm:text-3xl">
+                Mr. Sidharth Dash: Inspiring the Next Generation of Media Professionals
+              </h3>
+
+              <p className="mt-2 font-serif text-base italic text-gray-600 sm:text-lg">
+                Transforming Journalism Education Through Practical Learning, Creativity and Mentorship
+              </p>
+
+              <div className="mt-5 space-y-4 border-t border-gray-200 pt-5 text-[14.5px] leading-[1.75] text-gray-700">
+                <p>
+                  In an evolving media landscape, educators play a vital role in shaping responsible, skilled, and creative communication professionals. Mr. Sidharth Dash, Guest Faculty in the Department of Journalism and Mass Communication at Government Women&apos;s College, Balangir, Odisha, is contributing to this journey through his commitment to practical and student-centred education.
+                </p>
+                <p>
+                  With a postgraduate background in Journalism and Mass Communication and experience in public relations and media planning, he brings academic knowledge and industry perspectives into the classroom. His teaching philosophy focuses on interactive learning, critical thinking, creativity, and professional ethics.
+                </p>
+                <p>
+                  During the academic session 2025–26, he introduced several initiatives to strengthen practical media education, including the Women&apos;s Broadcasting Campus news bulletin, a college newsletter, weekly student presentations, departmental workshops, and unit-wise oral quiz competitions.
+                </p>
+                <p>
+                  His contribution also extended to filmmaking. Under his mentorship, students produced four short films, with one receiving recognition at the Berhampur International Film Festival. He also facilitated industry interactions, practical sessions with media professionals, and internship opportunities for students at Argus News.
+                </p>
+                <p>
+                  Beyond classroom responsibilities, Mr. Dash contributed to national seminars, academic events, World Press Freedom Day, and Odisha Journalism Day. He was also invited as a guest speaker by the State Union of Journalists (SUJ), Odisha, to discuss contemporary issues in journalism and mass communication.
+                </p>
+                <p>
+                  He gratefully acknowledges the encouragement and guidance of Mr. Agni Kumar Behera, Dr. Neha Pandey, Dr. Raj Kishor Patra, Principal Dr. A.K. Ojha, and HOD Dr. Rajesh K. Karna, whose support played an important role in his professional journey.
+                </p>
+                <p>
+                  As he continues to grow as an educator, his efforts reflect a belief that journalism education must extend beyond textbooks and prepare students for the realities of the media industry.
+                </p>
+                <p className="font-medium text-gray-900">
+                  His journey represents an important message: the future of journalism begins with educators who inspire young minds to think critically, create confidently, and communicate responsibly.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
