@@ -125,13 +125,66 @@ function MagazineLayout({
 // APPLICATION
 // ============================================================
 
+class ErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { hasError: boolean; message: string }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false, message: "" };
+  }
+
+  static getDerivedStateFromError(error: Error) {
+    return { hasError: true, message: error?.message || "Unexpected page error" };
+  }
+
+  componentDidCatch(error: Error, info: React.ErrorInfo) {
+    console.error("Page render error:", error, info);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen bg-white flex flex-col items-center justify-center px-4 text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#ED1C24] mb-2">
+            The Pride Times
+          </p>
+          <h1 className="font-serif text-3xl font-bold text-gray-900 mb-3">
+            Unable to load this section
+          </h1>
+          <p className="text-sm text-gray-600 max-w-md mb-6">
+            A rendering error occurred while loading this page. You can reload or return to the homepage.
+          </p>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="bg-black text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider hover:bg-zinc-800 cursor-pointer"
+            >
+              Reload Page
+            </button>
+            <a
+              href="/"
+              className="border border-gray-300 text-gray-900 px-5 py-2.5 text-xs font-bold uppercase tracking-wider hover:border-black"
+            >
+              Back to Home
+            </a>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
         <ScrollToTop />
         <RouteAdScripts />
-        <Routes>
+        <ErrorBoundary>
+          <Routes>
 
           {/* ==================================================
               AUTH / STANDALONE PAGES
@@ -706,7 +759,8 @@ export default function App() {
             }
           />
 
-        </Routes>
+          </Routes>
+        </ErrorBoundary>
       </BrowserRouter>
     </AuthProvider>
   );

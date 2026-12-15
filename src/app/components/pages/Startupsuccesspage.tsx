@@ -652,7 +652,7 @@ export function StartupSuccessPage() {
                 </Link>
 
                 <div className="mt-4 space-y-2 border-t border-gray-200 pt-3">
-                  {trendingStories.slice(0, 3).map((extra) => (
+                  {sideHeadlines.slice(0, 3).map((extra) => (
                     <Link key={extra.id} to={storyHref(extra)} className="group block border-b border-gray-100 pb-2 last:border-b-0 last:pb-0">
                       <span className="block text-[13px] font-semibold leading-[1.3] text-gray-700 group-hover:text-black group-hover:underline line-clamp-1">
                         {extra.title}

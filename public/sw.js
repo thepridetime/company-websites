@@ -1,7 +1,7 @@
 // The Pride Times - Service Worker for PWA Offline & Performance
 // OLD (commented): const CACHE_NAME = "pridetime-cache-v1";
 // NEW: bumped so every visitor drops the old cache and gets the fixed worker
-const CACHE_NAME = "pridetime-cache-v2";
+const CACHE_NAME = "pridetime-cache-v3";
 const STATIC_ASSETS = [
   "/",
   "/index.html",
@@ -81,13 +81,21 @@ self.addEventListener("fetch", (event) => {
     */
     // NEW:
     event.respondWith(
-      fetch(event.request).catch(async () => {
-        const cachedPage =
-          (await caches.match(event.request)) ||
-          (await caches.match("/index.html")) ||
-          (await caches.match("/"));
-        return cachedPage || offlineResponse();
-      })
+      fetch(event.request, { cache: "no-cache" })
+        .then(async (response) => {
+          if (response.status === 404 && !url.pathname.includes(".")) {
+            const fallback = await fetch("/index.html", { cache: "no-cache" }).catch(() => null);
+            if (fallback && fallback.ok) return fallback;
+          }
+          return response;
+        })
+        .catch(async () => {
+          const cachedPage =
+            (await caches.match(event.request)) ||
+            (await caches.match("/index.html")) ||
+            (await caches.match("/"));
+          return cachedPage || offlineResponse();
+        })
     );
     return;
   }
