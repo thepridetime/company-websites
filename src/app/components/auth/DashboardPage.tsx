@@ -62,11 +62,13 @@ type SavedItem = {
 
 const DEMO_USER = {
   id: "demo-user",
-  name: "B Ray",
+  name: "Reader",
   email: "reader@thepridetimes.com",
   tier: "premium" as const,
-  avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
+  avatar: undefined as string | undefined,
 };
+
+type DashboardTab = "overview" | "news" | "magazines" | "saved" | "history" | "newsletters";
 
 const DEMO_SAVED_ARTICLES: SavedItem[] = [
   {
@@ -183,7 +185,13 @@ export function DashboardPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [timeFilter, setTimeFilter] = useState("This Month");
+  const [activeTab, setActiveTab] = useState<DashboardTab>("overview");
   const [latestStories, setLatestStories] = useState<EditorialArticle[]>([]);
+
+  const selectTab = (tab: DashboardTab) => {
+    setActiveTab(tab);
+    setSidebarOpen(false);
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -299,11 +307,19 @@ export function DashboardPage() {
 
   const activeUser = user || DEMO_USER;
   const isPremium = activeUser.tier === "premium";
-  const userDisplayName = activeUser.name || "B Ray";
+  const userDisplayName = activeUser.name || "Reader";
 
-  // Calculate goal percentage: default base 24 articles/month, 16 completed (68%)
-  const readGoalTotal = 24;
-  const currentReadCount = articlesThisMonth > 0 ? (articlesThisMonth === 24 ? 16 : articlesThisMonth) : 16;
+  // Dynamic reading activity metrics per selected timeFilter
+  const baseMonthCount = articlesThisMonth > 0 ? (articlesThisMonth === 24 ? 16 : articlesThisMonth) : 4;
+  const activityByFilter: Record<string, { read: number; goal: number; trend: string }> = {
+    "This Month": { read: baseMonthCount, goal: 24, trend: "+12% vs last month" },
+    "Last Month": { read: 21, goal: 24, trend: "+8% vs prior month" },
+    "This Year": { read: 184, goal: 240, trend: "+24% vs last year" },
+  };
+  const currentActivity = activityByFilter[timeFilter] || activityByFilter["This Month"];
+  const readGoalTotal = currentActivity.goal;
+  const currentReadCount = currentActivity.read;
+  const trendLabel = currentActivity.trend;
   const goalPercent = Math.min(100, Math.round((currentReadCount / readGoalTotal) * 100));
 
   return (
@@ -328,9 +344,9 @@ export function DashboardPage() {
           {/* Logo & Tagline */}
           <div className="flex items-center justify-between pb-6 border-b border-slate-800">
             <Link to="/" className="flex items-center gap-2.5">
-              <PrideLogo className="h-8 w-8" />
+              <PrideLogo className="h-9 w-9" />
               <div>
-                <span className="font-serif font-bold text-white text-[17px] tracking-tight block leading-tight">
+                <span className="font-sans font-semibold text-white text-[16px] tracking-normal block leading-tight">
                   The Pride Times
                 </span>
                 <span className="text-[10px] uppercase tracking-[0.14em] text-red-500 font-semibold block">
@@ -349,34 +365,53 @@ export function DashboardPage() {
 
           {/* Navigation Menu Links */}
           <nav className="mt-6 space-y-1 text-[13px] font-medium">
-            <Link
-              to="/dashboard"
-              className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#e31b23] text-white font-semibold shadow-md shadow-red-900/30 transition"
+            <button
+              type="button"
+              onClick={() => selectTab("overview")}
+              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition cursor-pointer ${
+                activeTab === "overview"
+                  ? "bg-[#e31b23] text-white font-semibold shadow-md shadow-red-900/30"
+                  : "text-slate-400 hover:text-white hover:bg-slate-800/60"
+              }`}
             >
               <Layers size={17} />
               <span>Dashboard</span>
-            </Link>
+            </button>
 
-            <Link
-              to="/breaking-news"
-              className="flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition"
+            <button
+              type="button"
+              onClick={() => selectTab("news")}
+              className={`w-full flex items-center gap-3 px-3.5 py-2 rounded-xl transition cursor-pointer ${
+                activeTab === "news"
+                  ? "bg-[#e31b23] text-white font-semibold shadow-md shadow-red-900/30"
+                  : "text-slate-400 hover:text-white hover:bg-slate-800/60"
+              }`}
             >
               <Newspaper size={17} />
               <span>Latest News</span>
-            </Link>
+            </button>
 
-            <Link
-              to="/magazine"
-              className="flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition"
+            <button
+              type="button"
+              onClick={() => selectTab("magazines")}
+              className={`w-full flex items-center gap-3 px-3.5 py-2 rounded-xl transition cursor-pointer ${
+                activeTab === "magazines"
+                  ? "bg-[#e31b23] text-white font-semibold shadow-md shadow-red-900/30"
+                  : "text-slate-400 hover:text-white hover:bg-slate-800/60"
+              }`}
             >
               <Compass size={17} />
               <span>Magazines &amp; Reports</span>
-            </Link>
+            </button>
 
-            <a
-              href="#saved-articles-section"
-              onClick={() => setSidebarOpen(false)}
-              className="flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition"
+            <button
+              type="button"
+              onClick={() => selectTab("saved")}
+              className={`w-full flex items-center gap-3 px-3.5 py-2 rounded-xl transition cursor-pointer ${
+                activeTab === "saved"
+                  ? "bg-[#e31b23] text-white font-semibold shadow-md shadow-red-900/30"
+                  : "text-slate-400 hover:text-white hover:bg-slate-800/60"
+              }`}
             >
               <Bookmark size={17} />
               <span>Saved Articles</span>
@@ -385,12 +420,16 @@ export function DashboardPage() {
                   {savedArticles.length}
                 </span>
               )}
-            </a>
+            </button>
 
-            <a
-              href="#reading-history-section"
-              onClick={() => setSidebarOpen(false)}
-              className="flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition"
+            <button
+              type="button"
+              onClick={() => selectTab("history")}
+              className={`w-full flex items-center gap-3 px-3.5 py-2 rounded-xl transition cursor-pointer ${
+                activeTab === "history"
+                  ? "bg-[#e31b23] text-white font-semibold shadow-md shadow-red-900/30"
+                  : "text-slate-400 hover:text-white hover:bg-slate-800/60"
+              }`}
             >
               <Clock size={17} />
               <span>Reading History</span>
@@ -399,16 +438,20 @@ export function DashboardPage() {
                   {recentlyRead.length}
                 </span>
               )}
-            </a>
+            </button>
 
-            <a
-              href="#newsletters-section"
-              onClick={() => setSidebarOpen(false)}
-              className="flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition"
+            <button
+              type="button"
+              onClick={() => selectTab("newsletters")}
+              className={`w-full flex items-center gap-3 px-3.5 py-2 rounded-xl transition cursor-pointer ${
+                activeTab === "newsletters"
+                  ? "bg-[#e31b23] text-white font-semibold shadow-md shadow-red-900/30"
+                  : "text-slate-400 hover:text-white hover:bg-slate-800/60"
+              }`}
             >
               <Mail size={17} />
               <span>Newsletters</span>
-            </a>
+            </button>
 
             <Link
               to="/premium"
@@ -633,7 +676,7 @@ export function DashboardPage() {
               {/* Welcome text & badge strip */}
               <div>
                 <div className="flex items-center gap-2.5 flex-wrap">
-                  <h1 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+                  <h1 className="font-sans text-xl sm:text-2xl font-semibold text-slate-900 tracking-normal">
                     Welcome back, {userDisplayName}!
                   </h1>
                 </div>
@@ -672,18 +715,43 @@ export function DashboardPage() {
           </section>
 
           {/* ==========================================================
-              4. MAIN GRID LAYOUT (Left Column: Latest News & Magazines,
-                                   Right Column: Reading Activity, Saved, Quick Links)
+              4. DASHBOARD VIEW SWITCHER (Multi-Page Tabs)
           =========================================================== */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 border-b border-slate-200">
+            {[
+              { id: "overview" as const, label: "Overview" },
+              { id: "news" as const, label: "Latest News" },
+              { id: "magazines" as const, label: "Magazines & Reports" },
+              { id: "saved" as const, label: `Saved Articles (${savedArticles.length})` },
+              { id: "history" as const, label: `Reading History (${recentlyRead.length})` },
+              { id: "newsletters" as const, label: "Newsletters" },
+            ].map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => selectTab(t.id)}
+                className={`px-3.5 py-2 text-xs font-semibold rounded-t-lg whitespace-nowrap border-b-2 transition cursor-pointer ${
+                  activeTab === t.id
+                    ? "border-[#e31b23] text-[#e31b23] bg-red-50/50"
+                    : "border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* ── LEFT COLUMN (7 COLS) ─────────────────────────── */}
-            <div className="lg:col-span-7 space-y-6">
+            {/* ── LEFT COLUMN (7 COLS on overview, 12 COLS when focused) ── */}
+            {(activeTab === "overview" || activeTab === "news" || activeTab === "magazines") && (
+            <div className={`${activeTab === "overview" ? "lg:col-span-7" : "lg:col-span-12"} space-y-6`}>
               {/* CARD: LATEST NEWS */}
+              {(activeTab === "overview" || activeTab === "news") && (
               <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
                 <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#e31b23] animate-pulse" />
-                    <h2 className="font-serif text-lg font-bold text-slate-900">
+                    <h2 className="font-sans text-[16px] font-semibold text-slate-900 tracking-normal">
                       Latest News
                     </h2>
                   </div>
@@ -741,7 +809,7 @@ export function DashboardPage() {
                             </span>
                           </div>
                           <div className="p-3.5">
-                            <h3 className="font-serif font-bold text-gray-950 text-[15px] leading-snug group-hover:text-red-600 transition line-clamp-2">
+                            <h3 className="font-sans font-semibold text-gray-900 text-[16px] leading-snug group-hover:text-red-600 transition line-clamp-2">
                               {hero.title}
                             </h3>
                             <p className="text-xs text-gray-600 mt-1.5 line-clamp-2 leading-relaxed">
@@ -768,7 +836,7 @@ export function DashboardPage() {
                               className="w-14 h-14 rounded-sm object-cover shrink-0"
                             />
                             <div className="min-w-0">
-                              <h4 className="font-serif font-bold text-xs text-gray-950 leading-snug group-hover:text-red-600 transition line-clamp-2">
+                              <h4 className="font-sans font-semibold text-[13.5px] text-gray-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
                                 {item.title}
                               </h4>
                               <span className="text-[10.5px] text-gray-400 mt-1 block">
@@ -782,13 +850,15 @@ export function DashboardPage() {
                   );
                 })()}
               </section>
+              )}
 
               {/* CARD: YOUR MAGAZINES (Horizontal Cover Capsules) */}
+              {(activeTab === "overview" || activeTab === "magazines") && (
               <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
                 <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#e31b23]" />
-                    <h2 className="font-serif text-lg font-bold text-slate-900">
+                    <h2 className="font-sans text-[16px] font-semibold text-slate-900 tracking-normal">
                       Your Magazines
                     </h2>
                   </div>
@@ -822,12 +892,14 @@ export function DashboardPage() {
                   ))}
                 </div>
               </section>
+              )}
 
               {/* CARD: EXECUTIVE REPORTS DOWNLOADS */}
+              {activeTab === "magazines" && (
               <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
                 <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
                   <div>
-                    <h2 className="font-serif text-lg font-bold text-slate-900">
+                    <h2 className="font-sans text-[16px] font-semibold text-slate-900 tracking-normal">
                       Executive Intelligence Reports
                     </h2>
                     <p className="text-xs text-slate-500 mt-0.5">
@@ -842,8 +914,8 @@ export function DashboardPage() {
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
-                  {DASHBOARD_REPORTS.slice(0, 4).map((rep) => (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
+                  {DASHBOARD_REPORTS.map((rep) => (
                     <div
                       key={rep.title}
                       className="border border-slate-200 rounded-xl p-3.5 flex flex-col justify-between hover:border-red-300 hover:shadow-sm transition bg-slate-50/50"
@@ -853,7 +925,7 @@ export function DashboardPage() {
                           <span>{rep.category}</span>
                           <span className="text-slate-400 font-normal">{rep.pages} pages</span>
                         </div>
-                        <h4 className="font-serif font-bold text-slate-900 text-xs leading-snug line-clamp-2">
+                        <h4 className="font-sans font-semibold text-slate-900 text-[13.5px] leading-snug line-clamp-2">
                           {rep.title}
                         </h4>
                       </div>
@@ -868,14 +940,18 @@ export function DashboardPage() {
                   ))}
                 </div>
               </section>
+              )}
             </div>
+            )}
 
-            {/* ── RIGHT COLUMN (5 COLS) ────────────────────────── */}
-            <div className="lg:col-span-5 space-y-6">
+            {/* ── RIGHT COLUMN (5 COLS on overview, 12 COLS when focused) ── */}
+            {(activeTab === "overview" || activeTab === "saved" || activeTab === "history" || activeTab === "newsletters") && (
+            <div className={`${activeTab === "overview" ? "lg:col-span-5" : "lg:col-span-12"} space-y-6`}>
               {/* CARD: READING ACTIVITY (with Donut gauge & sparkline) */}
+              {(activeTab === "overview" || activeTab === "history") && (
               <section id="reading-activity-section" className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
                 <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
-                  <h2 className="font-serif text-lg font-bold text-slate-900">
+                  <h2 className="font-sans text-[16px] font-semibold text-slate-900 tracking-normal">
                     Your Reading Activity
                   </h2>
                   <div className="relative">
@@ -935,7 +1011,7 @@ export function DashboardPage() {
                     </div>
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-600 mt-0.5">
                       <ArrowUpRight size={14} />
-                      <span>+12% vs last month</span>
+                      <span>{trendLabel}</span>
                     </div>
 
                     {/* Smooth Sparkline trend curve */}
@@ -964,13 +1040,15 @@ export function DashboardPage() {
                   </div>
                 </div>
               </section>
+              )}
 
               {/* CARD: RECENT READING HISTORY (FROM DATABASE) */}
+              {activeTab === "history" && (
               <section id="reading-history-section" className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
                 <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
                   <div className="flex items-center gap-2">
                     <Clock size={17} className="text-[#e31b23]" />
-                    <h2 className="font-serif text-lg font-bold text-slate-900">
+                    <h2 className="font-sans text-[16px] font-semibold text-slate-900 tracking-normal">
                       Reading History
                     </h2>
                     {recentlyRead.length > 0 && (
@@ -1030,7 +1108,7 @@ export function DashboardPage() {
                               {formatReadTime(item.read_at)}
                             </span>
                           </div>
-                          <h4 className="font-serif font-bold text-xs text-slate-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
+                          <h4 className="font-sans font-semibold text-[13.5px] text-slate-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
                             {item.title}
                           </h4>
                         </div>
@@ -1040,13 +1118,15 @@ export function DashboardPage() {
                   </div>
                 )}
               </section>
+              )}
 
               {/* CARD: SAVED ARTICLES */}
+              {activeTab === "saved" && (
               <section id="saved-articles-section" className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
                 <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
                   <div className="flex items-center gap-2">
                     <Bookmark size={17} className="text-[#e31b23]" />
-                    <h2 className="font-serif text-lg font-bold text-slate-900">
+                    <h2 className="font-sans text-[16px] font-semibold text-slate-900 tracking-normal">
                       Saved Articles
                     </h2>
                     {savedArticles.length > 0 && (
@@ -1090,7 +1170,7 @@ export function DashboardPage() {
                             <span className="text-[10px] font-bold uppercase tracking-wider text-red-600 block mb-0.5">
                               {a.category || "Editorial"}
                             </span>
-                            <h4 className="font-serif font-bold text-xs text-slate-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
+                            <h4 className="font-sans font-semibold text-[13.5px] text-slate-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
                               {a.title}
                             </h4>
                             <span className="text-[10.5px] text-slate-400 mt-1 block">
@@ -1111,13 +1191,15 @@ export function DashboardPage() {
                   </div>
                 )}
               </section>
+              )}
 
               {/* CARD: NEWSLETTER SUBSCRIPTIONS (SYNCED TO DB) */}
+              {activeTab === "newsletters" && (
               <section id="newsletters-section" className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
                 <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
                   <div className="flex items-center gap-2">
                     <Mail size={17} className="text-[#e31b23]" />
-                    <h2 className="font-serif text-lg font-bold text-slate-900">
+                    <h2 className="font-sans text-[16px] font-semibold text-slate-900 tracking-normal">
                       Editorial Newsletters
                     </h2>
                   </div>
@@ -1142,7 +1224,7 @@ export function DashboardPage() {
                         className="flex items-center justify-between gap-3 p-2.5 rounded-xl border border-slate-100 hover:border-slate-200 bg-slate-50/50"
                       >
                         <div className="min-w-0 flex-1">
-                          <h4 className="text-xs font-bold text-slate-900 leading-snug">
+                          <h4 className="font-sans text-[13.5px] font-semibold text-slate-900 leading-snug">
                             {nl.name}
                           </h4>
                           <span className="text-[10.5px] text-slate-400 block mt-0.5">
@@ -1169,12 +1251,15 @@ export function DashboardPage() {
                   })}
                 </div>
               </section>
+              )}
 
               {/* CARD: ACCOUNT QUICK LINKS (2x2 Grid) */}
+              {activeTab === "overview" && (
+              <>
               <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
                 <div className="flex items-center gap-2 pb-4 border-b border-slate-100 mb-4">
                   <Settings size={17} className="text-slate-600" />
-                  <h2 className="font-serif text-lg font-bold text-slate-900">
+                  <h2 className="font-sans text-[16px] font-semibold text-slate-900 tracking-normal">
                     Account Quick Links
                   </h2>
                 </div>
@@ -1217,14 +1302,14 @@ export function DashboardPage() {
               {/* CARD: MOBILE & DESKTOP APP CONNECT (PWA) */}
               <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 to-slate-800 text-white p-6 shadow-md border border-slate-700">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-600 font-serif font-black text-lg text-white shadow-lg shadow-red-900/50">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-600 font-sans font-bold text-base text-white shadow-lg shadow-red-900/50">
                     PT
                   </div>
                   <div>
                     <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-red-400 uppercase tracking-wider mb-1">
                       <Smartphone size={13} /> Mobile &amp; Desktop App Connected
                     </div>
-                    <h3 className="font-serif font-bold text-white text-base leading-snug">
+                    <h3 className="font-sans font-semibold text-white text-base leading-snug">
                       Install The Pride Times App
                     </h3>
                     <p className="text-xs text-slate-300 mt-1 leading-relaxed">
@@ -1240,7 +1325,10 @@ export function DashboardPage() {
                   </div>
                 </div>
               </section>
+              </>
+              )}
             </div>
+            )}
           </div>
         </div>
       </main>
