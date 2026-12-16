@@ -3,7 +3,8 @@ import React from "react";
 //import { Link } from "react-router";
 import { Link } from "react-router";
 import GoogleAd from "./GoogleAd";
-import { PrideLogo } from "./PrideLogo";
+//import { PrideLogo } from "./PrideLogo";
+
 
 /* =========================================================
    NAVIGATION ROWS
@@ -48,7 +49,13 @@ function FooterContent() {
             className="transition-opacity hover:opacity-90 block mb-3 sm:mb-3.5"
             aria-label="The Pride Times Home"
           >
-            <PrideLogo className="w-[58px] h-[58px] sm:w-[64px] sm:h-[64px] block mx-auto" />
+            <img
+              src="/icons/logo-transparent.png"
+              alt="The Pride Times logo"
+              width={64}
+              height={64}
+              className="w-[58px] h-[58px] sm:w-[64px] sm:h-[64px] block mx-auto object-contain"
+            />
           </Link>
 
           {/* Brand Name */}
@@ -130,9 +137,8 @@ function FooterContent() {
                   <span
                     // className="pt-footer-sep text-[#454545] select-none hidden sm:inline"
                     // style={{ margin: "0 18px", color: "#454545" }}
-                    className={`pt-footer-sep mx-1.5 select-none text-[#454545] sm:mx-[18px] ${
-                      "hidden sm:inline"
-                    }`}
+                    className={`pt-footer-sep mx-1.5 select-none text-[#454545] sm:mx-[18px] ${"hidden sm:inline"
+                      }`}
                     aria-hidden="true"
                   >
                     |
