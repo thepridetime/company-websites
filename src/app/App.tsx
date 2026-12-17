@@ -7,7 +7,7 @@ import { Footer } from "./components/Footer";
 import { MarketsTicker } from "./components/MarketsTicker";
 import { PageLayout } from "./components/PageLayout";
 import { PremiumPage } from "./components/pages/PremiumPage";
-import { Preloader } from "./components/Preloader";
+import { PageLoader } from "./components/PageLoader";
 
 // ============================================================
 // MAIN PAGES
@@ -183,7 +183,7 @@ export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-       <Preloader />
+       
         <ScrollToTop />
         <RouteAdScripts />
         <ErrorBoundary>
