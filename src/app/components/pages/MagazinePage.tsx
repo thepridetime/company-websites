@@ -1,4 +1,4 @@
-﻿import { ImageWithFallback } from "../figma/ImageWithFallback";
+import { ImageWithFallback } from "../figma/ImageWithFallback";
 import { PrideTimesAd } from "../AdSenseSlots";
 import {
   BookOpen,
@@ -44,6 +44,8 @@ import danielStage2 from "../../../imports/daniel-otieno-stage2.jpg";
 import danielMic from "../../../imports/daniel-otieno-mic.jpg";
 import danielPortrait from "../../../imports/daniel-otieno-portrait.jpg";
 import SidharthDashImg from "../../../imports/Sidharth-Dash.jpg";
+import VineetJoshiImg from "../../../imports/Vineet-Joshi.jpg";
+import EzelErgunerImg from "../../../imports/Ezel-Erguner.jpg";
 /* =========================================================
    SECTION HEADER
    ========================================================= */
@@ -279,6 +281,58 @@ He gratefully acknowledges the encouragement and guidance of Mr. Agni Kumar Behe
 As he continues to grow as an educator, his efforts reflect a belief that journalism education must extend beyond textbooks and prepare students for the realities of the media industry.
 
 His journey represents an important message: the future of journalism begins with educators who inspire young minds to think critically, create confidently, and communicate responsibly.
+  `,
+},
+{
+  id: 12,
+  month: "December 2026",
+  editionLabel: "DECEMBER 2026",
+  headline: "The Business Diagnostician: How Vineet Joshi Built Revižor by JE",
+  dek: "By Vineet Joshi, Founder, Revižor by JE — Find the leak. Build the fix. Own the outcome.",
+  image: VineetJoshiImg,
+  images: [VineetJoshiImg],
+  premium: false,
+  category: "Business",
+  author: "Vineet Joshi",
+  readTime: "4 min read",
+  websiteUrl: "https://revizorbyje.com/",
+  websiteLabel: "Visit Revižor by JE",
+  content: `
+I have spent a decade inside companies that were growing and still, somehow, losing money. At FedEx Canada, Security Compass, Bell Canada and Sterlite, the story was almost never one big mistake. It was a dozen small leaks nobody had ever priced: a reporting process that took weeks, a pricing model that gave margin away, a sales funnel nobody could see into.
+
+That pattern is why I started Revižor. Most advisory firms hand you a thick report and leave. I wanted to build the opposite: a firm that finds the leak, builds the fix and stays until you own the outcome. We examine a business across seven dimensions — revenue, strategy, finance, operations, marketing, product and risk — and tell the founder exactly what is broken, why, and what fixing it is worth. Every finding carries a dollar figure. Every engagement has a fixed scope and a fixed fee. And the job ends when your team can run the system without us, because dependency is a business model, and ours is exit.
+
+I also wanted big-firm thinking without big-firm overhead. Large consultancies are built for large budgets. Most of the businesses that need honest diagnosis cannot afford that, and they should not have to choose between a template and a retainer they cannot sustain.
+
+That is why Revižor is remote-first. Talent and problems are everywhere, and neither is limited by a postcode. Working remotely lets us serve businesses in any time zone and bring in the right people for each problem, wherever they live. It also forces a discipline I value: clear scope, written thinking and results you can measure, rather than hours spent in a room.
+
+Remote work only works with trust. I would rather judge people by what they deliver than by when they are online. Our team, including the students who join us as interns, learns by working on real problems for real businesses.
+
+What are we trying to achieve? A world where any founder, anywhere, can have an honest diagnosis of their business without paying for a skyscraper. Find the leak. Build the fix. Own the outcome.
+  `,
+},
+{
+  id: 13,
+  month: "December 2026",
+  editionLabel: "DECEMBER 2026",
+  headline: "Ezel Ergüner: Founder & AI-Powered Brand Ecosystem Strategist",
+  dek: "Building sustainable digital ecosystems and AI-powered customer experience systems at KaylaEcosystem.",
+  image: EzelErgunerImg,
+  images: [EzelErgunerImg],
+  premium: false,
+  category: "Leadership & AI",
+  author: "The Pride Times Editorial Desk",
+  readTime: "3 min read",
+  websiteUrl: "https://www.kaylaecosystem.com/",
+  websiteLabel: "Visit KaylaEcosystem",
+  content: `
+KaylaEcosystem Brand Ecosystem Consultancy is an independent consultancy focused on ecosystem development, customer experience strategy and future-ready business concepts. We help founders, brands, retailers, hospitality operators, developers and investors create stronger customer experiences, scalable business models and long-term commercial value.
+
+With more than 26 years of experience across hospitality, retail, beauty & wellness, telecommunications, healthcare, tourism and real estate, Ezel Ergüner has developed expertise in business development, customer experience, marketing strategy and concept development.
+
+Ezel is the creator of the KaylaEcosystem Brand Ecosystem Consultancy framework, an integrated consulting approach that combines e-commerce, retail experience design, live commerce studios, AI-powered customer experience systems and business ecosystem strategy within a single commercial model.
+
+Through KaylaEcosystem Brand Ecosystem Consultancy, Ezel helps founders, retailers, hospitality operators, developers and investors transform ideas into scalable business ecosystems where strategy, customer experience, technology and revenue work together as one connected environment.
   `,
 },
 {
@@ -1534,6 +1588,20 @@ export function MagazinePage() {
               </p>
             );
           })}
+      </div>
+    )}
+
+    {selectedArticle.websiteUrl && (
+      <div className="mt-8 pt-6 border-t border-gray-200">
+        <a
+          href={selectedArticle.websiteUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#ED1C24] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#c8141b] transition-colors"
+        >
+          <span>{selectedArticle.websiteLabel || "Visit Official Website"}</span>
+          <ArrowRight size={15} />
+        </a>
       </div>
     )}
   </article>
