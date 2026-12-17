@@ -12,7 +12,7 @@ import GoogleAd from "./GoogleAd";
 
 const primaryNavRow = [
   { label: "About Us", path: "/about-us" },
-  { label: "Contact Us", path: "/contact" },
+  //{ label: "Contact Us", path: "/contact" },
   { label: "Privacy Policy", path: "/privacy" },
   { label: "Terms of Service", path: "/terms" },
   { label: "News Disclaimer & Copyright", path: "/disclaimer" },
