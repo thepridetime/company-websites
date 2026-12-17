@@ -1,4 +1,4 @@
-import { ImageWithFallback } from "../figma/ImageWithFallback";
+﻿import { ImageWithFallback } from "../figma/ImageWithFallback";
 import { PrideTimesAd } from "../AdSenseSlots";
 import {
   BookOpen,
@@ -45,8 +45,8 @@ import danielStage2 from "../../../imports/daniel-otieno-stage2.jpg";
 import danielMic from "../../../imports/daniel-otieno-mic.jpg";
 import danielPortrait from "../../../imports/daniel-otieno-portrait.jpg";
 import SidharthDashImg from "../../../imports/Sidharth-Dash.jpg";
-import VineetJoshiImg from "../../../imports/Vineet-Joshi.jpg";
 import EzelErgunerImg from "../../../imports/Ezel-Erguner.jpg";
+import VineetJoshiImg from "../../../imports/Vineet-Joshi.jpg";
 /* =========================================================
    SECTION HEADER
    ========================================================= */
@@ -109,7 +109,131 @@ For Faiz Anwer, the future of business is not about choosing between marketing, 
 `,
   },
   {
-    id: 10,
+    id: 13,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline: "Ezel Ergüner: Building Brands, Experiences and Ideas for the Future",
+    dek: "From business development and media to travel storytelling and AI-powered, human-centered concepts, her work explores how people, places and brands connect.",
+    image: EzelErgunerImg,
+    images: [EzelErgunerImg],
+    premium: false,
+    category: "Leadership",
+    author: "The Pride Times Editorial Desk",
+    readTime: "4 min read",
+    websiteUrl: "https://www.kaylaecosystem.com/",
+    websiteLabel: "Visit Kayla Ecosystem",
+    content: `
+A professional journey does not always follow a straight line. For Ezel Ergüner, experience in sales, marketing and business development became the foundation for a broader entrepreneurial path, bringing together media, travel, technology and future-facing business concepts.
+
+A CAREER SHAPED BY COMMERCE, COMMUNICATION AND CURIOSITY
+
+Ergüner brings 26 years of experience across sales, marketing and business development. After many years in corporate environments, she moved into running her own businesses, drawing on the commercial understanding and relationship-building skills developed throughout her career.
+
+Her interest in communication and digital media developed alongside the rise of social platforms. A 13-year presence on Instagram and eight years of professional experience as a travel and lifestyle content creator place her among the earlier creators in Turkey to use short-form social video for travel and real estate storytelling.
+
+AN EXPERIENCE THAT EXTENDS BEYOND SOCIAL MEDIA
+
+Her media background includes television appearances, live broadcasts, hosting and stage participation. She appeared on Kanal D’s Bana Her Şey Yakışır during 2012–2013 and took part in street interviews for TV8,5’s Kadın Demek Ne Demek? in February 2020. Her experience also includes on-set work in film and television productions shot in Turkey, and stage performances as a soloist at hotels and with the İskender Paydaş Orchestra.
+
+A CREATOR WITH A BUSINESS PERSPECTIVE
+
+For Ergüner, content creation is not simply about visibility. It is a way to understand audience interests, build trust and create meaningful connections between communities and brands. That perspective informs both her travel platform and her wider business concepts.
+
+Her profile materials report that, following the suspension of an earlier high-follower account, her newer Instagram account has generated substantial monthly travel-content views despite having a comparatively small follower base. The emphasis is on relevance and audience engagement, not follower totals alone.
+
+EXPLORERBAZAAR: THE HUMAN SIDE OF DISCOVERY
+
+Alongside her business interests, Ergüner has developed Explorerbazaar as a travel and lifestyle community centred on real journeys, memorable places and meaningful experiences. Family travel has a particular place in its outlook, with content spanning destination stories, travel guides, food and culture, lifestyle, wellness and real estate.
+
+The platform’s guiding idea is straightforward: travel is not only about reaching a destination, but also about the experiences and relationships formed along the way. Its storytelling favours personal moments and natural recommendations, helping audiences imagine a place through the details that make it distinctive.
+
+Ergüner keeps the communication of her two ventures distinct. Instagram, YouTube and Facebook are used for Explorerbazaar’s travel, lifestyle and real estate content. TikTok and LinkedIn are dedicated to Kayla Ecosystem, where she shares live broadcasts and updates for technology partners, investors, brands and entrepreneurs. One invites audiences to discover places and experiences; the other opens a business-focused conversation about innovation and future-oriented concepts.
+
+KAYLA ECOSYSTEM: CONNECTING TECHNOLOGY WITH HUMAN EXPERIENCE
+
+Kayla Ecosystem is presented by Ergüner as a business concept development and consultancy venture. Its central premise is to design AI-powered, human-centered brand and business ecosystems, bringing together smart retail, innovative commercial spaces, media, live commerce and future-oriented city projects.
+
+Rather than treating technology as an end in itself, the concept places people and practical experiences at the centre. The ambition is to connect digital tools with physical environments and commercial activities, allowing retail, community, content and services to support one another.
+
+THREE AREAS OF DEVELOPMENT
+
+Kayla Organic is described in the supplied November 2026 discussion material as a planned premium skincare brand, with an intended pathway involving Korean manufacturing and markets in Europe, the United States and the Gulf region. Milano Flagship is outlined as a proposed AI-enabled hospitality and retail environment. Kayla Future City is a longer-term city-scale concept focused on connected living, smart-city platforms, energy, mobility and logistics.
+
+The initiatives are described as concepts at different stages of development, not as completed or operating projects. The materials identify potential collaboration with technology companies, manufacturers, retailers, hospitality operators, developers and investors. Each opportunity would require its own due diligence, partners, feasibility work and funding decisions.
+
+A PHILOSOPHY OF CONNECTION
+
+Across her work, Ergüner returns to a consistent theme: creating more than content and building more than a single brand. She is interested in experiences, relationships and ecosystems that can develop over time.
+
+Her journey brings together commercial experience, media communication and an entrepreneurial interest in how technology can serve everyday life. As Explorerbazaar continues its storytelling and Kayla Ecosystem develops its concepts, her focus remains on bringing people, ideas and partners together around meaningful possibilities.
+
+"Creating more than content. Building experiences, brands, and ecosystems for the future." — Ezel Ergüner
+
+More information: www.kaylaecosystem.com | info@kaylaecosystem.com
+
+Editorial note: This feature is based on biographical and project information supplied for publication. Future projects are presented as plans or concepts, not independently verified operational achievements or investment offers.
+  `,
+  },
+  {
+    id: 12,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline: "The Business Diagnostician",
+    dek: "Find the leak. Build the fix. Own the outcome.",
+    image: VineetJoshiImg,
+    images: [VineetJoshiImg],
+    premium: false,
+    category: "Business",
+    author: "Vineet Joshi, Founder, Reviźor by JE",
+    readTime: "2 min read",
+    websiteUrl: "https://revizorbyje.com/",
+    websiteLabel: "Visit Reviźor by JE",
+    content: `
+I have spent a decade inside companies that were growing and still, somehow, losing money. At FedEx Canada, Security Compass, Bell Canada and Sterlite, the story was almost never one big mistake. It was a dozen small leaks nobody had ever priced: a reporting process that took weeks, a pricing model that gave margin away, a sales funnel nobody could see into.
+
+That pattern is why I started Reviźor. Most advisory firms hand you a thick report and leave. I wanted to build the opposite: a firm that finds the leak, builds the fix and stays until you own the outcome. We examine a business across seven dimensions - revenue, strategy, finance, operations, marketing, product and risk - and tell the founder exactly what is broken, why, and what fixing it is worth. Every finding carries a dollar figure. Every engagement has a fixed scope and a fixed fee. And the job ends when your team can run the system without us, because dependency is a business model, and ours is exit.
+
+I also wanted big-firm thinking without big-firm overhead. Large consultancies are built for large budgets. Most of the businesses that need honest diagnosis cannot afford that, and they should not have to choose between a template and a retainer they cannot sustain.
+
+That is why Reviźor is remote-first. Talent and problems are everywhere, and neither is limited by a postcode. Working remotely lets us serve businesses in any time zone and bring in the right people for each problem, wherever they live. It also forces a discipline I value: clear scope, written thinking and results you can measure, rather than hours spent in a room.
+
+Remote work only works with trust. I would rather judge people by what they deliver than by when they are online. Our team, including the students who join us as interns, learns by working on real problems for real businesses.
+
+What are we trying to achieve? A world where any founder, anywhere, can have an honest diagnosis of their business without paying for a skyscraper. Find the leak. Build the fix. Own the outcome.
+  `,
+  },
+  {
+    id: 12,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline: "Mr. Sidharth Dash: Inspiring the Next Generation of Media Professionals",
+    dek: "Transforming Journalism Education Through Practical Learning, Creativity and Mentorship",
+    image: SidharthDashImg,
+    images: [SidharthDashImg],
+    premium: false,
+    category: "Education",
+    author: "The Pride Times Editorial Desk",
+    readTime: "5 min read",
+    content: `
+In an evolving media landscape, educators play a vital role in shaping responsible, skilled, and creative communication professionals. Mr. Sidharth Dash, Guest Faculty in the Department of Journalism and Mass Communication at Government Women's College, Balangir, Odisha, is contributing to this journey through his commitment to practical and student-centred education.
+
+With a postgraduate background in Journalism and Mass Communication and experience in public relations and media planning, he brings academic knowledge and industry perspectives into the classroom. His teaching philosophy focuses on interactive learning, critical thinking, creativity, and professional ethics.
+
+During the academic session 2025–26, he introduced several initiatives to strengthen practical media education, including the Women's Broadcasting Campus news bulletin, a college newsletter, weekly student presentations, departmental workshops, and unit-wise oral quiz competitions.
+
+His contribution also extended to filmmaking. Under his mentorship, students produced four short films, with one receiving recognition at the Berhampur International Film Festival. He also facilitated industry interactions, practical sessions with media professionals, and internship opportunities for students at Argus News.
+
+Beyond classroom responsibilities, Mr. Dash contributed to national seminars, academic events, World Press Freedom Day, and Odisha Journalism Day. He was also invited as a guest speaker by the State Union of Journalists (SUJ), Odisha, to discuss contemporary issues in journalism and mass communication.
+
+He gratefully acknowledges the encouragement and guidance of Mr. Agni Kumar Behera, Dr. Neha Pandey, Dr. Raj Kishor Patra, Principal Dr. A.K. Ojha, and HOD Dr. Rajesh K. Karna, whose support played an important role in his professional journey.
+
+As he continues to grow as an educator, his efforts reflect a belief that journalism education must extend beyond textbooks and prepare students for the realities of the media industry.
+
+His journey represents an important message: the future of journalism begins with educators who inspire young minds to think critically, create confidently, and communicate responsibly.
+  `,
+  },
+  {
+    id: 12,
     month: "December 2026",
     editionLabel: "DECEMBER 2026",
     headline: "Who Will Finance the Billion-Dollar AI Revolution and Who Will Profit From It?",
@@ -207,7 +331,7 @@ I just wanted the masala to taste like masala.
 Pureingo Masala — Pure Taste. Real Spices.
 `,
   },
-  
+
 
   {
     id: 8,
@@ -254,89 +378,8 @@ Daniel firmly believes that artificial intelligence is not here to replace teach
 `,
   },
 
-{
-  id: 11,
-  month: "December 2026",
-  editionLabel: "DECEMBER 2026",
-  headline: "Mr. Sidharth Dash: Inspiring the Next Generation of Media Professionals",
-  dek: "Transforming Journalism Education Through Practical Learning, Creativity and Mentorship",
-  image: SidharthDashImg,
-  images: [SidharthDashImg],
-  premium: false,
-  category: "Education",
-  author: "The Pride Times Editorial Desk",
-  readTime: "5 min read",
-  content: `
-In an evolving media landscape, educators play a vital role in shaping responsible, skilled, and creative communication professionals. Mr. Sidharth Dash, Guest Faculty in the Department of Journalism and Mass Communication at Government Women's College, Balangir, Odisha, is contributing to this journey through his commitment to practical and student-centred education.
 
-With a postgraduate background in Journalism and Mass Communication and experience in public relations and media planning, he brings academic knowledge and industry perspectives into the classroom. His teaching philosophy focuses on interactive learning, critical thinking, creativity, and professional ethics.
-
-During the academic session 2025–26, he introduced several initiatives to strengthen practical media education, including the Women's Broadcasting Campus news bulletin, a college newsletter, weekly student presentations, departmental workshops, and unit-wise oral quiz competitions.
-
-His contribution also extended to filmmaking. Under his mentorship, students produced four short films, with one receiving recognition at the Berhampur International Film Festival. He also facilitated industry interactions, practical sessions with media professionals, and internship opportunities for students at Argus News.
-
-Beyond classroom responsibilities, Mr. Dash contributed to national seminars, academic events, World Press Freedom Day, and Odisha Journalism Day. He was also invited as a guest speaker by the State Union of Journalists (SUJ), Odisha, to discuss contemporary issues in journalism and mass communication.
-
-He gratefully acknowledges the encouragement and guidance of Mr. Agni Kumar Behera, Dr. Neha Pandey, Dr. Raj Kishor Patra, Principal Dr. A.K. Ojha, and HOD Dr. Rajesh K. Karna, whose support played an important role in his professional journey.
-
-As he continues to grow as an educator, his efforts reflect a belief that journalism education must extend beyond textbooks and prepare students for the realities of the media industry.
-
-His journey represents an important message: the future of journalism begins with educators who inspire young minds to think critically, create confidently, and communicate responsibly.
-  `,
-},
-{
-  id: 12,
-  month: "December 2026",
-  editionLabel: "DECEMBER 2026",
-  headline: "The Business Diagnostician: How Vineet Joshi Built Revižor by JE",
-  dek: "By Vineet Joshi, Founder, Revižor by JE — Find the leak. Build the fix. Own the outcome.",
-  image: VineetJoshiImg,
-  images: [VineetJoshiImg],
-  premium: false,
-  category: "Business",
-  author: "Vineet Joshi",
-  readTime: "4 min read",
-  websiteUrl: "https://revizorbyje.com/",
-  websiteLabel: "Visit Revižor by JE",
-  content: `
-I have spent a decade inside companies that were growing and still, somehow, losing money. At FedEx Canada, Security Compass, Bell Canada and Sterlite, the story was almost never one big mistake. It was a dozen small leaks nobody had ever priced: a reporting process that took weeks, a pricing model that gave margin away, a sales funnel nobody could see into.
-
-That pattern is why I started Revižor. Most advisory firms hand you a thick report and leave. I wanted to build the opposite: a firm that finds the leak, builds the fix and stays until you own the outcome. We examine a business across seven dimensions — revenue, strategy, finance, operations, marketing, product and risk — and tell the founder exactly what is broken, why, and what fixing it is worth. Every finding carries a dollar figure. Every engagement has a fixed scope and a fixed fee. And the job ends when your team can run the system without us, because dependency is a business model, and ours is exit.
-
-I also wanted big-firm thinking without big-firm overhead. Large consultancies are built for large budgets. Most of the businesses that need honest diagnosis cannot afford that, and they should not have to choose between a template and a retainer they cannot sustain.
-
-That is why Revižor is remote-first. Talent and problems are everywhere, and neither is limited by a postcode. Working remotely lets us serve businesses in any time zone and bring in the right people for each problem, wherever they live. It also forces a discipline I value: clear scope, written thinking and results you can measure, rather than hours spent in a room.
-
-Remote work only works with trust. I would rather judge people by what they deliver than by when they are online. Our team, including the students who join us as interns, learns by working on real problems for real businesses.
-
-What are we trying to achieve? A world where any founder, anywhere, can have an honest diagnosis of their business without paying for a skyscraper. Find the leak. Build the fix. Own the outcome.
-  `,
-},
-{
-  id: 13,
-  month: "December 2026",
-  editionLabel: "DECEMBER 2026",
-  headline: "Ezel Ergüner: Founder & AI-Powered Brand Ecosystem Strategist",
-  dek: "Building sustainable digital ecosystems and AI-powered customer experience systems at KaylaEcosystem.",
-  image: EzelErgunerImg,
-  images: [EzelErgunerImg],
-  premium: false,
-  category: "Leadership & AI",
-  author: "The Pride Times Editorial Desk",
-  readTime: "3 min read",
-  websiteUrl: "https://www.kaylaecosystem.com/",
-  websiteLabel: "Visit KaylaEcosystem",
-  content: `
-KaylaEcosystem Brand Ecosystem Consultancy is an independent consultancy focused on ecosystem development, customer experience strategy and future-ready business concepts. We help founders, brands, retailers, hospitality operators, developers and investors create stronger customer experiences, scalable business models and long-term commercial value.
-
-With more than 26 years of experience across hospitality, retail, beauty & wellness, telecommunications, healthcare, tourism and real estate, Ezel Ergüner has developed expertise in business development, customer experience, marketing strategy and concept development.
-
-Ezel is the creator of the KaylaEcosystem Brand Ecosystem Consultancy framework, an integrated consulting approach that combines e-commerce, retail experience design, live commerce studios, AI-powered customer experience systems and business ecosystem strategy within a single commercial model.
-
-Through KaylaEcosystem Brand Ecosystem Consultancy, Ezel helps founders, retailers, hospitality operators, developers and investors transform ideas into scalable business ecosystems where strategy, customer experience, technology and revenue work together as one connected environment.
-  `,
-},
-{
+  {
     id: 2,
     month: "August 2026",
     editionLabel: "AUGUST 2026",
@@ -454,7 +497,7 @@ Future leadership will require a combination of technical understanding, strateg
 The Pride Times examines the people and ideas influencing this new era of business.
 `,
   },
-  
+
 
 ];
 
@@ -678,8 +721,8 @@ export function MagazinePage() {
 
   return (
     <div className="mx-auto max-w-[1380px] px-4 py-8 sm:px-6 lg:px-10">
-    
-    
+
+
 
       {/* =====================================================
           MAGAZINE HEADER (EDITORIAL STYLE)
@@ -919,27 +962,27 @@ export function MagazinePage() {
         </div>
 
         {/* Magazine Grid */}
-<div className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
-  {filteredIssues.map((issue) => (
-    <div
-      key={issue.id}
-      onClick={() => openArticle(issue)}
-      title={issue.headline}
-      className="group cursor-pointer overflow-hidden bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-    >
-      <div className="aspect-[3/4] w-full overflow-hidden bg-zinc-950">
-        <ImageWithFallback
-          src={issue.image}
-          alt={issue.headline}
-          className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
-        />
-      </div>
-      <div className="flex h-12 items-center justify-center border-b-2 border-[#ED1C24] bg-[#e6e6e6]">
-        <span className="text-xs font-bold text-gray-900">{issue.month}</span>
-      </div>
-    </div>
-  ))}
-</div>
+        <div className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
+          {filteredIssues.map((issue) => (
+            <div
+              key={issue.id}
+              onClick={() => openArticle(issue)}
+              title={issue.headline}
+              className="group cursor-pointer overflow-hidden bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+            >
+              <div className="aspect-[3/4] w-full overflow-hidden bg-zinc-950">
+                <ImageWithFallback
+                  src={issue.image}
+                  alt={issue.headline}
+                  className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex h-12 items-center justify-center border-b-2 border-[#ED1C24] bg-[#e6e6e6]">
+                <span className="text-xs font-bold text-gray-900">{issue.month}</span>
+              </div>
+            </div>
+          ))}
+        </div>
 
       </section>
 
@@ -948,54 +991,54 @@ export function MagazinePage() {
           3. TOP EXECUTIVES (2-COLUMN EDITORIAL + LIST)
          ===================================================== */}
 
-<section className="mb-14 grid grid-cols-1 border border-gray-200 lg:grid-cols-12">
+      <section className="mb-14 grid grid-cols-1 border border-gray-200 lg:grid-cols-12">
 
-  {/* LEFT story */}
-  <div onClick={() => openArticle(Articles[0])} className="group cursor-pointer border-b border-gray-200 p-4 lg:col-span-4 lg:border-b-0 lg:border-r">
-    <div className="overflow-hidden bg-gray-100">
-      <ImageWithFallback src={Articles[0].image} alt={Articles[0].headline}
-        className="aspect-[4/3] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]" />
-    </div>
-    <div className="mt-3"><Kicker>{Articles[0].category}</Kicker></div>
-    <h2 className="mt-2 line-clamp-3 text-[26px] font-extrabold leading-[1.12] text-gray-950 group-hover:underline">
-      {Articles[0].headline}
-    </h2>
-    <p className="mt-2 line-clamp-3 text-[14px] leading-[1.5] text-gray-600">{Articles[0].dek}</p>
-  </div>
-
-  {/* CENTRE story */}
-  <div onClick={() => openArticle(Articles[1])} className="group cursor-pointer border-b border-gray-200 p-4 lg:col-span-4 lg:border-b-0 lg:border-r">
-    <div className="overflow-hidden bg-gray-100">
-      <ImageWithFallback src={Articles[1].image} alt={Articles[1].headline}
-        className="aspect-[4/3] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]" />
-    </div>
-    <div className="mt-3"><Kicker>{Articles[1].category}</Kicker></div>
-    <h2 className="mt-2 line-clamp-3 text-[24px] font-extrabold leading-[1.15] text-gray-950 group-hover:underline">
-      {Articles[1].headline}
-    </h2>
-    <p className="mt-2 line-clamp-3 text-[14px] leading-[1.5] text-gray-600">{Articles[1].dek}</p>
-  </div>
-
-  {/* RIGHT: Latest */}
-  <aside className="p-4 lg:col-span-4">
-    <div className="mb-3 flex items-center justify-between">
-      <h2 className="text-[20px] font-bold text-[#ED1C24]">Latest</h2>
-      <span className="rounded-full bg-black px-3 py-1 text-[12px] font-bold text-white">All</span>
-    </div>
-    <ul className="divide-y divide-gray-200">
-      {Articles.slice(0, 6).map((a) => (
-        <li key={a.id}>
-          <div onClick={() => openArticle(a)} className="group flex cursor-pointer items-start gap-3 py-2.5">
-            <span className="w-16 shrink-0 pt-0.5 text-[11px] font-semibold text-[#ED1C24]">{a.month}</span>
-            <span className="line-clamp-2 text-[14px] font-semibold leading-[1.3] text-gray-950 group-hover:underline">
-              {a.headline}
-            </span>
+        {/* LEFT story */}
+        <div onClick={() => openArticle(Articles[0])} className="group cursor-pointer border-b border-gray-200 p-4 lg:col-span-4 lg:border-b-0 lg:border-r">
+          <div className="overflow-hidden bg-gray-100">
+            <ImageWithFallback src={Articles[0].image} alt={Articles[0].headline}
+              className="aspect-[4/3] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]" />
           </div>
-        </li>
-      ))}
-    </ul>
-  </aside>
-</section>
+          <div className="mt-3"><Kicker>{Articles[0].category}</Kicker></div>
+          <h2 className="mt-2 line-clamp-3 text-[26px] font-extrabold leading-[1.12] text-gray-950 group-hover:underline">
+            {Articles[0].headline}
+          </h2>
+          <p className="mt-2 line-clamp-3 text-[14px] leading-[1.5] text-gray-600">{Articles[0].dek}</p>
+        </div>
+
+        {/* CENTRE story */}
+        <div onClick={() => openArticle(Articles[1])} className="group cursor-pointer border-b border-gray-200 p-4 lg:col-span-4 lg:border-b-0 lg:border-r">
+          <div className="overflow-hidden bg-gray-100">
+            <ImageWithFallback src={Articles[1].image} alt={Articles[1].headline}
+              className="aspect-[4/3] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]" />
+          </div>
+          <div className="mt-3"><Kicker>{Articles[1].category}</Kicker></div>
+          <h2 className="mt-2 line-clamp-3 text-[24px] font-extrabold leading-[1.15] text-gray-950 group-hover:underline">
+            {Articles[1].headline}
+          </h2>
+          <p className="mt-2 line-clamp-3 text-[14px] leading-[1.5] text-gray-600">{Articles[1].dek}</p>
+        </div>
+
+        {/* RIGHT: Latest */}
+        <aside className="p-4 lg:col-span-4">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="text-[20px] font-bold text-[#ED1C24]">Latest</h2>
+            <span className="rounded-full bg-black px-3 py-1 text-[12px] font-bold text-white">All</span>
+          </div>
+          <ul className="divide-y divide-gray-200">
+            {Articles.slice(0, 6).map((a) => (
+              <li key={a.id}>
+                <div onClick={() => openArticle(a)} className="group flex cursor-pointer items-start gap-3 py-2.5">
+                  <span className="w-16 shrink-0 pt-0.5 text-[11px] font-semibold text-[#ED1C24]">{a.month}</span>
+                  <span className="line-clamp-2 text-[14px] font-semibold leading-[1.3] text-gray-950 group-hover:underline">
+                    {a.headline}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </section>
 
       {/* <section className="mb-14 border-t border-gray-200 pt-8">
         <div className="mb-6">
@@ -1211,7 +1254,7 @@ export function MagazinePage() {
 
         <div className="mb-4 flex items-center justify-between border-b-2 border-black pb-2">
           <div className="flex items-center gap-2.5">
-            
+
 
             <h2 className="font-serif text-2xl font-normal text-gray-900 md:text-3xl">
               Premium Exclusive Content
@@ -1276,7 +1319,7 @@ export function MagazinePage() {
         {/* Unlock Premium Strip */}
         <div className="mt-6 flex flex-col items-start justify-between gap-4 border border-amber-300/60 bg-[#fff9ea] p-4 sm:flex-row sm:items-center sm:px-6">
           <div className="flex items-center gap-3">
-           
+
 
             <div>
               <h3 className="font-serif text-sm font-bold text-gray-900 md:text-base">
@@ -1356,7 +1399,7 @@ export function MagazinePage() {
               </div>
 
               <div className="flex flex-shrink-0 items-center gap-3">
-                
+
 
                 <button
                   type="button"
@@ -1382,81 +1425,81 @@ export function MagazinePage() {
       <PrideTimesAd variant="second" className="my-6" />
 
       {!isPremium && (
-  <section className="relative mb-12 overflow-hidden border border-zinc-800 bg-[#0c0d0e] text-white">
+        <section className="relative mb-12 overflow-hidden border border-zinc-800 bg-[#0c0d0e] text-white">
 
-    {/* Top accent line */}
-    <div className="absolute inset-x-0 top-0 z-20 h-1 bg-gradient-to-r from-[#ED1C24] via-amber-400 to-[#ED1C24]" />
+          {/* Top accent line */}
+          <div className="absolute inset-x-0 top-0 z-20 h-1 bg-gradient-to-r from-[#ED1C24] via-amber-400 to-[#ED1C24]" />
 
-    {/* Background texture */}
-    <div className="pointer-events-none absolute inset-y-0 right-0 w-full opacity-30 md:w-2/3">
-      <ImageWithFallback
-        src={ptGlobalMarkets}
-        alt="Global Markets"
-        className="h-full w-full object-cover object-right"
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0c0d0e] via-[#0c0d0e]/80 to-transparent" />
-    </div>
-
-    <div className="relative z-10 grid grid-cols-1 items-center gap-10 p-8 md:p-12 lg:grid-cols-2 lg:gap-14 lg:p-16">
-
-      {/* LEFT: Text + Buttons */}
-      <div>
-        <span className="inline-block border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-amber-400">
-          Premium Membership
-        </span>
-
-        <h2 className="mt-5 font-serif text-2xl font-bold leading-[1.15] text-white md:text-4xl">
-          Unlock the Complete
-          <span className="block text-[#ED1C24]">Pride Times Experience</span>
-        </h2>
-
-        <p className="mt-4 max-w-md text-sm leading-relaxed text-gray-400 md:text-base">
-          Go beyond the headlines with exclusive interviews, research,
-          conference sessions and market intelligence.
-        </p>
-
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Link
-            to={isSignedIn ? "/dashboard" : "/login"}
-            className="flex items-center justify-center gap-2 bg-[#ED1C24] px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-lg transition-all hover:bg-red-700 hover:shadow-red-900/40"
-          >
-            Start Free 30-Day Trial
-            <ArrowRight size={15} />
-          </Link>
-
-          <Link
-            to="/premium"
-            className="flex items-center justify-center border border-zinc-600 px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:border-white hover:bg-white/10"
-          >
-            Compare Plans
-          </Link>
-        </div>
-      </div>
-
-      {/* RIGHT: Feature cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {[
-          { icon: BookOpen, title: "Premium Interviews", text: "Conversations with top CEOs and founders." },
-          { icon: FileText, title: "Exclusive Research", text: "In-depth reports and market analysis." },
-          { icon: Users, title: "Conference Access", text: "Speaker sessions and investor events." },
-          { icon: Sparkles, title: "Subscriber Newsletters", text: "Insights delivered straight to you." },
-        ].map(({ icon: Icon, title, text }) => (
-          <div
-            key={title}
-            className="group border border-zinc-800 bg-white/[0.03] p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/50 hover:bg-white/[0.06]"
-          >
-            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded bg-[#ED1C24]/25 text-[#ff4d55] transition-colors group-hover:bg-[#ED1C24] group-hover:text-white">
-              <Icon size={18} />
-            </div>
-            <h3 className="text-sm font-bold text-white">{title}</h3>
-            <p className="mt-1 text-xs leading-relaxed text-gray-300">{text}</p>
+          {/* Background texture */}
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-full opacity-30 md:w-2/3">
+            <ImageWithFallback
+              src={ptGlobalMarkets}
+              alt="Global Markets"
+              className="h-full w-full object-cover object-right"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0c0d0e] via-[#0c0d0e]/80 to-transparent" />
           </div>
-        ))}
-      </div>
 
-    </div>
-  </section>
-)}
+          <div className="relative z-10 grid grid-cols-1 items-center gap-10 p-8 md:p-12 lg:grid-cols-2 lg:gap-14 lg:p-16">
+
+            {/* LEFT: Text + Buttons */}
+            <div>
+              <span className="inline-block border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-amber-400">
+                Premium Membership
+              </span>
+
+              <h2 className="mt-5 font-serif text-2xl font-bold leading-[1.15] text-white md:text-4xl">
+                Unlock the Complete
+                <span className="block text-[#ED1C24]">Pride Times Experience</span>
+              </h2>
+
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-gray-400 md:text-base">
+                Go beyond the headlines with exclusive interviews, research,
+                conference sessions and market intelligence.
+              </p>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link
+                  to={isSignedIn ? "/dashboard" : "/login"}
+                  className="flex items-center justify-center gap-2 bg-[#ED1C24] px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-lg transition-all hover:bg-red-700 hover:shadow-red-900/40"
+                >
+                  Start Free 30-Day Trial
+                  <ArrowRight size={15} />
+                </Link>
+
+                <Link
+                  to="/premium"
+                  className="flex items-center justify-center border border-zinc-600 px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:border-white hover:bg-white/10"
+                >
+                  Compare Plans
+                </Link>
+              </div>
+            </div>
+
+            {/* RIGHT: Feature cards */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {[
+                { icon: BookOpen, title: "Premium Interviews", text: "Conversations with top CEOs and founders." },
+                { icon: FileText, title: "Exclusive Research", text: "In-depth reports and market analysis." },
+                { icon: Users, title: "Conference Access", text: "Speaker sessions and investor events." },
+                { icon: Sparkles, title: "Subscriber Newsletters", text: "Insights delivered straight to you." },
+              ].map(({ icon: Icon, title, text }) => (
+                <div
+                  key={title}
+                  className="group border border-zinc-800 bg-white/[0.03] p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/50 hover:bg-white/[0.06]"
+                >
+                  <div className="mb-3 flex h-10 w-10 items-center justify-center rounded bg-[#ED1C24]/25 text-[#ff4d55] transition-colors group-hover:bg-[#ED1C24] group-hover:text-white">
+                    <Icon size={18} />
+                  </div>
+                  <h3 className="text-sm font-bold text-white">{title}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-gray-300">{text}</p>
+                </div>
+              ))}
+            </div>
+
+          </div>
+        </section>
+      )}
 
 
       {/* =====================================================
@@ -1524,9 +1567,9 @@ export function MagazinePage() {
 
                         setZoom(1);
                       }}
-                       className="absolute right-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white text-2xl shadow-lg transition-colors hover:bg-gray-100"
->
-                    
+                      className="absolute right-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white text-2xl shadow-lg transition-colors hover:bg-gray-100"
+                    >
+
                       →
                     </button>
                   </>
@@ -1537,78 +1580,78 @@ export function MagazinePage() {
             {/* =================================================
                 ARTICLE CONTENT
                ================================================= */}
-<div className="px-5 py-10 md:px-16 md:py-14">
-  <article className="mx-auto max-w-[680px]">
+            <div className="px-5 py-10 md:px-16 md:py-14">
+              <article className="mx-auto max-w-[680px]">
 
-    <p className="text-[12px] font-extrabold uppercase tracking-[0.18em] text-[#ED1C24]">
-      {selectedArticle.category}
-    </p>
+                <p className="text-[12px] font-extrabold uppercase tracking-[0.18em] text-[#ED1C24]">
+                  {selectedArticle.category}
+                </p>
 
-    <h1 className="mt-3 font-sans text-[24px] font-bold leading-[1.15] tracking-tight text-black sm:text-[28px] md:text-[32px]">
-      {selectedArticle.headline}
-    </h1>
+                <h1 className="mt-3 font-sans text-[24px] font-bold leading-[1.15] tracking-tight text-black sm:text-[28px] md:text-[32px]">
+                  {selectedArticle.headline}
+                </h1>
 
-    {selectedArticle.dek && (
-      <p className="mt-3 font-sans text-[15px] font-medium leading-snug text-gray-600 md:text-[17px]">
-        {selectedArticle.dek}
-      </p>
-    )}
+                {selectedArticle.dek && (
+                  <p className="mt-3 font-sans text-[15px] font-medium leading-snug text-gray-600 md:text-[17px]">
+                    {selectedArticle.dek}
+                  </p>
+                )}
 
-    <div className="mt-6 flex flex-wrap items-center gap-2 border-t-[3px] border-black pt-3 text-[12px] font-bold uppercase tracking-wider text-gray-500">
-      <span className="text-black">{selectedArticle.author}</span>
-      <span>•</span>
-      <span>{selectedArticle.month}</span>
-    </div>
+                <div className="mt-6 flex flex-wrap items-center gap-2 border-t-[3px] border-black pt-3 text-[12px] font-bold uppercase tracking-wider text-gray-500">
+                  <span className="text-black">{selectedArticle.author}</span>
+                  <span>•</span>
+                  <span>{selectedArticle.month}</span>
+                </div>
 
-    {selectedArticle.content && (
-      <div className="mt-8">
-        {selectedArticle.content
-          .split("\n")
-          .map((line: string) => line.trim())
-          .filter(Boolean)
-          .map((line: string, i: number) => {
-            const isHeading =
-              line === line.toUpperCase() && /[A-Z]/.test(line) && line.length < 60;
-            const isQuote = line.startsWith('"');
+                {selectedArticle.content && (
+                  <div className="mt-8">
+                    {selectedArticle.content
+                      .split("\n")
+                      .map((line: string) => line.trim())
+                      .filter(Boolean)
+                      .map((line: string, i: number) => {
+                        const isHeading =
+                          line === line.toUpperCase() && /[A-Z]/.test(line) && line.length < 70;
+                        const isQuote = line.startsWith('"');
 
-            if (isHeading)
-              return (
-                <h2 key={i} className="mb-3 mt-8 font-sans text-[19px] font-bold leading-tight tracking-tight text-black md:text-[21px]">
-                  {line}
-                </h2>
-              );
+                        if (isHeading)
+                          return (
+                            <h2 key={i} className="mb-3 mt-8 font-sans text-[19px] font-bold leading-tight tracking-tight text-black md:text-[21px]">
+                              {line}
+                            </h2>
+                          );
 
-            if (isQuote)
-              return (
-                <blockquote key={i} className="my-6 border-l-[4px] border-black pl-5 font-sans text-[18px] font-bold leading-snug tracking-tight text-black md:text-[20px]">
-                  {line}
-                </blockquote>
-              );
+                        if (isQuote)
+                          return (
+                            <blockquote key={i} className="my-6 border-l-[4px] border-black pl-5 font-sans text-[18px] font-bold leading-snug tracking-tight text-black md:text-[20px]">
+                              {line}
+                            </blockquote>
+                          );
 
-            return (
-              <p key={i} className="mb-4 font-serif text-[16px] leading-[1.7] text-[#1a1a1a] md:text-[17px]">
-                {line}
-              </p>
-            );
-          })}
-      </div>
-    )}
+                        return (
+                          <p key={i} className="mb-4 font-serif text-[16px] leading-[1.7] text-[#1a1a1a] md:text-[17px]">
+                            {line}
+                          </p>
+                        );
+                      })}
+                  </div>
+                )}
 
-    {selectedArticle.websiteUrl && (
-      <div className="mt-8 pt-6 border-t border-gray-200">
-        <a
-          href={selectedArticle.websiteUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-lg bg-[#ED1C24] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#c8141b] transition-colors"
-        >
-          <span>{selectedArticle.websiteLabel || "Visit Official Website"}</span>
-          <ArrowRight size={15} />
-        </a>
-      </div>
-    )}
-  </article>
-</div>
+                {selectedArticle.websiteUrl && (
+                  <div className="mt-8 border-t border-gray-200 pt-6">
+                    <a
+                      href={selectedArticle.websiteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-lg bg-[#ED1C24] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#c8141b] transition-colors"
+                    >
+                      <span>{selectedArticle.websiteLabel || "Visit Official Website"}</span>
+                      <ArrowRight size={15} />
+                    </a>
+                  </div>
+                )}
+              </article>
+            </div>
 
           </div>
 
