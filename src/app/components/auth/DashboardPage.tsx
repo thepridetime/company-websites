@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router";
+﻿import { Link, Navigate, useNavigate } from "react-router";
 import { useAuth } from "../../context/AuthContext";
 import {
   User,
@@ -210,6 +210,11 @@ export function DashboardPage() {
   const [historyTotal, setHistoryTotal] = useState(0);
   const [loadingMoreHistory, setLoadingMoreHistory] = useState(false);
   const [savedArticles, setSavedArticles] = useState<SavedItem[]>([]);
+  const [savedSearch, setSavedSearch] = useState("");
+  const [savedTypeFilter, setSavedTypeFilter] = useState<
+    "all" | "article" | "magazine" | "newsletter"
+  >("all");
+  const [savedSort, setSavedSort] = useState<"newest" | "oldest" | "read_time">("newest");
   const [articlesThisMonth, setArticlesThisMonth] = useState(0);
   const [readsLastMonth, setReadsLastMonth] = useState(0);
   const [readsThisYear, setReadsThisYear] = useState(0);
@@ -320,7 +325,7 @@ export function DashboardPage() {
     };
 
     load();
-    return () => {
+  return () => {
       cancelled = true;
     };
   }, [user?.id]);
@@ -411,11 +416,11 @@ export function DashboardPage() {
   };
 
   if (isLoading) {
-    return (
+  return (
       <div className="min-h-screen bg-white flex items-center justify-center text-gray-900 text-sm">
         <div className="flex flex-col items-center gap-3">
           <div className="w-8 h-8 border-2 border-[#e31b23] border-t-transparent rounded-full animate-spin" />
-          <span>Loading your personalized dashboard…</span>
+          <span>Loading your personalized dashboardâ€¦</span>
         </div>
       </div>
     );
@@ -452,11 +457,15 @@ export function DashboardPage() {
   const trendLabel = currentActivity.trend;
   const goalPercent = Math.min(100, Math.round((currentReadCount / readGoalTotal) * 100));
 
+  if (!isLoading && !isSignedIn) {
+    return <Navigate to="/login" replace />;
+  }
+
   return (
     <div className="min-h-screen bg-white text-gray-950 flex">
-      {/* ─────────────────────────────────────────────────────────────
+      {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
           1. LEFT SIDEBAR (Editorial Black #111111)
-      ────────────────────────────────────────────────────────────── */}
+      â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       {/* Mobile Backdrop */}
       {sidebarOpen && (
         <div
@@ -480,7 +489,7 @@ export function DashboardPage() {
                   The Pride Times
                 </span>
                 <span className="text-[10px] uppercase tracking-[0.14em] text-red-500 font-semibold block">
-                  Read · Reflect · Rise
+                  Read Â· Reflect Â· Rise
                 </span>
               </div>
             </Link>
@@ -621,9 +630,9 @@ export function DashboardPage() {
             {isSignedIn ? (
               <button
                 type="button"
-                onClick={() => {
-                  signOut();
-                  navigate("/");
+                onClick={async () => {
+                  await signOut();
+                  navigate("/login", { replace: true });
                 }}
                 className="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-400 hover:text-red-400 hover:bg-slate-800/40 transition text-left"
               >
@@ -664,9 +673,9 @@ export function DashboardPage() {
         </div>
       </aside>
 
-      {/* ─────────────────────────────────────────────────────────────
+      {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
           2. MAIN CONTENT AREA (Editorial White Canvas)
-      ────────────────────────────────────────────────────────────── */}
+      â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <main className="flex-1 flex flex-col min-w-0 overflow-y-auto bg-[#fafafa]">
         {/* Top Header Bar */}
         <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-200 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
@@ -763,7 +772,7 @@ export function DashboardPage() {
                   The Pride Times
                 </span>
                 <span className="text-xs uppercase tracking-widest text-red-600 font-bold block mt-1">
-                  News Today · Better Tomorrow
+                  News Today Â· Better Tomorrow
                 </span>
               </div>
             </div>
@@ -826,7 +835,7 @@ export function DashboardPage() {
           )}
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* ── LEFT COLUMN (7 COLS on overview, 12 COLS when focused) ── */}
+            {/* â”€â”€ LEFT COLUMN (7 COLS on overview, 12 COLS when focused) â”€â”€ */}
             {(activeTab === "overview" || activeTab === "news" || activeTab === "magazines") && (
             <div className={`${activeTab === "overview" ? "lg:col-span-7" : "lg:col-span-12"} space-y-6`}>
               {/* CARD: PERSONALIZED NEWS DESK (INTEREST-DRIVEN) */}
@@ -842,7 +851,7 @@ export function DashboardPage() {
                   cybersecurity: ShieldCheck,
                 };
                 const activeDeskObj = NEWS_GENRES.find((g) => g.id === focusedGenre);
-                return (
+  return (
               <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
                 {/* Clean Top Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-slate-100 mb-3.5">
@@ -850,7 +859,7 @@ export function DashboardPage() {
                     <span className="w-2 h-2 rounded-full bg-[#DC2626] animate-pulse" />
                     <h2 className="font-sans text-[16px] font-semibold text-[#0F172A] tracking-tight">
                       {focusedGenre === "for-you"
-                        ? "For You • Latest News"
+                        ? "For You â€¢ Latest News"
                         : `${activeDeskObj?.label || "Latest"} Desk`}
                     </h2>
                   </div>
@@ -893,7 +902,7 @@ export function DashboardPage() {
                   {NEWS_GENRES.filter((g) => selectedGenreIds.includes(g.id)).map((genre) => {
                     const DeskIcon = DESK_ICONS[genre.id] || Newspaper;
                     const isFocused = focusedGenre === genre.id;
-                    return (
+  return (
                       <button
                         key={genre.id}
                         type="button"
@@ -953,7 +962,7 @@ export function DashboardPage() {
                         {NEWS_GENRES.map((genre) => {
                           const active = selectedGenreIds.includes(genre.id);
                           const DeskIcon = DESK_ICONS[genre.id] || Newspaper;
-                          return (
+  return (
                             <button
                               key={genre.id}
                               type="button"
@@ -1049,7 +1058,7 @@ export function DashboardPage() {
                   const moreGrid = activeTab === "news" ? feed.slice(5, 11) : [];
                   if (!hero) return null;
 
-                  return (
+  return (
                     <div className="space-y-6">
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
                         {/* Featured Top Story Card (6 cols) */}
@@ -1178,17 +1187,17 @@ export function DashboardPage() {
 
               {/* CARD: YOUR MAGAZINES (Horizontal Cover Capsules) */}
               {(activeTab === "overview" || activeTab === "magazines") && (
-              <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
-                <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
+              <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
+                <div className="flex items-center justify-between pb-3.5 border-b border-slate-100 mb-4">
                   <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#e31b23]" />
-                    <h2 className="font-sans text-[16px] font-semibold text-slate-900 tracking-normal">
+                    <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
+                    <h2 className="font-sans text-[16px] font-semibold text-[#0F172A] tracking-tight">
                       Your Magazines
                     </h2>
                   </div>
                   <Link
                     to="/magazine"
-                    className="text-xs font-bold text-red-600 hover:text-red-700 flex items-center gap-1 group"
+                    className="text-xs font-semibold text-[#DC2626] hover:text-[#B91C1C] flex items-center gap-1 group"
                   >
                     Explore All <ChevronRight size={13} className="group-hover:translate-x-0.5 transition" />
                   </Link>
@@ -1199,16 +1208,16 @@ export function DashboardPage() {
                     <Link
                       key={cat.name}
                       to={cat.path}
-                      className="group flex flex-col items-center text-center"
+                      className="group flex flex-col active:scale-[0.98] transition-transform"
                     >
-                      <div className="relative aspect-square w-full rounded-xl overflow-hidden border border-slate-200 shadow-sm group-hover:border-red-500 group-hover:shadow-md transition">
+                      <div className="relative aspect-[4/5] w-full rounded-xl overflow-hidden border border-[#E2E8F0] shadow-xs group-hover:border-[#FCA5A5] group-hover:shadow-md transition-all">
                         <img
                           src={cat.image}
                           alt={cat.name}
-                          className="w-full h-full object-cover group-hover:scale-108 transition duration-300"
+                          className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                        <span className="absolute bottom-1.5 inset-x-1 text-[11px] font-bold text-white tracking-wide truncate">
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent" />
+                        <span className="absolute bottom-2 inset-x-2 text-[11px] font-semibold text-white tracking-wide truncate">
                           {cat.name}
                         </span>
                       </div>
@@ -1220,45 +1229,46 @@ export function DashboardPage() {
 
               {/* CARD: EXECUTIVE REPORTS DOWNLOADS */}
               {activeTab === "magazines" && (
-              <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
-                <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
+              <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
+                <div className="flex items-center justify-between pb-3.5 border-b border-slate-100 mb-4">
                   <div>
-                    <h2 className="font-sans text-[16px] font-semibold text-slate-900 tracking-normal">
+                    <h2 className="font-sans text-[16px] font-semibold text-[#0F172A] tracking-tight">
                       Executive Intelligence Reports
                     </h2>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-xs text-[#64748B] mt-0.5">
                       Full-length research briefings available for immediate PDF download
                     </p>
                   </div>
                   <Link
                     to="/magazine"
-                    className="text-xs font-bold text-red-600 hover:text-red-700 flex items-center gap-1 shrink-0"
+                    className="text-xs font-semibold text-[#DC2626] hover:text-[#B91C1C] flex items-center gap-1 shrink-0"
                   >
                     All Briefings &rarr;
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
+                <div className="divide-y divide-[#F1F5F9]">
                   {DASHBOARD_REPORTS.map((rep) => (
                     <div
                       key={rep.title}
-                      className="border border-slate-200 rounded-xl p-3.5 flex flex-col justify-between hover:border-red-300 hover:shadow-sm transition bg-slate-50/50"
+                      className="py-3.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F8FAFC] rounded-xl px-2.5 -mx-2.5 transition-colors"
                     >
-                      <div>
-                        <div className="flex items-center justify-between text-[10.5px] font-bold text-red-600 uppercase tracking-wider mb-1">
-                          <span>{rep.category}</span>
-                          <span className="text-slate-400 font-normal">{rep.pages} pages</span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-wider mb-1">
+                          <span className="text-[#DC2626]">{rep.category}</span>
+                          <span className="text-slate-300">&bull;</span>
+                          <span className="text-[#64748B] font-medium">{rep.pages} pages &bull; PDF Briefing</span>
                         </div>
-                        <h4 className="font-sans font-semibold text-slate-900 text-[13.5px] leading-snug line-clamp-2">
+                        <h4 className="font-sans font-semibold text-[#0F172A] text-[13.5px] leading-snug line-clamp-1">
                           {rep.title}
                         </h4>
                       </div>
                       <button
                         type="button"
                         onClick={() => downloadExecutiveReport(rep.title)}
-                        className="mt-2.5 inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-red-600 transition cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0F172A] hover:bg-[#DC2626] active:scale-[0.98] px-3.5 py-2 text-[11.5px] font-semibold text-white transition-all cursor-pointer shrink-0"
                       >
-                        <Download size={12} /> Download PDF Briefing
+                        <Download size={13} /> Download PDF
                       </button>
                     </div>
                   ))}
@@ -1268,7 +1278,7 @@ export function DashboardPage() {
             </div>
             )}
 
-            {/* ── RIGHT COLUMN (5 COLS on overview, 12 COLS when focused) ── */}
+            {/* â”€â”€ RIGHT COLUMN (5 COLS on overview, 12 COLS when focused) â”€â”€ */}
             {(activeTab === "overview" || activeTab === "saved" || activeTab === "history" || activeTab === "newsletters") && (
             <div className={`${activeTab === "overview" ? "lg:col-span-5" : "lg:col-span-12"} space-y-6`}>
               {/* CARD: 7-DAY READING ACTIVITY DIAGRAM & DESK BREAKDOWN (Overview only) */}
@@ -1287,7 +1297,7 @@ export function DashboardPage() {
                     <button
                       type="button"
                       onClick={() => setTimeMenuOpen((prev) => !prev)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-xs hover:border-slate-300 hover:bg-slate-50 transition cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-xs hover:border-slate-300 hover:bg-slate-50 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]/20 transition cursor-pointer"
                     >
                       <span>{timeFilter}</span>
                       <ChevronDown
@@ -1296,7 +1306,7 @@ export function DashboardPage() {
                       />
                     </button>
                     {timeMenuOpen && (
-                      <div className="absolute right-0 mt-1.5 w-36 rounded-xl border border-slate-200 bg-white py-1 shadow-lg z-30">
+                      <div className="absolute right-0 mt-1.5 w-36 rounded-xl border border-slate-200 bg-white shadow-lg z-30 overflow-hidden">
                         {["This Month", "Last Month", "This Year"].map((opt) => (
                           <button
                             key={opt}
@@ -1305,9 +1315,9 @@ export function DashboardPage() {
                               setTimeFilter(opt);
                               setTimeMenuOpen(false);
                             }}
-                            className={`flex w-full items-center justify-between px-3 py-1.5 text-left text-xs transition cursor-pointer ${
+                            className={`flex w-full items-center justify-between px-3 py-2 text-left text-xs active:bg-slate-100 transition cursor-pointer ${
                               timeFilter === opt
-                                ? "bg-red-50/80 font-medium text-[#e31b23]"
+                                ? "bg-[#FEF2F2] font-medium text-[#DC2626]"
                                 : "text-slate-700 hover:bg-slate-50"
                             }`}
                           >
@@ -1330,12 +1340,12 @@ export function DashboardPage() {
                           count: 0,
                         }));
                   const maxCount = Math.max(1, ...points.map((p) => p.count));
-                  return (
+  return (
                     <div className="rounded-xl border border-slate-100 bg-slate-50/60 p-4">
                       <div className="flex items-end justify-between gap-2 h-28">
                         {points.map((pt, idx) => {
                           const heightPct = pt.count > 0 ? Math.max(16, Math.round((pt.count / maxCount) * 100)) : 8;
-                          return (
+  return (
                             <div key={`${pt.dayLabel}-${idx}`} className="flex-1 flex flex-col items-center justify-end h-full gap-1.5">
                               <span className="text-[10px] font-medium text-slate-500 tabular-nums">
                                 {pt.count > 0 ? pt.count : ""}
@@ -1364,9 +1374,9 @@ export function DashboardPage() {
                 <div className="grid grid-cols-3 gap-2.5 text-center">
                   <div className="rounded-lg border border-slate-100 bg-slate-50/50 py-2.5 px-2">
                     <span className="text-base font-semibold text-slate-900 block tabular-nums">
-                      {articlesThisMonth}
+                      {currentReadCount}
                     </span>
-                    <span className="text-[10.5px] text-slate-500">This Month</span>
+                    <span className="text-[10.5px] text-slate-500">{timeFilter}</span>
                   </div>
                   <div className="rounded-lg border border-slate-100 bg-slate-50/50 py-2.5 px-2">
                     <span className="text-base font-semibold text-emerald-700 block tabular-nums">
@@ -1395,7 +1405,7 @@ export function DashboardPage() {
                       Reading History
                     </h2>
                     {historyTotal > 0 && (
-                      <span className="bg-slate-100 text-slate-700 text-[11px] font-medium px-2 py-0.5 rounded-full tabular-nums">
+                      <span className="bg-[#F1F5F9] text-[#475569] text-[11px] font-semibold px-2.5 py-0.5 rounded-full tabular-nums">
                         {historyTotal}
                       </span>
                     )}
@@ -1492,7 +1502,7 @@ export function DashboardPage() {
                       return false;
                     }
                     if (q) {
-                      return (
+  return (
                         item.title.toLowerCase().includes(q) ||
                         (item.category || "").toLowerCase().includes(q)
                       );
@@ -1501,7 +1511,7 @@ export function DashboardPage() {
                   });
 
                   if (filtered.length === 0) {
-                    return (
+  return (
                       <div className="text-center py-8 px-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/40">
                         <BookOpen size={28} className="mx-auto text-slate-300 mb-2" />
                         <p className="text-xs text-slate-600 font-medium">
@@ -1546,7 +1556,7 @@ export function DashboardPage() {
                     else buckets[3].items.push(item);
                   }
 
-                  return (
+  return (
                     <div className="space-y-5">
                       {buckets
                         .filter((b) => b.items.length > 0)
@@ -1555,10 +1565,19 @@ export function DashboardPage() {
                             <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-0.5">
                               {bucket.label}
                             </h3>
-                            <div className="space-y-2.5">
+                            <div className="divide-y divide-[#F1F5F9] border-t border-[#F1F5F9]">
                               {bucket.items.map((item, idx) => {
                                 const isSaved = savedArticles.some((a) => a.path === item.path);
                                 const isCompleted = item.read_status === "completed";
+                                const estReadMins =
+                                  item.content_type === "magazine"
+                                    ? 12
+                                    : item.content_type === "report"
+                                      ? 15
+                                      : item.content_type === "newsletter"
+                                        ? 4
+                                        : 6;
+                                const minsLeft = Math.max(1, Math.ceil((estReadMins * (100 - item.progress)) / 100));
                                 const typeLabel =
                                   item.issue_label ||
                                   (item.content_type === "magazine"
@@ -1569,86 +1588,90 @@ export function DashboardPage() {
                                         ? "Newsletter"
                                         : "Article");
 
-                                return (
+  return (
                                   <div
                                     key={`${item.path}-${idx}`}
-                                    className="group relative overflow-hidden rounded-xl border border-slate-200/80 hover:border-slate-300 hover:bg-slate-50/70 transition bg-white"
+                                    className="group flex items-center justify-between gap-3 py-3.5 px-2 -mx-2 rounded-lg hover:bg-[#F8FAFC] transition-colors"
                                   >
-                                    <div className="flex items-center justify-between gap-3 p-3">
-                                      <Link
-                                        to={item.path}
-                                        className="flex items-center gap-3.5 min-w-0 flex-1"
-                                      >
-                                        <img
-                                          src={getArticleThumbnail(item.title, item.category)}
-                                          alt={item.title}
-                                          className="w-14 h-14 rounded-lg object-cover shrink-0"
-                                        />
-                                        <div className="min-w-0 flex-1">
-                                          <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
-                                            <span className="text-[10px] font-semibold uppercase tracking-wider text-red-600 truncate max-w-[140px]">
-                                              {item.category || "General"}
-                                            </span>
-                                            <span className="text-slate-300">&bull;</span>
-                                            <span className="text-[10.5px] text-slate-500">
-                                              {typeLabel}
-                                            </span>
-                                            <span className="text-slate-300">&bull;</span>
-                                            <span className="text-[10.5px] text-slate-400">
-                                              {formatReadTime(item.read_at)}
-                                            </span>
-                                            {isCompleted && (
-                                              <span className="ml-1 inline-flex items-center gap-0.5 rounded-full bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 text-[9.5px] font-medium text-emerald-700">
-                                                Completed
-                                              </span>
-                                            )}
-                                          </div>
-                                          <h4 className="font-sans font-medium text-[13.5px] text-slate-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
-                                            {item.title}
-                                          </h4>
+                                    <Link
+                                      to={item.path}
+                                      className="flex items-start gap-3.5 min-w-0 flex-1"
+                                    >
+                                      <img
+                                        src={getArticleThumbnail(item.title, item.category)}
+                                        alt={item.title}
+                                        className="w-[88px] h-[66px] rounded-lg object-cover shrink-0 bg-slate-100"
+                                      />
+                                      <div className="min-w-0 flex-1">
+                                        <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
+                                          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#DC2626] truncate max-w-[140px]">
+                                            {item.category || "General"}
+                                          </span>
+                                          <span className="text-slate-300">&bull;</span>
+                                          <span className="text-[11px] text-[#64748B]">
+                                            {typeLabel}
+                                          </span>
+                                          <span className="text-slate-300">&bull;</span>
+                                          <span className="text-[11px] text-slate-400">
+                                            {formatReadTime(item.read_at)} &bull; {estReadMins} min read
+                                          </span>
                                         </div>
-                                      </Link>
+                                        <h4 className="font-sans font-semibold text-[13.5px] text-[#0F172A] leading-snug group-hover:text-[#DC2626] transition line-clamp-2">
+                                          {item.title}
+                                        </h4>
+                                        {/* Inner 4px Progress Track */}
+                                        <div className="mt-2 flex items-center gap-2.5 max-w-xs">
+                                          <div className="h-1 flex-1 rounded-full bg-[#E2E8F0] overflow-hidden">
+                                            <div
+                                              className={`h-full rounded-full transition-all duration-300 ${
+                                                isCompleted ? "bg-emerald-500" : "bg-[#DC2626]"
+                                              }`}
+                                              style={{ width: `${item.progress}%` }}
+                                            />
+                                          </div>
+                                          <span
+                                            className={`text-[10.5px] font-medium tabular-nums shrink-0 ${
+                                              isCompleted ? "text-emerald-700" : "text-[#64748B]"
+                                            }`}
+                                          >
+                                            {isCompleted
+                                              ? "Completed"
+                                              : `${item.progress}% read â€¢ ${minsLeft} min left`}
+                                          </span>
+                                        </div>
+                                      </div>
+                                    </Link>
 
-                                      {/* Quick Actions: Save, Remove, Open */}
-                                      <div className="flex items-center gap-1 shrink-0">
-                                        <button
-                                          type="button"
-                                          onClick={() => handleToggleSaveFromHistory(item)}
-                                          title={isSaved ? "Saved to bookmarks" : "Save article"}
-                                          className={`p-1.5 rounded-lg transition cursor-pointer ${
-                                            isSaved
-                                              ? "text-amber-500 bg-amber-50"
-                                              : "text-slate-400 hover:text-slate-700 hover:bg-slate-100"
-                                          }`}
-                                        >
-                                          <Bookmark size={14} className={isSaved ? "fill-amber-400" : ""} />
-                                        </button>
-                                        <button
-                                          type="button"
-                                          onClick={() => handleRemoveHistoryItem(item.path)}
-                                          title="Remove from history"
-                                          className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition cursor-pointer"
-                                        >
-                                          <X size={14} />
-                                        </button>
+                                    {/* Quick Actions: Resume pill + muted Bookmark & Remove */}
+                                    <div className="flex items-center gap-1.5 shrink-0">
+                                      {!isCompleted && (
                                         <Link
                                           to={item.path}
-                                          title="Continue reading"
-                                          className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-slate-100 transition"
+                                          className="hidden sm:inline-flex items-center rounded-full bg-[#FEF2F2] border border-[#FCA5A5] px-2.5 py-1 text-[11px] font-semibold text-[#DC2626] hover:bg-[#DC2626] hover:text-white active:scale-[0.97] transition"
                                         >
-                                          <ArrowUpRight size={14} />
+                                          Resume
                                         </Link>
-                                      </div>
-                                    </div>
-
-                                    {/* Bottom Reading Progress Line */}
-                                    <div className="h-[3px] w-full bg-slate-100">
-                                      <div
-                                        className={`h-full transition-all duration-300 ${
-                                          isCompleted ? "bg-emerald-500" : "bg-[#e31b23]"
+                                      )}
+                                      <button
+                                        type="button"
+                                        onClick={() => handleToggleSaveFromHistory(item)}
+                                        title={isSaved ? "Saved to bookmarks" : "Save article"}
+                                        className={`p-1.5 rounded-lg transition cursor-pointer ${
+                                          isSaved
+                                            ? "text-amber-500 bg-amber-50"
+                                            : "text-slate-400 opacity-70 group-hover:opacity-100 hover:text-slate-700 hover:bg-slate-100"
                                         }`}
-                                        style={{ width: `${item.progress}%` }}
-                                      />
+                                      >
+                                        <Bookmark size={14} className={isSaved ? "fill-amber-400" : ""} />
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() => handleRemoveHistoryItem(item.path)}
+                                        title="Remove from history"
+                                        className="p-1.5 rounded-lg text-slate-400 opacity-70 group-hover:opacity-100 hover:text-[#DC2626] hover:bg-red-50 transition cursor-pointer"
+                                      >
+                                        <X size={14} />
+                                      </button>
                                     </div>
                                   </div>
                                 );
@@ -1677,74 +1700,213 @@ export function DashboardPage() {
 
               {/* CARD: SAVED ARTICLES */}
               {activeTab === "saved" && (
-              <section id="saved-articles-section" className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
-                <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
+              <section id="saved-articles-section" className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
                   <div className="flex items-center gap-2">
-                    <Bookmark size={17} className="text-[#e31b23]" />
-                    <h2 className="font-sans text-[16px] font-semibold text-slate-900 tracking-normal">
+                    <Bookmark size={17} className="text-[#DC2626]" />
+                    <h2 className="font-sans text-[16px] font-semibold text-[#0F172A] tracking-tight">
                       Saved Articles
                     </h2>
                     {savedArticles.length > 0 && (
-                      <span className="bg-amber-100 text-amber-800 text-[11px] font-bold px-2 py-0.5 rounded-full">
+                      <span className="bg-[#F1F5F9] text-[#475569] text-[11px] font-semibold px-2.5 py-0.5 rounded-full tabular-nums">
                         {savedArticles.length}
                       </span>
                     )}
                   </div>
                   <Link
                     to="/featured"
-                    className="text-xs font-bold text-red-600 hover:text-red-700 flex items-center gap-1 group"
+                    className="text-xs font-semibold text-[#DC2626] hover:text-[#B91C1C] flex items-center gap-1 group"
                   >
-                    Browse <ChevronRight size={13} className="group-hover:translate-x-0.5 transition" />
+                    Browse Latest News <ChevronRight size={13} className="group-hover:translate-x-0.5 transition" />
                   </Link>
                 </div>
 
-                {savedArticles.length === 0 ? (
-                  <div className="text-center py-6 px-4">
-                    <Bookmark size={28} className="mx-auto text-slate-300 mb-2" />
-                    <p className="text-xs text-slate-500 font-medium">
-                      You haven't saved any articles yet.
-                    </p>
-                    <p className="text-[11px] text-slate-400 mt-1">
-                      Click the bookmark button on any story to save it for offline reading.
-                    </p>
-                  </div>
-                ) : (
+                {/* Matching Toolbar: Search + Filter Pills + Sort */}
+                {savedArticles.length > 0 && (
                   <div className="space-y-3">
-                    {savedArticles.map((a) => (
-                      <div
-                        key={`${a.path}|${a.title}`}
-                        className="group flex items-center justify-between gap-3 p-2.5 rounded-xl border border-slate-100 hover:border-slate-300 hover:bg-slate-50 transition"
-                      >
-                        <Link to={a.path} className="flex items-center gap-3 min-w-0 flex-1">
-                          <img
-                            src={getArticleThumbnail(a.title, a.category)}
-                            alt={a.title}
-                            className="w-14 h-14 rounded-lg object-cover shrink-0"
-                          />
-                          <div className="min-w-0 flex-1">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-red-600 block mb-0.5">
-                              {a.category || "Editorial"}
-                            </span>
-                            <h4 className="font-sans font-semibold text-[13.5px] text-slate-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
-                              {a.title}
-                            </h4>
-                            <span className="text-[10.5px] text-slate-400 mt-1 block">
-                              {a.saved_at ? (a.saved_at.includes("T") ? new Date(a.saved_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : a.saved_at) : "Saved"}
-                            </span>
-                          </div>
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={(e) => handleUnsave(e, a.path)}
-                          title="Remove from saved articles"
-                          className="p-1.5 text-slate-300 hover:text-red-600 transition cursor-pointer"
-                        >
-                          <Trash2 size={14} />
-                        </button>
+                    <div className="flex flex-col sm:flex-row gap-2.5">
+                      <div className="relative flex-1">
+                        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                        <input
+                          type="text"
+                          value={savedSearch}
+                          onChange={(e) => setSavedSearch(e.target.value)}
+                          placeholder="Search saved articles..."
+                          className="w-full rounded-lg border border-[#E2E8F0] bg-[#F8FAFC]/70 py-2 pl-9 pr-3 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#DC2626] focus:bg-white focus:outline-none transition"
+                        />
                       </div>
-                    ))}
+                      <select
+                        value={savedSort}
+                        onChange={(e) =>
+                          setSavedSort(e.target.value as "newest" | "oldest" | "read_time")
+                        }
+                        aria-label="Sort saved articles"
+                        className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-[#DC2626] focus:outline-none cursor-pointer"
+                      >
+                        <option value="newest">Newest saved</option>
+                        <option value="oldest">Oldest saved</option>
+                        <option value="read_time">Shortest read</option>
+                      </select>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {[
+                        { id: "all", label: "All" },
+                        { id: "article", label: "Articles" },
+                        { id: "magazine", label: "Magazines & Reports" },
+                        { id: "newsletter", label: "Newsletters" },
+                      ].map((pill) => (
+                        <button
+                          key={pill.id}
+                          type="button"
+                          onClick={() =>
+                            setSavedTypeFilter(
+                              pill.id as "all" | "article" | "magazine" | "newsletter"
+                            )
+                          }
+                          className={`px-3 py-1 rounded-full text-[11px] font-medium border active:scale-[0.97] transition cursor-pointer ${
+                            savedTypeFilter === pill.id
+                              ? "bg-[#0F172A] text-white border-[#0F172A]"
+                              : "bg-white text-[#64748B] border-[#E2E8F0] hover:border-slate-300"
+                          }`}
+                        >
+                          {pill.label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 )}
+
+                {(() => {
+                  const getSavedMeta = (item: SavedItem) => {
+                    const p = item.path.toLowerCase();
+                    const type = p.includes("magazine")
+                      ? "magazine"
+                      : p.includes("newsletter")
+                        ? "newsletter"
+                        : "article";
+                    const mins = type === "magazine" ? 12 : type === "newsletter" ? 4 : 5;
+                    return { type, mins };
+                  };
+
+                  const q = savedSearch.trim().toLowerCase();
+                  const filteredSaved = savedArticles
+                    .filter((a) => {
+                      const { type } = getSavedMeta(a);
+                      if (savedTypeFilter !== "all" && type !== savedTypeFilter) return false;
+                      if (q) {
+                        const hay = `${a.title} ${a.category || ""}`.toLowerCase();
+                        if (!hay.includes(q)) return false;
+                      }
+                      return true;
+                    })
+                    .sort((a, b) => {
+                      if (savedSort === "read_time") {
+                        return getSavedMeta(a).mins - getSavedMeta(b).mins;
+                      }
+                      const ta = a.saved_at ? new Date(a.saved_at).getTime() : 0;
+                      const tb = b.saved_at ? new Date(b.saved_at).getTime() : 0;
+                      return savedSort === "oldest" ? ta - tb : tb - ta;
+                    });
+
+                  if (savedArticles.length === 0 || filteredSaved.length === 0) {
+  return (
+                      <div className="text-center py-8 px-4">
+                        <Bookmark size={28} className="mx-auto text-slate-300 mb-2" />
+                        <p className="text-xs text-slate-500 font-medium">
+                          {savedArticles.length === 0
+                            ? "You haven't saved any articles yet."
+                            : "No saved items match your current filter."}
+                        </p>
+                        <p className="text-[11px] text-slate-400 mt-1">
+                          {savedArticles.length === 0
+                            ? "Click the bookmark button on any story to save it for offline reading."
+                            : "Try clearing the search box or switching filter pills."}
+                        </p>
+                        <Link
+                          to="/breaking-news"
+                          className="inline-block mt-3 text-xs font-semibold text-[#DC2626] hover:text-[#B91C1C]"
+                        >
+                          Browse Latest News &rarr;
+                        </Link>
+                      </div>
+                    );
+                  }
+
+  return (
+                    <>
+                      <div className="divide-y divide-[#F1F5F9] border-t border-[#F1F5F9]">
+                        {filteredSaved.map((a) => {
+                          const { mins } = getSavedMeta(a);
+                          const savedDateLabel = a.saved_at
+                            ? a.saved_at.includes("T")
+                              ? new Date(a.saved_at).toLocaleDateString("en-US", {
+                                  month: "short",
+                                  day: "numeric",
+                                  year: "numeric",
+                                })
+                              : a.saved_at
+                            : "Recently";
+
+  return (
+                            <div
+                              key={`${a.path}|${a.title}`}
+                              className="group flex items-center justify-between gap-3 py-3.5 px-2 -mx-2 rounded-lg hover:bg-[#F8FAFC] transition-colors"
+                            >
+                              <Link to={a.path} className="flex items-center gap-3.5 min-w-0 flex-1">
+                                <img
+                                  src={getArticleThumbnail(a.title, a.category)}
+                                  alt={a.title}
+                                  className="w-[88px] h-[66px] rounded-lg object-cover shrink-0 bg-slate-100"
+                                />
+                                <div className="min-w-0 flex-1">
+                                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#DC2626] block mb-0.5">
+                                    {a.category || "Editorial"}
+                                  </span>
+                                  <h4 className="font-sans font-semibold text-[13.5px] text-[#0F172A] leading-snug group-hover:text-[#DC2626] transition line-clamp-2">
+                                    {a.title}
+                                  </h4>
+                                  <span className="text-[11px] text-[#64748B] mt-1 block">
+                                    Saved {savedDateLabel} &bull; {mins} min read
+                                  </span>
+                                </div>
+                              </Link>
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                <Link
+                                  to={a.path}
+                                  title="Open article"
+                                  className="hidden sm:inline-flex items-center rounded-full border border-[#E2E8F0] bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 opacity-0 group-hover:opacity-100 hover:border-slate-300 hover:text-[#0F172A] transition"
+                                >
+                                  Open
+                                </Link>
+                                <button
+                                  type="button"
+                                  onClick={(e) => handleUnsave(e, a.path)}
+                                  title="Remove from saved"
+                                  className="p-1.5 rounded-lg text-amber-500 opacity-75 group-hover:opacity-100 hover:text-[#DC2626] hover:bg-red-50 active:scale-[0.95] transition cursor-pointer"
+                                >
+                                  <Bookmark size={14} className="fill-current" />
+                                </button>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      <div className="pt-3 border-t border-[#F1F5F9] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#64748B]">
+                        <span>
+                          Showing {filteredSaved.length} saved item{filteredSaved.length === 1 ? "" : "s"}
+                        </span>
+                        <Link
+                          to="/breaking-news"
+                          className="font-semibold text-[#DC2626] hover:text-[#B91C1C]"
+                        >
+                          Browse Latest News &rarr;
+                        </Link>
+                      </div>
+                    </>
+                  );
+                })()}
               </section>
               )}
 
@@ -1773,7 +1935,7 @@ export function DashboardPage() {
                 <div className="space-y-3">
                   {NEWSLETTER_CATALOG.slice(0, 4).map((nl) => {
                     const isSubbed = Boolean(subscribed[nl.key]);
-                    return (
+  return (
                       <div
                         key={nl.key}
                         className="flex items-center justify-between gap-3 p-2.5 rounded-xl border border-slate-100 hover:border-slate-200 bg-slate-50/50"

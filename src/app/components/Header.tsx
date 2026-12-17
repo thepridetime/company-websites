@@ -149,10 +149,10 @@ export function Header() {
      SIGN OUT
   ========================================================= */
 
-  const handleSignOut = () => {
-    signOut();
+  const handleSignOut = async () => {
+    await signOut();
     setUserMenuOpen(false);
-    navigate("/");
+    navigate("/login", { replace: true });
   };
 
   /* =========================================================
