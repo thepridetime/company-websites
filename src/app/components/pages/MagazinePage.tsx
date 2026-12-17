@@ -3,7 +3,7 @@ import { PrideTimesAd } from "../AdSenseSlots";
 import {
   BookOpen,
   Download,
-  Crown,
+  //Crown,
   ChevronLeft,
   ChevronRight,
   Play,
@@ -1154,9 +1154,7 @@ export function MagazinePage() {
 
         <div className="mb-4 flex items-center justify-between border-b-2 border-black pb-2">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-100 ring-1 ring-amber-300">
-              <Crown size={14} className="text-amber-600" />
-            </div>
+            
 
             <h2 className="font-serif text-2xl font-normal text-gray-900 md:text-3xl">
               Premium Exclusive Content
@@ -1221,9 +1219,7 @@ export function MagazinePage() {
         {/* Unlock Premium Strip */}
         <div className="mt-6 flex flex-col items-start justify-between gap-4 border border-amber-300/60 bg-[#fff9ea] p-4 sm:flex-row sm:items-center sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700">
-              <Crown size={16} />
-            </div>
+           
 
             <div>
               <h3 className="font-serif text-sm font-bold text-gray-900 md:text-base">
@@ -1303,9 +1299,7 @@ export function MagazinePage() {
               </div>
 
               <div className="flex flex-shrink-0 items-center gap-3">
-                {report.premium && (
-                  <Crown size={15} className="text-amber-500" />
-                )}
+                
 
                 <button
                   type="button"
@@ -1330,81 +1324,82 @@ export function MagazinePage() {
          ===================================================== */}
       <PrideTimesAd variant="second" className="my-6" />
 
-      {/* =====================================================
-          5. PREMIUM SUBSCRIPTION BANNER
-         ===================================================== */}
-
       {!isPremium && (
+  <section className="relative mb-12 overflow-hidden border border-zinc-800 bg-[#0c0d0e] text-white">
 
-        <section className="relative mb-12 overflow-hidden border border-zinc-800 bg-[#0c0d0e] p-8 text-white md:p-12">
+    {/* Top accent line */}
+    <div className="absolute inset-x-0 top-0 z-20 h-1 bg-gradient-to-r from-[#ED1C24] via-amber-400 to-[#ED1C24]" />
 
-          {/* Subtle Globe Texture on Right */}
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-full opacity-25 md:w-1/2">
-            <ImageWithFallback
-              src={ptGlobalMarkets}
-              alt="Global Markets"
-              className="h-full w-full object-cover object-right"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0c0d0e] via-[#0c0d0e]/60 to-transparent" />
+    {/* Background texture */}
+    <div className="pointer-events-none absolute inset-y-0 right-0 w-full opacity-30 md:w-2/3">
+      <ImageWithFallback
+        src={ptGlobalMarkets}
+        alt="Global Markets"
+        className="h-full w-full object-cover object-right"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0c0d0e] via-[#0c0d0e]/80 to-transparent" />
+    </div>
+
+    <div className="relative z-10 grid grid-cols-1 items-center gap-10 p-8 md:p-12 lg:grid-cols-2 lg:gap-14 lg:p-16">
+
+      {/* LEFT: Text + Buttons */}
+      <div>
+        <span className="inline-block border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-amber-400">
+          Premium Membership
+        </span>
+
+        <h2 className="mt-5 font-serif text-3xl font-bold leading-[1.15] text-white md:text-5xl">
+          Unlock the Complete
+          <span className="block text-[#ED1C24]">Pride Times Experience</span>
+        </h2>
+
+        <p className="mt-4 max-w-md text-sm leading-relaxed text-gray-400 md:text-base">
+          Go beyond the headlines with exclusive interviews, research,
+          conference sessions and market intelligence.
+        </p>
+
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Link
+            to={isSignedIn ? "/dashboard" : "/login"}
+            className="flex items-center justify-center gap-2 bg-[#ED1C24] px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-lg transition-all hover:bg-red-700 hover:shadow-red-900/40"
+          >
+            Start Free 30-Day Trial
+            <ArrowRight size={15} />
+          </Link>
+
+          <Link
+            to="/premium"
+            className="flex items-center justify-center border border-zinc-600 px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:border-white hover:bg-white/10"
+          >
+            Compare Plans
+          </Link>
+        </div>
+      </div>
+
+      {/* RIGHT: Feature cards */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {[
+          { icon: BookOpen, title: "Premium Interviews", text: "Conversations with top CEOs and founders." },
+          { icon: FileText, title: "Exclusive Research", text: "In-depth reports and market analysis." },
+          { icon: Users, title: "Conference Access", text: "Speaker sessions and investor events." },
+          { icon: Sparkles, title: "Subscriber Newsletters", text: "Insights delivered straight to you." },
+        ].map(({ icon: Icon, title, text }) => (
+          <div
+            key={title}
+            className="group border border-zinc-800 bg-white/[0.03] p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/50 hover:bg-white/[0.06]"
+          >
+            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded bg-[#ED1C24]/25 text-[#ff4d55] transition-colors group-hover:bg-[#ED1C24] group-hover:text-white">
+              <Icon size={18} />
+            </div>
+            <h3 className="text-sm font-bold text-white">{title}</h3>
+            <p className="mt-1 text-xs leading-relaxed text-gray-300">{text}</p>
           </div>
+        ))}
+      </div>
 
-          <div className="relative z-10 mx-auto max-w-2xl text-center">
-
-            <div className="mb-2 flex items-center justify-center gap-1.5 text-amber-400">
-              <Crown size={16} />
-              <span className="text-[10px] font-bold uppercase tracking-[0.25em]">
-                Premium Membership
-              </span>
-            </div>
-
-            <h2 className="font-serif text-2xl font-normal text-white md:text-3xl">
-              Unlock the Complete Pride Times Experience
-            </h2>
-
-            {/* Feature Row */}
-            <div className="my-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-gray-300">
-              <span className="flex items-center gap-1.5">
-                <Crown size={13} className="text-amber-400" />
-                Premium Interviews
-              </span>
-
-              <span className="flex items-center gap-1.5">
-                <FileText size={13} className="text-amber-400" />
-                Exclusive Research
-              </span>
-
-              <span className="flex items-center gap-1.5">
-                <Users size={13} className="text-amber-400" />
-                Conference Access
-              </span>
-
-              <span className="flex items-center gap-1.5">
-                <Sparkles size={13} className="text-amber-400" />
-                Subscriber Newsletters
-              </span>
-            </div>
-
-            <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link
-                to={isSignedIn ? "/dashboard" : "/login"}
-                className="bg-red-600 px-8 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-red-700"
-              >
-                Start Free 30-Day Trial
-              </Link>
-
-              <Link
-                to="/premium"
-                className="border border-zinc-600 px-8 py-3 text-sm font-semibold text-white transition-colors hover:border-zinc-400 hover:bg-white/5"
-              >
-                Compare Plans
-              </Link>
-            </div>
-
-          </div>
-
-        </section>
-
-      )}
+    </div>
+  </section>
+)}
 
 
       {/* =====================================================
@@ -1472,8 +1467,9 @@ export function MagazinePage() {
 
                         setZoom(1);
                       }}
-                      className="absolute right-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white text-2xl shadow-lg transition-colors hover:bg-gray-100"
-                    >
+                       className="absolute right-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white text-2xl shadow-lg transition-colors hover:bg-gray-100"
+>
+                    
                       →
                     </button>
                   </>
