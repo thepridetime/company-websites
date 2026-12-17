@@ -105,9 +105,10 @@ function MagazineLayout({
 }: MagazineLayoutProps) {
   return (
     <div className="min-h-screen bg-white flex flex-col">
-      <Header />
-
-      <MarketsTicker />
+      <div className="sticky top-0 z-50 bg-white shadow-sm">
+        <Header />
+        <MarketsTicker />
+      </div>
 
       <PageLayout
         showLeftSidebar={showLeftSidebar}
