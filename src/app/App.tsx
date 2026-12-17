@@ -41,7 +41,7 @@ import { InnovationPage } from "./components/pages/InnovationPage";
 import { MagazinePage } from "./components/pages/MagazinePage";
 import { CeoSpotlightPage } from "./components/pages/CeoSpotlightPage";
 import { AboutUsPage } from "./components/pages/AboutUsPage";
-import { ContactPage } from "./components/pages/ContactPage";
+//import { ContactPage } from "./components/pages/ContactPage";
 import { AdvertisePage } from "./components/pages/AdvertisePage";
 import { CareersPage } from "./components/pages/CareersPage";
 
@@ -575,7 +575,7 @@ export default function App() {
                 <MarketsTicker />
 
                 <main className="flex-1">
-                  <ContactPage />
+                  {/* <ContactPage /> */}
                 </main>
 
                 <Footer />
@@ -592,7 +592,7 @@ export default function App() {
                 <MarketsTicker />
 
                 <main className="flex-1">
-                  <ContactPage />
+                  {/* <ContactPage /> */}
                 </main>
 
                 <Footer />
