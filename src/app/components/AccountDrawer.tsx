@@ -104,21 +104,21 @@ export function AccountDrawer({ open, onClose }: AccountDrawerProps) {
                 <Link
                   to="/dashboard"
                   onClick={onClose}
-                  className="block py-3.5 text-[14px] font-semibold text-white hover:text-gray-300"
+                  className="block py-4 text-[14px] font-medium text-white hover:text-gray-300"
                 >
                   For You
                 </Link>
                 <Link
                   to="/dashboard/notifications"
                   onClick={onClose}
-                  className="block py-3.5 text-[14px] font-semibold text-white hover:text-gray-300"
+                  className="block py-4 text-[14px] font-medium text-white hover:text-gray-300"
                 >
                   Newsletters
                 </Link>
                 <Link
                   to="/dashboard"
                   onClick={onClose}
-                  className="block py-3.5 text-[14px] font-semibold text-white hover:text-gray-300"
+                  className="block py-4 text-[14px] font-medium text-white hover:text-gray-300"
                 >
                   Reading List
                 </Link>
@@ -155,14 +155,14 @@ export function AccountDrawer({ open, onClose }: AccountDrawerProps) {
 
           {tab === "notifications" && (
             <div className="space-y-4">
-              <p className="text-[12px] font-semibold text-gray-300">Today</p>
+              <p className="text-[12px] font-medium text-gray-300">Today</p>
               <div className="divide-y divide-white/10">
                 {SAMPLE_NOTIFICATIONS.map((item) => (
                   <Link
                     key={item.title}
                     to={item.path}
                     onClick={onClose}
-                    className="group flex items-start gap-3 py-3 first:pt-0"
+                    className="group flex items-start gap-3.5 py-3.5 first:pt-0"
                   >
                     <img
                       src={item.image}
@@ -170,16 +170,16 @@ export function AccountDrawer({ open, onClose }: AccountDrawerProps) {
                       className="h-14 w-14 shrink-0 rounded-sm object-cover"
                     />
                     <div className="min-w-0 flex-1">
-                      <span className="block text-[9px] font-bold uppercase tracking-wider text-gray-400">
+                      <span className="block text-[10px] font-medium uppercase tracking-wider text-gray-400">
                         {item.kicker}
                       </span>
-                      <p className="mt-0.5 line-clamp-2 text-[13px] font-semibold leading-snug text-white group-hover:underline">
+                      <p className="mt-1 line-clamp-2 text-[13px] font-medium leading-relaxed text-white group-hover:underline">
                         {item.title}
                       </p>
-                      <div className="mt-1 flex items-center gap-2 text-[11px] text-gray-400">
+                      <div className="mt-1.5 flex items-center gap-2 text-[11px] text-gray-400">
                         <span>{item.time}</span>
                         {item.isNew && (
-                          <span className="rounded bg-[#1d4ed8] px-1.5 py-0.5 text-[9px] font-bold text-white">
+                          <span className="rounded bg-[#1d4ed8] px-1.5 py-0.5 text-[9px] font-medium text-white">
                             NEW
                           </span>
                         )}
@@ -193,7 +193,7 @@ export function AccountDrawer({ open, onClose }: AccountDrawerProps) {
 
           {tab === "settings" && (
             <div className="py-6">
-              <h3 className="font-serif text-[22px] font-bold leading-snug text-white">
+              <h3 className="font-sans text-[20px] font-medium leading-snug text-white">
                 Customize Your Notifications
               </h3>
               <p className="mt-2 text-[13px] leading-relaxed text-gray-300">

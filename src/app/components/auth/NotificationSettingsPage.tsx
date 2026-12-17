@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate } from "react-router";
-import { ArrowLeft, Bell, Mail, Shield, Check } from "lucide-react";
+import { ArrowLeft, Bell, Mail, Shield, Check, User, CreditCard, Settings } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import {
   NEWSLETTER_CATALOG,
@@ -202,6 +202,44 @@ export function NotificationSettingsPage() {
                 </div>
               );
             })}
+          </div>
+        </div>
+
+        {/* Account Quick Links */}
+        <div className="mt-8 bg-white border border-gray-200 rounded-sm p-5">
+          <div className="flex items-center gap-2 pb-3 border-b border-gray-100 mb-4">
+            <Settings size={16} className="text-gray-600" />
+            <h2 className="text-sm font-semibold text-gray-900">Account Quick Links</h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <Link
+              to="/dashboard/profile"
+              className="p-3 rounded-lg border border-gray-200 hover:border-gray-900 hover:bg-gray-50 transition flex items-center gap-2.5 text-xs font-medium text-gray-800"
+            >
+              <User size={15} className="text-gray-500 shrink-0" />
+              <span>Edit Profile</span>
+            </Link>
+            <Link
+              to="/premium"
+              className="p-3 rounded-lg border border-gray-200 hover:border-gray-900 hover:bg-gray-50 transition flex items-center gap-2.5 text-xs font-medium text-gray-800"
+            >
+              <CreditCard size={15} className="text-gray-500 shrink-0" />
+              <span>Manage Subscription</span>
+            </Link>
+            <Link
+              to="/dashboard/privacy"
+              className="p-3 rounded-lg border border-gray-200 hover:border-gray-900 hover:bg-gray-50 transition flex items-center gap-2.5 text-xs font-medium text-gray-800"
+            >
+              <Shield size={15} className="text-gray-500 shrink-0" />
+              <span>Privacy &amp; Security</span>
+            </Link>
+            <Link
+              to="/dashboard"
+              className="p-3 rounded-lg border border-gray-200 hover:border-gray-900 hover:bg-gray-50 transition flex items-center gap-2.5 text-xs font-medium text-gray-800"
+            >
+              <ArrowLeft size={15} className="text-gray-500 shrink-0" />
+              <span>Back to Dashboard</span>
+            </Link>
           </div>
         </div>
 

@@ -41,12 +41,12 @@ function FooterContent() {
           1. BRANDING SECTION
           Centered stack: Logo -> Brand Title -> Tagline -> Copyright
       ====================================================== */}
-      <div className="w-full max-w-[1720px] mx-auto px-6 sm:px-10">
-        <div className="min-h-[180px] sm:min-h-[200px] lg:h-[210px] flex flex-col items-center justify-center text-center py-8 lg:py-0">
+      <div className="w-full max-w-[1480px] mx-auto px-6 sm:px-10">
+        <div className="min-h-[180px] sm:min-h-[200px] flex flex-col items-center justify-center text-center py-8 sm:py-10">
           {/* Logo centered above the brand name */}
           <Link
             to="/"
-            className="transition-opacity hover:opacity-90 block mb-3 sm:mb-3.5"
+            className="transition-opacity hover:opacity-90 block mt-2 mb-5 sm:mb-6"
             aria-label="The Pride Times Home"
           >
             <img
@@ -115,8 +115,8 @@ function FooterContent() {
       {/* =====================================================
           3. NAVIGATION SECTION
       ====================================================== */}
-      <div className="w-full max-w-[1720px] mx-auto px-6 sm:px-10">
-        <div className="pt-[38px] sm:pt-[42px] pb-[32px] sm:pb-[36px] flex flex-col items-center justify-center text-center">
+      <div className="w-full max-w-[1480px] mx-auto px-6 sm:px-10">
+        <div className="pt-[28px] sm:pt-[32px] pb-[24px] sm:pb-[28px] flex flex-col items-center justify-center text-center">
           {/* First Row */}
           <nav
             // className="flex flex-wrap items-center justify-center text-[15px] sm:text-[15.5px] text-[#E5E7EB]"

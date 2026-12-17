@@ -12,6 +12,8 @@ import {
   LogOut,
   Crown,
   ChevronRight,
+  ChevronDown,
+  Check,
   Newspaper,
   Shield,
   Download,
@@ -29,9 +31,18 @@ import {
   X,
   Compass,
   ArrowUpRight,
+  ArrowRight,
   Mail,
+  Cpu,
+  Briefcase,
+  Globe,
+  Rocket,
+  Zap,
+  HeartPulse,
+  ShieldCheck,
+  SlidersHorizontal,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { PrideLogo } from "../PrideLogo";
 import { supabase } from "../../../lib/supabase";
 import {
@@ -39,8 +50,21 @@ import {
   setNewsletterSubscribed,
   getLocalNewsletterPreferences,
 } from "../../../lib/newsletterPreferences";
-import { unsaveArticle, listSavedArticles } from "../../../lib/savedArticles";
-import { clearReadingHistory, getReadingStats } from "../../../lib/readingHistory";
+import { saveArticle, unsaveArticle, listSavedArticles } from "../../../lib/savedArticles";
+import {
+  clearReadingHistory,
+  getReadingHistoryPage,
+  getReadingStats,
+  isHistoryPaused,
+  removeReadItem,
+  setHistoryPaused,
+  type DailyReadPoint,
+  type ReadItem,
+} from "../../../lib/readingHistory";
+import {
+  NEWS_GENRES,
+  ReaderInterestManager,
+} from "../../../lib/readerInterests";
 import { downloadExecutiveReport } from "../../../lib/reportDownload";
 import { listAllArticles, type EditorialArticle } from "../../../lib/editorialApi";
 import { nov2026EditionArticles } from "../../data/nov2026EditionData";
@@ -103,7 +127,7 @@ const MAGAZINE_CATEGORIES = [
   {
     name: "Politics",
     image: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=400&q=80",
-    path: "/politics",
+    path: "/white-house-watch",
   },
   {
     name: "Technology",
@@ -118,7 +142,7 @@ const MAGAZINE_CATEGORIES = [
   {
     name: "Health",
     image: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=400&q=80",
-    path: "/healthcare-pharma",
+    path: "/healthcare",
   },
   {
     name: "Lifestyle",
@@ -126,9 +150,9 @@ const MAGAZINE_CATEGORIES = [
     path: "/consumer-retail",
   },
   {
-    name: "Sports",
+    name: "Featured",
     image: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=400&q=80",
-    path: "/sports",
+    path: "/featured",
   },
 ];
 
@@ -177,14 +201,46 @@ export function DashboardPage() {
 
   const [dataLoading, setDataLoading] = useState(true);
   const [recentlyRead, setRecentlyRead] = useState<ReadItem[]>([]);
+  const [historySearch, setHistorySearch] = useState("");
+  const [historyFilter, setHistoryFilter] = useState<
+    "all" | "article" | "magazine" | "newsletter" | "in_progress"
+  >("all");
+  const [historyPaused, setHistoryPausedState] = useState(() => isHistoryPaused(user?.id));
+  const [historyHasMore, setHistoryHasMore] = useState(false);
+  const [historyTotal, setHistoryTotal] = useState(0);
+  const [loadingMoreHistory, setLoadingMoreHistory] = useState(false);
   const [savedArticles, setSavedArticles] = useState<SavedItem[]>([]);
   const [articlesThisMonth, setArticlesThisMonth] = useState(0);
+  const [readsLastMonth, setReadsLastMonth] = useState(0);
+  const [readsThisYear, setReadsThisYear] = useState(0);
+  const [totalReads, setTotalReads] = useState(0);
+  const [topCategories, setTopCategories] = useState<{ category: string; count: number }[]>([]);
+  const [dailyActivity, setDailyActivity] = useState<DailyReadPoint[]>([]);
   const [streak, setStreak] = useState(0);
+  const interestManager = useMemo(() => new ReaderInterestManager(user?.id), [user?.id]);
+  const [selectedGenreIds, setSelectedGenreIds] = useState<string[]>(() =>
+    interestManager.getSelectedIds()
+  );
+  const [focusedGenre, setFocusedGenre] = useState<string | "for-you">("for-you");
+  const [showGenreEditor, setShowGenreEditor] = useState(false);
+
+  useEffect(() => {
+    setSelectedGenreIds(interestManager.getSelectedIds());
+  }, [interestManager]);
+
+  const handleToggleGenre = (genreId: string) => {
+    const next = interestManager.toggleGenre(genreId);
+    setSelectedGenreIds(next);
+    if (focusedGenre !== "for-you" && !next.includes(focusedGenre)) {
+      setFocusedGenre("for-you");
+    }
+  };
   const [joinedDate, setJoinedDate] = useState("");
   const [subscribed, setSubscribed] = useState<Record<string, boolean>>({});
   const [searchQuery, setSearchQuery] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [timeFilter, setTimeFilter] = useState("This Month");
+  const [timeMenuOpen, setTimeMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<DashboardTab>("overview");
   const [latestStories, setLatestStories] = useState<EditorialArticle[]>([]);
 
@@ -200,9 +256,10 @@ export function DashboardPage() {
       setDataLoading(true);
 
       const userId = user?.id || "guest";
-      const [saved, stats, nlRes, sessionRes, dbArticles] = await Promise.all([
+      const [saved, stats, historyPage, nlRes, sessionRes, dbArticles] = await Promise.all([
         listSavedArticles(userId),
         getReadingStats(userId),
+        getReadingHistoryPage(userId, { limit: 15, offset: 0 }),
         user?.id
           ? supabase
               .from("newsletter_subscriptions")
@@ -216,7 +273,7 @@ export function DashboardPage() {
       if (cancelled) return;
 
       if (dbArticles && dbArticles.length > 0) {
-        setLatestStories(dbArticles.slice(0, 4));
+        setLatestStories(dbArticles.slice(0, 30));
       }
 
       const createdAt = sessionRes.data?.session?.user?.created_at;
@@ -231,8 +288,16 @@ export function DashboardPage() {
         setJoinedDate("Sep 2026");
       }
 
-      setRecentlyRead(stats.recent || []);
+      setRecentlyRead(historyPage.items || []);
+      setHistoryHasMore(historyPage.hasMore);
+      setHistoryTotal(historyPage.total);
+      setHistoryPausedState(isHistoryPaused(user?.id));
       setArticlesThisMonth(stats.readsThisMonth || 0);
+      setReadsLastMonth(stats.readsLastMonth || 0);
+      setReadsThisYear(stats.readsThisYear || 0);
+      setTotalReads(stats.totalReads || 0);
+      setTopCategories(stats.topCategories || []);
+      setDailyActivity(stats.dailyActivity || []);
       setStreak(stats.streak || 0);
 
       if (user?.id) {
@@ -279,9 +344,60 @@ export function DashboardPage() {
     const ok = await clearReadingHistory(user?.id);
     if (ok) {
       setRecentlyRead([]);
+      setHistoryHasMore(false);
+      setHistoryTotal(0);
       setArticlesThisMonth(0);
+      setTotalReads(0);
       setStreak(0);
     }
+  };
+
+  const handleRemoveHistoryItem = async (path: string) => {
+    await removeReadItem(user?.id, path);
+    setRecentlyRead((prev) => prev.filter((item) => item.path !== path));
+    setHistoryTotal((t) => Math.max(0, t - 1));
+    setTotalReads((t) => Math.max(0, t - 1));
+  };
+
+  const handleTogglePauseHistory = () => {
+    const next = !historyPaused;
+    setHistoryPaused(user?.id, next);
+    setHistoryPausedState(next);
+  };
+
+  const handleToggleSaveFromHistory = async (item: ReadItem) => {
+    const uid = user?.id || "guest";
+    const alreadySaved = savedArticles.some((a) => a.path === item.path);
+    if (alreadySaved) {
+      setSavedArticles((prev) => prev.filter((a) => a.path !== item.path));
+      await unsaveArticle(uid, item.path);
+    } else {
+      const nextSaved: SavedItem = {
+        title: item.title,
+        category: item.category,
+        path: item.path,
+        saved_at: new Date().toISOString(),
+      };
+      setSavedArticles((prev) => [nextSaved, ...prev]);
+      await saveArticle(uid, {
+        title: item.title,
+        category: item.category,
+        path: item.path,
+      });
+    }
+  };
+
+  const handleLoadMoreHistory = async () => {
+    if (loadingMoreHistory || !historyHasMore) return;
+    setLoadingMoreHistory(true);
+    const page = await getReadingHistoryPage(user?.id || "guest", {
+      limit: 15,
+      offset: recentlyRead.length,
+    });
+    setRecentlyRead((prev) => [...prev, ...page.items]);
+    setHistoryHasMore(page.hasMore);
+    setHistoryTotal(page.total);
+    setLoadingMoreHistory(false);
   };
 
   const handleToggleNewsletter = async (key: string) => {
@@ -309,12 +425,26 @@ export function DashboardPage() {
   const isPremium = activeUser.tier === "premium";
   const userDisplayName = activeUser.name || "Reader";
 
-  // Dynamic reading activity metrics per selected timeFilter
-  const baseMonthCount = articlesThisMonth > 0 ? (articlesThisMonth === 24 ? 16 : articlesThisMonth) : 4;
+  // Dynamic reading activity metrics per selected timeFilter (from real readingHistory stats)
   const activityByFilter: Record<string, { read: number; goal: number; trend: string }> = {
-    "This Month": { read: baseMonthCount, goal: 24, trend: "+12% vs last month" },
-    "Last Month": { read: 21, goal: 24, trend: "+8% vs prior month" },
-    "This Year": { read: 184, goal: 240, trend: "+24% vs last year" },
+    "This Month": {
+      read: articlesThisMonth,
+      goal: 24,
+      trend:
+        readsLastMonth > 0
+          ? `${articlesThisMonth >= readsLastMonth ? "+" : ""}${Math.round(((articlesThisMonth - readsLastMonth) / readsLastMonth) * 100)}% vs last month`
+          : `${articlesThisMonth} read this month`,
+    },
+    "Last Month": {
+      read: readsLastMonth,
+      goal: 24,
+      trend: `${readsLastMonth} of 24 monthly goal`,
+    },
+    "This Year": {
+      read: readsThisYear,
+      goal: 240,
+      trend: `${readsThisYear} total reads in ${new Date().getFullYear()}`,
+    },
   };
   const currentActivity = activityByFilter[timeFilter] || activityByFilter["This Month"];
   const readGoalTotal = currentActivity.goal;
@@ -603,8 +733,8 @@ export function DashboardPage() {
                     className="w-9 h-9 rounded-full object-cover ring-2 ring-slate-200"
                   />
                 ) : (
-                  <div className="w-9 h-9 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-sm ring-2 ring-slate-200">
-                    {userDisplayName.charAt(0)}
+                  <div className="w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center ring-2 ring-slate-200">
+                    <User size={18} />
                   </div>
                 )}
                 <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full ring-2 ring-white" />
@@ -615,22 +745,10 @@ export function DashboardPage() {
 
         {/* Dashboard Canvas Container */}
         <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto w-full">
-          {/* Sign-in prompt if guest */}
-          {!isSignedIn && (
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 px-4 py-2.5 rounded-sm bg-gray-100 border border-gray-200 text-gray-800 text-xs">
-              <span>Sign in to sync your personal reading history and saved stories.</span>
-              <Link
-                to="/login"
-                className="underline hover:text-red-700 font-semibold"
-              >
-                Sign In &rarr;
-              </Link>
-            </div>
-          )}
-
           {/* ==========================================================
-              3. HERO WELCOME BANNER CARD (Mockup matching)
+              3. HERO WELCOME BANNER CARD (Dashboard Overview only)
           =========================================================== */}
+          {activeTab === "overview" && (
           <section className="relative overflow-hidden bg-white rounded-sm border border-gray-200 p-6 sm:p-8">
             {/* Right decorative skyline illustration */}
             <div className="absolute right-0 top-0 bottom-0 w-1/2 hidden md:flex items-center justify-end overflow-hidden pointer-events-none">
@@ -660,8 +778,8 @@ export function DashboardPage() {
                     className="w-20 h-20 rounded-full object-cover ring-4 ring-slate-100 shadow-md"
                   />
                 ) : (
-                  <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-slate-900 to-slate-700 text-white font-serif font-bold text-3xl flex items-center justify-center ring-4 ring-slate-100 shadow-md">
-                    {userDisplayName.charAt(0)}
+                  <div className="w-20 h-20 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center ring-4 ring-slate-50 border border-slate-200 shadow-sm">
+                    <User size={34} />
                   </div>
                 )}
                 <Link
@@ -684,92 +802,226 @@ export function DashboardPage() {
                   Stay informed. Stay inspired.
                 </p>
 
-                {/* Stat pills row */}
-                <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap mt-4">
-                  {/* Articles read */}
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-red-50 text-red-700 border border-red-100 text-xs font-semibold">
-                    <BookOpen size={14} className="text-red-600" />
-                    <span>{dataLoading ? "…" : (articlesThisMonth || 24)} Articles Read</span>
+                {/* Simplified Membership Status Row */}
+                <div className="flex items-center gap-2.5 flex-wrap mt-3">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/70 text-slate-900 border border-amber-200 text-xs font-medium">
+                    <Crown size={13} className="text-amber-600" />
+                    <span>{isPremium ? "Premium Member" : "Free Reader"}</span>
                   </div>
-
-                  {/* Saved articles */}
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 text-amber-700 border border-amber-100 text-xs font-semibold">
-                    <Bookmark size={14} className="text-amber-500" />
-                    <span>{savedArticles.length > 0 ? savedArticles.length : 8} Saved Articles</span>
-                  </div>
-
-                  {/* Premium status */}
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-100/70 text-slate-900 border border-amber-200 text-xs font-bold">
-                    <Crown size={14} className="text-amber-600" />
-                    <span>{isPremium ? "Premium (Active)" : "Premium Member"}</span>
-                  </div>
-
-                  {/* Member since */}
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 text-slate-700 border border-slate-200 text-xs font-medium">
-                    <Clock size={14} className="text-slate-500" />
-                    <span>Member Since {joinedDate || "Sep 2026"}</span>
-                  </div>
+                  <span className="text-xs text-slate-500">
+                    Member since {joinedDate || "Sep 2026"}
+                  </span>
+                  {!isSignedIn && (
+                    <Link
+                      to="/login"
+                      className="inline-flex items-center gap-1 rounded-full bg-slate-900 px-3 py-1 text-xs font-medium text-white hover:bg-[#e31b23] transition"
+                    >
+                      Sign In to Sync &rarr;
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>
           </section>
-
-          {/* ==========================================================
-              4. DASHBOARD VIEW SWITCHER (Multi-Page Tabs)
-          =========================================================== */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 border-b border-slate-200">
-            {[
-              { id: "overview" as const, label: "Overview" },
-              { id: "news" as const, label: "Latest News" },
-              { id: "magazines" as const, label: "Magazines & Reports" },
-              { id: "saved" as const, label: `Saved Articles (${savedArticles.length})` },
-              { id: "history" as const, label: `Reading History (${recentlyRead.length})` },
-              { id: "newsletters" as const, label: "Newsletters" },
-            ].map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => selectTab(t.id)}
-                className={`px-3.5 py-2 text-xs font-semibold rounded-t-lg whitespace-nowrap border-b-2 transition cursor-pointer ${
-                  activeTab === t.id
-                    ? "border-[#e31b23] text-[#e31b23] bg-red-50/50"
-                    : "border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50"
-                }`}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
+          )}
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* ── LEFT COLUMN (7 COLS on overview, 12 COLS when focused) ── */}
             {(activeTab === "overview" || activeTab === "news" || activeTab === "magazines") && (
             <div className={`${activeTab === "overview" ? "lg:col-span-7" : "lg:col-span-12"} space-y-6`}>
-              {/* CARD: LATEST NEWS */}
-              {(activeTab === "overview" || activeTab === "news") && (
-              <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
-                <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#e31b23] animate-pulse" />
-                    <h2 className="font-sans text-[16px] font-semibold text-slate-900 tracking-normal">
-                      Latest News
+              {/* CARD: PERSONALIZED NEWS DESK (INTEREST-DRIVEN) */}
+              {(activeTab === "overview" || activeTab === "news") && (() => {
+                const DESK_ICONS: Record<string, typeof Cpu> = {
+                  technology: Cpu,
+                  markets: TrendingUp,
+                  business: Briefcase,
+                  world: Globe,
+                  startups: Rocket,
+                  energy: Zap,
+                  healthcare: HeartPulse,
+                  cybersecurity: ShieldCheck,
+                };
+                const activeDeskObj = NEWS_GENRES.find((g) => g.id === focusedGenre);
+                return (
+              <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
+                {/* Clean Top Bar */}
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-slate-100 mb-3.5">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-2 h-2 rounded-full bg-[#DC2626] animate-pulse" />
+                    <h2 className="font-sans text-[16px] font-semibold text-[#0F172A] tracking-tight">
+                      {focusedGenre === "for-you"
+                        ? "For You • Latest News"
+                        : `${activeDeskObj?.label || "Latest"} Desk`}
                     </h2>
                   </div>
-                  <Link
-                    to="/breaking-news"
-                    className="text-xs font-bold text-red-600 hover:text-red-700 flex items-center gap-1 group"
-                  >
-                    See All <ChevronRight size={13} className="group-hover:translate-x-0.5 transition" />
-                  </Link>
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setShowGenreEditor(true)}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 hover:text-[#0F172A] bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] rounded-lg px-3 py-1.5 transition cursor-pointer"
+                    >
+                      <SlidersHorizontal size={13} className="text-[#DC2626]" />
+                      <span>Customize Feed</span>
+                    </button>
+                    <Link
+                      to={
+                        focusedGenre === "for-you"
+                          ? "/breaking-news"
+                          : activeDeskObj?.route || "/breaking-news"
+                      }
+                      className="text-xs font-semibold text-[#DC2626] hover:text-[#B91C1C] inline-flex items-center gap-1 group"
+                    >
+                      <span>View All</span>
+                      <ArrowRight size={13} className="group-hover:translate-x-0.5 transition" />
+                    </Link>
+                  </div>
                 </div>
 
-                {/* News Grid (1 Featured + 3 Compact from DB / Oct-Nov 2026 Edition) */}
+                {/* Option A: Collapsed Pill Bar */}
+                <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-4 border-b border-slate-100">
+                  <button
+                    type="button"
+                    onClick={() => setFocusedGenre("for-you")}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition cursor-pointer ${
+                      focusedGenre === "for-you"
+                        ? "bg-[#0F172A] text-white border-[#0F172A] shadow-xs"
+                        : "bg-white text-slate-600 border-[#E2E8F0] hover:border-slate-300 hover:text-slate-900"
+                    }`}
+                  >
+                    For You
+                  </button>
+                  {NEWS_GENRES.filter((g) => selectedGenreIds.includes(g.id)).map((genre) => {
+                    const DeskIcon = DESK_ICONS[genre.id] || Newspaper;
+                    const isFocused = focusedGenre === genre.id;
+                    return (
+                      <button
+                        key={genre.id}
+                        type="button"
+                        onClick={() => setFocusedGenre(genre.id)}
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition cursor-pointer ${
+                          isFocused
+                            ? "bg-[#DC2626] text-white border-[#DC2626] shadow-xs"
+                            : "bg-white text-slate-700 border-[#E2E8F0] hover:border-slate-300 hover:bg-slate-50"
+                        }`}
+                      >
+                        <DeskIcon size={12} className={isFocused ? "text-white" : "text-slate-400"} />
+                        <span>{genre.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Slide-Over Desk Customizer Drawer */}
+                {showGenreEditor && (
+                  <div className="fixed inset-0 z-50 flex justify-end">
+                    <div
+                      className="fixed inset-0 bg-slate-950/40 backdrop-blur-[1px] transition-opacity"
+                      onClick={() => setShowGenreEditor(false)}
+                      aria-hidden="true"
+                    />
+                    <aside
+                      role="dialog"
+                      aria-modal="true"
+                      aria-label="Customize News Desks"
+                      className="relative z-10 w-full max-w-md bg-white h-full shadow-2xl border-l border-slate-200 flex flex-col"
+                    >
+                      <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <h3 className="text-[15px] font-semibold text-[#0F172A]">
+                              Customize News Desks
+                            </h3>
+                            <span className="inline-flex items-center rounded-full bg-[#FEF2F2] border border-[#FCA5A5] px-2 py-0.5 text-[10.5px] font-semibold text-[#DC2626] tabular-nums">
+                              {selectedGenreIds.length} selected
+                            </span>
+                          </div>
+                          <p className="text-xs text-[#64748B] mt-0.5">
+                            Follow desks to personalize your feed
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setShowGenreEditor(false)}
+                          aria-label="Close desk customizer"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition cursor-pointer"
+                        >
+                          <X size={16} />
+                        </button>
+                      </div>
+
+                      <div className="flex-1 overflow-y-auto px-6 py-4 space-y-2.5">
+                        {NEWS_GENRES.map((genre) => {
+                          const active = selectedGenreIds.includes(genre.id);
+                          const DeskIcon = DESK_ICONS[genre.id] || Newspaper;
+                          return (
+                            <button
+                              key={genre.id}
+                              type="button"
+                              onClick={() => handleToggleGenre(genre.id)}
+                              className={`w-full flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left border transition-all cursor-pointer ${
+                                active
+                                  ? "bg-[#FEF2F2] border-[#FCA5A5] shadow-[0_1px_2px_rgba(220,38,38,0.06)]"
+                                  : "bg-[#F8FAFC] border-[#E2E8F0] hover:bg-white hover:border-slate-300 hover:-translate-y-0.5"
+                              }`}
+                            >
+                              <div className="flex items-center gap-3 min-w-0">
+                                <div
+                                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                                    active
+                                      ? "bg-[#DC2626] text-white"
+                                      : "bg-white border border-[#E2E8F0] text-slate-600"
+                                  }`}
+                                >
+                                  <DeskIcon size={16} />
+                                </div>
+                                <div className="min-w-0">
+                                  <p className="text-[13.5px] font-semibold text-[#0F172A] leading-snug truncate">
+                                    {genre.label}
+                                  </p>
+                                  <p className="text-[12px] text-[#64748B] mt-0.5 truncate">
+                                    {genre.tagline}
+                                  </p>
+                                </div>
+                              </div>
+                              <span
+                                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                                  active
+                                    ? "bg-[#DC2626] border-[#DC2626] text-white"
+                                    : "bg-white border-slate-300 text-transparent"
+                                }`}
+                              >
+                                <Check size={11} strokeWidth={3} />
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <div className="px-6 py-4 border-t border-slate-100 bg-slate-50/70 flex items-center justify-between gap-3">
+                        <span className="text-[11px] text-[#64748B]">
+                          At least 1 desk remains active
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setShowGenreEditor(false)}
+                          className="rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] px-5 py-2 text-xs font-semibold text-white transition cursor-pointer"
+                        >
+                          Done
+                        </button>
+                      </div>
+                    </aside>
+                  </div>
+                )}
+
+                {/* Personalized News Feed */}
                 {(() => {
-                  const feed =
+                  const rawFeed =
                     latestStories.length > 0
                       ? latestStories.map((s) => ({
                           title: s.title,
                           dek: s.subheadline,
+                          category: s.section_slug || "World",
+                          section: s.section_slug || "World",
                           image: s.hero_image_url,
                           readTime: s.read_time || "4 min read",
                           date: s.published_at
@@ -781,76 +1033,148 @@ export function DashboardPage() {
                             : "Nov 2026",
                           path: `/news/${s.section_slug || "world"}/${s.slug}`,
                         }))
-                      : nov2026EditionArticles.slice(0, 4).map((s) => ({
+                      : nov2026EditionArticles.map((s) => ({
                           title: s.title,
                           dek: s.dek,
+                          category: s.category,
+                          section: s.section,
                           image: s.image,
                           readTime: s.readTime || "4 min read",
                           date: s.publishedAt || "Nov 2026",
                           path: `/article/${s.id}`,
                         }));
+                  const feed = interestManager.filterStories(rawFeed, focusedGenre);
                   const hero = feed[0];
-                  const side = feed.slice(1, 4);
+                  const side = feed.slice(1, 5);
+                  const moreGrid = activeTab === "news" ? feed.slice(5, 11) : [];
                   if (!hero) return null;
 
                   return (
-                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-5">
-                      {/* Big Featured Story (7 cols) */}
-                      <div className="sm:col-span-7 group">
-                        <Link to={hero.path} className="block overflow-hidden rounded-sm bg-gray-50 border border-gray-200">
-                          <div className="relative aspect-[16/10] overflow-hidden">
-                            <img
-                              src={hero.image}
-                              alt={hero.title}
-                              className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                            />
-                            <span className="absolute top-2.5 left-2.5 bg-[#e31b23] text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-sm shadow">
-                              Top Story
-                            </span>
-                          </div>
-                          <div className="p-3.5">
-                            <h3 className="font-sans font-semibold text-gray-900 text-[16px] leading-snug group-hover:text-red-600 transition line-clamp-2">
-                              {hero.title}
-                            </h3>
-                            <p className="text-xs text-gray-600 mt-1.5 line-clamp-2 leading-relaxed">
-                              {hero.dek}
-                            </p>
-                            <span className="text-[11px] text-gray-400 mt-2 block font-medium">
-                              {hero.readTime} &bull; {hero.date}
-                            </span>
-                          </div>
-                        </Link>
-                      </div>
-
-                      {/* 3 Compact Stacking Stories (5 cols) */}
-                      <div className="sm:col-span-5 flex flex-col justify-between gap-3">
-                        {side.map((item) => (
+                    <div className="space-y-6">
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                        {/* Featured Top Story Card (6 cols) */}
+                        <div className="lg:col-span-6 group flex flex-col">
                           <Link
-                            key={item.path}
-                            to={item.path}
-                            className="group flex items-center gap-3 p-2 rounded-sm hover:bg-gray-50 transition border border-transparent hover:border-gray-200"
+                            to={hero.path}
+                            className="flex-1 flex flex-col overflow-hidden rounded-xl bg-white border border-[#E2E8F0] hover:border-slate-300 hover:shadow-md transition-all"
                           >
-                            <img
-                              src={item.image}
-                              alt={item.title}
-                              className="w-14 h-14 rounded-sm object-cover shrink-0"
-                            />
-                            <div className="min-w-0">
-                              <h4 className="font-sans font-semibold text-[13.5px] text-gray-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
-                                {item.title}
-                              </h4>
-                              <span className="text-[10.5px] text-gray-400 mt-1 block">
-                                {item.readTime}
-                              </span>
+                            <div className="relative aspect-[16/9] overflow-hidden bg-slate-100">
+                              <img
+                                src={hero.image}
+                                alt={hero.title}
+                                className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                              />
+                              <div
+                                aria-hidden="true"
+                                className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"
+                              />
+                              <div className="absolute top-3 left-3 flex items-center gap-1.5">
+                                <span className="bg-[#DC2626] text-white text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-md shadow-xs">
+                                  Top Story
+                                </span>
+                                <span className="bg-slate-900/80 backdrop-blur-xs text-white text-[10px] font-medium uppercase tracking-wider px-2 py-0.5 rounded-md">
+                                  {hero.category}
+                                </span>
+                              </div>
+                            </div>
+                            <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                              <div>
+                                <h3 className="font-serif font-semibold text-[#0F172A] text-[17px] leading-snug group-hover:text-[#DC2626] transition line-clamp-2">
+                                  {hero.title}
+                                </h3>
+                                <p className="text-[12.5px] text-[#64748B] mt-2 line-clamp-2 leading-relaxed">
+                                  {hero.dek}
+                                </p>
+                              </div>
+                              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+                                <span>
+                                  {hero.readTime.toLowerCase()} &bull; {hero.date}
+                                </span>
+                                <span className="inline-flex items-center gap-1 text-[#DC2626] font-semibold group-hover:translate-x-0.5 transition">
+                                  Read <ArrowRight size={11} />
+                                </span>
+                              </div>
                             </div>
                           </Link>
-                        ))}
+                        </div>
+
+                        {/* 4 Refined Stacking Stories (6 cols) */}
+                        <div className="lg:col-span-6 flex flex-col justify-between gap-2.5">
+                          {side.map((item) => (
+                            <Link
+                              key={item.path}
+                              to={item.path}
+                              className="group flex items-center gap-3.5 rounded-xl border border-slate-100 bg-[#F8FAFC]/60 hover:bg-white hover:border-[#E2E8F0] hover:shadow-xs p-2.5 transition-all"
+                            >
+                              <img
+                                src={item.image}
+                                alt={item.title}
+                                className="w-24 h-[68px] rounded-lg object-cover shrink-0 bg-slate-100"
+                              />
+                              <div className="min-w-0 flex-1">
+                                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#DC2626] block mb-0.5">
+                                  {item.category}
+                                </span>
+                                <h4 className="font-sans font-semibold text-[13.5px] text-[#0F172A] leading-snug group-hover:text-[#DC2626] transition line-clamp-2">
+                                  {item.title}
+                                </h4>
+                                <span className="text-[11px] text-[#64748B] mt-1 block">
+                                  {item.readTime.toLowerCase()} &bull; {item.date}
+                                </span>
+                              </div>
+                            </Link>
+                          ))}
+                        </div>
                       </div>
+
+                      {/* Additional News Grid on the dedicated Latest News tab */}
+                      {moreGrid.length > 0 && (
+                        <div className="pt-5 border-t border-slate-100 space-y-3.5">
+                          <div className="flex items-center justify-between">
+                            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+                              More Latest Coverage
+                            </h3>
+                            <span className="text-[11px] text-slate-400">
+                              {moreGrid.length} stories
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            {moreGrid.map((item) => (
+                              <Link
+                                key={item.path}
+                                to={item.path}
+                                className="group flex flex-col rounded-xl border border-[#E2E8F0] overflow-hidden hover:border-slate-300 hover:shadow-sm transition-all bg-white"
+                              >
+                                <div className="relative aspect-[16/9] overflow-hidden bg-slate-100">
+                                  <img
+                                    src={item.image}
+                                    alt={item.title}
+                                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                  />
+                                  <span className="absolute top-2.5 left-2.5 bg-slate-900/80 backdrop-blur-xs text-white text-[9.5px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded">
+                                    {item.category}
+                                  </span>
+                                </div>
+                                <div className="p-3.5 flex-1 flex flex-col justify-between">
+                                  <h4 className="font-sans font-semibold text-[13.5px] text-[#0F172A] leading-snug group-hover:text-[#DC2626] transition line-clamp-2">
+                                    {item.title}
+                                  </h4>
+                                  <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#64748B]">
+                                    <span>{item.readTime.toLowerCase()} &bull; {item.date}</span>
+                                    <ArrowUpRight size={12} className="text-slate-400 group-hover:text-[#DC2626] transition" />
+                                  </div>
+                                </div>
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   );
                 })()}
               </section>
-              )}
+                );
+              })()}
 
               {/* CARD: YOUR MAGAZINES (Horizontal Cover Capsules) */}
               {(activeTab === "overview" || activeTab === "magazines") && (
@@ -870,7 +1194,7 @@ export function DashboardPage() {
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
                   {MAGAZINE_CATEGORIES.map((cat) => (
                     <Link
                       key={cat.name}
@@ -947,176 +1271,407 @@ export function DashboardPage() {
             {/* ── RIGHT COLUMN (5 COLS on overview, 12 COLS when focused) ── */}
             {(activeTab === "overview" || activeTab === "saved" || activeTab === "history" || activeTab === "newsletters") && (
             <div className={`${activeTab === "overview" ? "lg:col-span-5" : "lg:col-span-12"} space-y-6`}>
-              {/* CARD: READING ACTIVITY (with Donut gauge & sparkline) */}
-              {(activeTab === "overview" || activeTab === "history") && (
-              <section id="reading-activity-section" className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
-                <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
-                  <h2 className="font-sans text-[16px] font-semibold text-slate-900 tracking-normal">
-                    Your Reading Activity
-                  </h2>
+              {/* CARD: 7-DAY READING ACTIVITY DIAGRAM & DESK BREAKDOWN (Overview only) */}
+              {activeTab === "overview" && (
+              <section id="reading-activity-section" className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 space-y-5">
+                <div className="flex items-center justify-between pb-3.5 border-b border-slate-100">
+                  <div>
+                    <h2 className="font-sans text-[16px] font-medium text-slate-900 tracking-normal">
+                      Reading Activity
+                    </h2>
+                    <p className="text-[11px] text-slate-500 mt-0.5">
+                      Last 7 days &bull; {currentReadCount} / {readGoalTotal} {timeFilter.toLowerCase()} goal
+                    </p>
+                  </div>
                   <div className="relative">
-                    <select
-                      value={timeFilter}
-                      onChange={(e) => setTimeFilter(e.target.value)}
-                      className="text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 border border-transparent rounded-lg px-2.5 py-1 outline-none cursor-pointer"
+                    <button
+                      type="button"
+                      onClick={() => setTimeMenuOpen((prev) => !prev)}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-xs hover:border-slate-300 hover:bg-slate-50 transition cursor-pointer"
                     >
-                      <option value="This Month">This Month</option>
-                      <option value="Last Month">Last Month</option>
-                      <option value="This Year">This Year</option>
-                    </select>
+                      <span>{timeFilter}</span>
+                      <ChevronDown
+                        size={13}
+                        className={`text-slate-400 transition-transform ${timeMenuOpen ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                    {timeMenuOpen && (
+                      <div className="absolute right-0 mt-1.5 w-36 rounded-xl border border-slate-200 bg-white py-1 shadow-lg z-30">
+                        {["This Month", "Last Month", "This Year"].map((opt) => (
+                          <button
+                            key={opt}
+                            type="button"
+                            onClick={() => {
+                              setTimeFilter(opt);
+                              setTimeMenuOpen(false);
+                            }}
+                            className={`flex w-full items-center justify-between px-3 py-1.5 text-left text-xs transition cursor-pointer ${
+                              timeFilter === opt
+                                ? "bg-red-50/80 font-medium text-[#e31b23]"
+                                : "text-slate-700 hover:bg-slate-50"
+                            }`}
+                          >
+                            <span>{opt}</span>
+                            {timeFilter === opt && <Check size={12} />}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
 
-                <div className="flex items-center gap-6">
-                  {/* SVG Circular Donut Chart */}
-                  <div className="relative w-28 h-28 shrink-0 flex items-center justify-center">
-                    <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
-                      {/* Background circle */}
-                      <circle
-                        cx="50"
-                        cy="50"
-                        r="40"
-                        fill="transparent"
-                        stroke="#f1f5f9"
-                        strokeWidth="10"
-                      />
-                      {/* Foreground Progress arc */}
-                      <circle
-                        cx="50"
-                        cy="50"
-                        r="40"
-                        fill="transparent"
-                        stroke="#e31b23"
-                        strokeWidth="10"
-                        strokeDasharray="251.2"
-                        strokeDashoffset={251.2 - (251.2 * goalPercent) / 100}
-                        strokeLinecap="round"
-                        className="transition-all duration-1000 ease-out"
-                      />
-                    </svg>
-                    <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                      <span className="font-bold text-xl text-slate-900 leading-none">
-                        {goalPercent}%
-                      </span>
-                      <span className="text-[9px] text-slate-400 font-semibold uppercase tracking-wider mt-0.5">
-                        Reading Goal
-                      </span>
+                {/* Real 7-Day Bar Chart */}
+                {(() => {
+                  const points =
+                    dailyActivity.length > 0
+                      ? dailyActivity
+                      : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => ({
+                          dayLabel: d,
+                          count: 0,
+                        }));
+                  const maxCount = Math.max(1, ...points.map((p) => p.count));
+                  return (
+                    <div className="rounded-xl border border-slate-100 bg-slate-50/60 p-4">
+                      <div className="flex items-end justify-between gap-2 h-28">
+                        {points.map((pt, idx) => {
+                          const heightPct = pt.count > 0 ? Math.max(16, Math.round((pt.count / maxCount) * 100)) : 8;
+                          return (
+                            <div key={`${pt.dayLabel}-${idx}`} className="flex-1 flex flex-col items-center justify-end h-full gap-1.5">
+                              <span className="text-[10px] font-medium text-slate-500 tabular-nums">
+                                {pt.count > 0 ? pt.count : ""}
+                              </span>
+                              <div className="w-full max-w-[26px] flex-1 flex items-end">
+                                <div
+                                  className={`w-full rounded-t-md transition-all duration-500 ${
+                                    pt.count > 0 ? "bg-[#e31b23]" : "bg-slate-200"
+                                  }`}
+                                  style={{ height: `${heightPct}%` }}
+                                  title={`${pt.dayLabel}: ${pt.count} articles`}
+                                />
+                              </div>
+                              <span className="text-[10px] text-slate-500 font-medium">
+                                {pt.dayLabel}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
+                  );
+                })()}
+
+                {/* Summary Metrics + Section Breakdown */}
+                <div className="grid grid-cols-3 gap-2.5 text-center">
+                  <div className="rounded-lg border border-slate-100 bg-slate-50/50 py-2.5 px-2">
+                    <span className="text-base font-semibold text-slate-900 block tabular-nums">
+                      {articlesThisMonth}
+                    </span>
+                    <span className="text-[10.5px] text-slate-500">This Month</span>
                   </div>
-
-                  {/* Metrics & Sparkline Trend */}
-                  <div className="flex-1 min-w-0">
-                    <div className="text-sm font-bold text-slate-900">
-                      {currentReadCount} / {readGoalTotal} Articles read
-                    </div>
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-600 mt-0.5">
-                      <ArrowUpRight size={14} />
-                      <span>{trendLabel}</span>
-                    </div>
-
-                    {/* Smooth Sparkline trend curve */}
-                    <div className="mt-3 h-10 w-full">
-                      <svg className="w-full h-full overflow-visible" viewBox="0 0 120 40">
-                        <defs>
-                          <linearGradient id="sparklineGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#e31b23" stopOpacity="0.25" />
-                            <stop offset="100%" stopColor="#e31b23" stopOpacity="0" />
-                          </linearGradient>
-                        </defs>
-                        <path
-                          d="M0,35 Q20,30 40,22 T80,18 T120,8 L120,40 L0,40 Z"
-                          fill="url(#sparklineGrad)"
-                        />
-                        <path
-                          d="M0,35 Q20,30 40,22 T80,18 T120,8"
-                          fill="none"
-                          stroke="#e31b23"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                        />
-                        <circle cx="120" cy="8" r="3.5" fill="#e31b23" className="animate-pulse" />
-                      </svg>
-                    </div>
+                  <div className="rounded-lg border border-slate-100 bg-slate-50/50 py-2.5 px-2">
+                    <span className="text-base font-semibold text-emerald-700 block tabular-nums">
+                      {streak}d
+                    </span>
+                    <span className="text-[10.5px] text-slate-500">Streak</span>
+                  </div>
+                  <div className="rounded-lg border border-slate-100 bg-slate-50/50 py-2.5 px-2">
+                    <span className="text-base font-semibold text-slate-900 block tabular-nums">
+                      {goalPercent}%
+                    </span>
+                    <span className="text-[10.5px] text-slate-500">Goal</span>
                   </div>
                 </div>
               </section>
               )}
 
-              {/* CARD: RECENT READING HISTORY (FROM DATABASE) */}
+              {/* CARD: READING HISTORY (DEDICATED UPGRADED VIEW) */}
               {activeTab === "history" && (
-              <section id="reading-history-section" className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
-                <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
+              <section id="reading-history-section" className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 space-y-5">
+                {/* Header + Pause & Clear Controls */}
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
                   <div className="flex items-center gap-2">
                     <Clock size={17} className="text-[#e31b23]" />
-                    <h2 className="font-sans text-[16px] font-semibold text-slate-900 tracking-normal">
+                    <h2 className="font-sans text-[16px] font-medium text-slate-900 tracking-normal">
                       Reading History
                     </h2>
-                    {recentlyRead.length > 0 && (
-                      <span className="bg-slate-100 text-slate-700 text-[11px] font-bold px-2 py-0.5 rounded-full">
-                        {recentlyRead.length}
+                    {historyTotal > 0 && (
+                      <span className="bg-slate-100 text-slate-700 text-[11px] font-medium px-2 py-0.5 rounded-full tabular-nums">
+                        {historyTotal}
+                      </span>
+                    )}
+                    {historyPaused && (
+                      <span className="bg-amber-100 text-amber-800 text-[10.5px] font-medium px-2 py-0.5 rounded-full">
+                        Paused
                       </span>
                     )}
                   </div>
-                  {recentlyRead.length > 0 && (
+
+                  <div className="flex items-center gap-2.5">
                     <button
                       type="button"
-                      onClick={handleClearHistory}
-                      className="text-xs font-semibold text-slate-400 hover:text-red-600 flex items-center gap-1 transition cursor-pointer"
-                      title="Clear reading history from database"
+                      onClick={handleTogglePauseHistory}
+                      className={`text-xs font-medium px-2.5 py-1 rounded-lg border transition cursor-pointer ${
+                        historyPaused
+                          ? "border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100"
+                          : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900"
+                      }`}
                     >
-                      <Trash2 size={12} /> Clear History
+                      {historyPaused ? "Resume History" : "Pause History"}
                     </button>
-                  )}
+                    {recentlyRead.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={handleClearHistory}
+                        className="text-xs font-medium text-slate-400 hover:text-red-600 flex items-center gap-1 transition cursor-pointer px-2 py-1"
+                        title="Clear all reading history"
+                      >
+                        <Trash2 size={12} /> Clear History
+                      </button>
+                    )}
+                  </div>
                 </div>
 
-                {recentlyRead.length === 0 ? (
-                  <div className="text-center py-6 px-4">
-                    <BookOpen size={28} className="mx-auto text-slate-300 mb-2" />
-                    <p className="text-xs text-slate-500 font-medium">
-                      No reading history recorded yet.
-                    </p>
-                    <p className="text-[11px] text-slate-400 mt-1">
-                      Articles you open across World, Tech, and Markets will automatically sync here.
-                    </p>
-                    <Link
-                      to="/breaking-news"
-                      className="inline-block mt-3 text-xs font-bold text-red-600 hover:text-red-700"
-                    >
-                      Explore Latest Stories &rarr;
-                    </Link>
+                {/* Compact Search & Filter Bar */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="relative flex-1 max-w-sm">
+                    <Search
+                      size={14}
+                      className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+                    />
+                    <input
+                      type="text"
+                      value={historySearch}
+                      onChange={(e) => setHistorySearch(e.target.value)}
+                      placeholder="Search reading history..."
+                      className="w-full rounded-lg border border-slate-200 bg-slate-50/70 pl-8 pr-3 py-1.5 text-xs text-slate-800 placeholder:text-slate-400 focus:border-slate-400 focus:bg-white focus:outline-none transition"
+                    />
                   </div>
-                ) : (
-                  <div className="space-y-3">
-                    {recentlyRead.slice(0, 5).map((item, idx) => (
-                      <Link
-                        key={`${item.path}-${idx}`}
-                        to={item.path}
-                        className="group flex items-center justify-between gap-3 p-2.5 rounded-xl border border-slate-100 hover:border-slate-300 hover:bg-slate-50 transition"
+
+                  <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                    {[
+                      { id: "all" as const, label: "All" },
+                      { id: "article" as const, label: "Articles" },
+                      { id: "magazine" as const, label: "Magazines & Reports" },
+                      { id: "newsletter" as const, label: "Newsletters" },
+                      { id: "in_progress" as const, label: "In Progress" },
+                    ].map((pill) => (
+                      <button
+                        key={pill.id}
+                        type="button"
+                        onClick={() => setHistoryFilter(pill.id)}
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-medium whitespace-nowrap border transition cursor-pointer ${
+                          historyFilter === pill.id
+                            ? "bg-slate-900 text-white border-slate-900"
+                            : "bg-white text-slate-600 border-slate-200 hover:border-slate-400"
+                        }`}
                       >
-                        <img
-                          src={getArticleThumbnail(item.title, item.category)}
-                          alt={item.title}
-                          className="w-12 h-12 rounded-lg object-cover shrink-0"
-                        />
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-2 mb-0.5">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-red-600 truncate max-w-[130px]">
-                              {item.category || "General"}
-                            </span>
-                            <span className="text-slate-300">&bull;</span>
-                            <span className="text-[10px] text-slate-400">
-                              {formatReadTime(item.read_at)}
-                            </span>
-                          </div>
-                          <h4 className="font-sans font-semibold text-[13.5px] text-slate-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
-                            {item.title}
-                          </h4>
-                        </div>
-                        <ArrowUpRight size={14} className="text-slate-300 group-hover:text-red-600 shrink-0 transition" />
-                      </Link>
+                        {pill.label}
+                      </button>
                     ))}
                   </div>
-                )}
+                </div>
+
+                {/* Chronologically Grouped History List */}
+                {(() => {
+                  const q = historySearch.trim().toLowerCase();
+                  const filtered = recentlyRead.filter((item) => {
+                    if (historyFilter === "in_progress" && item.read_status !== "in_progress") {
+                      return false;
+                    }
+                    if (
+                      historyFilter === "magazine" &&
+                      item.content_type !== "magazine" &&
+                      item.content_type !== "report"
+                    ) {
+                      return false;
+                    }
+                    if (
+                      (historyFilter === "article" || historyFilter === "newsletter") &&
+                      item.content_type !== historyFilter
+                    ) {
+                      return false;
+                    }
+                    if (q) {
+                      return (
+                        item.title.toLowerCase().includes(q) ||
+                        (item.category || "").toLowerCase().includes(q)
+                      );
+                    }
+                    return true;
+                  });
+
+                  if (filtered.length === 0) {
+                    return (
+                      <div className="text-center py-8 px-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/40">
+                        <BookOpen size={28} className="mx-auto text-slate-300 mb-2" />
+                        <p className="text-xs text-slate-600 font-medium">
+                          {recentlyRead.length === 0
+                            ? "No reading history recorded yet."
+                            : "No history items match your current filter."}
+                        </p>
+                        <p className="text-[11px] text-slate-400 mt-1">
+                          {recentlyRead.length === 0
+                            ? "Articles, magazines, and reports you open will automatically appear here."
+                            : "Try clearing the search box or switching filter pills."}
+                        </p>
+                        {recentlyRead.length === 0 && (
+                          <Link
+                            to="/breaking-news"
+                            className="inline-block mt-3 text-xs font-medium text-red-600 hover:text-red-700"
+                          >
+                            Explore Latest Stories &rarr;
+                          </Link>
+                        )}
+                      </div>
+                    );
+                  }
+
+                  const now = new Date();
+                  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+                  const yesterdayStart = todayStart - 86_400_000;
+                  const weekStart = todayStart - 6 * 86_400_000;
+
+                  const buckets: { label: string; items: ReadItem[] }[] = [
+                    { label: "Today", items: [] },
+                    { label: "Yesterday", items: [] },
+                    { label: "Earlier this Week", items: [] },
+                    { label: "Last Month & Older", items: [] },
+                  ];
+
+                  for (const item of filtered) {
+                    const ts = new Date(item.read_at).getTime();
+                    if (ts >= todayStart) buckets[0].items.push(item);
+                    else if (ts >= yesterdayStart) buckets[1].items.push(item);
+                    else if (ts >= weekStart) buckets[2].items.push(item);
+                    else buckets[3].items.push(item);
+                  }
+
+                  return (
+                    <div className="space-y-5">
+                      {buckets
+                        .filter((b) => b.items.length > 0)
+                        .map((bucket) => (
+                          <div key={bucket.label} className="space-y-2.5">
+                            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-0.5">
+                              {bucket.label}
+                            </h3>
+                            <div className="space-y-2.5">
+                              {bucket.items.map((item, idx) => {
+                                const isSaved = savedArticles.some((a) => a.path === item.path);
+                                const isCompleted = item.read_status === "completed";
+                                const typeLabel =
+                                  item.issue_label ||
+                                  (item.content_type === "magazine"
+                                    ? "Digital Magazine"
+                                    : item.content_type === "report"
+                                      ? "Executive Report"
+                                      : item.content_type === "newsletter"
+                                        ? "Newsletter"
+                                        : "Article");
+
+                                return (
+                                  <div
+                                    key={`${item.path}-${idx}`}
+                                    className="group relative overflow-hidden rounded-xl border border-slate-200/80 hover:border-slate-300 hover:bg-slate-50/70 transition bg-white"
+                                  >
+                                    <div className="flex items-center justify-between gap-3 p-3">
+                                      <Link
+                                        to={item.path}
+                                        className="flex items-center gap-3.5 min-w-0 flex-1"
+                                      >
+                                        <img
+                                          src={getArticleThumbnail(item.title, item.category)}
+                                          alt={item.title}
+                                          className="w-14 h-14 rounded-lg object-cover shrink-0"
+                                        />
+                                        <div className="min-w-0 flex-1">
+                                          <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
+                                            <span className="text-[10px] font-semibold uppercase tracking-wider text-red-600 truncate max-w-[140px]">
+                                              {item.category || "General"}
+                                            </span>
+                                            <span className="text-slate-300">&bull;</span>
+                                            <span className="text-[10.5px] text-slate-500">
+                                              {typeLabel}
+                                            </span>
+                                            <span className="text-slate-300">&bull;</span>
+                                            <span className="text-[10.5px] text-slate-400">
+                                              {formatReadTime(item.read_at)}
+                                            </span>
+                                            {isCompleted && (
+                                              <span className="ml-1 inline-flex items-center gap-0.5 rounded-full bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 text-[9.5px] font-medium text-emerald-700">
+                                                Completed
+                                              </span>
+                                            )}
+                                          </div>
+                                          <h4 className="font-sans font-medium text-[13.5px] text-slate-900 leading-snug group-hover:text-red-600 transition line-clamp-2">
+                                            {item.title}
+                                          </h4>
+                                        </div>
+                                      </Link>
+
+                                      {/* Quick Actions: Save, Remove, Open */}
+                                      <div className="flex items-center gap-1 shrink-0">
+                                        <button
+                                          type="button"
+                                          onClick={() => handleToggleSaveFromHistory(item)}
+                                          title={isSaved ? "Saved to bookmarks" : "Save article"}
+                                          className={`p-1.5 rounded-lg transition cursor-pointer ${
+                                            isSaved
+                                              ? "text-amber-500 bg-amber-50"
+                                              : "text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                                          }`}
+                                        >
+                                          <Bookmark size={14} className={isSaved ? "fill-amber-400" : ""} />
+                                        </button>
+                                        <button
+                                          type="button"
+                                          onClick={() => handleRemoveHistoryItem(item.path)}
+                                          title="Remove from history"
+                                          className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition cursor-pointer"
+                                        >
+                                          <X size={14} />
+                                        </button>
+                                        <Link
+                                          to={item.path}
+                                          title="Continue reading"
+                                          className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-slate-100 transition"
+                                        >
+                                          <ArrowUpRight size={14} />
+                                        </Link>
+                                      </div>
+                                    </div>
+
+                                    {/* Bottom Reading Progress Line */}
+                                    <div className="h-[3px] w-full bg-slate-100">
+                                      <div
+                                        className={`h-full transition-all duration-300 ${
+                                          isCompleted ? "bg-emerald-500" : "bg-[#e31b23]"
+                                        }`}
+                                        style={{ width: `${item.progress}%` }}
+                                      />
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        ))}
+
+                      {historyHasMore && (
+                        <div className="pt-2 text-center">
+                          <button
+                            type="button"
+                            onClick={handleLoadMoreHistory}
+                            disabled={loadingMoreHistory}
+                            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:border-slate-400 hover:text-slate-900 transition cursor-pointer disabled:opacity-50"
+                          >
+                            {loadingMoreHistory ? "Loading..." : "Load More History"}
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
               </section>
               )}
 
@@ -1253,53 +1808,8 @@ export function DashboardPage() {
               </section>
               )}
 
-              {/* CARD: ACCOUNT QUICK LINKS (2x2 Grid) */}
-              {activeTab === "overview" && (
-              <>
-              <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6">
-                <div className="flex items-center gap-2 pb-4 border-b border-slate-100 mb-4">
-                  <Settings size={17} className="text-slate-600" />
-                  <h2 className="font-sans text-[16px] font-semibold text-slate-900 tracking-normal">
-                    Account Quick Links
-                  </h2>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <Link
-                    to="/dashboard/profile"
-                    className="p-3 rounded-xl border border-slate-200/90 hover:border-slate-900 hover:bg-slate-50 transition flex items-center gap-2.5 text-xs font-semibold text-slate-800"
-                  >
-                    <User size={15} className="text-slate-500 shrink-0" />
-                    <span className="truncate">Edit Profile</span>
-                  </Link>
-
-                  <Link
-                    to="/dashboard/notifications"
-                    className="p-3 rounded-xl border border-slate-200/90 hover:border-slate-900 hover:bg-slate-50 transition flex items-center gap-2.5 text-xs font-semibold text-slate-800"
-                  >
-                    <Bell size={15} className="text-slate-500 shrink-0" />
-                    <span className="truncate">Notification Settings</span>
-                  </Link>
-
-                  <Link
-                    to="/premium"
-                    className="p-3 rounded-xl border border-slate-200/90 hover:border-slate-900 hover:bg-slate-50 transition flex items-center gap-2.5 text-xs font-semibold text-slate-800"
-                  >
-                    <CreditCard size={15} className="text-slate-500 shrink-0" />
-                    <span className="truncate">Manage Subscription</span>
-                  </Link>
-
-                  <Link
-                    to="/dashboard/privacy"
-                    className="p-3 rounded-xl border border-slate-200/90 hover:border-slate-900 hover:bg-slate-50 transition flex items-center gap-2.5 text-xs font-semibold text-slate-800"
-                  >
-                    <Shield size={15} className="text-slate-500 shrink-0" />
-                    <span className="truncate">Privacy &amp; Security</span>
-                  </Link>
-                </div>
-              </section>
-
               {/* CARD: MOBILE & DESKTOP APP CONNECT (PWA) */}
+              {activeTab === "overview" && (
               <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 to-slate-800 text-white p-6 shadow-md border border-slate-700">
                 <div className="flex items-start gap-4">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-600 font-sans font-bold text-base text-white shadow-lg shadow-red-900/50">
@@ -1325,7 +1835,6 @@ export function DashboardPage() {
                   </div>
                 </div>
               </section>
-              </>
               )}
             </div>
             )}

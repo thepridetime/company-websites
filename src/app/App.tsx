@@ -198,7 +198,7 @@ export default function App() {
           <Route path="/dashboard/profile" element={<EditProfilePage />} />
           <Route path="/dashboard/notifications" element={<NotificationSettingsPage />} />
           <Route path="/dashboard/privacy" element={<PrivacyDataPage />} />
-          <Route path="/premium" element={<MagazineLayout><PremiumPage /></MagazineLayout>} />
+          <Route path="/premium" element={<PremiumPage />} />
           <Route path="/search" element={<MagazineLayout><SearchResultsPage /></MagazineLayout>} />
 
           <Route

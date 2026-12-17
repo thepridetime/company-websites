@@ -4,26 +4,112 @@
 
 import { supabase } from "./supabase";
 
-export type ArticleRef = { title: string; category: string; path: string };
-export type ReadItem = ArticleRef & { read_at: string };
+export type ContentType = "article" | "magazine" | "report" | "newsletter";
+export type ReadStatus = "in_progress" | "completed";
+
+export type ArticleRef = {
+  title: string;
+  category: string;
+  path: string;
+  content_type?: ContentType;
+  issue_label?: string;
+  progress?: number;
+  read_status?: ReadStatus;
+};
+
+export type ReadItem = ArticleRef & {
+  read_at: string;
+  content_type: ContentType;
+  progress: number;
+  read_status: ReadStatus;
+};
+
+export type DailyReadPoint = {
+  dayLabel: string;
+  count: number;
+};
+
 export type ReadingStats = {
   recent: ReadItem[];
   readsThisMonth: number;
+  readsLastMonth: number;
+  readsThisYear: number;
+  totalReads: number;
+  topCategories: { category: string; count: number }[];
+  dailyActivity: DailyReadPoint[];
   streak: number;
 };
 
-const DEDUP_WINDOW_MS = 10 * 60 * 1000; // same article within 10 min = one read
-const RECENT_LIMIT = 5;
+const RECENT_LIMIT = 15;
+
+export function inferContentType(path: string, category = ""): ContentType {
+  const p = path.toLowerCase();
+  const c = category.toLowerCase();
+  if (p.includes("/magazine") || c.includes("magazine") || c.includes("edition")) return "magazine";
+  if (p.includes("report") || c.includes("report") || c.includes("briefing")) return "report";
+  if (p.includes("newsletter") || c.includes("newsletter")) return "newsletter";
+  return "article";
+}
+
+function normalizeReadItem(row: Partial<ReadItem> & { title: string; category: string; path: string; read_at: string }): ReadItem {
+  const progress =
+    typeof row.progress === "number" ? Math.max(0, Math.min(100, Math.round(row.progress))) : 35;
+  const read_status: ReadStatus =
+    row.read_status || (progress >= 85 ? "completed" : "in_progress");
+  const content_type: ContentType =
+    row.content_type || inferContentType(row.path, row.category);
+  return {
+    title: row.title,
+    category: row.category || "General",
+    path: row.path,
+    read_at: row.read_at,
+    content_type,
+    issue_label: row.issue_label,
+    progress,
+    read_status,
+  };
+}
 
 function getLocalReadsKey(userId?: string): string {
   return `pridetime_reads_${userId || "guest"}`;
+}
+
+function getPauseKey(userId?: string): string {
+  return `pridetime_history_paused_${userId || "guest"}`;
+}
+
+export function isHistoryPaused(userId?: string): boolean {
+  try {
+    return localStorage.getItem(getPauseKey(userId)) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function setHistoryPaused(userId: string | undefined, paused: boolean): void {
+  try {
+    localStorage.setItem(getPauseKey(userId), paused ? "1" : "0");
+    window.dispatchEvent(new CustomEvent("pridetime_reads_updated"));
+  } catch {
+    // ignore storage errors
+  }
 }
 
 export function getLocalReads(userId?: string): ReadItem[] {
   try {
     const raw = localStorage.getItem(getLocalReadsKey(userId));
     if (!raw) return [];
-    return JSON.parse(raw);
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    // Deduplicate by path, keeping newest entry
+    const seen = new Set<string>();
+    const out: ReadItem[] = [];
+    for (const item of parsed) {
+      if (!item?.path || seen.has(item.path)) continue;
+      seen.add(item.path);
+      out.push(normalizeReadItem(item));
+    }
+    return out;
   } catch {
     return [];
   }
@@ -62,11 +148,8 @@ export function computeStreak(readDates: string[], now: Date = new Date()): numb
   return streak;
 }
 
-/** Records a read. Works seamlessly for logged in and guest users. */
+/** Records or updates a read (upsert by path). Respects Pause Reading History toggle. */
 export async function recordRead(article: ArticleRef, isPremium = false): Promise<boolean> {
-  const now = new Date();
-  const nowISO = now.toISOString();
-
   let userId: string | undefined;
   try {
     const { data: { session } } = await supabase.auth.getSession();
@@ -75,33 +158,62 @@ export async function recordRead(article: ArticleRef, isPremium = false): Promis
     // Supabase session check failed; proceed with local tracking
   }
 
-  // Local deduplication check
-  const localList = getLocalReads(userId);
-  const tenMinsAgo = Date.now() - DEDUP_WINDOW_MS;
-  const recentDuplicate = localList.find(
-    (item) => item.path === article.path && new Date(item.read_at).getTime() > tenMinsAgo
-  );
-
-  if (!recentDuplicate) {
-    const newEntry: ReadItem = {
-      title: article.title,
-      category: article.category,
-      path: article.path,
-      read_at: nowISO,
-    };
-    setLocalReads(userId, [newEntry, ...localList.slice(0, 499)]);
+  if (isHistoryPaused(userId)) {
+    return false;
   }
 
-  // If user is authenticated, sync to Supabase
+  const nowISO = new Date().toISOString();
+  const localList = getLocalReads(userId);
+  const existing = localList.find((item) => item.path === article.path);
+  const nextProgress = Math.max(existing?.progress ?? 35, article.progress ?? 35);
+  const nextStatus: ReadStatus =
+    article.read_status || (nextProgress >= 85 ? "completed" : "in_progress");
+
+  const upsertedItem = normalizeReadItem({
+    title: article.title,
+    category: article.category,
+    path: article.path,
+    content_type: article.content_type || existing?.content_type,
+    issue_label: article.issue_label || existing?.issue_label,
+    progress: nextProgress,
+    read_status: nextStatus,
+    read_at: nowISO,
+  });
+
+  const filtered = localList.filter((item) => item.path !== article.path);
+  setLocalReads(userId, [upsertedItem, ...filtered.slice(0, 499)]);
+
+  // If user is authenticated, upsert in Supabase by (user_id, path)
   if (userId) {
     try {
-      await supabase.from("reading_history").insert({
-        user_id: userId,
-        title: article.title,
-        category: article.category,
-        path: article.path,
-        is_premium: isPremium,
-      });
+      const { data: existingRow } = await supabase
+        .from("reading_history")
+        .select("id")
+        .eq("user_id", userId)
+        .eq("path", article.path)
+        .limit(1)
+        .maybeSingle();
+
+      if (existingRow?.id) {
+        await supabase
+          .from("reading_history")
+          .update({
+            title: article.title,
+            category: article.category,
+            read_at: nowISO,
+            is_premium: isPremium,
+          })
+          .eq("id", existingRow.id);
+      } else {
+        await supabase.from("reading_history").insert({
+          user_id: userId,
+          title: article.title,
+          category: article.category,
+          path: article.path,
+          is_premium: isPremium,
+          read_at: nowISO,
+        });
+      }
     } catch (err) {
       console.warn("Supabase recordRead notice:", err);
     }
@@ -110,21 +222,44 @@ export async function recordRead(article: ArticleRef, isPremium = false): Promis
   return true;
 }
 
-/** Latest distinct articles (same article counted once, newest first). */
-export async function getRecentReads(userId?: string, limit = RECENT_LIMIT): Promise<ReadItem[]> {
+/** Updates reading scroll progress (0-100) for an existing history item. */
+export async function updateReadProgress(path: string, progress: number): Promise<void> {
+  let userId: string | undefined;
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    userId = session?.user?.id;
+  } catch {
+    // ignore
+  }
+
+  if (isHistoryPaused(userId)) return;
+
+  const clamped = Math.max(0, Math.min(100, Math.round(progress)));
+  const localList = getLocalReads(userId);
+  const idx = localList.findIndex((item) => item.path === path);
+  if (idx === -1) return;
+
+  const current = localList[idx];
+  const mergedProgress = Math.max(current.progress, clamped);
+  if (mergedProgress === current.progress) return;
+
+  const updated: ReadItem = {
+    ...current,
+    progress: mergedProgress,
+    read_status: mergedProgress >= 85 ? "completed" : "in_progress",
+  };
+  const nextList = [...localList];
+  nextList[idx] = updated;
+  setLocalReads(userId, nextList);
+}
+
+/** Merge remote Supabase rows with local metadata (progress, content_type, issue_label) deduplicated by path. */
+async function fetchMergedReads(userId?: string): Promise<ReadItem[]> {
   const local = getLocalReads(userId);
+  const localMap = new Map(local.map((item) => [item.path, item]));
 
   if (!userId || userId === "guest") {
-    const seen = new Set<string>();
-    const out: ReadItem[] = [];
-    for (const row of local) {
-      const key = `${row.path}|${row.title}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      out.push(row);
-      if (out.length === limit) break;
-    }
-    return out;
+    return local;
   }
 
   try {
@@ -133,60 +268,131 @@ export async function getRecentReads(userId?: string, limit = RECENT_LIMIT): Pro
       .select("title, category, path, read_at")
       .eq("user_id", userId)
       .order("read_at", { ascending: false })
-      .limit(limit * 6);
+      .limit(500);
 
-    const pool = error || !data || data.length === 0 ? local : (data as ReadItem[]);
-    const seen = new Set<string>();
-    const out: ReadItem[] = [];
-    for (const row of pool) {
-      const key = `${row.path}|${row.title}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      out.push(row);
-      if (out.length === limit) break;
+    if (error || !data || data.length === 0) {
+      return local;
     }
-    return out;
+
+    const seen = new Set<string>();
+    const merged: ReadItem[] = [];
+    for (const row of data as { title: string; category: string; path: string; read_at: string }[]) {
+      if (!row?.path || seen.has(row.path)) continue;
+      seen.add(row.path);
+      const localMeta = localMap.get(row.path);
+      merged.push(
+        normalizeReadItem({
+          ...row,
+          content_type: localMeta?.content_type,
+          issue_label: localMeta?.issue_label,
+          progress: localMeta?.progress,
+          read_status: localMeta?.read_status,
+        })
+      );
+    }
+    for (const loc of local) {
+      if (!seen.has(loc.path)) {
+        seen.add(loc.path);
+        merged.push(loc);
+      }
+    }
+    return merged.sort(
+      (a, b) => new Date(b.read_at).getTime() - new Date(a.read_at).getTime()
+    );
   } catch {
-    const seen = new Set<string>();
-    const out: ReadItem[] = [];
-    for (const row of local) {
-      const key = `${row.path}|${row.title}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      out.push(row);
-      if (out.length === limit) break;
-    }
-    return out;
+    return local;
   }
 }
 
-/** Full stats for the dashboard. */
-export async function getReadingStats(userId?: string): Promise<ReadingStats> {
-  const recent = await getRecentReads(userId);
+/** Latest distinct articles (same article counted once, newest first). */
+export async function getRecentReads(userId?: string, limit = RECENT_LIMIT): Promise<ReadItem[]> {
+  const all = await fetchMergedReads(userId);
+  return all.slice(0, limit);
+}
+
+/** Cursor/offset paginated history loader. */
+export async function getReadingHistoryPage(
+  userId?: string,
+  opts: { limit?: number; offset?: number } = {}
+): Promise<{ items: ReadItem[]; hasMore: boolean; total: number }> {
+  const limit = opts.limit ?? RECENT_LIMIT;
+  const offset = opts.offset ?? 0;
+  const all = await fetchMergedReads(userId);
+  return {
+    items: all.slice(offset, offset + limit),
+    hasMore: offset + limit < all.length,
+    total: all.length,
+  };
+}
+
+/** Deletes a single history item by path. */
+export async function removeReadItem(userId: string | undefined, path: string): Promise<boolean> {
   const local = getLocalReads(userId);
-  let dates: string[] = local.map((r) => r.read_at);
+  setLocalReads(
+    userId,
+    local.filter((item) => item.path !== path)
+  );
 
   if (userId && userId !== "guest") {
     try {
-      const { data } = await supabase
+      await supabase
         .from("reading_history")
-        .select("read_at")
+        .delete()
         .eq("user_id", userId)
-        .order("read_at", { ascending: false })
-        .limit(1000);
-
-      if (data && data.length > 0) {
-        dates = Array.from(new Set([...data.map((r) => r.read_at as string), ...dates]));
-      }
-    } catch {
-      // Use local dates
+        .eq("path", path);
+    } catch (err) {
+      console.warn("Remove reading history item notice:", err);
     }
   }
+  return true;
+}
 
+/** Full stats for the dashboard (derived from deduplicated entries so counts always match). */
+export async function getReadingStats(userId?: string): Promise<ReadingStats> {
+  const all = await fetchMergedReads(userId);
+  const now = new Date();
   const monthStart = new Date(monthStartISO());
+  const prevMonthStart = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  const yearStart = new Date(now.getFullYear(), 0, 1);
+
+  const dates = all.map((r) => r.read_at);
+  const catCounts = new Map<string, number>();
+  for (const r of all) {
+    const cat = (r.category || "General").trim() || "General";
+    catCounts.set(cat, (catCounts.get(cat) || 0) + 1);
+  }
+  const topCategories = Array.from(catCounts.entries())
+    .map(([category, count]) => ({ category, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 4);
+
+  const dayCounts = new Map<string, number>();
+  for (const d of dates) {
+    const k = dayKey(new Date(d));
+    dayCounts.set(k, (dayCounts.get(k) || 0) + 1);
+  }
+  const dailyActivity: DailyReadPoint[] = [];
+  for (let i = 6; i >= 0; i--) {
+    const dt = new Date(now);
+    dt.setDate(dt.getDate() - i);
+    const k = dayKey(dt);
+    dailyActivity.push({
+      dayLabel: dt.toLocaleDateString("en-US", { weekday: "short" }),
+      count: dayCounts.get(k) || 0,
+    });
+  }
+
   return {
-    recent,
+    recent: all.slice(0, RECENT_LIMIT),
     readsThisMonth: dates.filter((d) => new Date(d) >= monthStart).length,
+    readsLastMonth: dates.filter((d) => {
+      const dt = new Date(d);
+      return dt >= prevMonthStart && dt < monthStart;
+    }).length,
+    readsThisYear: dates.filter((d) => new Date(d) >= yearStart).length,
+    totalReads: all.length,
+    topCategories,
+    dailyActivity,
     streak: computeStreak(dates),
   };
 }
