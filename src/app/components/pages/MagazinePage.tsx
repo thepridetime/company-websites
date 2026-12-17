@@ -22,6 +22,7 @@ import { useAuth } from "../../context/AuthContext";
 import { useState, useEffect } from "react";
 import { downloadExecutiveReport } from "../../../lib/reportDownload";
 import { createPortal } from "react-dom";
+//import { Preloader } from "../Preloader";
 
 import AxisImg from "../../../imports/Axis03.png";
 import ErikaImg from "../../../imports/Erika.png";
@@ -677,6 +678,8 @@ export function MagazinePage() {
 
   return (
     <div className="mx-auto max-w-[1380px] px-4 py-8 sm:px-6 lg:px-10">
+    
+    
 
       {/* =====================================================
           MAGAZINE HEADER (EDITORIAL STYLE)
