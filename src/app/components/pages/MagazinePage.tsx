@@ -1,4 +1,4 @@
-import { ImageWithFallback } from "../figma/ImageWithFallback";
+﻿import { ImageWithFallback } from "../figma/ImageWithFallback";
 import { PrideTimesAd } from "../AdSenseSlots";
 import {
   BookOpen,
@@ -45,7 +45,6 @@ import danielStage2 from "../../../imports/daniel-otieno-stage2.jpg";
 import danielMic from "../../../imports/daniel-otieno-mic.jpg";
 import danielPortrait from "../../../imports/daniel-otieno-portrait.jpg";
 import SidharthDashImg from "../../../imports/Sidharth-Dash.jpg";
-import VineetJoshiImg from "../../../imports/Vineet-Joshi.jpg";
 import EzelErgunerImg from "../../../imports/Ezel-Erguner.jpg";
 /* =========================================================
    SECTION HEADER
@@ -108,6 +107,72 @@ As artificial intelligence reshapes industries and traditional business models u
 For Faiz Anwer, the future of business is not about choosing between marketing, technology or entrepreneurship. It is about understanding how all three work together to create meaningful growth.
 `,
   },
+  {
+  id: 13,
+  month: "December 2026",
+  editionLabel: "DECEMBER 2026",
+  headline: "Ezel Ergüner: Building Brands, Experiences and Ideas for the Future",
+  dek: "From business development and media to travel storytelling and AI-powered, human-centered concepts, her work explores how people, places and brands connect.",
+  image: EzelErgunerImg,
+  images: [EzelErgunerImg],
+  premium: false,
+  category: "Leadership",
+  author: "The Pride Times Editorial Desk",
+  readTime: "4 min read",
+  websiteUrl: "https://www.kaylaecosystem.com/",
+  websiteLabel: "Visit Kayla Ecosystem",
+  content: `
+A professional journey does not always follow a straight line. For Ezel Ergüner, experience in sales, marketing and business development became the foundation for a broader entrepreneurial path, bringing together media, travel, technology and future-facing business concepts.
+
+A CAREER SHAPED BY COMMERCE, COMMUNICATION AND CURIOSITY
+
+Ergüner brings 26 years of experience across sales, marketing and business development. After many years in corporate environments, she moved into running her own businesses, drawing on the commercial understanding and relationship-building skills developed throughout her career.
+
+Her interest in communication and digital media developed alongside the rise of social platforms. A 13-year presence on Instagram and eight years of professional experience as a travel and lifestyle content creator place her among the earlier creators in Turkey to use short-form social video for travel and real estate storytelling.
+
+AN EXPERIENCE THAT EXTENDS BEYOND SOCIAL MEDIA
+
+Her media background includes television appearances, live broadcasts, hosting and stage participation. She appeared on Kanal D’s Bana Her Şey Yakışır during 2012–2013 and took part in street interviews for TV8,5’s Kadın Demek Ne Demek? in February 2020. Her experience also includes on-set work in film and television productions shot in Turkey, and stage performances as a soloist at hotels and with the İskender Paydaş Orchestra.
+
+A CREATOR WITH A BUSINESS PERSPECTIVE
+
+For Ergüner, content creation is not simply about visibility. It is a way to understand audience interests, build trust and create meaningful connections between communities and brands. That perspective informs both her travel platform and her wider business concepts.
+
+Her profile materials report that, following the suspension of an earlier high-follower account, her newer Instagram account has generated substantial monthly travel-content views despite having a comparatively small follower base. The emphasis is on relevance and audience engagement, not follower totals alone.
+
+EXPLORERBAZAAR: THE HUMAN SIDE OF DISCOVERY
+
+Alongside her business interests, Ergüner has developed Explorerbazaar as a travel and lifestyle community centred on real journeys, memorable places and meaningful experiences. Family travel has a particular place in its outlook, with content spanning destination stories, travel guides, food and culture, lifestyle, wellness and real estate.
+
+The platform’s guiding idea is straightforward: travel is not only about reaching a destination, but also about the experiences and relationships formed along the way. Its storytelling favours personal moments and natural recommendations, helping audiences imagine a place through the details that make it distinctive.
+
+Ergüner keeps the communication of her two ventures distinct. Instagram, YouTube and Facebook are used for Explorerbazaar’s travel, lifestyle and real estate content. TikTok and LinkedIn are dedicated to Kayla Ecosystem, where she shares live broadcasts and updates for technology partners, investors, brands and entrepreneurs. One invites audiences to discover places and experiences; the other opens a business-focused conversation about innovation and future-oriented concepts.
+
+KAYLA ECOSYSTEM: CONNECTING TECHNOLOGY WITH HUMAN EXPERIENCE
+
+Kayla Ecosystem is presented by Ergüner as a business concept development and consultancy venture. Its central premise is to design AI-powered, human-centered brand and business ecosystems, bringing together smart retail, innovative commercial spaces, media, live commerce and future-oriented city projects.
+
+Rather than treating technology as an end in itself, the concept places people and practical experiences at the centre. The ambition is to connect digital tools with physical environments and commercial activities, allowing retail, community, content and services to support one another.
+
+THREE AREAS OF DEVELOPMENT
+
+Kayla Organic is described in the supplied November 2026 discussion material as a planned premium skincare brand, with an intended pathway involving Korean manufacturing and markets in Europe, the United States and the Gulf region. Milano Flagship is outlined as a proposed AI-enabled hospitality and retail environment. Kayla Future City is a longer-term city-scale concept focused on connected living, smart-city platforms, energy, mobility and logistics.
+
+The initiatives are described as concepts at different stages of development, not as completed or operating projects. The materials identify potential collaboration with technology companies, manufacturers, retailers, hospitality operators, developers and investors. Each opportunity would require its own due diligence, partners, feasibility work and funding decisions.
+
+A PHILOSOPHY OF CONNECTION
+
+Across her work, Ergüner returns to a consistent theme: creating more than content and building more than a single brand. She is interested in experiences, relationships and ecosystems that can develop over time.
+
+Her journey brings together commercial experience, media communication and an entrepreneurial interest in how technology can serve everyday life. As Explorerbazaar continues its storytelling and Kayla Ecosystem develops its concepts, her focus remains on bringing people, ideas and partners together around meaningful possibilities.
+
+"Creating more than content. Building experiences, brands, and ecosystems for the future." — Ezel Ergüner
+
+More information: www.kaylaecosystem.com | info@kaylaecosystem.com
+
+Editorial note: This feature is based on biographical and project information supplied for publication. Future projects are presented as plans or concepts, not independently verified operational achievements or investment offers.
+  `,
+},
   {
     id: 10,
     month: "December 2026",
@@ -282,58 +347,6 @@ He gratefully acknowledges the encouragement and guidance of Mr. Agni Kumar Behe
 As he continues to grow as an educator, his efforts reflect a belief that journalism education must extend beyond textbooks and prepare students for the realities of the media industry.
 
 His journey represents an important message: the future of journalism begins with educators who inspire young minds to think critically, create confidently, and communicate responsibly.
-  `,
-},
-{
-  id: 12,
-  month: "December 2026",
-  editionLabel: "DECEMBER 2026",
-  headline: "The Business Diagnostician: How Vineet Joshi Built Revižor by JE",
-  dek: "By Vineet Joshi, Founder, Revižor by JE — Find the leak. Build the fix. Own the outcome.",
-  image: VineetJoshiImg,
-  images: [VineetJoshiImg],
-  premium: false,
-  category: "Business",
-  author: "Vineet Joshi",
-  readTime: "4 min read",
-  websiteUrl: "https://revizorbyje.com/",
-  websiteLabel: "Visit Revižor by JE",
-  content: `
-I have spent a decade inside companies that were growing and still, somehow, losing money. At FedEx Canada, Security Compass, Bell Canada and Sterlite, the story was almost never one big mistake. It was a dozen small leaks nobody had ever priced: a reporting process that took weeks, a pricing model that gave margin away, a sales funnel nobody could see into.
-
-That pattern is why I started Revižor. Most advisory firms hand you a thick report and leave. I wanted to build the opposite: a firm that finds the leak, builds the fix and stays until you own the outcome. We examine a business across seven dimensions — revenue, strategy, finance, operations, marketing, product and risk — and tell the founder exactly what is broken, why, and what fixing it is worth. Every finding carries a dollar figure. Every engagement has a fixed scope and a fixed fee. And the job ends when your team can run the system without us, because dependency is a business model, and ours is exit.
-
-I also wanted big-firm thinking without big-firm overhead. Large consultancies are built for large budgets. Most of the businesses that need honest diagnosis cannot afford that, and they should not have to choose between a template and a retainer they cannot sustain.
-
-That is why Revižor is remote-first. Talent and problems are everywhere, and neither is limited by a postcode. Working remotely lets us serve businesses in any time zone and bring in the right people for each problem, wherever they live. It also forces a discipline I value: clear scope, written thinking and results you can measure, rather than hours spent in a room.
-
-Remote work only works with trust. I would rather judge people by what they deliver than by when they are online. Our team, including the students who join us as interns, learns by working on real problems for real businesses.
-
-What are we trying to achieve? A world where any founder, anywhere, can have an honest diagnosis of their business without paying for a skyscraper. Find the leak. Build the fix. Own the outcome.
-  `,
-},
-{
-  id: 13,
-  month: "December 2026",
-  editionLabel: "DECEMBER 2026",
-  headline: "Ezel Ergüner: Founder & AI-Powered Brand Ecosystem Strategist",
-  dek: "Building sustainable digital ecosystems and AI-powered customer experience systems at KaylaEcosystem.",
-  image: EzelErgunerImg,
-  images: [EzelErgunerImg],
-  premium: false,
-  category: "Leadership & AI",
-  author: "The Pride Times Editorial Desk",
-  readTime: "3 min read",
-  websiteUrl: "https://www.kaylaecosystem.com/",
-  websiteLabel: "Visit KaylaEcosystem",
-  content: `
-KaylaEcosystem Brand Ecosystem Consultancy is an independent consultancy focused on ecosystem development, customer experience strategy and future-ready business concepts. We help founders, brands, retailers, hospitality operators, developers and investors create stronger customer experiences, scalable business models and long-term commercial value.
-
-With more than 26 years of experience across hospitality, retail, beauty & wellness, telecommunications, healthcare, tourism and real estate, Ezel Ergüner has developed expertise in business development, customer experience, marketing strategy and concept development.
-
-Ezel is the creator of the KaylaEcosystem Brand Ecosystem Consultancy framework, an integrated consulting approach that combines e-commerce, retail experience design, live commerce studios, AI-powered customer experience systems and business ecosystem strategy within a single commercial model.
-
-Through KaylaEcosystem Brand Ecosystem Consultancy, Ezel helps founders, retailers, hospitality operators, developers and investors transform ideas into scalable business ecosystems where strategy, customer experience, technology and revenue work together as one connected environment.
   `,
 },
 {
@@ -1591,20 +1604,6 @@ export function MagazinePage() {
               </p>
             );
           })}
-      </div>
-    )}
-
-    {selectedArticle.websiteUrl && (
-      <div className="mt-8 pt-6 border-t border-gray-200">
-        <a
-          href={selectedArticle.websiteUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-lg bg-[#ED1C24] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#c8141b] transition-colors"
-        >
-          <span>{selectedArticle.websiteLabel || "Visit Official Website"}</span>
-          <ArrowRight size={15} />
-        </a>
       </div>
     )}
   </article>
