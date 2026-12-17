@@ -781,7 +781,7 @@ function ArticleShell({
 
               {/* OLD (commented): font-serif ... leading-[1.15] tracking-[-0.02em] */}
               {/* NEW: sans-serif headline (see the <style> block above) */}
-              <h1 className={`${kicker ? "mt-2" : "mt-0"} break-words text-2xl font-extrabold leading-[1.1] tracking-tight text-gray-950 sm:text-3xl md:text-[34px]`}>
+              <h1 className={`${kicker ? "mt-2" : "mt-0"} break-words text-xl font-bold leading-[1.15] tracking-tight text-gray-950 sm:text-2xl md:text-[28px]`}>
                 {title}
               </h1>
 

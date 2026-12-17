@@ -260,7 +260,7 @@ export function FeaturedPage() {
           <div className="flex items-end justify-between gap-5">
 
             <div>
-              <h1 className="font-serif text-[30px] sm:text-[36px] md:text-[42px] font-bold leading-none tracking-tight text-gray-950">
+              <h1 className="font-serif text-[24px] sm:text-[28px] md:text-[32px] font-bold leading-none tracking-tight text-gray-950">
                 Featured
               </h1>
 
@@ -303,7 +303,7 @@ export function FeaturedPage() {
                 {featured[0].category}
               </span>
 
-              <h2 className="font-serif text-[25px] sm:text-[30px] md:text-[36px] lg:text-[40px] font-bold leading-[1.08] tracking-tight mt-1.5 text-gray-950 group-hover:text-red-600 transition-colors">
+              <h2 className="font-serif text-[22px] sm:text-[26px] md:text-[30px] lg:text-[32px] font-bold leading-[1.12] tracking-tight mt-1.5 text-gray-950 group-hover:text-red-600 transition-colors">
                 {featured[0].title}
               </h2>
 

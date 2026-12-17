@@ -187,7 +187,9 @@ export function Header() {
 
             {/* Primary Navigation */}
 
-            {primaryNav.map((item) => (
+            {primaryNav
+              .filter((item) => item.path !== "/dashboard" || isSignedIn)
+              .map((item) => (
               <Link
                 key={item.label}
                 to={item.path}
@@ -215,9 +217,8 @@ export function Header() {
               Digital Edition
             </Link>
 
-            {/* Signed In User / Dashboard */}
-
-            {isSignedIn ? (
+            {/* Signed In User / Dashboard (only visible after login) */}
+            {isSignedIn && (
               <Link
                 to="/dashboard"
                 className="pt-focusable flex items-center gap-1 font-semibold text-white hover:text-red-400"
@@ -232,14 +233,6 @@ export function Header() {
                 )}
 
                 <span>{user?.name?.split(" ")[0] || "Dashboard"}</span>
-              </Link>
-            ) : (
-              <Link
-                to="/dashboard"
-                className="pt-focusable flex items-center gap-1 text-gray-300 hover:text-white"
-              >
-                <User size={11} />
-                <span>Dashboard</span>
               </Link>
             )}
 

@@ -104,7 +104,7 @@ export function DynamicArticlePage() {
         </div>
 
         {/* Headline */}
-        <h1 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-black leading-[1.15] tracking-tight text-gray-950 mb-4">
+        <h1 className="font-serif text-2xl sm:text-3xl lg:text-[32px] font-bold leading-[1.15] tracking-tight text-gray-950 mb-4">
           {article.title}
         </h1>
 

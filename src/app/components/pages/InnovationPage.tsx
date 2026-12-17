@@ -340,7 +340,7 @@ export function InnovationPage() {
                   <div className="mt-4">
                     <Kicker>{leadStory.category}</Kicker>
 
-                    <h1 className="mt-1.5 font-serif text-[28px] font-bold leading-[1.1] text-gray-950 group-hover:underline md:text-[38px]">
+                    <h1 className="mt-1.5 font-serif text-[24px] font-bold leading-[1.15] text-gray-950 group-hover:underline md:text-[30px]">
                       {leadStory.title}
                     </h1>
 
@@ -524,7 +524,7 @@ export function InnovationPage() {
                   <div className="mt-3">
                     <Kicker>{leadStory.category}</Kicker>
 
-                    <h1 className="mt-1.5 text-[26px] font-bold leading-[1.1] tracking-tight text-gray-950 group-hover:underline md:text-[34px]">
+                    <h1 className="mt-1.5 text-[22px] font-bold leading-[1.15] tracking-tight text-gray-950 group-hover:underline md:text-[28px]">
                       {leadStory.title}
                     </h1>
 

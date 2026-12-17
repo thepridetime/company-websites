@@ -280,7 +280,7 @@ export function CoverStoriesPage() {
 
         <section className="pt-5 md:pt-6">
           <div className="border-t-[3px] border-red-600 pt-4 md:pt-5">
-            <h1 className="font-serif text-[28px] md:text-[34px] lg:text-[38px] font-bold leading-tight text-gray-950">
+            <h1 className="font-serif text-[24px] md:text-[28px] lg:text-[32px] font-bold leading-tight text-gray-950">
               Cover Stories
             </h1>
 
