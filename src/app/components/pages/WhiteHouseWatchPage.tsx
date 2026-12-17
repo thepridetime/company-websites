@@ -281,7 +281,7 @@ export function WhiteHouseWatchPage({
                 <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-red-600">
                   Policy &amp; Executive
                 </span>
-                <h1 className="mt-1.5 font-serif text-[28px] font-bold leading-[1.1] text-gray-950 md:text-[38px]">
+                <h1 className="mt-1.5 font-serif text-[24px] font-bold leading-[1.15] text-gray-950 md:text-[30px]">
                   {section}
                 </h1>
                 <p className="mt-2 text-[12px] leading-[1.5] text-gray-500 md:text-[13px]">
@@ -303,7 +303,7 @@ export function WhiteHouseWatchPage({
                 <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.1em] text-gray-500">
                   Policy &amp; Executive
                 </span>
-                <h1 className="mt-1.5 text-[28px] font-bold leading-tight tracking-tight text-gray-950 md:text-[38px]">
+                <h1 className="mt-1.5 text-[24px] font-bold leading-tight tracking-tight text-gray-950 md:text-[30px]">
                   {section}
                 </h1>
                 <p className="mt-2 text-[13px] leading-snug text-gray-500">
@@ -379,7 +379,7 @@ export function WhiteHouseWatchPage({
                       <div className="mt-4">
                         <Kicker>{leadStory.category}</Kicker>
 
-                        <h1 className="mt-1.5 font-serif text-[28px] font-bold leading-[1.1] text-gray-950 group-hover:underline md:text-[38px]">
+                        <h1 className="mt-1.5 font-serif text-[24px] font-bold leading-[1.15] text-gray-950 group-hover:underline md:text-[30px]">
                           {leadStory.title}
                         </h1>
 
@@ -549,7 +549,7 @@ export function WhiteHouseWatchPage({
                       <div className="mt-3">
                         <Kicker>{leadStory.category}</Kicker>
 
-                        <h1 className="mt-1.5 text-[26px] font-bold leading-[1.1] tracking-tight text-gray-950 group-hover:underline md:text-[34px]">
+                        <h1 className="mt-1.5 text-[22px] font-bold leading-[1.15] tracking-tight text-gray-950 group-hover:underline md:text-[28px]">
                           {leadStory.title}
                         </h1>
 

@@ -145,7 +145,7 @@ export function WorldPage() {
           <header className="border-t-[3px] border-red-600 pt-4 mb-6">
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-2">
               <div>
-                <h1 className="font-serif text-[28px] sm:text-[32px] md:text-[38px] lg:text-[42px] font-bold leading-tight">
+                <h1 className="font-serif text-[24px] sm:text-[28px] md:text-[32px] font-bold leading-tight">
                   {SECTION_LABEL}
                 </h1>
 
@@ -166,7 +166,7 @@ export function WorldPage() {
           <header className="mb-6 border-t-[3px] border-black pt-3">
             <div className="flex flex-col gap-2 lg:flex-row lg:items-end lg:justify-between">
               <div>
-                <h1 className="text-[28px] font-bold leading-tight tracking-tight text-gray-950 sm:text-[32px] md:text-[38px]">
+                <h1 className="text-[24px] font-bold leading-tight tracking-tight text-gray-950 sm:text-[28px] md:text-[32px]">
                   {SECTION_LABEL}
                 </h1>
 

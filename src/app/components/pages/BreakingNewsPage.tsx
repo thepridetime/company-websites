@@ -8,7 +8,8 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { Link } from "react-router";
-import { ImageWithFallback } from "../figma/ImageWithFallback";
+import { ImageWithFallback } from "../figma/ImageWithFallback";
+
 import { PrideTimesAd } from "../AdSenseSlots";
 
 /* =========================================================
@@ -310,7 +311,7 @@ function HeroStory() {
         </span>
 
         <Link to={heroStory.path}>
-          <h1 className="mt-1 font-serif text-[25px] sm:text-[30px] md:text-[34px] lg:text-[38px] font-bold leading-[1.08] tracking-tight text-gray-950 transition-colors group-hover:text-red-600">
+          <h1 className="mt-1 font-serif text-[22px] sm:text-[26px] md:text-[28px] lg:text-[32px] font-bold leading-[1.12] tracking-tight text-gray-950 transition-colors group-hover:text-red-600">
             {heroStory.title}
           </h1>
         </Link>
@@ -637,7 +638,7 @@ export function BreakingNewsPage() {
             </div>
 
             <div>
-              <h1 className="font-serif text-[28px] sm:text-[34px] md:text-[40px] font-bold leading-none tracking-tight text-gray-950">
+              <h1 className="font-serif text-[24px] sm:text-[28px] md:text-[32px] font-bold leading-none tracking-tight text-gray-950">
                 Breaking News
               </h1>
 
@@ -785,7 +786,7 @@ export function BreakingNewsPage() {
 
         <Newsletter />
         <PrideTimesAd variant="first" />
-    </main>
+      </main>
     </div>
   );
 }

@@ -242,7 +242,7 @@ export function TechnologyPage() {
           ================================================= */}
 
           <header className="mb-5 border-b border-gray-200 pb-4">
-            <h1 className="text-[36px] font-extrabold leading-[1.05] tracking-[-0.01em] text-gray-950 md:text-[44px]">
+            <h1 className="text-[26px] font-bold leading-[1.12] tracking-[-0.01em] text-gray-950 md:text-[32px]">
               Technology
             </h1>
             <p className="mt-2 text-[13px] text-gray-500">

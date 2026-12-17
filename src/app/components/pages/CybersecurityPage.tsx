@@ -267,7 +267,7 @@ export function CybersecurityPage() {
             <div className="flex flex-col gap-2 lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <Kicker>Security &amp; Infrastructure</Kicker>
-                <h1 className="mt-1 text-[30px] font-extrabold leading-[1.1] text-gray-950 md:text-[40px]">
+                <h1 className="mt-1 text-[24px] font-bold leading-[1.12] text-gray-950 md:text-[32px]">
                   {SECTION_LABEL}
                 </h1>
                 <p className="mt-2 text-[13px] leading-[1.5] text-gray-500">

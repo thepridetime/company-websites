@@ -695,7 +695,7 @@ export function MagazinePage() {
               </span>
             </div>
 
-            <h1 className="mt-1.5 font-serif text-3xl font-bold tracking-tight text-gray-900 md:text-5xl">
+            <h1 className="mt-1.5 font-serif text-2xl font-bold tracking-tight text-gray-900 md:text-4xl">
               Magazine &amp; Special Reports
             </h1>
 
@@ -761,7 +761,7 @@ export function MagazinePage() {
                 IN-DEPTH COVERAGE
               </p>
 
-              <h2 className="font-serif text-3xl font-bold leading-[1.12] text-white md:text-5xl">
+              <h2 className="font-serif text-2xl font-bold leading-[1.15] text-white md:text-4xl">
                 Entrepreneur | Business Growth & Technology Strategist
               </h2>
 
@@ -1405,7 +1405,7 @@ export function MagazinePage() {
           Premium Membership
         </span>
 
-        <h2 className="mt-5 font-serif text-3xl font-bold leading-[1.15] text-white md:text-5xl">
+        <h2 className="mt-5 font-serif text-2xl font-bold leading-[1.15] text-white md:text-4xl">
           Unlock the Complete
           <span className="block text-[#ED1C24]">Pride Times Experience</span>
         </h2>
@@ -1544,12 +1544,12 @@ export function MagazinePage() {
       {selectedArticle.category}
     </p>
 
-    <h1 className="mt-3 font-sans text-[34px] font-extrabold leading-[1.08] tracking-tight text-black md:text-[48px]">
+    <h1 className="mt-3 font-sans text-[24px] font-bold leading-[1.15] tracking-tight text-black sm:text-[28px] md:text-[32px]">
       {selectedArticle.headline}
     </h1>
 
     {selectedArticle.dek && (
-      <p className="mt-4 font-sans text-[19px] font-medium leading-snug text-gray-600 md:text-[22px]">
+      <p className="mt-3 font-sans text-[15px] font-medium leading-snug text-gray-600 md:text-[17px]">
         {selectedArticle.dek}
       </p>
     )}
@@ -1573,20 +1573,20 @@ export function MagazinePage() {
 
             if (isHeading)
               return (
-                <h2 key={i} className="mb-3 mt-10 font-sans text-[24px] font-extrabold leading-tight tracking-tight text-black">
+                <h2 key={i} className="mb-3 mt-8 font-sans text-[19px] font-bold leading-tight tracking-tight text-black md:text-[21px]">
                   {line}
                 </h2>
               );
 
             if (isQuote)
               return (
-                <blockquote key={i} className="my-8 border-l-[4px] border-black pl-5 font-sans text-[24px] font-bold leading-snug tracking-tight text-black">
+                <blockquote key={i} className="my-6 border-l-[4px] border-black pl-5 font-sans text-[18px] font-bold leading-snug tracking-tight text-black md:text-[20px]">
                   {line}
                 </blockquote>
               );
 
             return (
-              <p key={i} className="mb-5 font-serif text-[19px] leading-[1.7] text-[#1a1a1a] md:text-[20px]">
+              <p key={i} className="mb-4 font-serif text-[16px] leading-[1.7] text-[#1a1a1a] md:text-[17px]">
                 {line}
               </p>
             );

@@ -739,7 +739,7 @@ function MAArticleDetail({ article }: { article: MAArticle }) {
             {article.category}
           </p>
 
-          <h1 className="mx-auto mt-4 font-serif text-2xl font-bold leading-[1.15] tracking-tight text-gray-950 sm:text-3xl md:text-[34px]">
+          <h1 className="mx-auto mt-4 font-serif text-xl font-bold leading-[1.15] tracking-tight text-gray-950 sm:text-2xl md:text-[28px]">
             {article.title}
           </h1>
 
