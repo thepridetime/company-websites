@@ -13,6 +13,8 @@ export type ArticleRef = {
   path: string;
   content_type?: ContentType;
   issue_label?: string;
+  image_url?: string;
+  read_time?: string;
   progress?: number;
   read_status?: ReadStatus;
 };
@@ -37,6 +39,8 @@ export type ReadingStats = {
   totalReads: number;
   topCategories: { category: string; count: number }[];
   dailyActivity: DailyReadPoint[];
+  lastMonthActivity: DailyReadPoint[];
+  yearlyActivity: DailyReadPoint[];
   streak: number;
 };
 
@@ -53,7 +57,7 @@ export function inferContentType(path: string, category = ""): ContentType {
 
 function normalizeReadItem(row: Partial<ReadItem> & { title: string; category: string; path: string; read_at: string }): ReadItem {
   const progress =
-    typeof row.progress === "number" ? Math.max(0, Math.min(100, Math.round(row.progress))) : 35;
+    typeof row.progress === "number" ? Math.max(0, Math.min(100, Math.round(row.progress))) : 15;
   const read_status: ReadStatus =
     row.read_status || (progress >= 85 ? "completed" : "in_progress");
   const content_type: ContentType =
@@ -65,6 +69,8 @@ function normalizeReadItem(row: Partial<ReadItem> & { title: string; category: s
     read_at: row.read_at,
     content_type,
     issue_label: row.issue_label,
+    image_url: row.image_url,
+    read_time: row.read_time,
     progress,
     read_status,
   };
@@ -165,7 +171,7 @@ export async function recordRead(article: ArticleRef, isPremium = false): Promis
   const nowISO = new Date().toISOString();
   const localList = getLocalReads(userId);
   const existing = localList.find((item) => item.path === article.path);
-  const nextProgress = Math.max(existing?.progress ?? 35, article.progress ?? 35);
+  const nextProgress = Math.max(existing?.progress ?? 15, article.progress ?? 15);
   const nextStatus: ReadStatus =
     article.read_status || (nextProgress >= 85 ? "completed" : "in_progress");
 
@@ -175,6 +181,8 @@ export async function recordRead(article: ArticleRef, isPremium = false): Promis
     path: article.path,
     content_type: article.content_type || existing?.content_type,
     issue_label: article.issue_label || existing?.issue_label,
+    image_url: article.image_url || existing?.image_url,
+    read_time: article.read_time || existing?.read_time,
     progress: nextProgress,
     read_status: nextStatus,
     read_at: nowISO,
@@ -382,6 +390,34 @@ export async function getReadingStats(userId?: string): Promise<ReadingStats> {
     });
   }
 
+  // Last Month broken into 4 weekly buckets (W1-W4)
+  const lastMonthBuckets = [0, 0, 0, 0];
+  for (const d of dates) {
+    const dt = new Date(d);
+    if (dt >= prevMonthStart && dt < monthStart) {
+      const weekIdx = Math.min(3, Math.floor((dt.getDate() - 1) / 7));
+      lastMonthBuckets[weekIdx] += 1;
+    }
+  }
+  const lastMonthActivity: DailyReadPoint[] = lastMonthBuckets.map((count, idx) => ({
+    dayLabel: `W${idx + 1}`,
+    count,
+  }));
+
+  // This Year broken into 12 monthly buckets (Jan-Dec)
+  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const yearBuckets = new Array(12).fill(0);
+  for (const d of dates) {
+    const dt = new Date(d);
+    if (dt >= yearStart && dt.getFullYear() === now.getFullYear()) {
+      yearBuckets[dt.getMonth()] += 1;
+    }
+  }
+  const yearlyActivity: DailyReadPoint[] = monthNames.map((label, idx) => ({
+    dayLabel: label,
+    count: yearBuckets[idx],
+  }));
+
   return {
     recent: all.slice(0, RECENT_LIMIT),
     readsThisMonth: dates.filter((d) => new Date(d) >= monthStart).length,
@@ -393,6 +429,8 @@ export async function getReadingStats(userId?: string): Promise<ReadingStats> {
     totalReads: all.length,
     topCategories,
     dailyActivity,
+    lastMonthActivity,
+    yearlyActivity,
     streak: computeStreak(dates),
   };
 }

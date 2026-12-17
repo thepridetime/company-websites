@@ -1,4 +1,4 @@
-﻿import { Link, Navigate, useNavigate } from "react-router";
+import { Link, Navigate, useNavigate } from "react-router";
 import { useAuth } from "../../context/AuthContext";
 import {
   User,
@@ -92,7 +92,32 @@ const DEMO_USER = {
   avatar: undefined as string | undefined,
 };
 
-type DashboardTab = "overview" | "news" | "magazines" | "saved" | "history" | "newsletters";
+type DashboardTab =
+  | "overview"
+  | "news"
+  | "magazines"
+  | "saved"
+  | "history"
+  | "newsletters"
+  | "notifications";
+
+const EDITORIAL_ALERTS = [
+  {
+    key: "breaking-news",
+    title: "Breaking News & Special Bulletins",
+    description: "Real-time alerts on major market disruptions, policy decisions, and global business events.",
+  },
+  {
+    key: "morning-digest",
+    title: "Morning Market Briefing",
+    description: "Daily pre-market analysis delivered every morning before markets open.",
+  },
+  {
+    key: "executive-briefing",
+    title: "Executive & Leadership Roundups",
+    description: "Exclusive CEO interviews, corporate governance summaries, and long-term strategic insights.",
+  },
+];
 
 const DEMO_SAVED_ARTICLES: SavedItem[] = [
   {
@@ -221,6 +246,14 @@ export function DashboardPage() {
   const [totalReads, setTotalReads] = useState(0);
   const [topCategories, setTopCategories] = useState<{ category: string; count: number }[]>([]);
   const [dailyActivity, setDailyActivity] = useState<DailyReadPoint[]>([]);
+  const [lastMonthActivity, setLastMonthActivity] = useState<DailyReadPoint[]>([]);
+  const [yearlyActivity, setYearlyActivity] = useState<DailyReadPoint[]>([]);
+  const [editorialPrefs, setEditorialPrefs] = useState<Record<string, boolean>>({
+    "breaking-news": true,
+    "morning-digest": true,
+    "executive-briefing": false,
+  });
+  const [notifSaved, setNotifSaved] = useState(false);
   const [streak, setStreak] = useState(0);
   const interestManager = useMemo(() => new ReaderInterestManager(user?.id), [user?.id]);
   const [selectedGenreIds, setSelectedGenreIds] = useState<string[]>(() =>
@@ -248,6 +281,52 @@ export function DashboardPage() {
   const [timeMenuOpen, setTimeMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<DashboardTab>("overview");
   const [latestStories, setLatestStories] = useState<EditorialArticle[]>([]);
+
+  const resolveArticleMeta = (
+    path: string,
+    title: string,
+    category?: string,
+    savedImg?: string,
+    savedReadTime?: string,
+    contentType?: string
+  ) => {
+    const cleanPath = (path || "").toLowerCase();
+    const cleanTitle = (title || "").trim().toLowerCase();
+
+    const dbMatch = latestStories.find(
+      (s) =>
+        `/news/${s.section_slug || "world"}/${s.slug}`.toLowerCase() === cleanPath ||
+        s.title.trim().toLowerCase() === cleanTitle
+    );
+    const editionMatch = nov2026EditionArticles.find(
+      (a) =>
+        `/article/${a.id}`.toLowerCase() === cleanPath ||
+        a.title.trim().toLowerCase() === cleanTitle
+    );
+
+    const image =
+      savedImg ||
+      dbMatch?.hero_image_url ||
+      editionMatch?.image ||
+      getArticleThumbnail(title, category);
+
+    const rawReadTime =
+      savedReadTime ||
+      dbMatch?.read_time ||
+      editionMatch?.readTime ||
+      (contentType === "magazine"
+        ? "12 min read"
+        : contentType === "report"
+          ? "15 min read"
+          : contentType === "newsletter"
+            ? "4 min read"
+            : "5 min read");
+
+    const parsedMins = parseInt(rawReadTime, 10);
+    const mins = Number.isFinite(parsedMins) && parsedMins > 0 ? parsedMins : 5;
+
+    return { image, readTime: rawReadTime, mins };
+  };
 
   const selectTab = (tab: DashboardTab) => {
     setActiveTab(tab);
@@ -303,7 +382,18 @@ export function DashboardPage() {
       setTotalReads(stats.totalReads || 0);
       setTopCategories(stats.topCategories || []);
       setDailyActivity(stats.dailyActivity || []);
+      setLastMonthActivity(stats.lastMonthActivity || []);
+      setYearlyActivity(stats.yearlyActivity || []);
       setStreak(stats.streak || 0);
+
+      if (user?.id) {
+        try {
+          const savedEd = localStorage.getItem(`tpt_editorial_alerts_${user.id}`);
+          if (savedEd) setEditorialPrefs(JSON.parse(savedEd));
+        } catch {
+          // ignore
+        }
+      }
 
       if (user?.id) {
         setSavedArticles(saved || []);
@@ -420,7 +510,7 @@ export function DashboardPage() {
       <div className="min-h-screen bg-white flex items-center justify-center text-gray-900 text-sm">
         <div className="flex flex-col items-center gap-3">
           <div className="w-8 h-8 border-2 border-[#e31b23] border-t-transparent rounded-full animate-spin" />
-          <span>Loading your personalized dashboardâ€¦</span>
+          <span>Loading your personalized dashboard…</span>
         </div>
       </div>
     );
@@ -489,7 +579,7 @@ export function DashboardPage() {
                   The Pride Times
                 </span>
                 <span className="text-[10px] uppercase tracking-[0.14em] text-red-500 font-semibold block">
-                  Read Â· Reflect Â· Rise
+                  Read · Reflect · Rise
                 </span>
               </div>
             </Link>
@@ -600,16 +690,21 @@ export function DashboardPage() {
               <span>My Subscriptions</span>
             </Link>
 
-            <Link
-              to="/dashboard/notifications"
-              className="flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition"
+            <button
+              type="button"
+              onClick={() => selectTab("notifications")}
+              className={`w-full flex items-center gap-3 px-3.5 py-2 rounded-xl transition cursor-pointer ${
+                activeTab === "notifications"
+                  ? "bg-[#e31b23] text-white font-semibold shadow-md shadow-red-900/30"
+                  : "text-slate-400 hover:text-white hover:bg-slate-800/60"
+              }`}
             >
               <Bell size={17} />
               <span>Notifications</span>
               <span className="ml-auto bg-[#e31b23] text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">
                 1
               </span>
-            </Link>
+            </button>
 
             <Link
               to="/dashboard/profile"
@@ -678,19 +773,26 @@ export function DashboardPage() {
       â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <main className="flex-1 flex flex-col min-w-0 overflow-y-auto bg-[#fafafa]">
         {/* Top Header Bar */}
-        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-200 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 flex-1 max-w-xl">
+        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-200 px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 flex-1 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg"
+              className="lg:hidden p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg shrink-0"
               aria-label="Open navigation menu"
             >
               <Menu size={20} />
             </button>
 
+            <Link to="/" className="flex items-center gap-2 shrink-0">
+              <PrideLogo className="h-7 w-7 shrink-0" />
+              <span className="font-serif font-extrabold text-sm tracking-wide text-slate-900 hidden sm:inline whitespace-nowrap">
+                THE <span className="text-[#DC2626]">PRIDE</span> TIMES
+              </span>
+            </Link>
+
             {/* Search Input */}
-            <form onSubmit={handleSearchSubmit} className="relative w-full">
+            <form onSubmit={handleSearchSubmit} className="relative flex-1 max-w-md ml-1 sm:ml-3">
               <Search
                 size={16}
                 className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
@@ -700,7 +802,7 @@ export function DashboardPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search news, topics or articles..."
-                className="w-full h-10 pl-10 pr-4 bg-slate-100 hover:bg-slate-100/80 focus:bg-white text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 rounded-full border border-transparent focus:border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500/20 transition"
+                className="w-full h-9 sm:h-10 pl-10 pr-4 bg-slate-100 hover:bg-slate-100/80 focus:bg-white text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 rounded-full border border-transparent focus:border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500/20 transition"
               />
             </form>
           </div>
@@ -719,14 +821,19 @@ export function DashboardPage() {
             </button>
 
             {/* Notifications */}
-            <Link
-              to="/dashboard/notifications"
-              className="relative p-2 text-slate-600 hover:text-slate-900 rounded-full hover:bg-slate-100 transition"
+            <button
+              type="button"
+              onClick={() => selectTab("notifications")}
+              className={`relative p-2 rounded-full transition cursor-pointer ${
+                activeTab === "notifications"
+                  ? "bg-red-50 text-[#DC2626]"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+              }`}
               aria-label="Notifications"
             >
               <Bell size={19} />
               <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#e31b23] rounded-full ring-2 ring-white" />
-            </Link>
+            </button>
 
             {/* User Profile Avatar Link */}
             <Link
@@ -772,7 +879,7 @@ export function DashboardPage() {
                   The Pride Times
                 </span>
                 <span className="text-xs uppercase tracking-widest text-red-600 font-bold block mt-1">
-                  News Today Â· Better Tomorrow
+                  News Today · Better Tomorrow
                 </span>
               </div>
             </div>
@@ -859,7 +966,7 @@ export function DashboardPage() {
                     <span className="w-2 h-2 rounded-full bg-[#DC2626] animate-pulse" />
                     <h2 className="font-sans text-[16px] font-semibold text-[#0F172A] tracking-tight">
                       {focusedGenre === "for-you"
-                        ? "For You â€¢ Latest News"
+                        ? "For You • Latest News"
                         : `${activeDeskObj?.label || "Latest"} Desk`}
                     </h2>
                   </div>
@@ -1279,7 +1386,7 @@ export function DashboardPage() {
             )}
 
             {/* â”€â”€ RIGHT COLUMN (5 COLS on overview, 12 COLS when focused) â”€â”€ */}
-            {(activeTab === "overview" || activeTab === "saved" || activeTab === "history" || activeTab === "newsletters") && (
+            {(activeTab === "overview" || activeTab === "saved" || activeTab === "history" || activeTab === "newsletters" || activeTab === "notifications") && (
             <div className={`${activeTab === "overview" ? "lg:col-span-5" : "lg:col-span-12"} space-y-6`}>
               {/* CARD: 7-DAY READING ACTIVITY DIAGRAM & DESK BREAKDOWN (Overview only) */}
               {activeTab === "overview" && (
@@ -1290,7 +1397,12 @@ export function DashboardPage() {
                       Reading Activity
                     </h2>
                     <p className="text-[11px] text-slate-500 mt-0.5">
-                      Last 7 days &bull; {currentReadCount} / {readGoalTotal} {timeFilter.toLowerCase()} goal
+                      {timeFilter === "This Year"
+                        ? `Jan – Dec ${new Date().getFullYear()}`
+                        : timeFilter === "Last Month"
+                          ? "Last month by week"
+                          : "Last 7 days"}{" "}
+                      &bull; {currentReadCount} / {readGoalTotal} {timeFilter.toLowerCase()} goal
                     </p>
                   </div>
                   <div className="relative">
@@ -1330,15 +1442,29 @@ export function DashboardPage() {
                   </div>
                 </div>
 
-                {/* Real 7-Day Bar Chart */}
+                {/* Dynamic Period Bar Chart */}
                 {(() => {
                   const points =
-                    dailyActivity.length > 0
-                      ? dailyActivity
-                      : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => ({
-                          dayLabel: d,
-                          count: 0,
-                        }));
+                    timeFilter === "This Year"
+                      ? yearlyActivity.length > 0
+                        ? yearlyActivity
+                        : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map((m) => ({
+                            dayLabel: m,
+                            count: 0,
+                          }))
+                      : timeFilter === "Last Month"
+                        ? lastMonthActivity.length > 0
+                          ? lastMonthActivity
+                          : ["W1", "W2", "W3", "W4"].map((w) => ({
+                              dayLabel: w,
+                              count: 0,
+                            }))
+                        : dailyActivity.length > 0
+                          ? dailyActivity
+                          : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => ({
+                              dayLabel: d,
+                              count: 0,
+                            }));
                   const maxCount = Math.max(1, ...points.map((p) => p.count));
   return (
                     <div className="rounded-xl border border-slate-100 bg-slate-50/60 p-4">
@@ -1569,14 +1695,15 @@ export function DashboardPage() {
                               {bucket.items.map((item, idx) => {
                                 const isSaved = savedArticles.some((a) => a.path === item.path);
                                 const isCompleted = item.read_status === "completed";
-                                const estReadMins =
-                                  item.content_type === "magazine"
-                                    ? 12
-                                    : item.content_type === "report"
-                                      ? 15
-                                      : item.content_type === "newsletter"
-                                        ? 4
-                                        : 6;
+                                const meta = resolveArticleMeta(
+                                  item.path,
+                                  item.title,
+                                  item.category,
+                                  item.image_url,
+                                  item.read_time,
+                                  item.content_type
+                                );
+                                const estReadMins = meta.mins;
                                 const minsLeft = Math.max(1, Math.ceil((estReadMins * (100 - item.progress)) / 100));
                                 const typeLabel =
                                   item.issue_label ||
@@ -1588,7 +1715,7 @@ export function DashboardPage() {
                                         ? "Newsletter"
                                         : "Article");
 
-  return (
+                                return (
                                   <div
                                     key={`${item.path}-${idx}`}
                                     className="group flex items-center justify-between gap-3 py-3.5 px-2 -mx-2 rounded-lg hover:bg-[#F8FAFC] transition-colors"
@@ -1598,7 +1725,7 @@ export function DashboardPage() {
                                       className="flex items-start gap-3.5 min-w-0 flex-1"
                                     >
                                       <img
-                                        src={getArticleThumbnail(item.title, item.category)}
+                                        src={meta.image}
                                         alt={item.title}
                                         className="w-[88px] h-[66px] rounded-lg object-cover shrink-0 bg-slate-100"
                                       />
@@ -1613,7 +1740,7 @@ export function DashboardPage() {
                                           </span>
                                           <span className="text-slate-300">&bull;</span>
                                           <span className="text-[11px] text-slate-400">
-                                            {formatReadTime(item.read_at)} &bull; {estReadMins} min read
+                                            {formatReadTime(item.read_at)} &bull; {meta.readTime.toLowerCase()}
                                           </span>
                                         </div>
                                         <h4 className="font-sans font-semibold text-[13.5px] text-[#0F172A] leading-snug group-hover:text-[#DC2626] transition line-clamp-2">
@@ -1636,7 +1763,7 @@ export function DashboardPage() {
                                           >
                                             {isCompleted
                                               ? "Completed"
-                                              : `${item.progress}% read â€¢ ${minsLeft} min left`}
+                                              : `${item.progress}% read • ${minsLeft} min left`}
                                           </span>
                                         </div>
                                       </div>
@@ -1838,6 +1965,7 @@ export function DashboardPage() {
                       <div className="divide-y divide-[#F1F5F9] border-t border-[#F1F5F9]">
                         {filteredSaved.map((a) => {
                           const { mins } = getSavedMeta(a);
+                          const savedMeta = resolveArticleMeta(a.path, a.title, a.category);
                           const savedDateLabel = a.saved_at
                             ? a.saved_at.includes("T")
                               ? new Date(a.saved_at).toLocaleDateString("en-US", {
@@ -1848,14 +1976,14 @@ export function DashboardPage() {
                               : a.saved_at
                             : "Recently";
 
-  return (
+                          return (
                             <div
                               key={`${a.path}|${a.title}`}
                               className="group flex items-center justify-between gap-3 py-3.5 px-2 -mx-2 rounded-lg hover:bg-[#F8FAFC] transition-colors"
                             >
                               <Link to={a.path} className="flex items-center gap-3.5 min-w-0 flex-1">
                                 <img
-                                  src={getArticleThumbnail(a.title, a.category)}
+                                  src={savedMeta.image}
                                   alt={a.title}
                                   className="w-[88px] h-[66px] rounded-lg object-cover shrink-0 bg-slate-100"
                                 />
@@ -1867,7 +1995,7 @@ export function DashboardPage() {
                                     {a.title}
                                   </h4>
                                   <span className="text-[11px] text-[#64748B] mt-1 block">
-                                    Saved {savedDateLabel} &bull; {mins} min read
+                                    Saved {savedDateLabel} &bull; {savedMeta.readTime.toLowerCase() || `${mins} min read`}
                                   </span>
                                 </div>
                               </Link>
@@ -1920,12 +2048,13 @@ export function DashboardPage() {
                       Editorial Newsletters
                     </h2>
                   </div>
-                  <Link
-                    to="/dashboard/notifications"
-                    className="text-xs font-bold text-red-600 hover:text-red-700 flex items-center gap-1 group"
+                  <button
+                    type="button"
+                    onClick={() => selectTab("notifications")}
+                    className="text-xs font-bold text-red-600 hover:text-red-700 flex items-center gap-1 group cursor-pointer"
                   >
                     Manage All <ChevronRight size={13} className="group-hover:translate-x-0.5 transition" />
-                  </Link>
+                  </button>
                 </div>
 
                 <p className="text-xs text-slate-500 mb-4">
@@ -1968,6 +2097,168 @@ export function DashboardPage() {
                   })}
                 </div>
               </section>
+              )}
+
+              {/* CARD: IN-DASHBOARD NOTIFICATIONS & ALERTS */}
+              {activeTab === "notifications" && (
+              <div id="notifications-section" className="space-y-6">
+                <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 mb-4">
+                    <div className="flex items-center gap-2">
+                      <Bell size={17} className="text-[#DC2626]" />
+                      <div>
+                        <h2 className="font-sans text-[16px] font-semibold text-[#0F172A] tracking-tight">
+                          Editorial &amp; Market Alerts
+                        </h2>
+                        <p className="text-xs text-[#64748B] mt-0.5">
+                          Control breaking news alerts and executive briefings inside your dashboard
+                        </p>
+                      </div>
+                    </div>
+                    {notifSaved && (
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                        <Check size={13} /> Preferences updated
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="divide-y divide-[#F1F5F9]">
+                    {EDITORIAL_ALERTS.map((alert) => {
+                      const on = !!editorialPrefs[alert.key];
+                      return (
+                        <div
+                          key={alert.key}
+                          className="py-4 first:pt-1 last:pb-1 flex items-center justify-between gap-4"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <p className="text-[13.5px] font-semibold text-[#0F172A]">
+                              {alert.title}
+                            </p>
+                            <p className="text-xs text-[#64748B] mt-0.5 leading-relaxed">
+                              {alert.description}
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            role="switch"
+                            aria-checked={on}
+                            onClick={() => {
+                              const updated = { ...editorialPrefs, [alert.key]: !on };
+                              setEditorialPrefs(updated);
+                              if (user?.id) {
+                                try {
+                                  localStorage.setItem(
+                                    `tpt_editorial_alerts_${user.id}`,
+                                    JSON.stringify(updated)
+                                  );
+                                } catch {
+                                  // ignore
+                                }
+                              }
+                              setNotifSaved(true);
+                              setTimeout(() => setNotifSaved(false), 2500);
+                            }}
+                            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ${
+                              on ? "bg-[#DC2626]" : "bg-slate-200"
+                            }`}
+                          >
+                            <span
+                              className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-200 ${
+                                on ? "translate-x-5" : "translate-x-0"
+                              }`}
+                            />
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+
+                <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
+                  <div className="flex items-center gap-2 pb-4 border-b border-slate-100 mb-4">
+                    <Mail size={17} className="text-[#DC2626]" />
+                    <div>
+                      <h2 className="font-sans text-[16px] font-semibold text-[#0F172A] tracking-tight">
+                        Email Newsletters
+                      </h2>
+                      <p className="text-xs text-[#64748B] mt-0.5">
+                        Delivered to {activeUser.email || "your inbox"}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="divide-y divide-[#F1F5F9]">
+                    {NEWSLETTER_CATALOG.map((nl) => {
+                      const isSubbed = Boolean(subscribed[nl.key]);
+                      return (
+                        <div
+                          key={nl.key}
+                          className="py-3.5 first:pt-1 last:pb-1 flex items-center justify-between gap-4"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <p className="text-[13.5px] font-semibold text-[#0F172A]">{nl.name}</p>
+                            <p className="text-xs text-[#64748B] mt-0.5">{nl.freq}</p>
+                          </div>
+                          <button
+                            type="button"
+                            role="switch"
+                            aria-checked={isSubbed}
+                            onClick={async () => {
+                              await handleToggleNewsletter(nl.key);
+                              setNotifSaved(true);
+                              setTimeout(() => setNotifSaved(false), 2500);
+                            }}
+                            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ${
+                              isSubbed ? "bg-[#DC2626]" : "bg-slate-200"
+                            }`}
+                          >
+                            <span
+                              className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-200 ${
+                                isSubbed ? "translate-x-5" : "translate-x-0"
+                              }`}
+                            />
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+
+                <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
+                  <div className="flex items-center gap-2 pb-3.5 border-b border-slate-100 mb-4">
+                    <Settings size={16} className="text-slate-600" />
+                    <h3 className="font-sans text-[15px] font-semibold text-[#0F172A]">
+                      Account Quick Links
+                    </h3>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <Link
+                      to="/dashboard/profile"
+                      className="flex items-center gap-3 px-4 py-3 rounded-xl border border-[#E2E8F0] hover:border-slate-300 hover:bg-[#F8FAFC] text-xs font-semibold text-[#0F172A] transition"
+                    >
+                      <User size={15} className="text-slate-500" /> Edit Profile
+                    </Link>
+                    <Link
+                      to="/premium"
+                      className="flex items-center gap-3 px-4 py-3 rounded-xl border border-[#E2E8F0] hover:border-slate-300 hover:bg-[#F8FAFC] text-xs font-semibold text-[#0F172A] transition"
+                    >
+                      <CreditCard size={15} className="text-slate-500" /> Manage Subscription
+                    </Link>
+                    <Link
+                      to="/dashboard/privacy"
+                      className="flex items-center gap-3 px-4 py-3 rounded-xl border border-[#E2E8F0] hover:border-slate-300 hover:bg-[#F8FAFC] text-xs font-semibold text-[#0F172A] transition"
+                    >
+                      <Shield size={15} className="text-slate-500" /> Privacy &amp; Security
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => selectTab("overview")}
+                      className="flex items-center gap-3 px-4 py-3 rounded-xl border border-[#E2E8F0] hover:border-slate-300 hover:bg-[#F8FAFC] text-xs font-semibold text-[#0F172A] transition cursor-pointer text-left"
+                    >
+                      <ChevronRight size={15} className="text-slate-500 rotate-180" /> Back to Overview
+                    </button>
+                  </div>
+                </section>
+              </div>
               )}
 
               {/* CARD: MOBILE & DESKTOP APP CONNECT (PWA) */}
