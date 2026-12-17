@@ -44,6 +44,7 @@ import { oct13EditionArticles } from "../../data/oct13EditionData";
 import { techLaunchArticles } from "../../data/techLaunchReport16OctData";
 import { nov2026EditionArticles } from "../../data/nov2026EditionData";
 import { dec2026EditionArticles } from "../../data/dec2026EditionData";
+import { MagazineSpotlight } from "../MagazineSpotlight.tsx";
 
 /* =========================================================
    TYPES
@@ -249,7 +250,7 @@ const sectionHeadlines = new Map<number, DigestArticle>(
       const story =
         section.number === 4
           ? editionBy("Paramount") ??
-            allSectionStories.find((a) => a.sectionNumber === 4)
+          allSectionStories.find((a) => a.sectionNumber === 4)
           : allSectionStories.find((a) => a.sectionNumber === section.number);
 
       return story ? ([section.number, story] as const) : null;
@@ -345,9 +346,8 @@ const prideTimes30 = [
 function ChangeChip({ change, up }: { change: string; up: boolean }) {
   return (
     <span
-      className={`flex items-center gap-1 text-[11px] font-semibold tabular-nums ${
-        up ? "text-emerald-500" : "text-red-500"
-      }`}
+      className={`flex items-center gap-1 text-[11px] font-semibold tabular-nums ${up ? "text-emerald-500" : "text-red-500"
+        }`}
     >
       {up ? (
         <TrendingUp size={11} strokeWidth={2.25} />
@@ -638,6 +638,8 @@ export function HomePage() {
                 <div className="overflow-hidden rounded-md bg-gray-100">
                   <ImageWithFallback
                     src={featureStory.image}
+                    loading="eager"
+                    fetchPriority="high"
                     alt={featureStory.title}
                     className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
                   />
@@ -767,11 +769,10 @@ export function HomePage() {
                         key={tab}
                         type="button"
                         onClick={() => setActiveLatestTab(tab)}
-                        className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
-                          activeLatestTab === tab
+                        className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${activeLatestTab === tab
                             ? "bg-black text-white"
                             : "border border-gray-300 text-gray-700 hover:border-black"
-                        }`}
+                          }`}
                       >
                         {tab}
                       </button>
@@ -809,6 +810,7 @@ export function HomePage() {
               </div>
             </aside>
           </section>
+          <MagazineSpotlight />
 
 
           {/* =================================================
@@ -993,7 +995,7 @@ export function HomePage() {
 
           <section aria-label="Latest news" className="mb-10">
             <SectionHeader
-              title="Latest News · 16 October 2026"
+              title="Latest News"
               onClick={scrollToLatestFeed}
               linkText="See all"
             />
@@ -1033,11 +1035,10 @@ export function HomePage() {
                       key={tab}
                       type="button"
                       onClick={() => selectTab(tab)}
-                      className={`whitespace-nowrap text-[11px] font-bold uppercase tracking-wide transition-colors ${
-                        activeNewsTab === tab
+                      className={`whitespace-nowrap text-[11px] font-bold uppercase tracking-wide transition-colors ${activeNewsTab === tab
                           ? "border-b-2 border-black pb-1 text-black"
                           : "pb-1 text-gray-400 hover:text-gray-800"
-                      }`}
+                        }`}
                     >
                       {tab}
                     </button>
@@ -1212,11 +1213,10 @@ export function HomePage() {
                       key={tab}
                       type="button"
                       onClick={() => setActiveMarketTab(tab)}
-                      className={`text-[10px] font-semibold uppercase tracking-wide ${
-                        activeMarketTab === tab
+                      className={`text-[10px] font-semibold uppercase tracking-wide ${activeMarketTab === tab
                           ? "text-white underline underline-offset-4"
                           : "text-gray-500 hover:text-gray-200"
-                      }`}
+                        }`}
                     >
                       {tab}
                     </button>
@@ -1227,32 +1227,32 @@ export function HomePage() {
               <div className="divide-y divide-white/10">
                 {marketRows.length === 0
                   ? Array.from({ length: 6 }).map((_, i) => (
-                      <div
-                        key={i}
-                        className="flex items-center justify-between py-3.5"
-                      >
-                        <span className="h-3 w-20 animate-pulse rounded bg-white/10" />
-                        <span className="h-3 w-24 animate-pulse rounded bg-white/10" />
-                      </div>
-                    ))
+                    <div
+                      key={i}
+                      className="flex items-center justify-between py-3.5"
+                    >
+                      <span className="h-3 w-20 animate-pulse rounded bg-white/10" />
+                      <span className="h-3 w-24 animate-pulse rounded bg-white/10" />
+                    </div>
+                  ))
                   : marketRows.slice(0, 6).map((market) => (
-                      <div
-                        key={market.symbol}
-                        className="flex items-center justify-between py-3.5"
-                      >
-                        <span className="text-[12px] font-semibold text-gray-100">
-                          {market.symbol}
+                    <div
+                      key={market.symbol}
+                      className="flex items-center justify-between py-3.5"
+                    >
+                      <span className="text-[12px] font-semibold text-gray-100">
+                        {market.symbol}
+                      </span>
+
+                      <div className="flex items-center gap-3">
+                        <span className="text-[12px] tabular-nums text-gray-300">
+                          {market.value}
                         </span>
 
-                        <div className="flex items-center gap-3">
-                          <span className="text-[12px] tabular-nums text-gray-300">
-                            {market.value}
-                          </span>
-
-                          <ChangeChip change={market.change} up={market.up} />
-                        </div>
+                        <ChangeChip change={market.change} up={market.up} />
                       </div>
-                    ))}
+                    </div>
+                  ))}
               </div>
 
               <Link

@@ -46,6 +46,10 @@ import danielMic from "../../../imports/daniel-otieno-mic.jpg";
 import danielPortrait from "../../../imports/daniel-otieno-portrait.jpg";
 import SidharthDashImg from "../../../imports/Sidharth-Dash.jpg";
 import EzelErgunerImg from "../../../imports/Ezel-Erguner.jpg";
+import EzelP1 from "../../../imports/Ezel-Erguner-page-1.png";
+import EzelP2 from "../../../imports/Ezel-Erguner-page-2.png";
+import EzelP3 from "../../../imports/Ezel-Erguner-page-3.png";
+import EzelP4 from "../../../imports/Ezel-Erguner-page-4.png";
 import VineetJoshiImg from "../../../imports/Vineet-Joshi.jpg";
 /* =========================================================
    SECTION HEADER
@@ -115,7 +119,7 @@ For Faiz Anwer, the future of business is not about choosing between marketing, 
     headline: "Ezel Ergüner: Building Brands, Experiences and Ideas for the Future",
     dek: "From business development and media to travel storytelling and AI-powered, human-centered concepts, her work explores how people, places and brands connect.",
     image: EzelErgunerImg,
-    images: [EzelErgunerImg],
+    images: [EzelErgunerImg, EzelP1, EzelP2, EzelP3, EzelP4],
     premium: false,
     category: "Leadership",
     author: "The Pride Times Editorial Desk",
