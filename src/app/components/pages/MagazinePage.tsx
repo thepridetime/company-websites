@@ -49,6 +49,7 @@ import EzelErgunerImg from "../../../imports/Ezel-Erguner.jpg";
 import VineetJoshiImg from "../../../imports/Vineet-Joshi.jpg";
 import BhawnaImg from "../../../imports/Bhawna-Sharma.png";
 import HumphreyKiokoImg from "../../../imports/Humphrey-Kioko.png";
+import SustainableImg from "../../../imports/Sustainable.png";
 /* =========================================================
    SECTION HEADER
    ========================================================= */
@@ -108,6 +109,108 @@ His perspective on entrepreneurship is grounded in execution rather than termino
 
 As artificial intelligence reshapes industries and traditional business models undergo rapid transformation, Faiz sees an opportunity to build stronger bridges between education, technology and enterprise. His larger ambition is to contribute to an ecosystem where institutions develop industry-ready talent, startups gain access to practical growth capabilities, and businesses embrace technology as a strategic advantage.
 For Faiz Anwer, the future of business is not about choosing between marketing, technology or entrepreneurship. It is about understanding how all three work together to create meaningful growth.
+`,
+  },
+    {
+    id: 18,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline: "Kuswanto's Vision for Indonesia 2045",
+    dek: "Leadership. Legacy. Nation Building.",
+    image: SustainableImg,
+    images: [SustainableImg],
+    premium: false,
+    category: "Leadership",
+    author: "The Pride Times Editorial Desk",
+    readTime: "6 min read",
+    websiteUrl: "https://www.apmgn.com/",
+    websiteLabel: "Visit APMGN",
+    content: `
+For Kuswanto, true success extends far beyond business achievements, financial growth, or personal recognition. It is defined by the positive impact an enterprise creates, the opportunities it generates for others, and the lasting contribution it makes to society and the nation.
+
+He believes that business should serve a greater purpose: to create meaningful economic opportunities, empower entrepreneurs, strengthen industries, and contribute to a more prosperous and sustainable future.
+
+This philosophy forms the foundation of his long-term vision—to build an integrated business ecosystem that connects entrepreneurs, industries, investors, institutions, and international partners in a common pursuit of national economic progress.
+
+Through Asosiasi Pengusaha Minyak Goreng Nusantara (APMGN) and its broader business ecosystem, Kuswanto is committed to developing strategic initiatives across key sectors, including food security, renewable energy, investment, infrastructure, and national supply-chain development.
+
+His approach reflects a fundamental belief that sustainable economic growth cannot be achieved in isolation. It requires collaboration, strategic partnerships, strong institutions, responsible leadership, and a shared commitment to long-term development.
+
+For him, building a business is important. Building an ecosystem that enables thousands of businesses to grow is even more meaningful.
+
+A VISION BEYOND BUSINESS: BUILDING INDONESIA'S ECONOMIC FUTURE
+
+Indonesia possesses extraordinary economic potential. Its natural resources, strategic geographical position, growing domestic market, and entrepreneurial spirit provide a strong foundation for becoming one of the world's leading economic powers.
+
+However, transforming this potential into sustainable prosperity requires more than resources alone.
+
+It requires innovation, industrial development, investment, technological advancement, efficient supply chains, and stronger connections between local businesses and international markets.
+
+Kuswanto believes that Indonesia's next chapter of economic development will depend on how effectively its entrepreneurs, industries, institutions, and strategic partners work together.
+
+His vision is to contribute to this transformation by creating an integrated business platform where opportunities can move beyond individual companies and become part of a larger national economic network.
+
+Through collaboration and strategic initiatives, he aims to support an ecosystem that encourages investment, strengthens domestic industries, improves economic connectivity, and creates opportunities for Indonesian businesses to compete internationally.
+
+THE POWER OF COLLABORATION AND STRATEGIC PARTNERSHIPS
+
+In an increasingly interconnected global economy, no enterprise can achieve sustainable growth entirely on its own.
+
+The future belongs to organizations that understand the power of collaboration.
+
+Kuswanto sees strategic partnerships as an essential instrument for accelerating economic development. By connecting business leaders, investors, manufacturers, distributors, financial institutions, and international stakeholders, new opportunities can emerge across multiple industries.
+
+This collaborative approach is particularly important in sectors that directly influence national development.
+
+Food security, energy independence, infrastructure, and supply-chain resilience are not simply business opportunities; they are strategic foundations of a nation's long-term stability.
+
+Through APMGN and the broader business network, his ambition is to encourage meaningful partnerships that transform commercial relationships into sustainable economic contributions.
+
+The objective is clear: to create an ecosystem in which businesses do not simply compete for individual success, but collaborate to build greater collective value.
+
+A MESSAGE TO THE NEXT GENERATION
+
+For Kuswanto, leadership is ultimately defined by the opportunities one creates for others.
+
+His message to young entrepreneurs, emerging business leaders, and the next generation of Indonesian innovators is rooted in responsibility, integrity, and purpose.
+
+"Do not build a business merely to become successful. Build something that creates opportunities, empowers others, and contributes to a greater purpose."
+
+"True leadership is not about how many people follow you, but how many people grow because of the opportunities you create."
+
+"Think beyond today. Build with integrity, work with purpose, and create a legacy that can benefit generations to come."
+
+This philosophy represents a different way of understanding entrepreneurship.
+
+Success is not simply about reaching the top. It is about creating pathways for others to rise, developing institutions that can endure, and building organizations whose contributions continue long after their founders have moved on.
+
+For the next generation, the challenge is not merely to establish successful companies, but to create businesses that generate employment, encourage innovation, strengthen communities, and contribute to national progress.
+
+LOOKING TOWARDS INDONESIA 2045
+
+As Indonesia approaches its centenary of independence in 2045, the nation stands before an extraordinary opportunity.
+
+The aspiration of Indonesia Emas 2045 represents a vision of a more advanced, competitive, prosperous, and self-reliant country.
+
+Achieving this ambition will require sustained cooperation between government, the private sector, entrepreneurs, investors, educational institutions, and international partners.
+
+Kuswanto believes that the private sector has an important role to play in this transformation.
+
+Entrepreneurs must move beyond traditional business models and become active contributors to national development. Industries must embrace innovation and technology. Investors must recognize opportunities in sustainable economic sectors. Institutions must create stronger foundations for collaboration and long-term growth.
+
+His commitment is to continue building connections, developing strategic opportunities, and supporting an integrated business ecosystem through which Indonesian entrepreneurs can expand from local markets to national and international platforms.
+
+BEYOND ENTREPRENEURSHIP. BEYOND BUSINESS. BUILDING A LEGACY.
+
+Every generation has an opportunity to shape the future.
+
+For Kuswanto, the journey ahead is about transforming vision into meaningful action, creating partnerships that deliver lasting value, and building an enterprise ecosystem that contributes to Indonesia's long-term economic development.
+
+The true measure of this journey will not be determined solely by the size of an organization or the scale of its commercial achievements.
+
+It will be reflected in the opportunities created, the people empowered, the industries strengthened, and the contributions made to the nation's future.
+
+As Indonesia looks towards 2045 and beyond, Kuswanto remains focused on a vision that extends beyond business success—a vision of collaboration, sustainable growth, national progress, and a legacy that benefits generations to come.
 `,
   },
     {
