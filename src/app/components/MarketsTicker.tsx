@@ -98,7 +98,7 @@ export function MarketsTicker() {
 
         if (!isMounted) return;
 
-        const tickerData: (TickerCard | null)[] = [
+        const tickerData: TickerCard[] = [
           ...(data.usIndices ?? []).map((item: any) => ({
             symbol: item.name,
             value: item.value,
@@ -128,10 +128,7 @@ export function MarketsTicker() {
             value: item.value,
             change: parseChange(item.change),
           })),
-        ].filter(
-          (item): item is TickerCard =>
-            item !== null && item.change !== null
-        );
+        ].filter((item): item is TickerCard => item.change !== null);
 
         setCards(tickerData);
       } catch (error) {
