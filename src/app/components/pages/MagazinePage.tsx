@@ -111,7 +111,7 @@ As artificial intelligence reshapes industries and traditional business models u
 For Faiz Anwer, the future of business is not about choosing between marketing, technology or entrepreneurship. It is about understanding how all three work together to create meaningful growth.
 `,
   },
-    {
+  {
     id: 18,
     month: "December 2026",
     editionLabel: "DECEMBER 2026",
@@ -213,7 +213,7 @@ It will be reflected in the opportunities created, the people empowered, the ind
 As Indonesia looks towards 2045 and beyond, Kuswanto remains focused on a vision that extends beyond business success—a vision of collaboration, sustainable growth, national progress, and a legacy that benefits generations to come.
 `,
   },
-    {
+  {
     id: 17,
     month: "December 2026",
     editionLabel: "DECEMBER 2026",
@@ -295,7 +295,7 @@ His philosophy is straightforward: electricity should not be a privilege reserve
 Through Dechans Solar & Electrical Solutions Ltd, Kioko is working to turn that vision into practical solutions for Kenya and, ultimately, the wider African market.
 `,
   },
-    {
+  {
     id: 14,
     month: "December 2026",
     editionLabel: "DECEMBER 2026",
@@ -564,7 +564,7 @@ YouTube: https://www.youtube.com/@SurpristaDesign
 
 https://www.youtube.com/@itsbhawnacreationz
 `,
-  },  
+  },
   {
     id: 13,
     month: "December 2026",
@@ -1305,7 +1305,7 @@ export function MagazinePage() {
             </div>
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-gray-900">Global Markets</h3>
-              <p className="mt-1 text-xs text-gray-600">
+             <p className="mt-1 text-[13px] leading-relaxed text-gray-600">
                 In-depth sector analysis and macro perspectives across 40+ countries.
               </p>
             </div>
@@ -1434,8 +1434,13 @@ export function MagazinePage() {
                   className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-              <div className="flex h-12 items-center justify-center border-b-2 border-[#ED1C24] bg-[#e6e6e6]">
-                <span className="text-xs font-bold text-gray-900">{issue.month}</span>
+              <div className="min-h-[76px] border-b-2 border-[#ED1C24] bg-[#e6e6e6] px-3 py-2.5 text-center">
+                <span className="block text-[12px] font-bold uppercase tracking-wider text-[#ED1C24]">
+                  {issue.month}
+                </span>
+                <span className="mt-1 line-clamp-2 block text-[14px] font-semibold leading-snug text-gray-900">
+                  {issue.headline}
+                </span>
               </div>
             </div>
           ))}
@@ -1486,8 +1491,8 @@ export function MagazinePage() {
             {Articles.slice(0, 6).map((a) => (
               <li key={a.id}>
                 <div onClick={() => openArticle(a)} className="group flex cursor-pointer items-start gap-3 py-2.5">
-                  <span className="w-16 shrink-0 pt-0.5 text-[11px] font-semibold text-[#ED1C24]">{a.month}</span>
-                  <span className="line-clamp-2 text-[14px] font-semibold leading-[1.3] text-gray-950 group-hover:underline">
+                  <span className="w-20 shrink-0 pt-0.5 text-[12px] font-semibold text-[#ED1C24]">{a.month}</span>
+                  <span className="line-clamp-2 text-[15px] font-semibold leading-[1.3] text-gray-950 group-hover:underline">
                     {a.headline}
                   </span>
                 </div>
@@ -1759,11 +1764,12 @@ export function MagazinePage() {
 
                 {/* Content Details */}
                 <div className="absolute bottom-3 left-3 right-3">
-                  <h3 className="line-clamp-3 font-serif text-sm font-medium leading-snug text-white">
+                  <h3 className="line-clamp-3 font-serif text-base font-medium leading-snug text-white">
+
                     {content.title}
                   </h3>
 
-                  <div className="mt-2 flex items-center gap-1.5 text-[11px] text-gray-300">
+                  <div className="mt-2 flex items-center gap-1.5 text-[12px] text-gray-300">
                     <Clock size={11} className="text-amber-400" />
                     <span>{content.duration}</span>
                   </div>
@@ -1845,11 +1851,11 @@ export function MagazinePage() {
                 </div>
 
                 <div>
-                  <h3 className="text-sm font-semibold text-gray-900 transition-colors group-hover:text-red-600">
+                  <h3 className="text-[15px] font-semibold text-gray-900 transition-colors group-hover:text-red-600">
                     {report.title}
                   </h3>
 
-                  <p className="mt-0.5 text-xs text-gray-500">
+                  <p className="mt-0.5 text-[13px] text-gray-500">
                     {report.pages} pages • {report.format} • {report.category}
                   </p>
                 </div>
