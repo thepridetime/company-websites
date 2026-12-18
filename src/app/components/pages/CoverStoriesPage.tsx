@@ -7,7 +7,8 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { Link } from "react-router";
-import CVImg from "../../../imports/Coverstory.png";
+import CVImg from "../../../imports/Coverstory.png";
+
 import { PrideTimesAd } from "../AdSenseSlots";
 
 /* =========================================================
@@ -367,7 +368,7 @@ export function CoverStoriesPage() {
                       <ImageWithFallback
                         src={story.image}
                         alt={story.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
 

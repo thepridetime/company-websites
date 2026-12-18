@@ -1242,11 +1242,15 @@ export function MagazinePage() {
           <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
 
             {/* Left: Magazine Cover */}
-            <div className="flex items-center justify-center p-6 sm:p-8 lg:col-span-5 lg:p-10 bg-[#000000]">
+            <div
+              className="flex items-center justify-center p-4 sm:p-6 lg:col-span-5 lg:p-6"
+              style={{ background: "radial-gradient(circle at center, #4a0d12 0%, #0c0d0e 70%)" }}
+            >
               <div
-                onClick={() => openArticle(heroArticle)}
-                className="group relative aspect-[3/4] w-full max-w-[320px] cursor-pointer overflow-hidden border border-zinc-700/80 shadow-[0_25px_60px_rgba(0,0,0,0.95)] ring-1 ring-white/10 transition-transform duration-500 ease-out hover:scale-105"
-              >
+  onClick={() => openArticle(heroArticle)}
+  className="group relative aspect-[3/4] w-full max-w-[400px] cursor-pointer overflow-hidden border border-zinc-700/80"
+  style={{ boxShadow: "0 0 80px rgba(237,28,36,0.35), 0 25px 60px rgba(0,0,0,0.9)" }}
+>
                 <ImageWithFallback
                   src={heroArticle.image}
                   alt={heroArticle.headline}
@@ -1260,7 +1264,7 @@ export function MagazinePage() {
               <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-[#ED1C24]">
                 IN-DEPTH COVERAGE
               </p>
-
+<span className="mb-4 block h-[3px] w-14 bg-[#ED1C24]" />
               <h2 className="font-serif text-2xl font-bold leading-[1.15] text-white md:text-4xl">
                 Entrepreneur | Business Growth & Technology Strategist
               </h2>
@@ -1305,7 +1309,7 @@ export function MagazinePage() {
             </div>
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-gray-900">Global Markets</h3>
-             <p className="mt-1 text-[13px] leading-relaxed text-gray-600">
+              <p className="mt-1 text-[13px] leading-relaxed text-gray-600">
                 In-depth sector analysis and macro perspectives across 40+ countries.
               </p>
             </div>
@@ -1317,7 +1321,7 @@ export function MagazinePage() {
             </div>
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-gray-900">Executive Access</h3>
-              <p className="mt-1 text-xs text-gray-600">
+              <p className="mt-1 text-[13px] leading-relaxed text-gray-600">
                 Uncompromising discussions with CEOs, founders, and economic policymakers.
               </p>
             </div>
@@ -1329,7 +1333,7 @@ export function MagazinePage() {
             </div>
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-gray-900">Predictive Intelligence</h3>
-              <p className="mt-1 text-xs text-gray-600">
+              <p className="mt-1 text-[13px] leading-relaxed text-gray-600">
                 Forecasts on semiconductors, clean energy, and applied agentic workflows.
               </p>
             </div>
@@ -1425,13 +1429,13 @@ export function MagazinePage() {
               key={issue.id}
               onClick={() => openArticle(issue)}
               title={issue.headline}
-              className="group cursor-pointer overflow-hidden bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+              className="group cursor-pointer overflow-hidden bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:ring-2 hover:ring-[#ED1C24]"
             >
               <div className="aspect-[3/4] w-full overflow-hidden bg-zinc-950">
                 <ImageWithFallback
                   src={issue.image}
                   alt={issue.headline}
-                  className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
               <div className="min-h-[76px] border-b-2 border-[#ED1C24] bg-[#e6e6e6] px-3 py-2.5 text-center">
