@@ -46,10 +46,6 @@ import danielMic from "../../../imports/daniel-otieno-mic.jpg";
 import danielPortrait from "../../../imports/daniel-otieno-portrait.jpg";
 import SidharthDashImg from "../../../imports/Sidharth-Dash.jpg";
 import EzelErgunerImg from "../../../imports/Ezel-Erguner.jpg";
-import EzelP1 from "../../../imports/Ezel-Erguner-page-1.png";
-import EzelP2 from "../../../imports/Ezel-Erguner-page-2.png";
-import EzelP3 from "../../../imports/Ezel-Erguner-page-3.png";
-import EzelP4 from "../../../imports/Ezel-Erguner-page-4.png";
 import VineetJoshiImg from "../../../imports/Vineet-Joshi.jpg";
 import BhawnaImg from "../../../imports/Bhawna-Sharma.png";
 import HumphreyKiokoImg from "../../../imports/Humphrey-Kioko.png";
@@ -473,7 +469,7 @@ https://www.youtube.com/@itsbhawnacreationz
     headline: "Ezel Ergüner: Building Brands, Experiences and Ideas for the Future",
     dek: "From business development and media to travel storytelling and AI-powered, human-centered concepts, her work explores how people, places and brands connect.",
     image: EzelErgunerImg,
-    images: [EzelErgunerImg, EzelP1, EzelP2, EzelP3, EzelP4],
+    images: [EzelErgunerImg],
     premium: false,
     category: "Leadership",
     author: "The Pride Times Editorial Desk",
@@ -1945,12 +1941,12 @@ export function MagazinePage() {
                   {selectedArticle.category}
                 </p>
 
-                <h1 className="mt-3 font-sans text-[24px] font-bold leading-[1.15] tracking-tight text-black sm:text-[28px] md:text-[32px]">
+                <h1 className="mt-2.5 font-sans text-[20px] font-bold leading-[1.2] tracking-tight text-black sm:text-[22px] md:text-[25px]">
                   {selectedArticle.headline}
                 </h1>
 
                 {selectedArticle.dek && (
-                  <p className="mt-3 font-sans text-[15px] font-medium leading-snug text-gray-600 md:text-[17px]">
+                  <p className="mt-2.5 font-sans text-[14px] font-medium leading-snug text-gray-600 md:text-[15.5px]">
                     {selectedArticle.dek}
                   </p>
                 )}

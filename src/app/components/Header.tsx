@@ -160,7 +160,7 @@ export function Header() {
   ========================================================= */
 
   return (
-    <header className="w-full bg-white relative z-50">
+    <header className="w-full bg-white sticky top-0 z-50 shadow-xs">
       {/* =====================================================
           BLACK PRIMARY NAVIGATION
       ===================================================== */}

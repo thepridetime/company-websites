@@ -43,6 +43,10 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import {
+  MIN_PASSWORD_LENGTH,
+  signOutOtherSessions,
+} from "../../../lib/accountSecurity";
 import { PrideLogo } from "../PrideLogo";
 import { supabase } from "../../../lib/supabase";
 import {
@@ -99,7 +103,8 @@ type DashboardTab =
   | "saved"
   | "history"
   | "newsletters"
-  | "notifications";
+  | "notifications"
+  | "settings";
 
 const EDITORIAL_ALERTS = [
   {
@@ -254,6 +259,15 @@ export function DashboardPage() {
     "executive-briefing": false,
   });
   const [notifSaved, setNotifSaved] = useState(false);
+  const [profileName, setProfileName] = useState("");
+  const [profileCountry, setProfileCountry] = useState("India");
+  const [profileBio, setProfileBio] = useState("");
+  const [profileMsg, setProfileMsg] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+  const [profileSaving, setProfileSaving] = useState(false);
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [pwdMsg, setPwdMsg] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+  const [pwdSaving, setPwdSaving] = useState(false);
   const [streak, setStreak] = useState(0);
   const interestManager = useMemo(() => new ReaderInterestManager(user?.id), [user?.id]);
   const [selectedGenreIds, setSelectedGenreIds] = useState<string[]>(() =>
@@ -393,6 +407,12 @@ export function DashboardPage() {
         } catch {
           // ignore
         }
+        setProfileName(user.name || "");
+        setProfileCountry(user.country || "India");
+        supabase.auth.getUser().then(({ data }) => {
+          const meta = data.user?.user_metadata ?? {};
+          if (typeof meta.bio === "string") setProfileBio(meta.bio);
+        });
       }
 
       if (user?.id) {
@@ -575,8 +595,8 @@ export function DashboardPage() {
             <Link to="/" className="flex items-center gap-2.5">
               <PrideLogo className="h-9 w-9" />
               <div>
-                <span className="font-sans font-semibold text-white text-[16px] tracking-normal block leading-tight">
-                  The Pride Times
+                <span className="font-serif font-extrabold text-white text-[15px] tracking-wide block leading-tight">
+                  THE <span className="text-[#e31b23]">PRIDE</span> TIMES
                 </span>
                 <span className="text-[10px] uppercase tracking-[0.14em] text-red-500 font-semibold block">
                   Read · Reflect · Rise
@@ -706,21 +726,18 @@ export function DashboardPage() {
               </span>
             </button>
 
-            <Link
-              to="/dashboard/profile"
-              className="flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition"
+            <button
+              type="button"
+              onClick={() => selectTab("settings")}
+              className={`w-full flex items-center gap-3 px-3.5 py-2 rounded-xl transition cursor-pointer ${
+                activeTab === "settings"
+                  ? "bg-[#e31b23] text-white font-semibold shadow-md shadow-red-900/30"
+                  : "text-slate-400 hover:text-white hover:bg-slate-800/60"
+              }`}
             >
               <Settings size={17} />
               <span>Account Settings</span>
-            </Link>
-
-            <Link
-              to="/contact"
-              className="flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition"
-            >
-              <Headphones size={17} />
-              <span>Help &amp; Support</span>
-            </Link>
+            </button>
 
             {isSignedIn ? (
               <button
@@ -784,7 +801,7 @@ export function DashboardPage() {
               <Menu size={20} />
             </button>
 
-            <Link to="/" className="flex items-center gap-2 shrink-0">
+            <Link to="/" className="flex lg:hidden items-center gap-2 shrink-0">
               <PrideLogo className="h-7 w-7 shrink-0" />
               <span className="font-serif font-extrabold text-sm tracking-wide text-slate-900 hidden sm:inline whitespace-nowrap">
                 THE <span className="text-[#DC2626]">PRIDE</span> TIMES
@@ -792,7 +809,7 @@ export function DashboardPage() {
             </Link>
 
             {/* Search Input */}
-            <form onSubmit={handleSearchSubmit} className="relative flex-1 max-w-md ml-1 sm:ml-3">
+            <form onSubmit={handleSearchSubmit} className="relative flex-1 max-w-md">
               <Search
                 size={16}
                 className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
@@ -835,10 +852,12 @@ export function DashboardPage() {
               <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#e31b23] rounded-full ring-2 ring-white" />
             </button>
 
-            {/* User Profile Avatar Link */}
-            <Link
-              to="/dashboard/profile"
-              className="flex items-center gap-2 pl-2 border-l border-slate-200"
+            {/* User Profile Avatar Button (opens in-dashboard Account Settings) */}
+            <button
+              type="button"
+              onClick={() => selectTab("settings")}
+              title="Account Settings"
+              className="flex items-center gap-2 pl-2 border-l border-slate-200 cursor-pointer"
             >
               <div className="relative">
                 {activeUser.avatar ? (
@@ -855,7 +874,7 @@ export function DashboardPage() {
                 )}
                 <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full ring-2 ring-white" />
               </div>
-            </Link>
+            </button>
           </div>
         </header>
 
@@ -898,13 +917,14 @@ export function DashboardPage() {
                     <User size={34} />
                   </div>
                 )}
-                <Link
-                  to="/dashboard/profile"
-                  title="Edit profile photo"
-                  className="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-[#0b132b] text-white flex items-center justify-center hover:bg-red-600 transition shadow"
+                <button
+                  type="button"
+                  onClick={() => selectTab("settings")}
+                  title="Edit profile"
+                  className="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-[#0b132b] text-white flex items-center justify-center hover:bg-red-600 transition shadow cursor-pointer"
                 >
                   <Edit3 size={12} />
-                </Link>
+                </button>
               </div>
 
               {/* Welcome text & badge strip */}
@@ -1386,7 +1406,7 @@ export function DashboardPage() {
             )}
 
             {/* â”€â”€ RIGHT COLUMN (5 COLS on overview, 12 COLS when focused) â”€â”€ */}
-            {(activeTab === "overview" || activeTab === "saved" || activeTab === "history" || activeTab === "newsletters" || activeTab === "notifications") && (
+            {(activeTab === "overview" || activeTab === "saved" || activeTab === "history" || activeTab === "newsletters" || activeTab === "notifications" || activeTab === "settings") && (
             <div className={`${activeTab === "overview" ? "lg:col-span-5" : "lg:col-span-12"} space-y-6`}>
               {/* CARD: 7-DAY READING ACTIVITY DIAGRAM & DESK BREAKDOWN (Overview only) */}
               {activeTab === "overview" && (
@@ -2231,12 +2251,13 @@ export function DashboardPage() {
                     </h3>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <Link
-                      to="/dashboard/profile"
-                      className="flex items-center gap-3 px-4 py-3 rounded-xl border border-[#E2E8F0] hover:border-slate-300 hover:bg-[#F8FAFC] text-xs font-semibold text-[#0F172A] transition"
+                    <button
+                      type="button"
+                      onClick={() => selectTab("settings")}
+                      className="flex items-center gap-3 px-4 py-3 rounded-xl border border-[#E2E8F0] hover:border-slate-300 hover:bg-[#F8FAFC] text-xs font-semibold text-[#0F172A] transition cursor-pointer text-left"
                     >
-                      <User size={15} className="text-slate-500" /> Edit Profile
-                    </Link>
+                      <User size={15} className="text-slate-500" /> Account Settings
+                    </button>
                     <Link
                       to="/premium"
                       className="flex items-center gap-3 px-4 py-3 rounded-xl border border-[#E2E8F0] hover:border-slate-300 hover:bg-[#F8FAFC] text-xs font-semibold text-[#0F172A] transition"
@@ -2257,6 +2278,243 @@ export function DashboardPage() {
                       <ChevronRight size={15} className="text-slate-500 rotate-180" /> Back to Overview
                     </button>
                   </div>
+                </section>
+              </div>
+              )}
+
+              {/* CARD: IN-DASHBOARD ACCOUNT SETTINGS */}
+              {activeTab === "settings" && (
+              <div id="account-settings-section" className="space-y-6">
+                <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 mb-5">
+                    <div className="flex items-center gap-2">
+                      <Settings size={17} className="text-[#DC2626]" />
+                      <div>
+                        <h2 className="font-sans text-[16px] font-semibold text-[#0F172A] tracking-tight">
+                          Account Settings
+                        </h2>
+                        <p className="text-xs text-[#64748B] mt-0.5">
+                          Update your reader profile, password, and session security inside your dashboard
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {profileMsg && (
+                    <div
+                      className={`mb-4 rounded-lg border px-3.5 py-2.5 text-xs font-medium ${
+                        profileMsg.kind === "ok"
+                          ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                          : "border-red-200 bg-red-50 text-[#DC2626]"
+                      }`}
+                    >
+                      {profileMsg.text}
+                    </div>
+                  )}
+
+                  <form
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      if (!profileName.trim()) {
+                        setProfileMsg({ kind: "error", text: "Display name cannot be empty." });
+                        return;
+                      }
+                      setProfileSaving(true);
+                      setProfileMsg(null);
+                      try {
+                        const { error } = await supabase.auth.updateUser({
+                          data: {
+                            full_name: profileName.trim(),
+                            name: profileName.trim(),
+                            country: profileCountry.trim() || "India",
+                            bio: profileBio.trim(),
+                          },
+                        });
+                        if (error) throw error;
+                        setProfileMsg({ kind: "ok", text: "Profile updated successfully." });
+                      } catch (err: any) {
+                        setProfileMsg({ kind: "error", text: err?.message || "Could not update profile." });
+                      } finally {
+                        setProfileSaving(false);
+                      }
+                    }}
+                    className="space-y-4 max-w-xl"
+                  >
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                          Display Name
+                        </label>
+                        <input
+                          type="text"
+                          value={profileName}
+                          onChange={(e) => setProfileName(e.target.value)}
+                          placeholder="Your name"
+                          className="w-full h-10 rounded-lg border border-[#E2E8F0] bg-white px-3 text-xs text-[#0F172A] focus:border-[#DC2626] focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                          Country / Region
+                        </label>
+                        <input
+                          type="text"
+                          value={profileCountry}
+                          onChange={(e) => setProfileCountry(e.target.value)}
+                          placeholder="India"
+                          className="w-full h-10 rounded-lg border border-[#E2E8F0] bg-white px-3 text-xs text-[#0F172A] focus:border-[#DC2626] focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                        Email Address
+                      </label>
+                      <input
+                        type="email"
+                        value={activeUser.email || ""}
+                        disabled
+                        className="w-full h-10 rounded-lg border border-[#E2E8F0] bg-slate-50 px-3 text-xs text-slate-500 cursor-not-allowed"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                        Short Bio
+                      </label>
+                      <textarea
+                        rows={3}
+                        maxLength={160}
+                        value={profileBio}
+                        onChange={(e) => setProfileBio(e.target.value)}
+                        placeholder="Role, industry focus, or reading interests..."
+                        className="w-full rounded-lg border border-[#E2E8F0] bg-white p-3 text-xs text-[#0F172A] focus:border-[#DC2626] focus:outline-none"
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={profileSaving}
+                      className="rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] disabled:opacity-50 px-5 py-2.5 text-xs font-semibold text-white transition cursor-pointer"
+                    >
+                      {profileSaving ? "Saving..." : "Save Profile"}
+                    </button>
+                  </form>
+                </section>
+
+                <section className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6">
+                  <div className="flex items-center gap-2 pb-4 border-b border-slate-100 mb-5">
+                    <Shield size={17} className="text-[#DC2626]" />
+                    <div>
+                      <h3 className="font-sans text-[15px] font-semibold text-[#0F172A]">
+                        Password &amp; Security
+                      </h3>
+                      <p className="text-xs text-[#64748B] mt-0.5">
+                        Update your password or sign out of other active sessions
+                      </p>
+                    </div>
+                  </div>
+
+                  {pwdMsg && (
+                    <div
+                      className={`mb-4 rounded-lg border px-3.5 py-2.5 text-xs font-medium ${
+                        pwdMsg.kind === "ok"
+                          ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                          : "border-red-200 bg-red-50 text-[#DC2626]"
+                      }`}
+                    >
+                      {pwdMsg.text}
+                    </div>
+                  )}
+
+                  <form
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      if (newPassword.length < MIN_PASSWORD_LENGTH) {
+                        setPwdMsg({
+                          kind: "error",
+                          text: `Password must be at least ${MIN_PASSWORD_LENGTH} characters.`,
+                        });
+                        return;
+                      }
+                      if (newPassword !== confirmPassword) {
+                        setPwdMsg({ kind: "error", text: "Passwords do not match." });
+                        return;
+                      }
+                      setPwdSaving(true);
+                      setPwdMsg(null);
+                      try {
+                        const { error } = await supabase.auth.updateUser({ password: newPassword });
+                        if (error) throw error;
+                        setNewPassword("");
+                        setConfirmPassword("");
+                        setPwdMsg({ kind: "ok", text: "Password updated successfully." });
+                      } catch (err: any) {
+                        setPwdMsg({ kind: "error", text: err?.message || "Could not update password." });
+                      } finally {
+                        setPwdSaving(false);
+                      }
+                    }}
+                    className="space-y-4 max-w-xl"
+                  >
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                          New Password
+                        </label>
+                        <input
+                          type="password"
+                          value={newPassword}
+                          onChange={(e) => setNewPassword(e.target.value)}
+                          placeholder={`Min ${MIN_PASSWORD_LENGTH} characters`}
+                          className="w-full h-10 rounded-lg border border-[#E2E8F0] bg-white px-3 text-xs text-[#0F172A] focus:border-[#DC2626] focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                          Confirm Password
+                        </label>
+                        <input
+                          type="password"
+                          value={confirmPassword}
+                          onChange={(e) => setConfirmPassword(e.target.value)}
+                          placeholder="Re-enter password"
+                          className="w-full h-10 rounded-lg border border-[#E2E8F0] bg-white px-3 text-xs text-[#0F172A] focus:border-[#DC2626] focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                      <button
+                        type="submit"
+                        disabled={pwdSaving}
+                        className="rounded-lg bg-[#0F172A] hover:bg-[#DC2626] disabled:opacity-50 px-5 py-2.5 text-xs font-semibold text-white transition cursor-pointer"
+                      >
+                        {pwdSaving ? "Updating..." : "Update Password"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const ok = await signOutOtherSessions();
+                          setPwdMsg(
+                            ok
+                              ? { kind: "ok", text: "Signed out of all other devices." }
+                              : { kind: "error", text: "Could not sign out other devices." }
+                          );
+                        }}
+                        className="rounded-lg border border-[#E2E8F0] bg-white hover:border-[#DC2626] hover:text-[#DC2626] px-4 py-2.5 text-xs font-semibold text-slate-700 transition cursor-pointer"
+                      >
+                        Sign Out Other Devices
+                      </button>
+                      <Link
+                        to="/dashboard/privacy"
+                        className="text-xs font-semibold text-[#DC2626] hover:underline ml-auto"
+                      >
+                        Privacy &amp; Data &rarr;
+                      </Link>
+                    </div>
+                  </form>
                 </section>
               </div>
               )}
