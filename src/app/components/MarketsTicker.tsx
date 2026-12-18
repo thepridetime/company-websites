@@ -5,6 +5,8 @@ import {
   TrendingDown,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
+  Menu as MenuIcon,
 } from "lucide-react";
 
 import { getQuotes } from "../../services/marketApi";
@@ -281,44 +283,37 @@ export function MarketsTicker() {
       <div className="pt-container flex items-stretch">
         {/* Menu trigger */}
         <div className="relative flex-shrink-0 flex items-center">
-          <button
+                    <button
             type="button"
             onClick={() => setShowSecurities((previous) => !previous)}
             aria-label="Top Securities menu"
             aria-expanded={showSecurities}
             style={{
-              width: "95px",
-              height: "40px",
-              backgroundColor: "#ffffff",
-              border: "1px solid #d9d9d9",
-              borderRadius: "6px",
+              height: "44px",
+              padding: "0 18px",
+              backgroundColor: "#CC0000",
+              border: "none",
+              borderRadius: "8px",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
-              gap: "7px",
-              padding: "0",
-              margin: "0",
-              color: "#000000",
-              fontSize: "16px",
+              gap: "10px",
+              color: "#ffffff",
+              fontSize: "17px",
               fontWeight: 700,
-              lineHeight: "1",
-              fontFamily: "Arial, Helvetica, sans-serif",
+              lineHeight: 1,
+              fontFamily: "'DM Sans', Arial, Helvetica, sans-serif",
               cursor: "pointer",
               flexShrink: 0,
               boxSizing: "border-box",
             }}
           >
+            <MenuIcon size={22} strokeWidth={2} />
             <span>Menu</span>
-
-            <span
+            <ChevronDown
+              size={16}
+              strokeWidth={2}
               style={{
-                width: 0,
-                height: 0,
-                borderLeft: "4px solid transparent",
-                borderRight: "4px solid transparent",
-                borderTop: "5px solid #000000",
-                display: "inline-block",
-                marginTop: "2px",
                 transform: showSecurities ? "rotate(180deg)" : "none",
                 transition: "transform 0.15s ease",
               }}
