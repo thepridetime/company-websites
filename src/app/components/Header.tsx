@@ -321,7 +321,7 @@ export function Header() {
               className="hidden xl:flex"
               style={{
                 alignItems: "center",
-                marginLeft: 280,
+                marginLeft: 260,
                 flexShrink: 0,
               }}
             >
