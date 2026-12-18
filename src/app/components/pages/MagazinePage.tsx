@@ -45,7 +45,11 @@ import danielStage2 from "../../../imports/daniel-otieno-stage2.jpg";
 import danielMic from "../../../imports/daniel-otieno-mic.jpg";
 import danielPortrait from "../../../imports/daniel-otieno-portrait.jpg";
 import SidharthDashImg from "../../../imports/Sidharth-Dash.jpg";
+//import EzelErgunerImg from "../../../imports/Ezel-Erguner.jpg";
 import EzelErgunerImg from "../../../imports/Ezel-Erguner.jpg";
+import EzelPage1 from "../../../imports/Ezel-Erguner-page-1.png";
+import EzelPage2 from "../../../imports/Ezel-Erguner-page-2.png";
+import EzelPage3 from "../../../imports/Ezel-Erguner-page-3.png";
 import VineetJoshiImg from "../../../imports/Vineet-Joshi.jpg";
 import BhawnaImg from "../../../imports/Bhawna-Sharma.png";
 import HumphreyKiokoImg from "../../../imports/Humphrey-Kioko.png";
@@ -572,7 +576,7 @@ https://www.youtube.com/@itsbhawnacreationz
     headline: "Ezel Ergüner: Building Brands, Experiences and Ideas for the Future",
     dek: "From business development and media to travel storytelling and AI-powered, human-centered concepts, her work explores how people, places and brands connect.",
     image: EzelErgunerImg,
-    images: [EzelErgunerImg],
+    images: [EzelErgunerImg, EzelPage1, EzelPage2, EzelPage3],
     premium: false,
     category: "Leadership",
     author: "The Pride Times Editorial Desk",
