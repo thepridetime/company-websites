@@ -1,4 +1,4 @@
-import { ImageWithFallback } from "../figma/ImageWithFallback";
+﻿import { ImageWithFallback } from "../figma/ImageWithFallback";
 import { PrideTimesAd } from "../AdSenseSlots";
 import {
   BookOpen,
@@ -197,7 +197,7 @@ Through Dechans Solar & Electrical Solutions Ltd, Kioko is working to turn that 
 `,
   },
     {
-    id: 16,
+    id: 14,
     month: "December 2026",
     editionLabel: "DECEMBER 2026",
     headline: "Bhawna Sharma: The Woman Turning a Billion Voices into a World of Opportunities",
