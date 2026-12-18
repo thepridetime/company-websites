@@ -51,6 +51,8 @@ import EzelP2 from "../../../imports/Ezel-Erguner-page-2.png";
 import EzelP3 from "../../../imports/Ezel-Erguner-page-3.png";
 import EzelP4 from "../../../imports/Ezel-Erguner-page-4.png";
 import VineetJoshiImg from "../../../imports/Vineet-Joshi.jpg";
+import BhawnaImg from "../../../imports/Bhawna-Sharma.png";
+import HumphreyKiokoImg from "../../../imports/Humphrey-Kioko.png";
 /* =========================================================
    SECTION HEADER
    ========================================================= */
@@ -112,6 +114,358 @@ As artificial intelligence reshapes industries and traditional business models u
 For Faiz Anwer, the future of business is not about choosing between marketing, technology or entrepreneurship. It is about understanding how all three work together to create meaningful growth.
 `,
   },
+    {
+    id: 17,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline: "Humphrey J. Kioko, Founder and CEO of Dechans Enterprises Co. Ltd",
+    dek: "Powering Rural Africa Through Innovation, Solar Energy and Purpose-Driven Leadership",
+    image: HumphreyKiokoImg,
+    images: [HumphreyKiokoImg],
+    premium: false,
+    category: "Business",
+    author: "The Pride Times Editorial Desk",
+    readTime: "4 min read",
+    content: `
+THE ENTREPRENEUR BUILDING AN ENERGY-DRIVEN FUTURE FOR RURAL AFRICA
+
+Across Africa, access to reliable and affordable electricity remains a major factor influencing economic development, education, healthcare, agriculture, and business growth. While technology continues to transform the world, many rural communities still face energy challenges that limit their opportunities.
+
+Recognizing this challenge, Kenyan entrepreneur Humphrey J. Kioko, Founder and CEO of Dechans Enterprises Co., Ltd., is building a business around a powerful vision: making reliable, affordable, and sustainable energy accessible to more African households and businesses.
+
+Through its subsidiary, Dechans Solar & Electrical Solutions Ltd, Kioko is leading an initiative that combines renewable energy, electrical engineering, affordability, and technology to address some of the most pressing energy challenges facing rural communities.
+
+TURNING AN ENERGY CHALLENGE INTO AN OPPORTUNITY
+
+For Humphrey Kioko, energy is more than electricity. It is an essential foundation for human development and economic empowerment.
+
+In rural communities, access to dependable power can determine whether a small business operates successfully, whether a farmer can irrigate crops efficiently, and whether children can study comfortably after sunset.
+
+Dechans Solar & Electrical Solutions Ltd was established with the ambition of making a meaningful contribution to solving these challenges.
+
+As a Kenyan-based, EPRA-licensed solar energy and electrical company, the business provides customized solutions designed to meet the different needs of households, farms, businesses, and institutions.
+
+Its services include off-grid and hybrid solar systems, borehole solarisation, solar water heating, solar-powered security systems, electrical wiring, installations, energy audits, and electrical system upgrades.
+
+Rather than offering one-size-fits-all products, the company focuses on understanding customers' energy requirements and developing practical solutions that support long-term value.
+
+MAKING CLEAN ENERGY MORE AFFORDABLE
+
+One of the biggest barriers to clean energy adoption is affordability.
+
+Many households and small businesses understand the benefits of solar energy but struggle with the initial investment required for installation.
+
+To address this challenge, Dechans is introducing flexible, subscription-based payment models intended to make solar energy solutions more accessible, particularly to low-income households and rural communities.
+
+This approach reflects a broader understanding of the African energy market: sustainable development requires solutions that are not only technologically advanced but also financially realistic.
+
+The company's reported experience includes installations that have helped hundreds of households reduce energy costs and improve productivity.
+
+BRINGING ARTIFICIAL INTELLIGENCE INTO ENERGY SERVICES
+
+What makes Dechans particularly ambitious is its interest in combining renewable energy with emerging technologies.
+
+The company is developing an AI-driven online platform designed to connect consumers with certified maintenance professionals.
+
+The platform aims to simplify access to technical support, improve maintenance coordination, and help customers maintain the performance and reliability of their solar and electrical installations.
+
+By bringing artificial intelligence into customer support and maintenance services, Dechans is exploring a technology-enabled approach to energy management.
+
+This vision could help address one of the most overlooked aspects of renewable energy adoption: what happens after installation.
+
+Reliable maintenance, professional support, and timely repairs are essential to ensuring that energy systems continue delivering value over time.
+
+A BUSINESS BUILT AROUND COMMUNITY IMPACT
+
+Dechans' ambition extends beyond selling and installing solar equipment.
+
+The company's broader mission is to support communities through improved energy access, increased productivity, and sustainable economic opportunities.
+
+For small-scale farmers, solar-powered borehole systems can help improve access to water. For rural entrepreneurs, dependable electricity can support business operations. For households, solar energy can provide an alternative to expensive or unreliable electricity sources.
+
+THE ROAD AHEAD
+
+As Africa's renewable energy market continues to evolve, businesses that combine technical expertise, affordability, innovation, and customer support will have important opportunities.
+
+Humphrey J. Kioko's vision for Dechans Enterprises is built around this opportunity.
+
+His ambition is not simply to establish another solar company, but to contribute to a future where communities have access to the energy infrastructure needed to improve their quality of life.
+
+His philosophy is straightforward: electricity should not be a privilege reserved for a few; it should be an opportunity available to everyone.
+
+Through Dechans Solar & Electrical Solutions Ltd, Kioko is working to turn that vision into practical solutions for Kenya and, ultimately, the wider African market.
+`,
+  },
+    {
+    id: 16,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline: "Bhawna Sharma: The Woman Turning a Billion Voices into a World of Opportunities",
+    dek: "Award-winning entrepreneur, international podcaster, technology innovator, YouTuber and multilingual singer — Bhawna Sharma is redefining the boundaries of creativity, entrepreneurship and global influence.",
+    image: BhawnaImg,
+    images: [BhawnaImg],
+    premium: false,
+    category: "Business",
+    author: "The Pride Times Editorial Desk",
+    readTime: "10 min read",
+    websiteUrl: "https://www.podquests.com",
+    websiteLabel: "Visit PodQuest",
+    content: `
+In a world where success is often defined by mastering a single profession, Bhawna Sharma is building a legacy by bringing multiple industries together. From software engineering to international entrepreneurship, from multilingual musical performances to celebrity conversations, and from building global brands to developing an AI-powered creator ecosystem, her journey represents the emergence of a new generation of Indian entrepreneurial leadership.
+
+An internationally recognised podcaster, founder of PodQuest AI and Surprista Design, digital creator and multilingual performing artist, Bhawna is working towards an ambitious vision: creating a world where talent, creativity, knowledge and opportunities are no longer restricted by geographical boundaries or professional connections.
+
+FROM SOFTWARE ENGINEERING TO GLOBAL ENTREPRENEURSHIP
+
+A Computer Science engineer by education, Bhawna began her professional journey in technology before discovering the extraordinary possibilities of combining innovation with creativity.
+
+Her entrepreneurial journey led to the establishment of Surprista Design, a creative, branding, marketing and technology consultancy serving businesses, entrepreneurs and organisations across international markets.
+
+Under her leadership, Surprista expanded into brand development, corporate identity, digital marketing, website and application development, public relations, media production, personal branding, artificial intelligence and business automation.
+
+Throughout her career, Bhawna has worked on projects associated with international businesses, celebrities, entrepreneurs and established brands across India, the United States, the United Kingdom and the UAE.
+
+Her professional portfolio includes associations and projects involving:
+
+• Web Productions, USA
+
+• Cinnamon Kitchen, UK, as a designer
+
+• State Bank of India
+
+• Ada Ventures
+
+• Sharelife Vacations, USA
+
+• Jaipur Wax Museum
+
+• Milton Chadwick
+
+• International Celebrities, Business leaders and Personal brands
+
+Her work across diverse industries has given her a distinctive understanding of international business, consumer psychology, brand positioning, technology and the power of digital storytelling.
+
+FROM JAIPUR TO DUBAI: AN INTERNATIONALLY AWARDED VOICE
+
+One of the defining milestones of Bhawna's professional journey came in Dubai, where she received the prestigious Voice of the Year recognition at the LIFA Awards 2025, presented by Bollywood actor Abbas Khan.
+
+The international recognition celebrated her contribution to podcasting, digital media, storytelling and creative expression, marking an important chapter in her journey from an Indian entrepreneur to an internationally recognised media personality.
+
+Her achievements and recognitions throughout her career include:
+
+• Voice of the Year – LIFA Awards, Dubai, 2025
+
+• International Podcaster of the Year Recognition
+
+• Best Entrepreneur of the Year – Zee Rajasthan, 2023
+
+• Sonasikka Women Entrepreneur Award, 2020
+
+• Best Singer of Jaipur, recognised by Bollywood actress Bhagyashree
+
+• Best Multilingual Singer Recognition – Forever Star India Awards
+
+• Youth Day Icon – Doordarshan
+
+• National Startup Day 2026 Recognition – Mid-Day's feature on Indian founders driving innovation
+
+Her entrepreneurial and creative journey has also received media attention across publications, television networks and radio platforms, including Zee, First India, Rajasthan Patrika, Dainik Bhaskar, Radio City, FM Tadka, ABP Rajasthan and other media outlets.
+
+These milestones reflect a career that extends well beyond conventional entrepreneurship.
+
+PODQUEST: CONVERSATIONS BEYOND BOUNDARIES
+
+As the founder and host of the PodQuest Series, Bhawna has created a platform where extraordinary individuals share their journeys, experiences, business philosophies, innovations and perspectives with a wider audience.
+
+Through her engaging interviewing style, she brings together personalities from entertainment, entrepreneurship, music, technology, education, artificial intelligence, literature and global business.
+
+Her podcast and media interactions have featured personalities associated with popular Indian television, including the renowned series Taarak Mehta Ka Ooltah Chashmah, acclaimed singers, entertainment professionals, influencers, entrepreneurs leading multi-crore businesses, international authors, industry experts and technology innovators.
+
+Her expanding network extends to Dubai-based entrepreneurs, international business founders, global influencers, investors, corporate leaders and creative professionals.
+
+Among the prominent personalities and entrepreneurs associated with her podcast journey are:
+
+• Howard Stephen Berg – internationally recognised speed-reading expert
+
+• David Fradin – product management expert and author
+
+• M. Curtis McCoy – entrepreneur, author and media personality
+
+• Richard Lowe Jr. – author and professional ghostwriter
+
+• Xan Hong – international entrepreneur
+
+• Sandra Stepan – CEO of SnapAdvantage
+
+• Shubham Maheshwari – founder of Being Chef
+
+• Manoj Swarup – founder of LyfeIndex, UK
+
+• John Giftah – Author
+
+• Viren Sharma – International Dog Man
+
+• Victory Zhang – Dubai Influencer, Actress and Entrepreneur
+
+From interviewing accomplished founders to exploring the stories behind influential personalities, Bhawna's conversations focus on the human journey behind professional success.
+
+Rather than limiting podcasting to entertainment, she approaches it as a powerful medium for knowledge exchange, business networking, thought leadership, personal branding and global collaboration.
+
+PODQUEST AI: BUILDING THE LINKEDIN OF THE GLOBAL CREATOR ECONOMY
+
+While the PodQuest Series established her identity as a podcast host, her experience within the industry exposed a much larger challenge.
+
+Millions of talented creators possess extraordinary skills and ideas but lack access to the right people, opportunities, professional networks, technology and resources.
+
+Podcasters struggle to discover relevant guests. Entrepreneurs struggle to find meaningful visibility. Emerging creators struggle to connect with established personalities. Brands struggle to discover authentic voices, while celebrities lack structured avenues for creative collaborations with their audiences.
+
+Bhawna envisioned a solution that could bring these communities together.
+
+That vision became PodQuest AI — an ambitious, AI-powered professional networking and creative ecosystem currently under development.
+
+Positioned as the LinkedIn for Podcasters and Creators, PodQuest AI is designed to go far beyond traditional podcast booking platforms.
+
+Its long-term vision includes:
+
+• AI-powered podcast host and guest matchmaking.
+
+• Global professional networking for podcasters, creators and influencers.
+
+• Celebrity-to-creator and celebrity-to-audience collaboration opportunities.
+
+• AI-powered creative tools for content development and personal branding.
+
+• Brand sponsorships, advertising and monetisation opportunities.
+
+• Intelligent creator discovery and recommendation systems.
+
+• Advanced analytics, promotional tools and audience growth solutions.
+
+• International business networking and cross-border partnerships.
+
+• Opportunities for emerging talent to connect with established industry leaders.
+
+• Dedicated digital infrastructure for agencies, brands and media organisations.
+
+At the heart of this vision is a concept Bhawna describes as Podcast Collaboration Infrastructure Platform (PCIP) — an intelligent infrastructure designed to support the evolving creator economy.
+
+She envisions a future where a creator from a small town in India can collaborate with an entrepreneur in Dubai, an artist in South Korea, a thought leader in London or a global brand in the United States without traditional barriers to access.
+
+Her ambition is not merely to build another technology startup. It is to transform how the world discovers talent, creates content, builds influence and generates economic opportunities through meaningful human connections.
+
+A VISION FOR ONE BILLION VOICES
+
+Bhawna's larger ambition is to position PodQuest as an Indian-born global technology ecosystem capable of empowering creators across countries, cultures and industries.
+
+Her international expansion strategy places particular emphasis on Dubai as a gateway to the Middle Eastern and global creator economy, alongside opportunities in the United States, Europe and Asia.
+
+Through strategic investments, technological advancement, AI innovation, international partnerships and community development, she aims to build an ecosystem where creators can transform their knowledge, passion and influence into sustainable businesses.
+
+Her vision can be captured in one powerful statement:
+
+"A billion voices. A billion stories. A billion possibilities. One ecosystem — PodQuest."
+
+A MULTILINGUAL SINGER CONNECTING CULTURES THROUGH MUSIC
+
+Beyond entrepreneurship and technology, music remains one of the most significant expressions of Bhawna's creative identity.
+
+Trained in Indian classical music at Jaipur Sangeet Mahavidyalaya and Western vocals at the Delhi School of Music, she has developed an artistic identity that transcends linguistic and cultural boundaries.
+
+Her multilingual musical repertoire spans Hindi, English, Korean, Japanese, Bengali, Telugu, Marathi, Gujarati and regional Indian musical expressions.
+
+Her multilingual rendition of Ghodey Pe Sawar received media attention, highlighting her ability to reinterpret Indian music through a multicultural artistic approach.
+
+As a singer and digital performer, Bhawna believes that music possesses the extraordinary ability to connect individuals regardless of nationality, language or cultural background.
+
+Her artistic journey complements her entrepreneurial philosophy — creativity should never be confined within boundaries.
+
+A YOUTUBER, DIGITAL CREATOR AND VOICE OF INFLUENCE
+
+With a YouTube community of over 100,000 subscribers, Bhawna has established a digital presence spanning entrepreneurship, music, technology, entertainment, personal branding and thought leadership.
+
+Through Surprista Design, Bhawna Creations and the PodQuest media ecosystem, she creates content designed to inform, inspire, entertain and empower.
+
+Her understanding of the creator economy is strengthened by her firsthand experience as a content creator, giving her insights into the challenges of audience growth, digital visibility, content monetisation, brand partnerships and creative sustainability.
+
+This combination of technological expertise and practical creator experience forms one of the strongest foundations of PodQuest AI.
+
+She is also expanding her work into AI-driven customer relationship management, business automation, intelligent marketing systems and creative media production, helping entrepreneurs explore the next generation of digital business solutions.
+
+GLOBAL APPEARANCES AND INDUSTRY LEADERSHIP
+
+Bhawna's professional presence extends across entrepreneurial summits, international media events, technology conferences, creator gatherings and cultural platforms.
+
+Her industry engagements and appearances include:
+
+• LIFA Awards, Dubai
+
+• World Audio Visual & Entertainment Summit (WAVES), Mumbai
+
+• YouTube FanFest, Mumbai
+
+• YouTube Creator Collective
+
+• TechSparks, Bengaluru
+
+• Function1, Dubai, through media partnership initiatives
+
+• India AI Impact Summit
+
+• AI By Her initiatives
+
+• SMC Summit, as a speaker and host
+
+• Entrepreneurship events, educational institutions and creator networking forums
+
+• Judging and mentoring engagements involving emerging talent
+
+Her participation in these ecosystems reflects her commitment to connecting India's creative and entrepreneurial talent with international opportunities.
+
+She is also pursuing further global creator engagement through Dubai's 1 Billion Followers Summit, strengthening PodQuest's international network and exploring strategic collaborations with influential creators, investors and brands.
+
+MORE THAN AN ENTREPRENEUR: A WOMAN BUILDING OPPORTUNITIES FOR OTHERS
+
+What makes Bhawna's entrepreneurial journey distinctive is the intersection of her multiple professional identities.
+
+She understands technology as an engineer, creativity as an artist, visibility as a digital creator, communication as a podcaster and business growth as an entrepreneur.
+
+Rather than treating these identities as separate careers, she has brought them together into a unified professional mission.
+
+For Bhawna, success is not simply about building personal recognition. It is about developing platforms, creating opportunities, encouraging meaningful collaborations and empowering individuals who possess talent but may not have access to influential networks.
+
+Her story carries a particularly powerful message for aspiring women entrepreneurs: ambition does not have to fit within a single professional identity. A woman can build technology, lead businesses, perform on stage, interview global leaders and create an international enterprise — all while remaining authentic to her individual aspirations.
+
+THE ROAD AHEAD: FROM INDIAN INNOVATION TO GLOBAL IMPACT
+
+As Bhawna Sharma continues to expand her entrepreneurial and creative ventures, her focus remains on building something larger than personal success.
+
+With PodQuest AI, she aims to contribute to the future of the global creator economy by making professional networking, creative collaboration, knowledge exchange and monetisation more accessible.
+
+With Surprista Design, she continues to bridge the gap between creativity, business and technological innovation.
+
+Through her podcast, she amplifies remarkable stories.
+
+Through her music, she connects cultures.
+
+And through her entrepreneurial vision, she is building opportunities for the voices of tomorrow.
+
+From Jaipur to international platforms, from a software engineer to an award-winning entrepreneur, and from a multilingual singer to the founder of an emerging AI-powered creator ecosystem, Bhawna Sharma's journey is a testament to the power of multidisciplinary ambition.
+
+She is not simply building a platform for creators. She is building a future where every deserving voice has the opportunity to be discovered, heard, connected and celebrated.
+
+Bhawna Sharma
+
+Founder – PodQuest AI | Surprista Design
+
+International Award-Winning Podcaster | Technology Entrepreneur | YouTuber | Multilingual Singer | Global Creator
+
+Website: www.podquests.com
+
+YouTube: https://www.youtube.com/@SurpristaDesign
+
+https://www.youtube.com/@itsbhawnacreationz
+`,
+  },  
   {
     id: 13,
     month: "December 2026",
@@ -207,7 +561,7 @@ What are we trying to achieve? A world where any founder, anywhere, can have an 
   `,
   },
   {
-    id: 12,
+    id: 15,
     month: "December 2026",
     editionLabel: "DECEMBER 2026",
     headline: "Mr. Sidharth Dash: Inspiring the Next Generation of Media Professionals",
@@ -237,7 +591,7 @@ His journey represents an important message: the future of journalism begins wit
   `,
   },
   {
-    id: 12,
+    id: 16,
     month: "December 2026",
     editionLabel: "DECEMBER 2026",
     headline: "Who Will Finance the Billion-Dollar AI Revolution and Who Will Profit From It?",
@@ -947,7 +1301,7 @@ export function MagazinePage() {
 
         {/* Filter Row */}
         <div className="mb-7 flex flex-wrap items-center gap-2.5">
-          {["All Editions", "Business", "Technology", "Healthcare", "Leadership"].map((filter) => {
+          {["All Editions", "Business", "Technology", "Healthcare", "Leadership", "Education"].map((filter) => {
             const isActive = activeFilter === filter;
             return (
               <button
