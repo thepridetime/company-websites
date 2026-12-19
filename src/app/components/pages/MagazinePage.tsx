@@ -1364,13 +1364,11 @@ export function MagazinePage() {
 
       <section id="all-editions" className="mb-14 scroll-mt-24">
 
-        <div className="mb-4 flex items-center justify-between border-b-2 border-black pb-2">
-          <div className="flex items-center gap-2">
-            <BookOpen size={16} className="text-gray-700" />
-            <h2 className="font-serif text-2xl font-normal text-gray-900 md:text-3xl">
-              All Editions
-            </h2>
-          </div>
+        <div className="relative mb-5 flex items-center justify-between border-b border-[#E5E7EB] pb-3">
+          <h2 className="font-serif text-[24px] font-bold leading-tight text-[#111111] sm:text-[28px]">
+            All Editions
+          </h2>
+          <span className="absolute -bottom-[1px] left-0 h-[2.5px] w-12 bg-[#B91C1C]" />
 
           <div className="flex items-center gap-3">
             {filteredIssues.length > visibleCount && (
@@ -1502,10 +1500,10 @@ export function MagazinePage() {
             onMouseEnter={() => setIsPicksPaused(true)}
             onMouseLeave={() => setIsPicksPaused(false)}
           >
-            {/* FULL-WIDTH TOP HEADER WITH BLACK RULE */}
-            <div className="mb-5 flex items-center justify-between border-b border-gray-900 pb-3">
-              <h2 className="font-sans text-lg font-extrabold uppercase tracking-wide text-[#B91C1C] sm:text-xl">
-                EDITOR&apos;S PICKS &amp; LATEST
+            {/* FULL-WIDTH TOP HEADER WITH ACCENT RULE */}
+            <div className="relative mb-5 flex items-center justify-between border-b border-[#E5E7EB] pb-3">
+              <h2 className="font-serif text-[24px] font-bold leading-tight text-[#111111] sm:text-[28px]">
+                Editor&apos;s Picks &amp; Latest
               </h2>
               <button
                 type="button"
@@ -1514,11 +1512,12 @@ export function MagazinePage() {
                     behavior: "smooth",
                   })
                 }
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#111111] px-4 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#ED1C24]"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#111111] px-4 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#B91C1C]"
               >
                 View All
                 <ArrowRight size={13} />
               </button>
+              <span className="absolute -bottom-[1px] left-0 h-[2.5px] w-12 bg-[#B91C1C]" />
             </div>
 
             <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
@@ -1532,9 +1531,9 @@ export function MagazinePage() {
                       animation:
                         "magCardFade 0.5s ease-out",
                     }}
-                    className="group flex h-full cursor-pointer flex-row items-center gap-5 rounded-xl border border-gray-200/90 bg-white p-4 shadow-sm transition-shadow duration-300 hover:border-gray-300 hover:shadow-md"
+                    className="group flex h-full cursor-pointer flex-row items-center gap-5 rounded-md border border-gray-200/90 bg-white p-4 shadow-sm transition-shadow duration-300 hover:border-gray-300 hover:shadow-md"
                   >
-                    <div className="w-[130px] shrink-0 overflow-hidden rounded-lg bg-white shadow-sm sm:w-[155px] lg:w-[175px]">
+                    <div className="w-[130px] shrink-0 overflow-hidden rounded-[2px] bg-white shadow-sm sm:w-[155px] lg:w-[175px]">
                       <ImageWithFallback
                         src={article.image}
                         alt={article.headline}
@@ -1702,10 +1701,10 @@ export function MagazinePage() {
       <section className="mb-14">
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[300px_minmax(0,1fr)] xl:gap-8">
           {/* Left: Dark Jet-Black Spotlight Card (fixed 300px sidebar width on desktop) */}
-          <aside className="flex flex-col rounded-2xl bg-[#111111] p-6 py-7 text-white shadow-lg">
+          <aside className="flex flex-col rounded-md bg-[#111111] p-6 py-7 text-white shadow-lg">
             {/* 2-Cover Fanned Stack */}
             <div className="relative mb-6 flex h-56 w-full items-center justify-center">
-              <div className="absolute w-36 translate-x-7 translate-y-1 rotate-6 overflow-hidden rounded-md bg-white opacity-90 shadow-xl ring-1 ring-white/15">
+              <div className="absolute w-36 translate-x-7 translate-y-1 rotate-6 overflow-hidden rounded-[2px] bg-white opacity-90 shadow-xl ring-1 ring-white/15">
                 <ImageWithFallback
                   src={Articles[3].image}
                   alt={Articles[3].headline}
@@ -1713,7 +1712,7 @@ export function MagazinePage() {
                   className="aspect-[3/4] w-full bg-white object-contain"
                 />
               </div>
-              <div className="relative z-10 w-40 -translate-x-4 -rotate-6 overflow-hidden rounded-md bg-white shadow-2xl ring-1 ring-white/20">
+              <div className="relative z-10 w-40 -translate-x-4 -rotate-6 overflow-hidden rounded-[2px] bg-white shadow-2xl ring-1 ring-white/20">
                 <ImageWithFallback
                   src={heroArticle.image}
                   alt={heroArticle.headline}
@@ -1746,7 +1745,7 @@ export function MagazinePage() {
 
             <Link
               to="/advertise"
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#B91C1C] py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#991B1B]"
+              className="flex w-full items-center justify-center gap-2 rounded-md bg-[#B91C1C] py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#991B1B]"
             >
               Book Your Feature
               <ArrowRight size={15} />
@@ -1757,8 +1756,8 @@ export function MagazinePage() {
           <div className="flex min-w-0 flex-col">
             {/* Header Bar above right 9 columns only */}
             <div className="relative mb-5 flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-              <h2 className="font-sans text-[13px] font-bold uppercase tracking-wider text-[#B91C1C] sm:text-sm">
-                FEATURED STORIES &amp; NEWS
+              <h2 className="font-serif text-[24px] font-bold leading-tight text-[#111111] sm:text-[28px]">
+                Featured Stories &amp; News
               </h2>
               <Link
                 to="/breaking-news"
@@ -1773,9 +1772,9 @@ export function MagazinePage() {
             {/* Top Lead Story Card */}
             <Link
               to="/technology"
-              className="group grid grid-cols-1 items-stretch gap-5 rounded-xl border border-[#E5E7EB] bg-white p-4 transition-all hover:border-gray-300 hover:shadow-sm sm:grid-cols-12"
+              className="group grid grid-cols-1 items-stretch gap-5 rounded-md border border-[#E5E7EB] bg-white p-4 transition-all hover:border-gray-300 hover:shadow-sm sm:grid-cols-12"
             >
-              <div className="overflow-hidden rounded-lg bg-gray-900 sm:col-span-5 sm:h-[230px] lg:h-[240px]">
+              <div className="overflow-hidden rounded-sm bg-gray-900 sm:col-span-5 sm:h-[230px] lg:h-[240px]">
                 <ImageWithFallback
                   src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80"
                   alt="Quantum Computing Breakthrough"
@@ -1845,7 +1844,7 @@ export function MagazinePage() {
                 },
               ].map((card) => (
                 <Link key={card.title} to={card.path} className="group block">
-                  <div className="aspect-[16/10] overflow-hidden rounded-lg bg-gray-100">
+                  <div className="aspect-[16/10] overflow-hidden rounded-sm bg-gray-100">
                     <ImageWithFallback
                       src={card.img}
                       alt={card.title}
@@ -1878,12 +1877,9 @@ export function MagazinePage() {
          ===================================================== */}
 
       <section className="mb-16">
-        <div className="mb-6 flex flex-col justify-between gap-4 border-b border-[#E5E7EB] pb-5 sm:flex-row sm:items-end">
+        <div className="relative mb-6 flex flex-col justify-between gap-4 border-b border-[#E5E7EB] pb-4 sm:flex-row sm:items-end">
           <div>
-            <span className="mb-1.5 block font-sans text-[11px] font-bold uppercase tracking-[0.12em] text-[#B91C1C]">
-              SUBSCRIBER ONLY
-            </span>
-            <h2 className="font-serif text-[28px] font-bold leading-tight text-[#111111] sm:text-[32px]">
+            <h2 className="font-serif text-[24px] font-bold leading-tight text-[#111111] sm:text-[28px]">
               Premium Exclusive Content
             </h2>
             <p className="mt-1.5 max-w-3xl font-sans text-[13px] text-[#6B7280] sm:text-[14px]">
@@ -1891,6 +1887,7 @@ export function MagazinePage() {
               conference sessions and market intelligence.
             </p>
           </div>
+          <span className="absolute -bottom-[1px] left-0 h-[2.5px] w-12 bg-[#B91C1C]" />
 
           <Link
             to={isSignedIn ? "/dashboard" : "/login"}
@@ -1917,7 +1914,7 @@ export function MagazinePage() {
               <Link
                 key={content.title}
                 to={isSignedIn ? "/dashboard" : "/premium"}
-                className="group flex h-full flex-col justify-between rounded-xl border border-[#EAE7E1] bg-[#FAF9F7] p-5 transition-all duration-300 hover:border-[#D6D0C4] hover:shadow-md"
+                className="group flex h-full flex-col justify-between rounded-md border border-[#EAE7E1] bg-[#FAF9F7] p-5 transition-all duration-300 hover:border-[#D6D0C4] hover:shadow-md"
               >
                 <div>
                   {/* Top Row: Text-Only Category + Bronze Lock Badge */}
@@ -1996,13 +1993,11 @@ export function MagazinePage() {
 
       <section id="special-reports" className="mb-16 scroll-mt-24">
 
-        <div className="mb-4 flex items-center justify-between border-b-2 border-black pb-2">
-          <div className="flex items-center gap-2">
-            <FileText size={16} className="text-gray-700" />
-            <h2 className="font-serif text-2xl font-normal text-gray-900 md:text-3xl">
-              Special Reports &amp; Research
-            </h2>
-          </div>
+        <div className="relative mb-4 flex items-center justify-between border-b border-[#E5E7EB] pb-3">
+          <h2 className="font-serif text-[24px] font-bold leading-tight text-[#111111] sm:text-[28px]">
+            Special Reports &amp; Research
+          </h2>
+          <span className="absolute -bottom-[1px] left-0 h-[2.5px] w-12 bg-[#B91C1C]" />
 
           <button
             type="button"
