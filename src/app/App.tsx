@@ -1,4 +1,4 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 
 import { AuthProvider } from "./context/AuthContext";
@@ -6,85 +6,81 @@ import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { MarketsTicker } from "./components/MarketsTicker";
 import { PageLayout } from "./components/PageLayout";
-import { PremiumPage } from "./components/pages/PremiumPage";
-import { PageLoader } from "./components/PageLoader";
-
-// ============================================================
-// MAIN PAGES
-// ============================================================
-
+import { ScrollToTop } from "./components/ScrollToTop";
+import { RouteAdScripts } from "./components/RouteAdScripts";
 import { HomePage } from "./components/pages/HomePage";
-import { TechnologyPage } from "./components/pages/TechnologyPage";
-import { FinancePage } from "./components/pages/FinancePage";
-import { BillionairesPage } from "./components/pages/BillionairesPage";
-import { WorldPage } from "./components/pages/WorldPage";
-import { InternationalNewsPage } from "./components/pages/InternationalNewsPage";
-import { StartupSuccessPage } from "./components/pages/Startupsuccesspage";
-import { ConsumerRetailPage } from "./components/pages/ConsumerRetailPage";
 
-import { CybersecurityPage } from "./components/pages/CybersecurityPage";
-import { EnergyPage } from "./components/pages/EnergyPage";
-import { HealthcarePage } from "./components/pages/HealthcarePage";
-import { ManufacturingPage } from "./components/pages/ManufacturingPage";
-import { SmartCitiesPage } from "./components/pages/SmartCitiesPage";
-import { SupplyChainPage } from "./components/pages/SupplyChainPage";
-
-import { FeaturedPage } from "./components/pages/FeaturedPage";
-import { BreakingNewsPage } from "./components/pages/BreakingNewsPage";
-import { MarketsPage } from "./components/pages/MarketsPage";
-import { CoverStoriesPage } from "./components/pages/CoverStoriesPage";
-import { WhiteHouseWatchPage } from "./components/pages/WhiteHouseWatchPage";
-import { BusinessNewsPage } from "./components/pages/BusinessNewsPage";
-import { ArticleDetailPage } from "./components/pages/ArticleDetailPage";
-import { LeadershipGovernancePage } from "./components/pages/LeadershipGovernancePage";
-import { SustainabilityEsgPage } from "./components/pages/SustainabilityEsgPage";
-import { InnovationPage } from "./components/pages/InnovationPage";
-import { MagazinePage } from "./components/pages/MagazinePage";
-import { CeoSpotlightPage } from "./components/pages/CeoSpotlightPage";
-import { AboutUsPage } from "./components/pages/AboutUsPage";
-//import { ContactPage } from "./components/pages/ContactPage";
-import { AdvertisePage } from "./components/pages/AdvertisePage";
-import { CareersPage } from "./components/pages/CareersPage";
+const lazyNamed = <T extends Record<string, React.ComponentType<any>>>(
+  loader: () => Promise<T>,
+  name: keyof T
+) => lazy(() => loader().then((m) => ({ default: m[name] })));
 
 // ============================================================
-// MERGERS & ACQUISITIONS
-// Separate editorial section with its own article routes.
+// MAIN PAGES (CODE-SPLIT PER ROUTE)
 // ============================================================
 
-import {
-  MergersAcquisitionsPage,
-  MergersAcquisitionsArticlePage,
-} from "./components/pages/MergersAcquisitionsPage";
+const PremiumPage = lazyNamed(() => import("./components/pages/PremiumPage"), "PremiumPage");
+const TechnologyPage = lazyNamed(() => import("./components/pages/TechnologyPage"), "TechnologyPage");
+const FinancePage = lazyNamed(() => import("./components/pages/FinancePage"), "FinancePage");
+const BillionairesPage = lazyNamed(() => import("./components/pages/BillionairesPage"), "BillionairesPage");
+const WorldPage = lazyNamed(() => import("./components/pages/WorldPage"), "WorldPage");
+const InternationalNewsPage = lazyNamed(() => import("./components/pages/InternationalNewsPage"), "InternationalNewsPage");
+const StartupSuccessPage = lazyNamed(() => import("./components/pages/Startupsuccesspage"), "StartupSuccessPage");
+const ConsumerRetailPage = lazyNamed(() => import("./components/pages/ConsumerRetailPage"), "ConsumerRetailPage");
+
+const CybersecurityPage = lazyNamed(() => import("./components/pages/CybersecurityPage"), "CybersecurityPage");
+const EnergyPage = lazyNamed(() => import("./components/pages/EnergyPage"), "EnergyPage");
+const HealthcarePage = lazyNamed(() => import("./components/pages/HealthcarePage"), "HealthcarePage");
+const ManufacturingPage = lazyNamed(() => import("./components/pages/ManufacturingPage"), "ManufacturingPage");
+const SmartCitiesPage = lazyNamed(() => import("./components/pages/SmartCitiesPage"), "SmartCitiesPage");
+const SupplyChainPage = lazyNamed(() => import("./components/pages/SupplyChainPage"), "SupplyChainPage");
+
+const FeaturedPage = lazyNamed(() => import("./components/pages/FeaturedPage"), "FeaturedPage");
+const BreakingNewsPage = lazyNamed(() => import("./components/pages/BreakingNewsPage"), "BreakingNewsPage");
+const MarketsPage = lazyNamed(() => import("./components/pages/MarketsPage"), "MarketsPage");
+const CoverStoriesPage = lazyNamed(() => import("./components/pages/CoverStoriesPage"), "CoverStoriesPage");
+const WhiteHouseWatchPage = lazyNamed(() => import("./components/pages/WhiteHouseWatchPage"), "WhiteHouseWatchPage");
+const BusinessNewsPage = lazyNamed(() => import("./components/pages/BusinessNewsPage"), "BusinessNewsPage");
+const ArticleDetailPage = lazyNamed(() => import("./components/pages/ArticleDetailPage"), "ArticleDetailPage");
+const LeadershipGovernancePage = lazyNamed(() => import("./components/pages/LeadershipGovernancePage"), "LeadershipGovernancePage");
+const SustainabilityEsgPage = lazyNamed(() => import("./components/pages/SustainabilityEsgPage"), "SustainabilityEsgPage");
+const InnovationPage = lazyNamed(() => import("./components/pages/InnovationPage"), "InnovationPage");
+const MagazinePage = lazyNamed(() => import("./components/pages/MagazinePage"), "MagazinePage");
+const CeoSpotlightPage = lazyNamed(() => import("./components/pages/CeoSpotlightPage"), "CeoSpotlightPage");
+const AboutUsPage = lazyNamed(() => import("./components/pages/AboutUsPage"), "AboutUsPage");
+const AdvertisePage = lazyNamed(() => import("./components/pages/AdvertisePage"), "AdvertisePage");
+const CareersPage = lazyNamed(() => import("./components/pages/CareersPage"), "CareersPage");
+
+const MergersAcquisitionsPage = lazyNamed(() => import("./components/pages/MergersAcquisitionsPage"), "MergersAcquisitionsPage");
+const MergersAcquisitionsArticlePage = lazyNamed(() => import("./components/pages/MergersAcquisitionsPage"), "MergersAcquisitionsArticlePage");
 
 // ============================================================
 // LEGAL / SYSTEM PAGES
 // ============================================================
 
-import { Privacy } from "./components/pages/Privacy";
-import { Terms } from "./components/pages/Terms";
-import { DisclaimerPage } from "./components/pages/DisclaimerPage";
-import { CookiePolicy } from "./components/pages/CookiePolicy";
-import { Accessibility } from "./components/pages/Accessibility";
-import { ResetPasswordPage } from "./components/pages/ResetPasswordPage";
-import { NotFoundPage } from "./components/pages/NotFoundPage";
-import { SitemapPage } from "./components/pages/SitemapPage";
+const Privacy = lazyNamed(() => import("./components/pages/Privacy"), "Privacy");
+const Terms = lazyNamed(() => import("./components/pages/Terms"), "Terms");
+const DisclaimerPage = lazyNamed(() => import("./components/pages/DisclaimerPage"), "DisclaimerPage");
+const CookiePolicy = lazyNamed(() => import("./components/pages/CookiePolicy"), "CookiePolicy");
+const Accessibility = lazyNamed(() => import("./components/pages/Accessibility"), "Accessibility");
+const ResetPasswordPage = lazyNamed(() => import("./components/pages/ResetPasswordPage"), "ResetPasswordPage");
+const NotFoundPage = lazyNamed(() => import("./components/pages/NotFoundPage"), "NotFoundPage");
+const SitemapPage = lazyNamed(() => import("./components/pages/SitemapPage"), "SitemapPage");
 
 // ============================================================
-// AUTH PAGES
+// AUTH & ADMIN PAGES
 // ============================================================
 
-import { LoginPage } from "./components/auth/LoginPage";
-import { SignUpPage } from "./components/auth/SignUpPage";
-import { DashboardPage } from "./components/auth/DashboardPage";
-import { EditProfilePage } from "./components/auth/EditProfilePage";
-import { NotificationSettingsPage } from "./components/auth/NotificationSettingsPage";
-import { PrivacyDataPage } from "./components/auth/PrivacyDataPage";
-import { SearchResultsPage } from "./context/SearchResultsPage";
-import { ScrollToTop } from "./components/ScrollToTop";
-import { RouteAdScripts } from "./components/RouteAdScripts";
-import { NewsroomDashboard } from "./components/admin/NewsroomDashboard";
-import { ArticleEditorPage } from "./components/admin/ArticleEditorPage";
-import { DynamicArticlePage } from "./components/pages/DynamicArticlePage";
+const LoginPage = lazyNamed(() => import("./components/auth/LoginPage"), "LoginPage");
+const SignUpPage = lazyNamed(() => import("./components/auth/SignUpPage"), "SignUpPage");
+const DashboardPage = lazyNamed(() => import("./components/auth/DashboardPage"), "DashboardPage");
+const EditProfilePage = lazyNamed(() => import("./components/auth/EditProfilePage"), "EditProfilePage");
+const NotificationSettingsPage = lazyNamed(() => import("./components/auth/NotificationSettingsPage"), "NotificationSettingsPage");
+const PrivacyDataPage = lazyNamed(() => import("./components/auth/PrivacyDataPage"), "PrivacyDataPage");
+const SearchResultsPage = lazyNamed(() => import("./context/SearchResultsPage"), "SearchResultsPage");
+const NewsroomDashboard = lazyNamed(() => import("./components/admin/NewsroomDashboard"), "NewsroomDashboard");
+const ArticleEditorPage = lazyNamed(() => import("./components/admin/ArticleEditorPage"), "ArticleEditorPage");
+const DynamicArticlePage = lazyNamed(() => import("./components/pages/DynamicArticlePage"), "DynamicArticlePage");
 
 // ============================================================
 // MAGAZINE LAYOUT
@@ -187,6 +183,7 @@ export default function App() {
         <ScrollToTop />
         <RouteAdScripts />
         <ErrorBoundary>
+          <Suspense fallback={<div className="min-h-screen bg-[#faf9f9]" />}>
           <Routes>
 
           {/* ==================================================
@@ -763,6 +760,7 @@ export default function App() {
           />
 
           </Routes>
+          </Suspense>
         </ErrorBoundary>
       </BrowserRouter>
     </AuthProvider>

@@ -1,4 +1,4 @@
-﻿import { ImageWithFallback } from "../figma/ImageWithFallback";
+import { ImageWithFallback } from "../figma/ImageWithFallback";
 import { PrideTimesAd } from "../AdSenseSlots";
 import {
   BookOpen,
@@ -1073,6 +1073,18 @@ export function MagazinePage() {
   const [zoom, setZoom] = useState(1);
 
   const [activeFilter, setActiveFilter] = useState("All Editions");
+  const [picksOffset, setPicksOffset] = useState(0);
+  const [releasesOffset, setReleasesOffset] = useState(0);
+  const [isPicksPaused, setIsPicksPaused] = useState(false);
+
+  useEffect(() => {
+    if (isPicksPaused) return;
+    const timer = setInterval(() => {
+      setPicksOffset((prev) => (prev + 2) % Articles.length);
+      setReleasesOffset((prev) => (prev + 1) % Articles.length);
+    }, 7000);
+    return () => clearInterval(timer);
+  }, [isPicksPaused]);
 
   const heroArticle = Articles[0];
 
@@ -1181,7 +1193,7 @@ export function MagazinePage() {
   };
 
   return (
-    <div className="mx-auto max-w-[1380px] px-4 py-8 sm:px-6 lg:px-10">
+    <div className="w-full px-4 py-6 sm:px-6 lg:px-8 xl:px-10">
 
 
 
@@ -1427,7 +1439,7 @@ export function MagazinePage() {
         </div>
 
         {/* Magazine Grid */}
-        <div className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 2xl:grid-cols-6">
           {filteredIssues.map((issue) => (
             <div
               key={issue.id}
@@ -1458,57 +1470,146 @@ export function MagazinePage() {
 
 
       {/* =====================================================
-          3. TOP EXECUTIVES (2-COLUMN EDITORIAL + LIST)
+          3. EDITOR'S PICKS & LATEST (8/4 EDITORIAL + BORDERLESS LIST)
          ===================================================== */}
 
-      <section className="mb-14 grid grid-cols-1 border border-gray-200 lg:grid-cols-12">
+      {(() => {
+        const formatShortMonth = (m: string) =>
+          m
+            .replace("December ", "Dec ")
+            .replace("November ", "Nov ")
+            .replace("October ", "Oct ")
+            .replace("August ", "Aug ")
+            .replace("July ", "Jul ")
+            .replace("June ", "Jun ");
 
-        {/* LEFT story */}
-        <div onClick={() => openArticle(Articles[0])} className="group cursor-pointer border-b border-gray-200 p-4 lg:col-span-4 lg:border-b-0 lg:border-r">
-          <div className="overflow-hidden bg-gray-100">
-            <ImageWithFallback src={Articles[0].image} alt={Articles[0].headline}
-              className="aspect-[4/3] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]" />
-          </div>
-          <div className="mt-3"><Kicker>{Articles[0].category}</Kicker></div>
-          <h2 className="mt-2 line-clamp-3 text-[26px] font-extrabold leading-[1.12] text-gray-950 group-hover:underline">
-            {Articles[0].headline}
-          </h2>
-          <p className="mt-2 line-clamp-3 text-[14px] leading-[1.5] text-gray-600">{Articles[0].dek}</p>
-        </div>
+        const getDisplayMonth = (article: any) =>
+          article.id === 18 ? "Nov 2026" : formatShortMonth(article.month);
 
-        {/* CENTRE story */}
-        <div onClick={() => openArticle(Articles[1])} className="group cursor-pointer border-b border-gray-200 p-4 lg:col-span-4 lg:border-b-0 lg:border-r">
-          <div className="overflow-hidden bg-gray-100">
-            <ImageWithFallback src={Articles[1].image} alt={Articles[1].headline}
-              className="aspect-[4/3] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]" />
-          </div>
-          <div className="mt-3"><Kicker>{Articles[1].category}</Kicker></div>
-          <h2 className="mt-2 line-clamp-3 text-[24px] font-extrabold leading-[1.15] text-gray-950 group-hover:underline">
-            {Articles[1].headline}
-          </h2>
-          <p className="mt-2 line-clamp-3 text-[14px] leading-[1.5] text-gray-600">{Articles[1].dek}</p>
-        </div>
+        const featuredPicks = [
+          Articles[picksOffset % Articles.length],
+          Articles[(picksOffset + 1) % Articles.length],
+        ];
 
-        {/* RIGHT: Latest */}
-        <aside className="p-4 lg:col-span-4">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-[20px] font-bold text-[#ED1C24]">Latest</h2>
-            <span className="rounded-full bg-black px-3 py-1 text-[12px] font-bold text-white">All</span>
-          </div>
-          <ul className="divide-y divide-gray-200">
-            {Articles.slice(0, 6).map((a) => (
-              <li key={a.id}>
-                <div onClick={() => openArticle(a)} className="group flex cursor-pointer items-start gap-3 py-2.5">
-                  <span className="w-20 shrink-0 pt-0.5 text-[12px] font-semibold text-[#ED1C24]">{a.month}</span>
-                  <span className="line-clamp-2 text-[15px] font-semibold leading-[1.3] text-gray-950 group-hover:underline">
-                    {a.headline}
-                  </span>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </aside>
-      </section>
+        const latestReleases = Array.from(
+          { length: 4 },
+          (_, i) => Articles[(releasesOffset + i) % Articles.length]
+        );
+
+        return (
+          <section
+            className="mt-6 mb-16"
+            onMouseEnter={() => setIsPicksPaused(true)}
+            onMouseLeave={() => setIsPicksPaused(false)}
+          >
+            {/* FULL-WIDTH TOP HEADER WITH BLACK RULE */}
+            <div className="mb-5 flex items-center justify-between border-b border-gray-900 pb-3">
+              <h2 className="font-sans text-lg font-extrabold uppercase tracking-wide text-[#B91C1C] sm:text-xl">
+                EDITOR&apos;S PICKS &amp; LATEST
+              </h2>
+              <button
+                type="button"
+                onClick={() =>
+                  allEditionsRef.current?.scrollIntoView({
+                    behavior: "smooth",
+                  })
+                }
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#111111] px-4 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#ED1C24]"
+              >
+                View All
+                <ArrowRight size={13} />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+              {/* LEFT: EDITOR'S PICKS (8 cols) */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:col-span-8">
+                {featuredPicks.map((article) => (
+                  <div
+                    key={`${article.id}-${picksOffset}`}
+                    onClick={() => openArticle(article)}
+                    style={{
+                      animation:
+                        "magCardFade 0.5s ease-out",
+                    }}
+                    className="group flex h-full cursor-pointer flex-row items-center gap-5 rounded-xl border border-gray-200/90 bg-white p-4 shadow-sm transition-shadow duration-300 hover:border-gray-300 hover:shadow-md"
+                  >
+                    <div className="w-[130px] shrink-0 overflow-hidden rounded-lg bg-white shadow-sm sm:w-[155px] lg:w-[175px]">
+                      <ImageWithFallback
+                        src={article.image}
+                        alt={article.headline}
+                        priority
+                        className="aspect-[3/4] w-full bg-white object-contain"
+                      />
+                    </div>
+
+                    <div className="flex min-w-0 flex-1 flex-col justify-center">
+                      <span className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-red-700">
+                        {article.category}
+                      </span>
+
+                      <h3 className="line-clamp-4 font-serif text-[17px] font-bold leading-snug text-gray-900 transition-colors group-hover:text-red-700 lg:text-[19px]">
+                        {article.headline}
+                      </h3>
+
+                      <p className="mt-2 line-clamp-2 font-sans text-[12px] leading-relaxed text-gray-500 lg:text-[13px]">
+                        {article.dek
+                          ?.replace(/CoFounder/g, "Co-Founder")
+                          .replace(
+                            /Leadership\. Legacy\. Nation Building\./,
+                            "Leadership, Legacy, Nation Building"
+                          )}
+                      </p>
+
+                      <span className="mt-3 inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-red-700">
+                        Read
+                        <ArrowRight
+                          size={13}
+                          className="transition-transform group-hover:translate-x-0.5"
+                        />
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* RIGHT: BORDERLESS EDITORIAL LIST (4 cols, no numbers) */}
+              <aside className="flex flex-col justify-center lg:col-span-4 lg:border-l lg:border-gray-200 lg:pl-7">
+                <ul className="divide-y divide-gray-200/80">
+                  {latestReleases.map((a) => (
+                    <li
+                      key={`${a.id}-${releasesOffset}`}
+                      style={{ animation: "magFadeIn 0.5s ease-out" }}
+                    >
+                      <div
+                        onClick={() => openArticle(a)}
+                        className="group cursor-pointer py-3 first:pt-1 last:pb-1"
+                      >
+                        <span className="block line-clamp-2 font-sans text-[13.5px] font-semibold leading-snug text-gray-900 transition-colors group-hover:text-red-700">
+                          {a.headline}
+                        </span>
+                        <span className="mt-1 block text-[11px] font-medium text-gray-400">
+                          {getDisplayMonth(a)}
+                        </span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            </div>
+            <style>{`
+              @keyframes magFadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+              }
+              @keyframes magCardFade {
+                from { opacity: 0; }
+                to { opacity: 1; }
+              }
+            `}</style>
+          </section>
+        );
+      })()}
 
       {/* <section className="mb-14 border-t border-gray-200 pt-8">
         <div className="mb-6">
@@ -1596,114 +1697,170 @@ export function MagazinePage() {
       </section>
 
       {/* =====================================================
-          2C. LEADERS INSIGHTS (SPOTLIGHT SIDEBAR + GRID)
+          2C. JOIN THE SPOTLIGHT + FEATURED STORIES & NEWS
          ===================================================== */}
       <section className="mb-14">
-        <div className="mb-6">
-          <span className="inline-block bg-[#b91c1c] px-5 py-1.5 text-[13px] font-bold tracking-wide text-white">
-            Leaders Insights
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left: Join the Spotlight Card */}
-          <aside className="flex flex-col justify-between bg-[#fdf6ef] p-6 lg:col-span-3">
-            <div>
-              <div className="mx-auto aspect-[3/4] w-full max-w-[230px] overflow-hidden bg-zinc-950 shadow-md">
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[300px_minmax(0,1fr)] xl:gap-8">
+          {/* Left: Dark Jet-Black Spotlight Card (fixed 300px sidebar width on desktop) */}
+          <aside className="flex flex-col rounded-2xl bg-[#111111] p-6 py-7 text-white shadow-lg">
+            {/* 2-Cover Fanned Stack */}
+            <div className="relative mb-6 flex h-56 w-full items-center justify-center">
+              <div className="absolute w-36 translate-x-7 translate-y-1 rotate-6 overflow-hidden rounded-md bg-white opacity-90 shadow-xl ring-1 ring-white/15">
+                <ImageWithFallback
+                  src={Articles[3].image}
+                  alt={Articles[3].headline}
+                  priority
+                  className="aspect-[3/4] w-full bg-white object-contain"
+                />
+              </div>
+              <div className="relative z-10 w-40 -translate-x-4 -rotate-6 overflow-hidden rounded-md bg-white shadow-2xl ring-1 ring-white/20">
                 <ImageWithFallback
                   src={heroArticle.image}
                   alt={heroArticle.headline}
-                  className="h-full w-full object-contain"
+                  priority
+                  className="aspect-[3/4] w-full bg-white object-contain"
                 />
               </div>
-              <h3 className="mt-5 font-serif text-[22px] font-bold leading-tight ">
-                Join the Spotlight
-              </h3>
-              <p className="mt-2.5 text-[13.5px] leading-relaxed text-gray-700">
-                Become a part of a fast-growing digital &amp; media powerhouse.
-                Share your brand story with a wide network of business owners
-                and key decision-makers.
-              </p>
+            </div>
+
+            <span className="mb-2 block text-[11px] font-bold uppercase tracking-[0.15em] text-[#DC2626]">
+              GET FEATURED
+            </span>
+
+            <h3 className="mb-3 font-serif text-3xl font-bold leading-[1.1] text-white">
+              Join the
+              <br />
+              Spotlight
+            </h3>
+
+            <p className="mb-6 text-[14px] leading-relaxed text-gray-300">
+              Share your brand story with business leaders and decision-makers
+              worldwide.
+            </p>
+
+            <div className="mb-4 flex items-center justify-center gap-3 border-y border-white/15 py-3 text-xs text-gray-300">
+              <span>50K+ Readers</span>
+              <span className="text-white/25">|</span>
+              <span>Global Editions</span>
             </div>
 
             <Link
               to="/advertise"
-              className="mt-5 inline-block w-fit bg-[#b91c1c] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-red-800"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#B91C1C] py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#991B1B]"
             >
-              Book Now
+              Book Your Feature
+              <ArrowRight size={15} />
             </Link>
           </aside>
 
-          {/* Right: Feature Box + 4-Column Mini Cards */}
-          <div className="space-y-6 lg:col-span-9">
+          {/* Right: Header + Lead Story Card + 4 Bottom Cards */}
+          <div className="flex min-w-0 flex-col">
+            {/* Header Bar above right 9 columns only */}
+            <div className="relative mb-5 flex items-center justify-between border-b border-[#E5E7EB] pb-3">
+              <h2 className="font-sans text-[13px] font-bold uppercase tracking-wider text-[#B91C1C] sm:text-sm">
+                FEATURED STORIES &amp; NEWS
+              </h2>
+              <Link
+                to="/breaking-news"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#B91C1C] sm:text-xs"
+              >
+                View All
+                <ArrowRight size={12} />
+              </Link>
+              <span className="absolute -bottom-[1px] left-0 h-[2.5px] w-12 bg-[#B91C1C]" />
+            </div>
+
+            {/* Top Lead Story Card */}
             <Link
               to="/technology"
-              className="group grid grid-cols-1 items-center gap-6 border border-[#b91c1c]/60 bg-white sm:grid-cols-12"
+              className="group grid grid-cols-1 items-stretch gap-5 rounded-xl border border-[#E5E7EB] bg-white p-4 transition-all hover:border-gray-300 hover:shadow-sm sm:grid-cols-12"
             >
-              <div className="overflow-hidden bg-gray-900 sm:col-span-5">
+              <div className="overflow-hidden rounded-lg bg-gray-900 sm:col-span-5 sm:h-[230px] lg:h-[240px]">
                 <ImageWithFallback
                   src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80"
                   alt="Quantum Computing Breakthrough"
-                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-              <div className="p-5 sm:col-span-7 sm:pr-7">
-                <span className="text-xs font-medium text-gray-500">
-                  Success Stories &bull; Entrepreneurs
-                </span>
-                <h3 className="mt-1.5 font-serif text-[22px] font-bold leading-snug  group-hover:underline sm:text-[24px]">
-                  German Startup Launches Room-Temperature Quantum Computers: A
-                  Breakthrough in Accessible Quantum Technology
-                </h3>
-                <p className="mt-2.5 line-clamp-3 text-[14px] leading-relaxed text-gray-600">
-                  A German deep-tech startup has made headlines with
-                  room-temperature quantum systems, marking a major milestone
-                  for commercial enterprise computing.
-                </p>
+              <div className="flex flex-col justify-between py-1 sm:col-span-7">
+                <div>
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-[#B91C1C] sm:text-[11px]">
+                    SUCCESS STORIES • 4 MIN READ
+                  </span>
+                  <h3 className="mt-2 line-clamp-3 font-serif text-[20px] font-bold leading-snug text-[#111111] transition-colors group-hover:text-[#B91C1C] sm:text-[22px] xl:text-[24px]">
+                    German Startup Launches Room-Temperature Quantum Computers: A
+                    Breakthrough in Accessible Quantum Technology
+                  </h3>
+                  <p className="mt-2.5 line-clamp-3 max-w-2xl text-[13px] leading-relaxed text-[#4B5563] xl:text-[14px]">
+                    A German deep-tech startup has made headlines with
+                    room-temperature quantum systems, marking a major milestone
+                    for commercial enterprise computing.
+                  </p>
+                </div>
+                <div className="mt-auto flex items-center justify-between pt-3">
+                  <span className="text-[11px] font-medium text-[#9CA3AF]">
+                    Dec 2026
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#B91C1C]">
+                    Read Story
+                    <ArrowRight
+                      size={13}
+                      className="transition-transform group-hover:translate-x-0.5"
+                    />
+                  </span>
+                </div>
               </div>
             </Link>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {/* Bottom 4 Article Cards */}
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 {
-                  cat: "Top Story / Success Stories",
+                  cat: "FINANCE",
                   title: "Bain Capital Sells Entire Kioxia Stake After 4,000% Surge",
                   img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80",
                   path: "/mergers-acquisitions",
+                  meta: "Dec 2026 • 3 min",
                 },
                 {
-                  cat: "Technology / Business",
+                  cat: "TECHNOLOGY",
                   title: "Microsoft Cuts 4,800 Jobs, Plans to Slash 20% of Xbox Workforce",
                   img: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=500&q=80",
                   path: "/technology",
+                  meta: "Dec 2026 • 2 min",
                 },
                 {
-                  cat: "Leadership / Innovation",
+                  cat: "AUTOMOTIVE",
                   title: "Mahindra Unveils 26-Vehicle Roadmap, Vows 'Attack Mode' Growth",
                   img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80",
                   path: "/business-news",
+                  meta: "Dec 2026 • 4 min",
                 },
                 {
-                  cat: "Business / Digital Assets",
+                  cat: "ECONOMY",
                   title: "World Bank Cuts 2026 Global Growth Forecast to 2.5%",
                   img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=500&q=80",
                   path: "/markets",
+                  meta: "Dec 2026 • 3 min",
                 },
               ].map((card) => (
                 <Link key={card.title} to={card.path} className="group block">
-                  <div className="aspect-[16/10] overflow-hidden bg-gray-100">
+                  <div className="aspect-[16/10] overflow-hidden rounded-lg bg-gray-100">
                     <ImageWithFallback
                       src={card.img}
                       alt={card.title}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
-                  <span className="mt-2.5 block text-[11px] font-medium text-gray-500">
+                  <span className="mt-3 block text-[10px] font-bold uppercase tracking-wider text-[#B91C1C]">
                     {card.cat}
                   </span>
-                  <h4 className="mt-1 line-clamp-3 font-serif text-[15px] font-bold leading-snug  group-hover:underline">
+                  <h4 className="mt-1 line-clamp-3 font-serif text-[14px] font-bold leading-snug text-[#111111] transition-colors group-hover:text-[#B91C1C]">
                     {card.title}
                   </h4>
+                  <span className="mt-2 block text-[11px] font-medium text-[#9CA3AF]">
+                    {card.meta}
+                  </span>
                 </Link>
               ))}
             </div>
@@ -1721,70 +1878,89 @@ export function MagazinePage() {
          ===================================================== */}
 
       <section className="mb-16">
-
-        <div className="mb-4 flex items-center justify-between border-b-2 border-black pb-2">
-          <div className="flex items-center gap-2.5">
-
-
-            <h2 className="font-serif text-2xl font-normal text-gray-900 md:text-3xl">
+        <div className="mb-6 flex flex-col justify-between gap-4 border-b border-[#E5E7EB] pb-5 sm:flex-row sm:items-end">
+          <div>
+            <span className="mb-1.5 block font-sans text-[11px] font-bold uppercase tracking-[0.12em] text-[#B91C1C]">
+              SUBSCRIBER ONLY
+            </span>
+            <h2 className="font-serif text-[28px] font-bold leading-tight text-[#111111] sm:text-[32px]">
               Premium Exclusive Content
             </h2>
+            <p className="mt-1.5 max-w-3xl font-sans text-[13px] text-[#6B7280] sm:text-[14px]">
+              Go beyond the headlines with exclusive interviews, research,
+              conference sessions and market intelligence.
+            </p>
           </div>
 
           <Link
             to={isSignedIn ? "/dashboard" : "/login"}
-            className="group flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-red-600 transition-colors hover:text-red-700"
+            className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#B91C1C]"
           >
             <span>View All Premium</span>
-            <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
+            <ArrowRight size={13} />
           </Link>
         </div>
 
-        <p className="mb-6 max-w-3xl text-xs text-gray-500 md:text-sm">
-          Go beyond the headlines with exclusive interviews, research, conference sessions and market intelligence.
-        </p>
-
-        {/* 4 Equal-sized Cards */}
+        {/* 4 Equal-Height Warm-Ivory Cards (No Numbering) */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {premiumContent.map((content) => (
-            <div
-              key={content.title}
-              className="group relative cursor-pointer overflow-hidden border border-zinc-800 bg-[#0c0d0e] transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-zinc-700 hover:shadow-xl"
-            >
-              <div className="relative aspect-[4/5] overflow-hidden">
-                <ImageWithFallback
-                  src={content.image}
-                  alt={content.title}
-                  className="h-full w-full object-cover opacity-85"
-                />
+          {premiumContent.map((content) => {
+            const durationLabel =
+              content.duration === "2 hr read"
+                ? "2 hr interview"
+                : content.duration === "16 hrs"
+                  ? "16 hr series"
+                  : content.duration === "90 min read"
+                    ? "90 min report"
+                    : content.duration;
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/20" />
+            return (
+              <Link
+                key={content.title}
+                to={isSignedIn ? "/dashboard" : "/premium"}
+                className="group flex h-full flex-col justify-between rounded-xl border border-[#EAE7E1] bg-[#FAF9F7] p-5 transition-all duration-300 hover:border-[#D6D0C4] hover:shadow-md"
+              >
+                <div>
+                  {/* Top Row: Text-Only Category + Bronze Lock Badge */}
+                  <div className="mb-4 flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#B91C1C] sm:text-[11px]">
+                      {content.badge}
+                    </span>
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E2D3BE] bg-[#F5EFE6] text-[#A67C42]">
+                      <Lock size={13} strokeWidth={2} />
+                    </span>
+                  </div>
 
-                {/* Content Category Badge */}
-                <span className="absolute left-3 top-3 bg-amber-500 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-black">
-                  {content.badge}
-                </span>
+                  {/* Contained Middle Image Slot (Crisp Sharper Corners) */}
+                  <div className="mb-4 aspect-[16/10] overflow-hidden rounded-sm border border-[#EAE7E1] bg-white">
+                    <ImageWithFallback
+                      src={content.image}
+                      alt={content.title}
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
 
-                {/* Subtle Gold Lock Badge */}
-                <span className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full border border-amber-400/50 bg-black/80 text-amber-400">
-                  <Lock size={11} />
-                </span>
-
-                {/* Content Details */}
-                <div className="absolute bottom-3 left-3 right-3">
-                  <h3 className="line-clamp-3 font-serif text-base font-medium leading-snug text-white">
-
+                  {/* Classic Black Serif Headline */}
+                  <h3 className="line-clamp-3 font-serif text-[16px] font-bold leading-snug text-[#111111] transition-colors group-hover:text-[#B91C1C] sm:text-[17px]">
                     {content.title}
                   </h3>
-
-                  <div className="mt-2 flex items-center gap-1.5 text-[12px] text-gray-300">
-                    <Clock size={11} className="text-amber-400" />
-                    <span>{content.duration}</span>
-                  </div>
                 </div>
-              </div>
-            </div>
-          ))}
+
+                {/* Bottom Divider & Footer Row */}
+                <div className="mt-4 flex items-center justify-between border-t border-[#E5E7E1] pt-3">
+                  <span className="font-sans text-xs text-[#6B7280]">
+                    {durationLabel}
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-[#111111] transition-colors group-hover:text-[#B91C1C]">
+                    Unlock
+                    <ArrowRight
+                      size={12}
+                      className="transition-transform group-hover:translate-x-0.5"
+                    />
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
 
         {/* Unlock Premium Strip */}
