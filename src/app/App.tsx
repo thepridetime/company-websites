@@ -92,6 +92,7 @@ interface MagazineLayoutProps {
   showLeftSidebar?: boolean;
   showRightSidebar?: boolean;
   topBanner?: boolean;
+  showTicker?: boolean;
 }
 
 function MagazineLayout({
@@ -99,12 +100,13 @@ function MagazineLayout({
   showLeftSidebar = false,
   showRightSidebar = false,
   topBanner = false,
+  showTicker = true,
 }: MagazineLayoutProps) {
   return (
     <div className="min-h-screen bg-white flex flex-col">
       <div className="sticky top-0 z-50 bg-white shadow-sm">
         <Header />
-        <MarketsTicker />
+        {showTicker && <MarketsTicker />}
       </div>
 
       <PageLayout
@@ -371,7 +373,7 @@ export default function App() {
           <Route
             path="/magazine"
             element={
-              <MagazineLayout>
+              <MagazineLayout showTicker={false}>
                 <MagazinePage />
               </MagazineLayout>
             }

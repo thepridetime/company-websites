@@ -1,11 +1,9 @@
-﻿import { ImageWithFallback } from "../figma/ImageWithFallback";
+import { ImageWithFallback } from "../figma/ImageWithFallback";
 import { PrideTimesAd } from "../AdSenseSlots";
 import {
   BookOpen,
   Download,
   //Crown,
-  ChevronLeft,
-  ChevronRight,
   Play,
   FileText,
   Sparkles,
@@ -1183,46 +1181,6 @@ export function MagazinePage() {
     downloadExecutiveReport(title);
   };
 
-  // "View All Editions": show every edition and bring the list into view.
-  const showAllEditions = () => {
-    setActiveFilter("All Editions");
-    document
-      .getElementById("all-editions")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  const [carouselIndex, setCarouselIndex] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(true);
-  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
-  const [visibleCount, setVisibleCount] = useState(3);
-
-  useEffect(() => {
-    const updateCount = () => {
-      if (window.innerWidth >= 1024) setVisibleCount(3);
-      else if (window.innerWidth >= 640) setVisibleCount(2);
-      else setVisibleCount(1);
-    };
-    updateCount();
-    window.addEventListener("resize", updateCount);
-    return () => window.removeEventListener("resize", updateCount);
-  }, []);
-
-  useEffect(() => {
-    setIsTransitioning(false);
-    setCarouselIndex(0);
-  }, [activeFilter]);
-
-  useEffect(() => {
-    if (isCarouselPaused || filteredIssues.length <= visibleCount) return;
-    const timer = setInterval(() => {
-      setIsTransitioning(true);
-      setCarouselIndex((prev) =>
-        prev >= filteredIssues.length ? 0 : prev + 1
-      );
-    }, 2800);
-    return () => clearInterval(timer);
-  }, [isCarouselPaused, filteredIssues.length, visibleCount]);
-
   useEffect(() => {
     if (!selectedArticle) return;
     const y = window.scrollY;
@@ -1241,143 +1199,54 @@ export function MagazinePage() {
     };
   }, [selectedArticle]);
 
-  const carouselTrack =
-    filteredIssues.length > visibleCount
-      ? [...filteredIssues, ...filteredIssues.slice(0, visibleCount)]
-      : filteredIssues;
-
-
-  const handleCarouselTransitionEnd = () => {
-    if (carouselIndex >= filteredIssues.length) {
-      setIsTransitioning(false);
-      setCarouselIndex(0);
-    }
-  };
-
   return (
-    <div className="w-full px-4 py-6 sm:px-6 lg:px-8 xl:px-10">
+    <div className="w-full px-4 pt-7 pb-8 sm:px-6 lg:px-8 xl:px-10">
 
 
 
       {/* =====================================================
-          MAGAZINE HEADER (EDITORIAL STYLE)
-         ===================================================== */}
-
-      <div className="mb-8 border-b-2 border-black pb-4">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="inline-block h-2 w-2 rounded-full bg-[#ED1C24]"></span>
-              <span className="text-[11px] font-sans font-bold uppercase tracking-[0.25em] text-[#ED1C24]">
-                The Pride Times • Global Edition
-              </span>
-            </div>
-
-            <h1 className="mt-1.5 font-serif text-2xl font-bold tracking-tight text-gray-900 md:text-4xl">
-              Magazine &amp; Special Reports
-            </h1>
-
-            <p className="mt-2 text-xs font-sans text-gray-600 md:text-sm max-w-2xl leading-relaxed">
-              Authoritative intelligence, flagship investigative reports, and in-depth executive interviews spanning global markets, emerging technology, and economic transformation.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={() =>
-              document
-                .getElementById("all-editions")
-                ?.scrollIntoView({ behavior: "smooth", block: "start" })
-            }
-            className="group flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-black transition-colors hover:text-[#ED1C24] cursor-pointer"
-          >
-            <span>Explore Archive</span>
-            <ArrowRight size={13} className="text-[#ED1C24] transition-transform group-hover:translate-x-1" />
-          </button>
-        </div>
-      </div>
-
-
-      {/* =====================================================
-          2. ALL EDITIONS — LEFT AD CARD + RIGHT SLIDING CAROUSEL
+          SINGLE UNIFIED MASTHEAD & FILTER BAR
          ===================================================== */}
 
       <section id="all-editions" className="mb-14 scroll-mt-24">
-
-        <div className="relative mb-5 flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-          <h2
-            style={{
-              fontFamily: "'Playfair Display', Georgia, serif",
-              fontWeight: 800,
-              letterSpacing: "-0.02em",
-            }}
-            className="text-[24px] leading-tight text-[#111111] sm:text-[28px]"
-          >
-            All <span className="text-[#dc2626]">Editions</span>
-          </h2>
-          <span className="absolute -bottom-[1px] left-0 h-[2.5px] w-12 bg-[#dc2626]" />
-
-          <div className="flex items-center gap-3">
-            {filteredIssues.length > visibleCount && (
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  aria-label="Previous magazine editions"
-                  onClick={() => {
-                    setIsTransitioning(true);
-                    setCarouselIndex((prev) =>
-                      prev <= 0 ? filteredIssues.length - 1 : prev - 1
-                    );
-                  }}
-                  className="flex h-7 w-7 items-center justify-center border border-gray-300 bg-white text-gray-700 transition-colors hover:border-black hover:text-black cursor-pointer"
-                >
-                  <ChevronLeft size={14} />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next magazine editions"
-                  onClick={() => {
-                    setIsTransitioning(true);
-                    setCarouselIndex((prev) =>
-                      prev >= filteredIssues.length ? 0 : prev + 1
-                    );
-                  }}
-                  className="flex h-7 w-7 items-center justify-center border border-gray-300 bg-white text-gray-700 transition-colors hover:border-black hover:text-black cursor-pointer"
-                >
-                  <ChevronRight size={14} />
-                </button>
-              </div>
-            )}
-            <button
-              type="button"
-              onClick={showAllEditions}
-              className="group flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-red-600 transition-colors hover:text-red-700 cursor-pointer"
-            >
-              <span>View All Editions</span>
-              <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
-            </button>
-          </div>
+        {/* Row 1: Single Unified Masthead */}
+        <div className="border-b border-[#E5E7EB] pb-5">
+          <p className="mb-1.5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[#B91C1C]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#B91C1C]" />
+            The Pride Times · Global Edition
+          </p>
+          <h1 className="font-serif text-3xl font-bold leading-tight tracking-tight text-[#111111] sm:text-4xl">
+            Magazine &amp; Special Reports
+          </h1>
+          <p className="mt-1.5 text-sm text-gray-600">
+            Flagship editions, investigative intelligence, and executive
+            interviews.
+          </p>
         </div>
 
-        <p className="mb-5 max-w-3xl text-sm text-gray-600 md:text-base">
-          Explore our magazine archive featuring business, technology, healthcare, manufacturing, leadership and more.
-        </p>
-
-        {/* Filter Row */}
-        <div className="mb-7 flex flex-wrap items-center gap-2.5">
-          {["All Editions", "Business", "Technology", "Healthcare", "Leadership", "Education"].map((filter) => {
-            const isActive = activeFilter === filter;
+        {/* Row 2: Filter Bar directly above the covers */}
+        <div className="flex flex-wrap items-center gap-2 pt-4 pb-6">
+          {[
+            { label: "All", value: "All Editions" },
+            { label: "Business", value: "Business" },
+            { label: "Technology", value: "Technology" },
+            { label: "Healthcare", value: "Healthcare" },
+            { label: "Leadership", value: "Leadership" },
+            { label: "Education", value: "Education" },
+          ].map((filter) => {
+            const isActive = activeFilter === filter.value;
             return (
               <button
-                key={filter}
+                key={filter.value}
                 type="button"
-                onClick={() => setActiveFilter(filter)}
-                className={`px-5 py-2 text-xs font-semibold transition-colors cursor-pointer sm:text-sm ${isActive
-                  ? "bg-black text-white shadow-sm"
-                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                  }`}
+                onClick={() => setActiveFilter(filter.value)}
+                className={`cursor-pointer rounded-md px-4 py-2 text-xs font-semibold transition-colors ${
+                  isActive
+                    ? "bg-[#111111] text-white"
+                    : "border border-[#E5E7EB] bg-[#FAF9F7] text-[#374151] hover:border-[#111111] hover:text-[#111111]"
+                }`}
               >
-                {filter}
+                {filter.label}
               </button>
             );
           })}
@@ -1960,7 +1829,7 @@ export function MagazinePage() {
           4. SPECIAL REPORTS & RESEARCH
          ===================================================== */}
 
-      <section id="special-reports" className="mb-16 scroll-mt-24">
+      <section id="special-reports" className="mb-8 scroll-mt-24">
 
         <div className="relative mb-4 flex items-center justify-between border-b border-[#E5E7EB] pb-3">
           <h2
@@ -2043,78 +1912,86 @@ export function MagazinePage() {
       <PrideTimesAd variant="second" className="my-6" />
 
       {!isPremium && (
-        <section className="relative mb-12 overflow-hidden border border-zinc-800 bg-[#0c0d0e] text-white">
-
-          {/* Top accent line */}
-          <div className="absolute inset-x-0 top-0 z-20 h-1 bg-gradient-to-r from-[#ED1C24] via-amber-400 to-[#ED1C24]" />
-
-          {/* Background texture */}
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-full opacity-30 md:w-2/3">
-            <ImageWithFallback
-              src={ptGlobalMarkets}
-              alt="Global Markets"
-              className="h-full w-full object-cover object-right"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0c0d0e] via-[#0c0d0e]/80 to-transparent" />
-          </div>
-
-          <div className="relative z-10 grid grid-cols-1 items-center gap-10 p-8 md:p-12 lg:grid-cols-2 lg:gap-14 lg:p-16">
-
-            {/* LEFT: Text + Buttons */}
-            <div>
-              <span className="inline-block border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.25em] text-amber-400">
+        <section className="mt-6 mb-8">
+          <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-[#E5E7EB] shadow-sm lg:grid-cols-12">
+            {/* Left: Matte Jet Black Panel */}
+            <div className="flex flex-col justify-center bg-[#111111] p-7 sm:p-9 lg:col-span-6 lg:p-10">
+              <span className="mb-4 text-[11px] font-bold uppercase tracking-[0.15em] text-[#B91C1C]">
                 Premium Membership
               </span>
 
-              <h2 className="mt-5 font-serif text-2xl font-bold leading-[1.15] text-white md:text-4xl">
+              <h2 className="font-serif text-2xl font-semibold leading-[1.15] tracking-[-0.02em] text-white sm:text-3xl lg:text-[34px]">
                 Unlock the Complete
-                <span className="block text-[#ED1C24]">Pride Times Experience</span>
+                <br className="hidden sm:block" /> Pride Times Experience
               </h2>
 
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-gray-400 md:text-base">
-                Go beyond the headlines with exclusive interviews, research,
-                conference sessions and market intelligence.
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-[#D1D5DB] sm:text-[15px]">
+                Gain unlimited access to digital editions, exclusive research
+                reports, conference sessions, and market intelligence.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  to={isSignedIn ? "/dashboard" : "/login"}
-                  className="flex items-center justify-center gap-2 bg-[#ED1C24] px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-lg transition-all hover:bg-red-700 hover:shadow-red-900/40"
-                >
-                  Start Free 30-Day Trial
-                  <ArrowRight size={15} />
-                </Link>
+              <Link
+                to={isSignedIn ? "/dashboard" : "/login"}
+                className="mt-7 inline-flex w-fit items-center justify-center rounded-full bg-[#B91C1C] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#991B1B]"
+              >
+                Start Free 30-Day Trial →
+              </Link>
 
+              <p className="mt-4 text-[11px] text-[#9CA3AF]">
+                Cancel anytime · Instant digital access · Trusted by 50K+ readers
+              </p>
+            </div>
+
+            {/* Right: Warm Ivory Print Checklist */}
+            <div className="flex flex-col justify-center bg-[#FAF9F7] p-7 sm:p-9 lg:col-span-6 lg:p-10">
+              <span className="mb-4 text-[11px] font-bold uppercase tracking-[0.15em] text-[#111111]">
+                Everything Included
+              </span>
+
+              <ul className="divide-y divide-[#E5E7EB] border-y border-[#E5E7EB]">
+                {[
+                  {
+                    title: "Premium Interviews",
+                    desc: "Conversations and insights from top global CEOs, founders, and leaders.",
+                  },
+                  {
+                    title: "Exclusive Research",
+                    desc: "In-depth market studies, special reports, and industry intelligence.",
+                  },
+                  {
+                    title: "Conference Access",
+                    desc: "Live executive event broadcasts, panel sessions, and investor forums.",
+                  },
+                  {
+                    title: "Subscriber Newsletters",
+                    desc: "Curated weekly briefings and breaking intelligence delivered straight to you.",
+                  },
+                ].map((item) => (
+                  <li key={item.title} className="flex items-start gap-3.5 py-3.5">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#B91C1C] text-[11px] font-bold text-white">
+                      ✓
+                    </span>
+                    <div>
+                      <h3 className="font-serif text-[16px] font-bold leading-snug text-[#111111]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-0.5 text-[13px] leading-normal text-[#6B7280]">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-3.5 flex justify-end">
                 <Link
                   to="/premium"
-                  className="flex items-center justify-center border border-zinc-600 px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:border-white hover:bg-white/10"
+                  className="text-[13px] font-bold text-[#111111] transition-colors hover:text-[#B91C1C]"
                 >
-                  Compare Plans
+                  Compare All Plans →
                 </Link>
               </div>
             </div>
-
-            {/* RIGHT: Feature cards */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {[
-                { icon: BookOpen, title: "Premium Interviews", text: "Conversations with top CEOs and founders." },
-                { icon: FileText, title: "Exclusive Research", text: "In-depth reports and market analysis." },
-                { icon: Users, title: "Conference Access", text: "Speaker sessions and investor events." },
-                { icon: Sparkles, title: "Subscriber Newsletters", text: "Insights delivered straight to you." },
-              ].map(({ icon: Icon, title, text }) => (
-                <div
-                  key={title}
-                  className="group border border-zinc-800 bg-white/[0.03] p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/50 hover:bg-white/[0.06]"
-                >
-                  <div className="mb-3 flex h-10 w-10 items-center justify-center rounded bg-[#ED1C24]/25 text-[#ff4d55] transition-colors group-hover:bg-[#ED1C24] group-hover:text-white">
-                    <Icon size={18} />
-                  </div>
-                  <h3 className="text-sm font-bold text-white">{title}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-gray-300">{text}</p>
-                </div>
-              ))}
-            </div>
-
           </div>
         </section>
       )}
