@@ -116,7 +116,7 @@ As artificial intelligence reshapes industries and traditional business models u
 For Faiz Anwer, the future of business is not about choosing between marketing, technology or entrepreneurship. It is about understanding how all three work together to create meaningful growth.
 `,
   },
-    {
+  {
     id: 19,
     month: "December 2026",
     editionLabel: "DECEMBER 2026",
@@ -1325,10 +1325,10 @@ export function MagazinePage() {
               style={{ background: "radial-gradient(circle at center, #4a0d12 0%, #0c0d0e 70%)" }}
             >
               <div
-  onClick={() => openArticle(heroArticle)}
-  className="group relative aspect-[3/4] w-full max-w-[400px] cursor-pointer overflow-hidden border border-zinc-700/80"
-  style={{ boxShadow: "0 0 80px rgba(237,28,36,0.35), 0 25px 60px rgba(0,0,0,0.9)" }}
->
+                onClick={() => openArticle(heroArticle)}
+                className="group relative aspect-[3/4] w-full max-w-[400px] cursor-pointer overflow-hidden border border-zinc-700/80"
+                style={{ boxShadow: "0 0 80px rgba(237,28,36,0.35), 0 25px 60px rgba(0,0,0,0.9)" }}
+              >
                 <ImageWithFallback
                   src={heroArticle.image}
                   alt={heroArticle.headline}
@@ -1342,7 +1342,7 @@ export function MagazinePage() {
               <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-[#ED1C24]">
                 IN-DEPTH COVERAGE
               </p>
-<span className="mb-4 block h-[3px] w-14 bg-[#ED1C24]" />
+              <span className="mb-4 block h-[3px] w-14 bg-[#ED1C24]" />
               <h2 className="font-serif text-2xl font-bold leading-[1.15] text-white md:text-4xl">
                 Entrepreneur | Business Growth & Technology Strategist
               </h2>
@@ -2284,7 +2284,7 @@ export function MagazinePage() {
             {/* =================================================
                 ARTICLE CONTENT
                ================================================= */}
-            <div className="px-5 py-10 md:px-16 md:py-14">
+            <div className="px-5 py-6 md:px-16 md:py-8">
               <article className="mx-auto max-w-[680px]">
 
                 <p className="text-[12px] font-extrabold uppercase tracking-[0.18em] text-[#ED1C24]">
@@ -2308,34 +2308,34 @@ export function MagazinePage() {
                 </div>
 
                 {selectedArticle.content && (
-                  <div className="mt-8">
+                  <div className="mt-4">
                     {selectedArticle.content
                       .split("\n")
                       .map((line: string) => line.trim())
                       .filter(Boolean)
                       .map((line: string, i: number) => {
                         const isHeading =
-  (line === line.toUpperCase() && /[A-Z]/.test(line) && line.length < 70) ||
-  /^\d+\.\s/.test(line);
+                          (line === line.toUpperCase() && /[A-Z]/.test(line) && line.length < 70) ||
+                          /^\d+\.\s/.test(line);
                         const isQuote = line.startsWith('"');
 
                         if (isHeading)
                           return (
-                            <h2 key={i} className="mb-3 mt-8 font-sans text-[19px] font-bold leading-tight tracking-tight text-black md:text-[21px]">
+                            <h2 key={i} className="mb-1.5 mt-4 font-sans text-[19px] font-bold uppercase leading-tight tracking-tight text-black md:text-[21px]">
                               {line}
                             </h2>
-                            
+
                           );
 
                         if (isQuote)
                           return (
-                            <blockquote key={i} className="my-6 border-l-[4px] border-black pl-5 font-sans text-[18px] font-bold leading-snug tracking-tight text-black md:text-[20px]">
+                            <blockquote key={i} className="my-3 border-l-[4px] border-black pl-5 font-sans text-[18px] font-bold leading-snug tracking-tight text-black md:text-[20px]">
                               {line}
                             </blockquote>
                           );
 
                         return (
-                          <p key={i} className="mb-4 font-serif text-[16px] leading-[1.7] text-[#1a1a1a] md:text-[17px]">
+                          <p key={i} className="mb-2 font-serif text-[16px] leading-[1.55] text-[#1a1a1a] md:text-[17px]">
                             {line}
                           </p>
                         );
