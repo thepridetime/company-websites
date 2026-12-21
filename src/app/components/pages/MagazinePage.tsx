@@ -1298,128 +1298,6 @@ export function MagazinePage() {
       </div>
 
 
-      <section className="mb-10">
-
-        <div className="mb-3 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="bg-[#ED1C24] px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-white">
-              Cover Story
-            </span>
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gray-700">
-              {heroArticle.editionLabel}
-            </span>
-          </div>
-
-          <span className="hidden text-[11px] font-semibold uppercase tracking-widest text-gray-500 sm:block">
-            Volume 14 • Global Edition
-          </span>
-        </div>
-
-        {/* Hero Magazine Card */}
-        <div className="overflow-hidden border border-zinc-900 bg-[#090a0b] text-white shadow-xl">
-          <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
-
-            {/* Left: Magazine Cover */}
-            <div
-              className="flex items-center justify-center p-4 sm:p-6 lg:col-span-5 lg:p-6"
-              style={{ background: "radial-gradient(circle at center, #4a0d12 0%, #0c0d0e 70%)" }}
-            >
-              <div
-                onClick={() => openArticle(heroArticle)}
-                className="group relative aspect-[3/4] w-full max-w-[400px] cursor-pointer overflow-hidden border border-zinc-700/80"
-                style={{ boxShadow: "0 0 80px rgba(237,28,36,0.35), 0 25px 60px rgba(0,0,0,0.9)" }}
-              >
-                <ImageWithFallback
-                  src={heroArticle.image}
-                  alt={heroArticle.headline}
-                  className="h-full w-full bg-black object-contain"
-                />
-              </div>
-            </div>
-
-            {/* Right: Issue Details */}
-            <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-7 lg:p-12">
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-[#ED1C24]">
-                IN-DEPTH COVERAGE
-              </p>
-              <span className="mb-4 block h-[3px] w-14 bg-[#ED1C24]" />
-              <h2 className="font-serif text-2xl font-bold leading-[1.15] text-white md:text-4xl">
-                Entrepreneur | Business Growth & Technology Strategist
-              </h2>
-
-              <p className="mt-3 font-serif text-base italic text-gray-300 md:text-xl">
-                Faiz Anwer - Founder, Techno Brainz | Co-Founder, Founder Yatra
-              </p>
-
-              <p className="mt-4 text-xs font-sans leading-relaxed text-gray-400 md:text-sm border-t border-zinc-800 pt-4">
-                For Faiz Anwer, the future of business is not about choosing between marketing, technology or entrepreneurship. It is about understanding how all three work together to create meaningful growth.              </p>
-              <div className="mt-5 flex flex-wrap items-center gap-3 text-xs text-gray-400">
-                <span className="flex items-center gap-1.5 text-gray-300 font-medium">
-                  <Clock size={13} className="text-[#ED1C24]" />
-                  12 min read
-                </span>
-                <span>•</span>
-                <span>The Pride Times Editorial Desk</span>
-                <span>•</span>
-                <span className="text-amber-400 font-semibold">Special Edition</span>
-              </div>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => openArticle(heroArticle)}
-                  className="flex items-center gap-2 bg-[#ED1C24] px-7 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-md transition-colors hover:bg-red-700 cursor-pointer"
-                >
-                  Read Digital Edition
-                  <ArrowRight size={14} />
-                </button>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        {/* 3 Highlight Cards */}
-        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-          <div className="flex items-start gap-3.5 border border-gray-200 bg-white p-4 shadow-sm">
-            <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded bg-zinc-100 text-black">
-              <Compass size={18} />
-            </div>
-            <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-gray-900">Global Markets</h3>
-              <p className="mt-1 text-[13px] leading-relaxed text-gray-600">
-                In-depth sector analysis and macro perspectives across 40+ countries.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3.5 border border-gray-200 bg-white p-4 shadow-sm">
-            <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded bg-zinc-100 text-black">
-              <Users size={18} />
-            </div>
-            <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-gray-900">Executive Access</h3>
-              <p className="mt-1 text-[13px] leading-relaxed text-gray-600">
-                Uncompromising discussions with CEOs, founders, and economic policymakers.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3.5 border border-gray-200 bg-white p-4 shadow-sm">
-            <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded bg-zinc-100 text-black">
-              <TrendingUp size={18} />
-            </div>
-            <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-gray-900">Predictive Intelligence</h3>
-              <p className="mt-1 text-[13px] leading-relaxed text-gray-600">
-                Forecasts on semiconductors, clean energy, and applied agentic workflows.
-              </p>
-            </div>
-          </div>
-        </div>
-
-      </section>
-
       {/* =====================================================
           2. ALL EDITIONS — LEFT AD CARD + RIGHT SLIDING CAROUSEL
          ===================================================== */}
@@ -1427,10 +1305,17 @@ export function MagazinePage() {
       <section id="all-editions" className="mb-14 scroll-mt-24">
 
         <div className="relative mb-5 flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-          <h2 className="font-serif text-[24px] font-bold leading-tight text-[#111111] sm:text-[28px]">
-            All Editions
+          <h2
+            style={{
+              fontFamily: "'Playfair Display', Georgia, serif",
+              fontWeight: 800,
+              letterSpacing: "-0.02em",
+            }}
+            className="text-[24px] leading-tight text-[#111111] sm:text-[28px]"
+          >
+            All <span className="text-[#dc2626]">Editions</span>
           </h2>
-          <span className="absolute -bottom-[1px] left-0 h-[2.5px] w-12 bg-[#B91C1C]" />
+          <span className="absolute -bottom-[1px] left-0 h-[2.5px] w-12 bg-[#dc2626]" />
 
           <div className="flex items-center gap-3">
             {filteredIssues.length > visibleCount && (
@@ -1499,19 +1384,20 @@ export function MagazinePage() {
         </div>
 
         {/* Magazine Grid */}
-        <div className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 2xl:grid-cols-6">
-          {filteredIssues.map((issue) => (
+        <div className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          {filteredIssues.map((issue, idx) => (
             <div
               key={issue.id}
               onClick={() => openArticle(issue)}
               title={issue.headline}
-              className="group cursor-pointer overflow-hidden bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:ring-2 hover:ring-[#ED1C24]"
+              className="group cursor-pointer overflow-hidden bg-white shadow-sm transition-shadow duration-300 hover:shadow-xl hover:ring-2 hover:ring-[#ED1C24]"
             >
-              <div className="aspect-[3/4] w-full overflow-hidden bg-zinc-950">
+              <div className="aspect-[3/4] w-full overflow-hidden bg-white">
                 <ImageWithFallback
                   src={issue.image}
                   alt={issue.headline}
-                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  priority={idx < 5}
+                  className="h-full w-full bg-white object-contain"
                 />
               </div>
               <div className="min-h-[76px] border-b-2 border-[#ED1C24] bg-[#e6e6e6] px-3 py-2.5 text-center">
@@ -1564,8 +1450,15 @@ export function MagazinePage() {
           >
             {/* FULL-WIDTH TOP HEADER WITH ACCENT RULE */}
             <div className="relative mb-5 flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-              <h2 className="font-serif text-[24px] font-bold leading-tight text-[#111111] sm:text-[28px]">
-                Editor&apos;s Picks &amp; Latest
+              <h2
+                style={{
+                  fontFamily: "'Playfair Display', Georgia, serif",
+                  fontWeight: 800,
+                  letterSpacing: "-0.02em",
+                }}
+                className="text-[24px] leading-tight text-[#111111] sm:text-[28px]"
+              >
+                Editor&apos;s <span className="text-[#dc2626]">Picks</span>
               </h2>
               <button
                 type="button"
@@ -1574,12 +1467,12 @@ export function MagazinePage() {
                     behavior: "smooth",
                   })
                 }
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#111111] px-4 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#B91C1C]"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#111111] px-4 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#dc2626]"
               >
                 View All
                 <ArrowRight size={13} />
               </button>
-              <span className="absolute -bottom-[1px] left-0 h-[2.5px] w-12 bg-[#B91C1C]" />
+              <span className="absolute -bottom-[1px] left-0 h-[2.5px] w-12 bg-[#dc2626]" />
             </div>
 
             <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
@@ -1818,17 +1711,24 @@ export function MagazinePage() {
           <div className="flex min-w-0 flex-col">
             {/* Header Bar above right 9 columns only */}
             <div className="relative mb-5 flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-              <h2 className="font-serif text-[24px] font-bold leading-tight text-[#111111] sm:text-[28px]">
-                Featured Stories &amp; News
+              <h2
+                style={{
+                  fontFamily: "'Playfair Display', Georgia, serif",
+                  fontWeight: 800,
+                  letterSpacing: "-0.02em",
+                }}
+                className="text-[24px] leading-tight text-[#111111] sm:text-[28px]"
+              >
+                Featured <span className="text-[#dc2626]">Stories</span>
               </h2>
               <Link
                 to="/breaking-news"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#B91C1C] sm:text-xs"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-4 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#dc2626] sm:text-xs"
               >
                 View All
                 <ArrowRight size={12} />
               </Link>
-              <span className="absolute -bottom-[1px] left-0 h-[2.5px] w-12 bg-[#B91C1C]" />
+              <span className="absolute -bottom-[1px] left-0 h-[2.5px] w-12 bg-[#dc2626]" />
             </div>
 
             {/* Top Lead Story Card */}
@@ -1941,15 +1841,22 @@ export function MagazinePage() {
       <section className="mb-16">
         <div className="relative mb-6 flex flex-col justify-between gap-4 border-b border-[#E5E7EB] pb-4 sm:flex-row sm:items-end">
           <div>
-            <h2 className="font-serif text-[24px] font-bold leading-tight text-[#111111] sm:text-[28px]">
-              Premium Exclusive Content
+            <h2
+              style={{
+                fontFamily: "'Playfair Display', Georgia, serif",
+                fontWeight: 800,
+                letterSpacing: "-0.02em",
+              }}
+              className="text-[24px] leading-tight text-[#111111] sm:text-[28px]"
+            >
+              Premium Exclusive <span className="text-[#dc2626]">Content</span>
             </h2>
             <p className="mt-1.5 max-w-3xl font-sans text-[13px] text-[#6B7280] sm:text-[14px]">
               Go beyond the headlines with exclusive interviews, research,
               conference sessions and market intelligence.
             </p>
           </div>
-          <span className="absolute -bottom-[1px] left-0 h-[2.5px] w-12 bg-[#B91C1C]" />
+          <span className="absolute -bottom-[1px] left-0 h-[2.5px] w-12 bg-[#dc2626]" />
 
           <Link
             to={isSignedIn ? "/dashboard" : "/login"}
@@ -2056,10 +1963,17 @@ export function MagazinePage() {
       <section id="special-reports" className="mb-16 scroll-mt-24">
 
         <div className="relative mb-4 flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-          <h2 className="font-serif text-[24px] font-bold leading-tight text-[#111111] sm:text-[28px]">
-            Special Reports &amp; Research
+          <h2
+            style={{
+              fontFamily: "'Playfair Display', Georgia, serif",
+              fontWeight: 800,
+              letterSpacing: "-0.02em",
+            }}
+            className="text-[24px] leading-tight text-[#111111] sm:text-[28px]"
+          >
+            Special <span className="text-[#dc2626]">Reports</span>
           </h2>
-          <span className="absolute -bottom-[1px] left-0 h-[2.5px] w-12 bg-[#B91C1C]" />
+          <span className="absolute -bottom-[1px] left-0 h-[2.5px] w-12 bg-[#dc2626]" />
 
           <button
             type="button"

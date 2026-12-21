@@ -2,7 +2,6 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router";
 import {
   ArrowRight,
-  Check,
   ChevronLeft,
   ChevronRight,
   Clock,
@@ -10,6 +9,7 @@ import {
   Globe,
   Zap,
 } from "lucide-react";
+import { LiveTvWidget } from "../LiveTvWidget";
 import { editions } from "../../data/magazine";
 import { dec2026EditionArticles } from "../../data/dec2026EditionData";
 import { nov2026EditionArticles } from "../../data/nov2026EditionData";
@@ -453,8 +453,10 @@ export function HomePage() {
             </section>
           </div>
 
-          {/* Right Aside: Top Stories + Go Premium */}
-          <aside className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-1">
+          {/* Right Aside: LIVE TV + Top Stories */}
+          <aside className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-1">
+            <LiveTvWidget />
+
             <section
               className="rounded-lg border border-[#dedde2] bg-white px-3.5 pt-1.5 pb-1 shadow-[0_2px_5px_#17152215]"
               aria-label="Top stories"
@@ -467,7 +469,7 @@ export function HomePage() {
                   <Link
                     key={article.id}
                     to={article.path}
-                    className="group grid min-h-[105px] w-full grid-cols-[34%_1fr] items-center gap-3 py-2 text-left"
+                    className="group grid min-h-[100px] w-full grid-cols-[34%_1fr] items-center gap-3 py-2 text-left"
                   >
                     <Photo
                       src={article.image}
@@ -488,40 +490,6 @@ export function HomePage() {
                   </Link>
                 ))}
               </div>
-            </section>
-
-            <section
-              className="relative isolate flex min-h-[235px] flex-col items-start justify-center overflow-hidden rounded-lg bg-[#eeeaed] px-5 py-4"
-              aria-label="Pride Times Premium"
-            >
-              <Photo
-                fallbackKey="premium"
-                className="absolute inset-0 -z-20 h-full w-full object-right"
-              />
-              <span className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#f3eff2_0%,#f3eff2_48%,rgba(243,239,242,0.88)_68%,rgba(243,239,242,0.28)_100%)]" />
-              <h2 className="font-serif text-[clamp(1.85rem,2.8vw,2.75rem)] leading-tight font-bold tracking-[-.04em] text-[#101522]">
-                Go <span className="text-[#c9000b]">Premium</span>
-              </h2>
-              <p className="mt-1 max-w-52 text-sm sm:text-base leading-tight font-semibold text-[#101522]">
-                Unlock exclusive content, in-depth reports &amp; more!
-              </p>
-              <ul className="mt-2 space-y-0.5 text-sm font-medium text-[#101522]">
-                {["Ad-free experience", "Premium newsletters", "Exclusive insights"].map((benefit) => (
-                  <li key={benefit} className="flex items-center gap-1.5">
-                    <span className="rounded-full bg-[#c9000b] p-0.5 text-white">
-                      <Check size={11} />
-                    </span>
-                    {benefit}
-                  </li>
-                ))}
-              </ul>
-              <Link
-                to="/premium"
-                className="mt-3 inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[#c9000b] px-4 text-sm font-bold text-white hover:bg-[#a80008] transition"
-              >
-                Subscribe Now
-                <ArrowRight size={16} />
-              </Link>
             </section>
           </aside>
         </div>
