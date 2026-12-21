@@ -4,7 +4,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 import { AuthProvider } from "./context/AuthContext";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
-import { MarketsTicker, TopicPage } from "./components/MarketsTicker";
+import { MarketsTicker } from "./components/MarketsTicker";
 import { PageLayout } from "./components/PageLayout";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { RouteAdScripts } from "./components/RouteAdScripts";
@@ -46,7 +46,6 @@ const LeadershipGovernancePage = lazyNamed(() => import("./components/pages/Lead
 const SustainabilityEsgPage = lazyNamed(() => import("./components/pages/SustainabilityEsgPage"), "SustainabilityEsgPage");
 const InnovationPage = lazyNamed(() => import("./components/pages/InnovationPage"), "InnovationPage");
 const MagazinePage = lazyNamed(() => import("./components/pages/MagazinePage"), "MagazinePage");
-const LivePage = lazyNamed(() => import("./components/pages/LivePage"), "LivePage");
 const CeoSpotlightPage = lazyNamed(() => import("./components/pages/CeoSpotlightPage"), "CeoSpotlightPage");
 const AboutUsPage = lazyNamed(() => import("./components/pages/AboutUsPage"), "AboutUsPage");
 const AdvertisePage = lazyNamed(() => import("./components/pages/AdvertisePage"), "AdvertisePage");
@@ -442,15 +441,6 @@ export default function App() {
             }
           />
 
-          <Route
-            path="/live"
-            element={
-              <MagazineLayout>
-                <LivePage />
-              </MagazineLayout>
-            }
-          />
-
           {/* ==================================================
               MERGERS & ACQUISITIONS
               Independent landing page and article details.
@@ -762,11 +752,11 @@ export default function App() {
               404 CATCH-ALL (NOT FOUND)
               ================================================== */}
 
-                  <Route
-            path="/topic/:name"
+          <Route
+            path="*"
             element={
               <MagazineLayout>
-                <TopicPage />
+                <NotFoundPage />
               </MagazineLayout>
             }
           />

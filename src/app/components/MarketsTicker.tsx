@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import {
   TrendingUp,
   TrendingDown,
@@ -36,7 +36,7 @@ const marketTab = (tab: string) =>
 const t = (label: string, path = `/topic/${encodeURIComponent(label)}`) => ({ label, path });
 
 const megaMenuColumns = [
-  { title: "Home", links: [t("Top Stories"), t("Latest"), t("Trending"), t("Editor’s Picks")] },
+
   { title: "World", links: [
     t("Global News", "/international-news"), t("Politics"), t("Geopolitics", "/world"),
     t("Regions"), t("Climate"), t("ESG", "/sustainability-esg"),
@@ -71,8 +71,91 @@ const megaMenuColumns = [
   { title: "Books & Stories", links: [t("Books"), t("Authors"), t("Reviews"), t("Biographies"), t("Inspiring Stories")] },
   { title: "Opinion", links: [t("Editorial"), t("Expert Columns"), t("Analysis"), t("Research"), t("Case Studies")] },
   { title: "Media", links: [t("Videos"), t("Podcasts"), t("Events"), t("Awards")] },
-  { title: "About", links: [t("About Us", "/about-us"), t("Editorial Policy"), t("Advertise", "/advertise"), t("Write for Us"), t("Contact")] },
+
 ];
+type MenuColumn = (typeof megaMenuColumns)[number];
+function MegaColumn({ column, onPick }: { column: MenuColumn; onPick: () => void }) {
+  const [open, setOpen] = useState(false);
+  const links = open ? column.links : column.links.slice(0, 5);
+
+  return (
+    <div className="border-t border-white/15 pt-4">
+      <h4 className="flex items-center gap-3 font-['Playfair_Display',serif] text-[24px] font-bold text-white">
+        <span className="h-6 w-1 bg-[#e0242b]" />
+        {column.title}
+      </h4>
+      <ul className="mt-3 space-y-0.5">
+        {links.map((link) => (
+          <li key={link.label}>
+            <Link
+              to={link.path}
+              onClick={onPick}
+              className="block py-1 pl-4 font-['Source_Sans_3',sans-serif] text-[16px] text-white hover:text-[#ff5a60]"
+            >
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {column.links.length > 5 && (
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          className="ml-4 mt-4 flex items-center gap-3 rounded-full border border-white/40 px-4 py-1.5 text-[12px] font-bold uppercase text-white hover:border-[#e0242b]"
+        >
+          {open ? "See less" : "See more"}
+          <ChevronDown size={14} className={open ? "rotate-180" : ""} />
+        </button>
+      )}
+    </div>
+  );
+}
+
+function MenuSearch({ onPick }: { onPick: () => void }) {
+  const [query, setQuery] = useState("");
+  const navigate = useNavigate();
+
+  const search = () => {
+    if (!query.trim()) return;
+    navigate(`/search?q=${encodeURIComponent(query.trim())}`);
+    onPick();
+  };
+
+  return (
+    <div className="flex max-w-md gap-2 border-b border-white/10 py-5">
+      <input
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        onKeyDown={(e) => e.key === "Enter" && search()}
+        placeholder="Search"
+        className="min-w-0 flex-1 rounded bg-white px-3 py-2.5 text-sm text-black"
+      />
+      <button type="button" onClick={search} className="rounded bg-[#d71920] px-4 text-sm font-bold text-white">
+        Search
+      </button>
+    </div>
+  );
+}
+function MegaMenu({ onPick }: { onPick: () => void }) {
+  return (
+    <div className="absolute inset-x-0 top-full z-50 max-h-[82vh] overflow-y-auto border-t-[3px] border-[#e0242b] bg-gradient-to-b from-[#1c1c1f] to-[#0d0d0f] text-white shadow-2xl">
+      <div className="pt-container pb-6">
+        <MenuSearch onPick={onPick} />
+        <div className="grid grid-cols-2 items-start gap-x-6 gap-y-7 py-6 md:grid-cols-3 lg:grid-cols-5">
+          {megaMenuColumns.map((column) => (
+            <MegaColumn key={column.title} column={column} onPick={onPick} />
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-6 border-t border-white/15 pt-4 text-[12px] text-gray-400">
+          <Link to="/signup" onClick={onPick}>Sign Up</Link>
+          <Link to="/about-us" onClick={onPick}>About Us</Link>
+          <Link to="/Privacy" onClick={onPick}>Privacy Policy</Link>
+          <Link to="/terms" onClick={onPick}>Terms of Use</Link>
+        </div>
+      </div>
+    </div>
+  );
+}
 export function MarketsTicker() {
   const [cards, setCards] = useState<TickerCard[]>([]);
   const [showSecurities, setShowSecurities] = useState(false);
@@ -390,122 +473,7 @@ export function MarketsTicker() {
         </div>
       </div>
 
-      {/* Mega menu */}
-      {showSecurities && (
-        <div
-          role="navigation"
-          aria-label="Site menu"
-          className="absolute inset-x-0 top-full z-50 max-h-[82vh] overflow-y-auto overscroll-contain border-t-2 border-b-2 border-[#ED1C24] bg-black pb-6 text-white shadow-2xl"
-        >
-          <div className="pt-container">
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/15 bg-black py-3 lg:hidden">
-              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-white">
-                Sections &amp; Markets
-              </span>
-              <button
-                type="button"
-                onClick={closeMenu}
-                className="rounded border border-white/25 px-2.5 py-1 text-[11px] font-semibold text-gray-200 hover:border-white hover:text-white"
-              >
-                Close &times;
-              </button>
-            </div>
-            <div className="grid grid-cols-1 gap-x-6 gap-y-6 py-5 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-8 sm:py-8 lg:grid-cols-6">
-              {/* Link columns */}
-
-              {megaMenuColumns.map((column) => (
-                <div key={column.title} className="min-w-0">
-                  <h4 className="border-b border-white/15 pb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#ED1C24]">
-                    {column.title}
-                  </h4>
-
-                  <ul className="mt-4 space-y-2.5">
-                    {column.links.map((link) => (
-                      <li key={link.label}>
-                        <Link
-                          to={link.path}
-                          onClick={closeMenu}
-                          className="text-[13px] font-medium text-gray-300 underline-offset-4 transition-colors hover:text-white hover:underline"
-                        >
-                          {link.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-
-              {/* Featured story (first Markets story from your data) */}
-
-              {marketArticles[0] && (
-                <div className="col-span-full min-w-0 border-t border-white/15 pt-4">
-                  <h4 className="border-b border-white/15 pb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#ED1C24]">
-                    Featured
-                  </h4>
-
-                  <Link
-                    to={`/article/${marketArticles[0].id}`}
-                    onClick={closeMenu}
-                    className="group mt-4 block"
-                  >
-                    <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-gray-400">
-                      {marketArticles[0].category}
-                    </span>
-
-                    <span className="mt-1.5 block font-serif text-[17px] font-bold leading-[1.25] text-white group-hover:underline">
-                      {marketArticles[0].title}
-                    </span>
-
-                    <span className="mt-2 line-clamp-3 block text-[12px] leading-[1.5] text-gray-400">
-                      {marketArticles[0].dek}
-                    </span>
-
-                    <span className="mt-3 inline-block border-b border-white/50 pb-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
-                      Read the post →
-                    </span>
-                  </Link>
-                </div>
-              )}
-            </div>
-
-            {/* Utility row */}
-
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/15 py-4">
-              <Link
-                to="/signup"
-                onClick={closeMenu}
-                className="text-[12px] font-semibold text-white underline-offset-4 hover:underline"
-              >
-                Sign Up
-              </Link>
-
-              <Link
-                to="/magazine"
-                onClick={closeMenu}
-                className="text-[12px] text-gray-400 underline-offset-4 hover:text-white hover:underline"
-              >
-                Digital Edition
-              </Link>
-
-              <Link
-                to="/Privacy"
-                onClick={closeMenu}
-                className="text-[12px] text-gray-400 underline-offset-4 hover:text-white hover:underline"
-              >
-                Privacy Policy
-              </Link>
-
-              <Link
-                to="/terms"
-                onClick={closeMenu}
-                className="text-[12px] text-gray-400 underline-offset-4 hover:text-white hover:underline"
-              >
-                Terms of Use
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
+            {showSecurities && <MegaMenu onPick={closeMenu} />}
     </div>
   );
 }
