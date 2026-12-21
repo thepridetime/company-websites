@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
 import {
   TrendingUp,
   TrendingDown,
@@ -32,53 +32,47 @@ function parseChange(value: unknown): number | null {
 const marketTab = (tab: string) =>
   `/markets?tab=${encodeURIComponent(tab)}`;
 
-/* Bloomberg-style mega-menu columns. */
-const megaMenuColumns = [
-  {
-    title: "Markets",
-    links: [
-      { label: "Global Economy and Finance", path: marketTab("Global Economy and Finance") },
-      { label: "Energy Markets", path: marketTab("Energy") },
-      { label: "AI and Cloud Infrastructure", path: marketTab("AI and Cloud Infrastructure") },
-      { label: "Corporate", path: marketTab("Corporate") },
-    ],
-  },
-  {
-    title: "Industries",
-    links: [
-      { label: "Technology", path: "/technology" },
-      { label: "Cybersecurity", path: "/cybersecurity" },
-      { label: "Energy", path: "/energy" },
-      { label: "Healthcare", path: "/healthcare" },
-      { label: "Manufacturing", path: "/manufacturing" },
-      { label: "Smart Cities", path: "/smart-cities" },
-      { label: "Supply Chain", path: "/supply-chain" },
-      { label: "Consumer and Retail", path: "/consumer-retail" },
-    ],
-  },
-  {
-    title: "Business and Leadership",
-    links: [
-      { label: "Business News", path: "/business-news" },
-      { label: "International Business", path: "/international-news" },
-      { label: "Startup Success", path: "/startup-success" },
-      { label: "CEO Spotlight", path: "/ceospotlight" },
-      { label: "Leadership and Governance", path: "/leadership-governance" },
-      { label: "Mergers and Acquisitions", path: "/mergers-acquisitions" },
-    ],
-  },
-  {
-    title: "Insights",
-    links: [
-      { label: "Innovation", path: "/innovation" },
-      { label: "Sustainability and ESG", path: "/sustainability-esg" },
-      { label: "World and Geopolitics", path: "/world" },
-      { label: "White House Watch", path: "/white-house-watch" },
-      { label: "Magazines", path: "/magazine" },
-    ],
-  },
-];
+/* A topic without its own page opens /topic/<name>. */
+const t = (label: string, path = `/topic/${encodeURIComponent(label)}`) => ({ label, path });
 
+const megaMenuColumns = [
+  { title: "Home", links: [t("Top Stories"), t("Latest"), t("Trending"), t("Editor’s Picks")] },
+  { title: "World", links: [
+    t("Global News", "/international-news"), t("Politics"), t("Geopolitics", "/world"),
+    t("Regions"), t("Climate"), t("ESG", "/sustainability-esg"),
+    t("White House Watch", "/white-house-watch"),
+  ] },
+  { title: "Business", links: [
+    t("Business News", "/business-news"), t("Global Economy", marketTab("Global Economy and Finance")),
+    t("Markets", "/markets"), t("Energy Markets", marketTab("Energy")),
+    t("Startups", "/startup-success"), t("Corporate", marketTab("Corporate")),
+    t("Investment"), t("M&A", "/mergers-acquisitions"),
+    t("International", "/international-news"),
+  ] },
+  { title: "Technology", links: [
+    t("Tech News", "/technology"), t("AI & Cloud", marketTab("AI and Cloud Infrastructure")),
+    t("IT"), t("Cybersecurity", "/cybersecurity"), t("Software"),
+    t("Innovation", "/innovation"), t("Science"),
+  ] },
+  { title: "Industry", links: [
+    t("Manufacturing", "/manufacturing"), t("Healthcare", "/healthcare"), t("Automotive"),
+    t("Energy", "/energy"), t("Infrastructure"), t("Supply Chain", "/supply-chain"),
+    t("Smart Cities", "/smart-cities"), t("Retail", "/consumer-retail"), t("More Industries"),
+  ] },
+  { title: "Leaders", links: [
+    t("CEOs", "/ceospotlight"), t("Founders"), t("Interviews"), t("Women Leaders"),
+    t("Young Achievers"), t("Profiles"), t("Governance", "/leadership-governance"),
+  ] },
+  { title: "Magazine", links: [
+    t("Latest Issue", "/magazine#latest-issue"), t("Cover Stories", "/cover-stories"),
+    t("Special Editions", "/magazine#all-editions"), t("Archive", "/magazine#all-editions"),
+  ] },
+  { title: "Lifestyle", links: [t("Health"), t("Travel"), t("Fashion"), t("Culture"), t("Entertainment"), t("Education")] },
+  { title: "Books & Stories", links: [t("Books"), t("Authors"), t("Reviews"), t("Biographies"), t("Inspiring Stories")] },
+  { title: "Opinion", links: [t("Editorial"), t("Expert Columns"), t("Analysis"), t("Research"), t("Case Studies")] },
+  { title: "Media", links: [t("Videos"), t("Podcasts"), t("Events"), t("Awards")] },
+  { title: "About", links: [t("About Us", "/about-us"), t("Editorial Policy"), t("Advertise", "/advertise"), t("Write for Us"), t("Contact")] },
+];
 export function MarketsTicker() {
   const [cards, setCards] = useState<TickerCard[]>([]);
   const [showSecurities, setShowSecurities] = useState(false);
@@ -416,7 +410,7 @@ export function MarketsTicker() {
                 Close &times;
               </button>
             </div>
-            <div className="grid grid-cols-1 gap-x-6 gap-y-6 py-5 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-8 sm:py-8 lg:grid-cols-5">
+            <div className="grid grid-cols-1 gap-x-6 gap-y-6 py-5 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-8 sm:py-8 lg:grid-cols-6">
               {/* Link columns */}
 
               {megaMenuColumns.map((column) => (
@@ -444,7 +438,7 @@ export function MarketsTicker() {
               {/* Featured story (first Markets story from your data) */}
 
               {marketArticles[0] && (
-                <div className="col-span-2 min-w-0 lg:col-span-1 lg:border-l lg:border-white/15 lg:pl-8">
+                <div className="col-span-full min-w-0 border-t border-white/15 pt-4">
                   <h4 className="border-b border-white/15 pb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#ED1C24]">
                     Featured
                   </h4>
@@ -911,6 +905,15 @@ export function MarketsPage() {
           </p>
         </div>
       </div>
+    </main>
+  );
+}
+export function TopicPage() {
+  const { name } = useParams();
+  return (
+    <main className="pt-container min-h-[50vh] py-8">
+      <h1 className="border-t-[3px] border-[#d71920] pt-4 font-serif text-[32px] font-bold">{name}</h1>
+      <p className="mt-2 text-sm text-gray-500">Stories coming soon.</p>
     </main>
   );
 }

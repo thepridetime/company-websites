@@ -4,7 +4,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 import { AuthProvider } from "./context/AuthContext";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
-import { MarketsTicker } from "./components/MarketsTicker";
+import { MarketsTicker, TopicPage } from "./components/MarketsTicker";
 import { PageLayout } from "./components/PageLayout";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { RouteAdScripts } from "./components/RouteAdScripts";
@@ -760,11 +760,11 @@ export default function App() {
               404 CATCH-ALL (NOT FOUND)
               ================================================== */}
 
-          <Route
-            path="*"
+                  <Route
+            path="/topic/:name"
             element={
               <MagazineLayout>
-                <NotFoundPage />
+                <TopicPage />
               </MagazineLayout>
             }
           />
