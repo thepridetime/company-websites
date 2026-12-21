@@ -1,4 +1,4 @@
-import { ImageWithFallback } from "../figma/ImageWithFallback";
+﻿import { ImageWithFallback } from "../figma/ImageWithFallback";
 import { PrideTimesAd } from "../AdSenseSlots";
 import {
   BookOpen,
@@ -54,6 +54,7 @@ import VineetJoshiImg from "../../../imports/Vineet-Joshi.jpg";
 import BhawnaImg from "../../../imports/Bhawna-Sharma.png";
 import HumphreyKiokoImg from "../../../imports/Humphrey-Kioko.png";
 import SustainableImg from "../../../imports/Sustainable.png";
+import CahyaImg from "../../../imports/Sri-Cahyowati.png";
 /* =========================================================
    SECTION HEADER
    ========================================================= */
@@ -113,6 +114,67 @@ His perspective on entrepreneurship is grounded in execution rather than termino
 
 As artificial intelligence reshapes industries and traditional business models undergo rapid transformation, Faiz sees an opportunity to build stronger bridges between education, technology and enterprise. His larger ambition is to contribute to an ecosystem where institutions develop industry-ready talent, startups gain access to practical growth capabilities, and businesses embrace technology as a strategic advantage.
 For Faiz Anwer, the future of business is not about choosing between marketing, technology or entrepreneurship. It is about understanding how all three work together to create meaningful growth.
+`,
+  },
+    {
+    id: 19,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline: "SRI CAHYOWATI (CAHYA): THE WOMAN BEHIND REJIH – TRANSFORMING LOCAL WISDOM INTO GLOBAL OPPORTUNITIES",
+    dek: "Founder & CEO of PT REJIH",
+    image: CahyaImg,
+    images: [CahyaImg],
+    premium: false,
+    category: "Business",
+    author: "The Pride Times Editorial Desk",
+    readTime: "3 min read",
+    content: `
+Purworejo, Central Java, Indonesia
+1. The Beginning of REJIH
+Sri Cahyowati, widely known as Cahya, is the Founder and CEO of PT REJIH, an Indonesian food business established on November 18, 2022, in Purworejo, Central Java, Indonesia.
+The name REJIH is inspired by the Javanese expression Jembar Rejekine, meaning May prosperity spread as wide as the ocean.
+This name carries a heartfelt hope for abundant blessings, expanding opportunities, and a prosperous future. Like the vast ocean, REJIH aspires to grow, reach wider markets, and bring the richness of Indonesian local wisdom to the world.
+REJIH was founded with a vision to transform local ingredients and traditional knowledge into innovative, valuable, and competitive food products.
+Its tagline, Transforming Local Wisdom into Global Products, reflects the company's commitment to developing local potential into products that can reach wider markets, including international markets.
+2. The Journey of a Woman Entrepreneur
+Building a business is never an easy journey. As a woman entrepreneur, Cahya believes that courage, determination, patience, and continuous learning are essential to developing a business.
+Her journey with REJIH has involved various challenges, from developing product ideas and maintaining product quality to improving production processes and introducing the brand to consumers.
+For Cahya, challenges are not reasons to give up. Instead, they are opportunities to learn, grow, and become stronger.
+She believes that women have great potential to become independent entrepreneurs, create economic opportunities, and contribute positively to their communities.
+Her entrepreneurial journey carries an important message: we do not have to wait until everything is perfect to begin. What matters is having the courage to take the first step and the determination to keep moving forward.
+3. Product Innovation: Transforming Local Ingredients into Valuable Food Products
+One of REJIH's main areas of innovation is the development of food products using local ingredients, especially moringa leaves (Moringa oleifera).
+REJIH processes moringa leaves into several products, including:
+
+Moringa herbal tea
+Moringa powder
+Moringa capsules
+Moringa candy
+
+Through creative processing, REJIH aims to introduce moringa in practical and appealing forms while creating added value from this local plant.
+Beyond moringa, REJIH also explores the potential of other local ingredients, including jackfruit, bananas, and coconut.
+Its other products include:
+Jackfruit cookies
+Jackfruit chips
+Coconut Serundeng Cookies made with banana flour
+Other innovative banana-based food products
+One distinctive product is Coconut Serundeng Cookies, which combines the flavor of coconut serundeng with banana flour as an ingredient. This product reflects REJIH's creativity in utilizing local food resources and developing new flavors.
+By using these ingredients, REJIH seeks to create distinctive Indonesian food products that combine local identity with creative product development.
+4. Growing Through Challenges and Continuous Improvement
+REJIH continues to develop its production capabilities. Some production processes are still carried out manually, using simple equipment such as a chopper to process dried moringa leaves and jackfruit.
+Although the business is still developing its production facilities, Cahya remains committed to improving product quality, packaging, production efficiency, and market reach.
+She believes that business development is a gradual process. Every improvement, no matter how small, is an important step toward building a stronger and more sustainable enterprise.
+For her, success is not achieved overnight. It requires consistency, hard work, creativity, and the willingness to keep learning.
+5. Vision: Bringing Indonesian Local Wisdom to the World
+Cahya hopes that REJIH will continue to grow as an Indonesian brand that brings local wisdom to a wider market.
+Her ambition is to demonstrate that local ingredients and traditional knowledge can become the foundation for modern, innovative, and competitive food products.
+REJIH's vision goes beyond developing products. It is also about creating opportunities, appreciating local resources, and showing that products originating from local communities can have a place in the global market.
+Inspired by its name, Jembar Rejekine, REJIH hopes that its opportunities, blessings, and positive impact will continue to expand as wide as the ocean.
+6. A Message to Women Entrepreneurs
+Do not be afraid to start small. Every great journey begins with a first step.
+Keep learning, stay creative, and have the courage to face challenges. Believe in the value of what you create.
+Our local resources have enormous potential. With hard work, innovation, and consistency, we can transform local wisdom into valuable products and opportunities that reach the world.
+Success is not only about how far we go, but also about how many opportunities we can create along the way.
 `,
   },
   {
@@ -2253,7 +2315,8 @@ export function MagazinePage() {
                       .filter(Boolean)
                       .map((line: string, i: number) => {
                         const isHeading =
-                          line === line.toUpperCase() && /[A-Z]/.test(line) && line.length < 70;
+  (line === line.toUpperCase() && /[A-Z]/.test(line) && line.length < 70) ||
+  /^\d+\.\s/.test(line);
                         const isQuote = line.startsWith('"');
 
                         if (isHeading)
@@ -2261,6 +2324,7 @@ export function MagazinePage() {
                             <h2 key={i} className="mb-3 mt-8 font-sans text-[19px] font-bold leading-tight tracking-tight text-black md:text-[21px]">
                               {line}
                             </h2>
+                            
                           );
 
                         if (isQuote)
