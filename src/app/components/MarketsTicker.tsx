@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router";
+import { Link,  useParams, useSearchParams } from "react-router";
 import {
   TrendingUp,
   TrendingDown,
@@ -140,7 +140,7 @@ function MegaMenu({ onPick }: { onPick: () => void }) {
   return (
     <div className="absolute inset-x-0 top-full z-50 max-h-[82vh] overflow-y-auto border-t-[3px] border-[#e0242b] bg-gradient-to-b from-[#1c1c1f] to-[#0d0d0f] text-white shadow-2xl">
       <div className="pt-container pb-6">
-        <MenuSearch onPick={onPick} />
+      
         <div className="grid grid-cols-2 items-start gap-x-6 gap-y-7 py-6 md:grid-cols-3 lg:grid-cols-5">
           {megaMenuColumns.map((column) => (
             <MegaColumn key={column.title} column={column} onPick={onPick} />
