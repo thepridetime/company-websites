@@ -1,4 +1,4 @@
-import { ImageWithFallback } from "../figma/ImageWithFallback";
+﻿import { ImageWithFallback } from "../figma/ImageWithFallback";
 import { PrideTimesAd } from "../AdSenseSlots";
 import {
   BookOpen,
@@ -53,6 +53,7 @@ import BhawnaImg from "../../../imports/Bhawna-Sharma.png";
 import HumphreyKiokoImg from "../../../imports/Humphrey-Kioko.png";
 import SustainableImg from "../../../imports/Sustainable.png";
 import CahyaImg from "../../../imports/Sri-Cahyowati.png";
+import TepiImg from "../../../imports/Tepi-AI.png";
 /* =========================================================
    SECTION HEADER
    ========================================================= */
@@ -114,6 +115,118 @@ As artificial intelligence reshapes industries and traditional business models u
 For Faiz Anwer, the future of business is not about choosing between marketing, technology or entrepreneurship. It is about understanding how all three work together to create meaningful growth.
 `,
   },
+  {
+    id: 20,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline: "Tepi AI: Building a Smarter Ecosystem for Startups, Founders and the Future of Innovation",
+    dek: "Connecting ideas, intelligence, opportunities and the people building tomorrow's businesses.",
+    image: TepiImg,
+    images: [TepiImg],
+    premium: false,
+    category: "Technology",
+    author: "The Pride Times Editorial Desk",
+    readTime: "3 min read",
+    websiteUrl: "https://www.tepiai.com",
+    websiteLabel: "Visit Tepi AI",
+    content: `
+The startup ecosystem is growing rapidly. Every day, new businesses emerge, founders explore unconventional ideas, investors search for promising ventures, and opportunities open up across industries. Yet, despite this growth, discovering the right information, connecting with the right people, and identifying the right opportunities remain significant challenges.
+
+This is where Tepi AI aims to make a difference.
+
+Tepi AI, short for Transforming Education and Progress Initiative AI, is evolving into a startup intelligence and opportunity network designed to bring together the information, people, and opportunities that drive entrepreneurship forward.
+
+Beyond Information: Making Startup Intelligence Actionable
+
+For an early-stage founder, building a startup involves much more than developing a product. It requires understanding the market, tracking industry developments, discovering funding opportunities, finding accelerators, connecting with mentors, and identifying potential investors.
+
+However, this information is often scattered across multiple platforms, newsletters, websites, communities, and social media channels.
+
+Tepi AI aims to simplify this experience by creating a connected ecosystem where founders can discover relevant intelligence and turn that knowledge into meaningful action.
+
+Its focus extends across several important areas:
+
+- Startup and business news
+- Artificial intelligence and emerging technologies
+- Venture capital and investment developments
+- Grants, funding opportunities and government initiatives
+- Startup competitions, accelerators and incubators
+- Founder stories, insights and market developments
+
+The objective is not simply to share information. It is to help founders understand what is happening, why it matters, and what they can do next.
+
+Four Pillars Driving the Tepi AI Vision
+
+Tepi AI's evolving model revolves around four interconnected pillars.
+
+1. Tepi Intelligence
+
+Knowledge is the foundation of better decisions. Through startup news, industry analysis, curated opportunities, and research-driven content, Tepi Intelligence aims to help entrepreneurs stay informed about developments that could influence their businesses.
+
+2. Tepi Network
+
+Entrepreneurship becomes easier when the right people find each other. Tepi Network aims to bring founders, investors, mentors, and ecosystem participants into a connected environment where they can discover relevant profiles and build meaningful professional relationships.
+
+3. Tepi Opportunities
+
+Finding opportunities at the right time can significantly influence a startup's journey. Tepi Opportunities focuses on making funding programmes, grants, startup competitions, partnerships, accelerators, and other relevant opportunities easier to discover.
+
+4. Tepi Connections
+
+Information and discovery should lead somewhere. Tepi AI envisions facilitating relevant introductions and connections between founders, investors, and organisations based on their interests, requirements, and current objectives.
+
+Together, these pillars are intended to create a journey from discovering information to identifying opportunities and building meaningful relationships.
+
+Building Around What Founders Actually Need
+
+One of the key ideas behind Tepi AI is that startup profiles should go beyond basic company descriptions.
+
+A founder might be looking for seed funding, a technical co-founder, strategic partnerships, market expansion opportunities, or potential acquisition conversations.
+
+Similarly, an investor might be interested in a particular sector, business model, geographical market, or stage of development.
+
+Tepi AI aims to explore a more dynamic approach to startup discovery by incorporating what founders and investors are actively looking for.
+
+This emphasis on current intent could make the platform more useful than traditional directories where profiles remain static and connections are often difficult to initiate.
+
+Content as the Gateway to a Larger Ecosystem
+
+Tepi AI also recognises the importance of building an audience through valuable content.
+
+Its media and community initiatives are designed to make startup intelligence accessible to founders through multiple channels, including its website, newsletters, social media platforms, and founder communities.
+
+Rather than treating content as an isolated activity, Tepi AI sees it as an entry point into a larger ecosystem.
+
+A founder discovering a funding announcement might also explore similar opportunities. Someone reading about an emerging startup might discover its profile. An investor following industry developments might identify a company worth connecting with.
+
+This creates an opportunity for content, discovery, and networking to reinforce one another.
+
+A Mission Rooted in Making Innovation More Accessible
+
+Tepi AI's journey is rooted in a broader belief: access to knowledge and opportunities should not be limited to people who already have the right networks.
+
+Whether someone is building their first startup, exploring entrepreneurship, searching for funding, or looking to invest in promising businesses, access to relevant information and meaningful connections can make a difference.
+
+The platform aims to make the startup ecosystem more accessible, discoverable, and connected.
+
+The Road Ahead
+
+Building a connected startup ecosystem is an ambitious undertaking. It requires trust, relevant information, an active community, strong partnerships, and a platform that continuously creates value for its participants.
+
+Tepi AI is working towards bringing these elements together.
+
+Its long-term vision is to become a place where founders do not just read about opportunities but discover the people, resources, and connections that help them pursue those opportunities.
+
+Because building a startup is not just about having a great idea.
+
+It is about having the right information, meeting the right people, and knowing which opportunity to pursue next.
+
+Tepi AI is building towards a future where intelligence leads to opportunities, and opportunities lead to meaningful connections.
+
+Discover more at "www.tepiai.com" (https://www.tepiai.com).
+`,
+  },
+
   {
     id: 19,
     month: "December 2026",
