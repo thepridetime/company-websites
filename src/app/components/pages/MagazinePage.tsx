@@ -1,4 +1,4 @@
-﻿import { ImageWithFallback } from "../figma/ImageWithFallback";
+import { ImageWithFallback } from "../figma/ImageWithFallback";
 import { PrideTimesAd } from "../AdSenseSlots";
 import {
   BookOpen,
@@ -54,6 +54,8 @@ import HumphreyKiokoImg from "../../../imports/Humphrey-Kioko.png";
 import SustainableImg from "../../../imports/Sustainable.png";
 import CahyaImg from "../../../imports/Sri-Cahyowati.png";
 import TepiImg from "../../../imports/Tepi-AI.png";
+import SriHariKolusuImg from "../../../imports/Sri-Hari-Kolusu.jpg";
+import BandanaBawriImg from "../../../imports/Bandana-Bawri.jpg";
 /* =========================================================
    SECTION HEADER
    ========================================================= */
@@ -88,6 +90,264 @@ function SH({
    ========================================================= */
 
 const Articles = [
+  {
+    id: 21,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline:
+      "From Experience to Innovation: Dr. Sri Hari Kolusu's Journey to Building InnoVibe Mobility and EVcare.AI",
+    dek: "Transforming India's Electric Mobility Ecosystem Through Artificial Intelligence, Technology and Customer-Centric Innovation",
+    image: SriHariKolusuImg,
+    images: [SriHariKolusuImg],
+    premium: false,
+    category: "Technology",
+    author: "Dr. Sri Hari Kolusu",
+    readTime: "8 min read",
+    websiteUrl: "https://evcare.co.in",
+    websiteLabel: "Visit EVcare.AI",
+    content: `
+India's electric mobility revolution is creating opportunities far beyond vehicle manufacturing. As electric vehicle adoption expands, the need for intelligent diagnostics, dependable after-sales services, predictive maintenance and connected mobility solutions is becoming increasingly important.
+
+Recognising this emerging opportunity, Dr. Sri Hari Kolusu embarked on an entrepreneurial journey to build InnoVibe Mobility India Private Limited, an emerging EV technology and service-solutions company with a vision to transform the electric vehicle ownership and after-sales experience through innovation.
+
+His journey is not simply about starting another technology company. It represents years of professional experience, entrepreneurial learning, setbacks, reinvention and a determination to solve practical challenges in India's rapidly evolving mobility ecosystem.
+
+The Entrepreneur Behind the Vision
+
+With more than 25 years of professional experience and over a decade of exposure to entrepreneurship and the startup ecosystem, Sri Hari brings a combination of business understanding, market experience and entrepreneurial ambition to his latest venture.
+
+His entrepreneurial journey began well before InnoVibe Mobility. In 2015, he co-founded OMitra, an earlier startup initiative. Although the venture eventually closed in 2019, the experience provided valuable lessons about business sustainability, customer acquisition, financial discipline and the realities of building a company.
+
+Rather than viewing that experience as an end to his entrepreneurial ambitions, he used it as an opportunity to learn and reinvent himself.
+
+One principle emerged strongly from that journey: successful entrepreneurship is not only about having an innovative idea. It is about identifying a genuine market problem, understanding customers, managing resources and consistently executing a sustainable business model.
+
+That philosophy became the foundation for his next entrepreneurial chapter.
+
+Identifying an Opportunity in India's EV Ecosystem
+
+As Sri Hari engaged with India's growing electric vehicle ecosystem, he observed a significant gap between vehicle adoption and the supporting after-sales infrastructure.
+
+While EV manufacturers were introducing new models and expanding their markets, customers and service providers continued to face challenges involving vehicle diagnostics, maintenance, technical information, service availability and customer support.
+
+The industry needed more than electric vehicles. It needed an intelligent, connected and organised service ecosystem.
+
+This observation inspired the creation of InnoVibe Mobility India Private Limited, incorporated in August 2025 in Visakhapatnam, Andhra Pradesh.
+
+The company's mission is to develop technology-enabled solutions that improve EV ownership, strengthen after-sales operations and support the long-term growth of electric mobility in India.
+
+For Sri Hari, entering the EV industry was a calculated entrepreneurial risk. The opportunity was significant, but developing technology, building partnerships and establishing a reliable service ecosystem required patience, investment and continuous research.
+
+EVcare.AI: Bringing Artificial Intelligence into Electric Vehicle Care
+
+At the centre of InnoVibe Mobility's vision is its flagship initiative, EVcare.AI – AI-Powered EV Care.
+
+EVcare.AI is being developed as an AI-enabled EV intelligence, diagnostics and service-management platform designed to bring greater visibility, intelligence and efficiency to the electric vehicle ecosystem.
+
+The long-term technology vision combines multiple capabilities:
+
+- AI-enabled diagnostics: Developing intelligent systems to support the identification and analysis of potential vehicle issues.
+- Vehicle telemetry: Building connected solutions to collect and interpret relevant vehicle-performance information.
+- Predictive maintenance: Working towards identifying potential maintenance requirements before they develop into major service concerns.
+- Digital service management: Enabling a more organised service experience through digital booking, service workflows and customer support.
+- Technician intelligence: Developing technology-assisted workflows that can help technicians access relevant diagnostic information and service guidance.
+- Multi-brand EV support: Building a scalable approach to support different EV manufacturers and vehicle models.
+
+The initial development focus is on electric two-wheelers and three-wheelers, with the longer-term ambition of expanding into additional EV segments.
+
+Importantly, EVcare.AI is currently progressing through platform development, research and development, and pilot validation. Its mobile applications are ready, while the broader AI-enabled operating system and diagnostic capabilities continue to evolve.
+
+The company's approach is to validate technology through practical trials and real-world operating conditions rather than simply promise capabilities without sufficient evidence.
+
+Building Indigenous EV Technology from Visakhapatnam
+
+One of the distinctive aspects of Sri Hari's entrepreneurial journey is his commitment to building an Indian technology venture from Visakhapatnam.
+
+He believes that emerging startup ecosystems outside India's major metropolitan centres can also develop meaningful deep-tech and mobility innovations.
+
+InnoVibe Mobility is working towards indigenous capabilities in EV telemetry, connected diagnostics, AI-driven vehicle intelligence and service infrastructure.
+
+The company is also pursuing research and development in vehicle communication interfaces and telemetry integration to support its longer-term technology roadmap.
+
+Its intellectual property journey includes published Indian patent application No. 202641072764, titled "A System and Method for Artificial Intelligence-Enabled Electric Vehicle Telemetric Diagnostics and Predictive Maintenance Management."
+
+This reflects the company's focus on developing technology-led solutions for the evolving electric mobility industry.
+
+The Changing Future of Business: AI, Customers and Innovation
+
+Sri Hari believes that artificial intelligence will fundamentally change how businesses operate, compete and deliver value.
+
+However, he sees AI not merely as a technology trend but as a practical business enabler.
+
+According to him, the real opportunity lies in applying AI to solve problems that businesses and customers have experienced for years.
+
+Customer expectations are also changing rapidly. Today's customers expect convenience, transparency, faster responses, competitive pricing and dependable after-sales support.
+
+In the EV sector, customers are not purchasing only a vehicle. They are investing in an ownership experience that includes charging, battery confidence, maintenance, diagnostics and long-term service availability.
+
+This changing mindset creates opportunities for companies that can combine technology with strong operational execution.
+
+Sri Hari believes future-ready businesses must focus on five fundamentals: understanding customers, adopting relevant technology, continuous innovation, building trust and maintaining financial discipline.
+
+His philosophy is straightforward: "Innovation creates opportunities, but execution creates sustainable businesses."
+
+Challenges, Learning and the Road Ahead
+
+Building a technology startup in an emerging industry comes with challenges.
+
+Developing reliable technology, accessing specialised talent, managing research and development costs, establishing partnerships and achieving commercial scalability require consistent effort.
+
+Sri Hari believes that entrepreneurs must learn to balance ambition with financial discipline.
+
+He also emphasises that partnerships should deliver measurable value and that technology development must remain closely connected to customer requirements.
+
+For InnoVibe Mobility, the immediate priorities are to advance EVcare.AI development, strengthen its telemetry and diagnostic capabilities, validate solutions through EV trials, and build relationships across the EV manufacturing, fleet and service ecosystems.
+
+The Vision: Making EVcare.AI a National Mobility Intelligence Platform
+
+Looking ahead, Sri Hari's ambition is to establish InnoVibe Mobility as a recognised Indian EV technology and after-sales service company.
+
+His long-term vision is to build EVcare.AI into a scalable platform capable of supporting multiple EV brands, service networks, fleet operators and customers across India.
+
+Beyond business growth, he wants the company to contribute to indigenous technology development, create employment opportunities and strengthen India's electric mobility infrastructure.
+
+He believes that the next generation of mobility companies will be defined not only by the vehicles they support but also by the intelligence, services and customer experiences they build around them.
+
+A Message to Aspiring Entrepreneurs
+
+Reflecting on his entrepreneurial journey, Sri Hari shares a message for aspiring founders:
+
+"Do not wait for the perfect time, perfect idea or perfect resources. Start by identifying a genuine problem. Listen to customers, learn from your experiences, validate your solutions and maintain financial discipline. Every entrepreneurial experience, including failure, can teach you something valuable. What matters is how you apply those lessons to what you build next."
+
+From his early entrepreneurial experience to establishing InnoVibe Mobility, Sri Hari's journey demonstrates the importance of reinvention and purposeful innovation.
+
+As India advances towards an electric and intelligent mobility future, his mission is clear: to build technology that makes EV ownership smarter, service more reliable and mobility more sustainable.
+
+InnoVibe Mobility is being built with a national ambition, rooted in Visakhapatnam. And EVcare.AI represents its vision of bringing intelligence, innovation and better care to India's electric vehicle ecosystem.
+
+Company Profile:
+- Company: InnoVibe Mobility India Private Limited
+- Founder & CEO: Dr. Sri Hari Kolusu
+- Flagship Initiative: EVcare.AI – AI-Powered EV Care
+- Headquarters: Visakhapatnam, Andhra Pradesh, India
+- Sector: Electric Mobility | Artificial Intelligence | DeepTech | IoT | EV Diagnostics | Predictive Maintenance
+- Website: https://evcare.co.in | Email: info@innovibemobility.com
+`,
+  },
+  {
+    id: 22,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline:
+      "Koyalanchal Multi Solutions Private Limited (KMS): Building Businesses for a Stronger Tomorrow",
+    dek: "Bandana Bawri, Founding Managing Director, KMS Pvt. Ltd. — Growth, Technology & Franchise Expansion from Dhanbad",
+    image: BandanaBawriImg,
+    images: [BandanaBawriImg],
+    premium: false,
+    category: "Business",
+    author: "The Pride Times Editorial Desk",
+    readTime: "7 min read",
+    content: `
+About Us
+
+Koyalanchal Multi Solutions Private Limited (KMS) is a growth and technology partner based in Dhanbad, Jharkhand. We help startups, MSMEs and institutions grow through four core services: outsourced sales, business development and consulting, technology and AI solutions, and franchise expansion.
+
+CIN: U46909JH2026PTC028971
+
+Our Vision
+
+To be the most trusted growth and technology partner from the Koyalanchal region, helping startups and businesses across India and abroad grow, while creating employment and building a platform where our youth can learn, grow and lead positive change in society.
+
+Our Mission
+
+Our mission is to help organisations grow and to uplift our community:
+- Practical business advice: Clear guidance that helps startups, MSMEs and institutions plan, improve processes and scale.
+- Meaningful employment: Giving local youth the skills, exposure and opportunities to build successful careers.
+- A workplace for change: People are encouraged to bring new ideas, take ownership and create real change for society.
+- Integrity first: Conducting business with integrity and transparency, and building long-term relationships.
+
+Our Leadership
+
+Bandana Bawri is the Founding Managing Director of KMS. She is a corporate growth specialist based in Dhanbad, with expertise in business development, franchise expansion and go-to-market strategy.
+- More than 10 years of corporate experience
+- Former professional at KPMG, one of the Big Four professional services firms
+- MBA from IIT (ISM) Dhanbad
+- A Dhanbad-based entrepreneur who brings big-firm experience to local businesses
+
+Founder's Story: The Sweetest Kind of Work
+
+Sometimes, a dream takes years to find its name.
+
+After Class 10, I chose Commerce. I didn't fully understand its scope then. I only knew one thing: I wanted to excel.
+
+I still remember my first introduction class. It was a big hall in a new school, full of unfamiliar faces. One by one, we were called on stage to introduce ourselves. I was terribly nervous.
+
+Many students confidently said, "I want to become a CA." A few said, "I want to become a businessman." Then it was my turn. I walked up and said, "I want to become a businessman."
+
+Looking back, I smile at that answer. At that age, I wasn't even sure "businesswoman" was a word. My world was made of what I had seen, heard and read, and almost every business story I knew was about a man.
+
+The Question That Stayed With Me
+
+Growing up, one question kept returning to me. There are many ways to earn money, but is there work that brings happiness and satisfaction along with it?
+
+I would picture the faces of people who seemed happiest to me. The one who always stood out was the owner of a sweet shop in our neighbourhood. He was the most content person I knew.
+
+One day, I gathered the courage to ask him why. His answer is the most beautiful thing I have ever heard.
+
+"We share in everyone's happiness," he said. "Every achievement, every celebration in someone's life comes through our shop. We toil hard to make these sweets. When people enjoy them, I know I have added a little happiness to their lives. Without even knowing it, we become part of their celebrations."
+
+I carried those words with me for years.
+
+From FirstBloom to KMS
+
+I went on to the corporate world. I learned, worked, made mistakes and grew. Slowly, I began to understand business from a completely different perspective. But a childhood thought never left me: one day, I would build something of my own.
+
+When I finally took my first step into entrepreneurship, I named it FirstBloom. For me, it meant something deeply personal: the first time I bloomed.
+
+Today, that journey has grown into Koyalanchal Multi Solutions Private Limited, registered in Dhanbad, Jharkhand. And today, I can finally say it with confidence: I am a businesswoman.
+
+Our Purpose: Creating Value Behind Every Milestone
+
+That conversation shaped the philosophy of Koyalanchal Multi Solutions. Like the sweet shop owner who quietly contributes to every celebration, KMS works behind the scenes so that our clients can focus on what they do best. We take on the complex work of growth: building sales pipelines, shaping business strategy, delivering technology and AI solutions, and taking brands to new cities through franchising.
+
+Our success is measured by our clients' success. Every new customer won, every market entered and every outlet opened is a milestone we are proud to have supported. We see ourselves as a long-term partner in each client's journey, and as the bridge that connects businesses with the customers, partners and opportunities they need to grow.
+
+From a young girl who wasn't sure "businesswoman" was a word, to the founder of her own company, life has come a long way. But this is not the destination. It is only the beginning. There is much more to learn, build and achieve.
+
+Perhaps that is what growth really means: you keep blooming, one chapter at a time.
+
+Come, be part of our journey, and help us spread a little more happiness.
+
+— Bandana Bawri, Founding Managing Director, Koyalanchal Multi Solutions Private Limited
+
+What We Offer
+
+KMS helps businesses grow in four ways:
+
+1. Outsourced Sales Team
+For businesses that struggle to build a sales team, KMS becomes their sales team, so they can focus on their product.
+- Client acquisition: Lead generation, outreach campaigns, sales calls and meetings, and a steady pipeline of qualified clients.
+- Revenue generation: Converting leads into paying customers and growing repeat business.
+- Sales strategy: Target market planning, pitch development and pricing support.
+
+2. Business Development and Consulting
+- Business development: Market research, growth strategy, partnerships and expansion planning to grow into new markets.
+- Management consulting: Business planning, process improvement and organisational development to run the business better.
+
+3. Technical Support and Digital Solutions
+- Website development: Business websites and landing pages, plus hosting and maintenance.
+- App development: Android, iOS and web applications built to each client's needs.
+- AI solutions: AI chatbots, workflow automation, AI-powered tools, data analytics and AI adoption consulting.
+- IT support: System integration, cloud setup, data management and ongoing technical support.
+
+4. Franchise Development and Expansion
+KMS helps brands expand to new cities through franchising, without building every outlet themselves.
+- Franchise model setup: Assessing whether a business can be franchised, and designing the model, fee structure and partner requirements.
+- Franchise partner acquisition: Finding, screening and onboarding the right franchise owners.
+- Franchise sales and marketing: Promoting the franchise opportunity and handling enquiries through to closing.
+- Launch and support: Helping new partners set up, train their staff and start operations smoothly.
+`,
+  },
 
   {
     id: 1,
@@ -1313,32 +1573,10 @@ export function MagazinePage() {
   }, [selectedArticle]);
 
   return (
-    <div className="w-full px-4 pt-7 pb-8 sm:px-6 lg:px-8 xl:px-10">
-
-
-
-      {/* =====================================================
-          SINGLE UNIFIED MASTHEAD & FILTER BAR
-         ===================================================== */}
-
+    <div className="w-full px-4 pt-5 pb-8 sm:px-6 lg:px-8 xl:px-10">
       <section id="all-editions" className="mb-14 scroll-mt-24">
-        {/* Row 1: Single Unified Masthead */}
-        <div className="border-b border-[#E5E7EB] pb-5">
-          <p className="mb-1.5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-[#B91C1C]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#B91C1C]" />
-            The Pride Times · Global Edition
-          </p>
-          <h1 className="font-serif text-3xl font-bold leading-tight tracking-tight text-[#111111] sm:text-4xl">
-            Magazine &amp; Special Reports
-          </h1>
-          <p className="mt-1.5 text-sm text-gray-600">
-            Flagship editions, investigative intelligence, and executive
-            interviews.
-          </p>
-        </div>
-
-        {/* Row 2: Filter Bar directly above the covers */}
-        <div className="flex flex-wrap items-center gap-2 pt-4 pb-6">
+        {/* Filter Bar directly above the covers */}
+        <div className="flex flex-wrap items-center gap-2 pb-6">
           {[
             { label: "All", value: "All Editions" },
             { label: "Business", value: "Business" },
