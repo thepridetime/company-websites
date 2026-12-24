@@ -58,6 +58,7 @@ import SriHariKolusuImg from "../../../imports/Sri-Hari-Kolusu.jpg";
 import BandanaBawriImg from "../../../imports/Bandana-Bawri.jpg";
 import MuskaanGoyalImg from "../../../imports/Muskaan-Goyal.jpg";
 import SumanPandeyImg from "../../../imports/Suman-Pandey.jpg";
+import ReshamYadavImg from "../../../imports/Resham-Yadav.jpg";
 /* =========================================================
    SECTION HEADER
    ========================================================= */
@@ -92,6 +93,59 @@ function SH({
    ========================================================= */
 
 const Articles = [
+  {
+    id: 25,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline:
+      "From Personal Healing to a Life of Purpose: The Inspiring Journey of Resham Yadav",
+    dek: "How a personal search for better health transformed into a mission to make yoga accessible, meaningful and inclusive for everyone — Resham Yogaa, Gurugram",
+    image: ReshamYadavImg,
+    images: [ReshamYadavImg],
+    premium: false,
+    category: "Healthcare",
+    author: "The Pride Times Editorial Desk",
+    readTime: "8 min read",
+    content: `
+Every meaningful journey begins with a moment that changes the way we see life. For Resham Yadav, Founder and Yoga Instructor at Resham Yogaa, that moment came nearly two decades ago when she was searching for relief from frequent and debilitating migraines. What initially appeared to be a personal effort to improve her health gradually developed into a lifelong passion, a professional identity and a mission to help others discover the benefits of mindful living.
+
+Today, Resham Yadav represents a story of determination, personal transformation and entrepreneurial courage. Through Resham Yogaa, based in Gurugram, Haryana, she has created a welcoming wellness community where yoga is not simply a physical activity but an opportunity to develop greater awareness, balance and a healthier relationship with oneself.
+
+A Personal Challenge That Became a Turning Point
+
+Before becoming a professional yoga instructor and entrepreneur, Resham was a homemaker and mother managing her family responsibilities while dealing with recurring migraines. Despite regular medication, the headaches continued to affect her everyday life.
+
+When she attended her first yoga class, her intention was straightforward: she wanted to find relief and improve her well-being. As she continued practising, her migraines improved, and her interest in yoga developed into a deeper appreciation for its contribution to overall wellness. Inspired by her experience, Resham pursued formal yoga training in New Delhi to understand the discipline deeply and share it with others.
+
+The Courage to Build a New Identity
+
+Transitioning from homemaker to professional yoga instructor and entrepreneur was not without challenges. When Resham first expressed her intention to establish a yoga centre, her decision was met with scepticism. Nevertheless, she remained committed to her vision, focusing on developing her skills and creating an environment where students could feel comfortable and supported.
+
+Her journey reflects an important message for women who wish to pursue professional ambitions after years of family responsibilities: a new beginning does not require a perfect starting point. It requires the willingness to take the first step and remain consistent.
+
+Resham Yogaa: Growing Through Trust and Personal Attention
+
+Gradually, word-of-mouth recommendations helped the centre grow into Resham Yogaa. Today, the community includes approximately 80–90 students attending four daily batches, and has welcomed non-resident Indians and international participants from countries including France and Australia.
+
+At Resham Yogaa, individual attention remains central even during group sessions. Before beginning practice, she understands each student's health concerns, physical limitations and personal goals—recognising that yoga should adapt to the individual rather than expecting every individual to practise in the exact same way.
+
+Bringing Traditional Yoga Into Modern Lifestyles
+
+Having worked closely with corporate professionals in fast-paced environments such as Gurugram's Cyber Hub, Resham understands the importance of making wellness realistic and sustainable. Her programmes include Traditional Hatha Yoga, Ashtanga Yoga, therapeutic yoga practices, pranayama, breathing techniques, meditation, mindfulness and Surya Namaskar, as well as sessions for women's wellness (PCOS and menopause), senior citizens, joint mobility, weight management and back and neck discomfort—offered both online and offline.
+
+Adapting Through Challenges and Expanding Reach
+
+During the COVID-19 pandemic, Resham transitioned to online teaching, helping participants maintain continuity in their practice while expanding beyond geographical boundaries. She has also conducted community yoga sessions and participated in International Day of Yoga celebrations.
+
+Looking Ahead: A Legacy Built on Purpose
+
+Looking ahead, Resham hopes to reach a wider community through online platforms while preserving the personal attention and human connection that define Resham Yogaa, and advocates closer collaboration between healthcare professionals and trained yoga practitioners.
+
+"Never stop dreaming, never stop believing in yourself, and never let the timing of someone else's journey define your own. It is never too late to discover your purpose and create a life you are proud of."
+
+— Resham Yadav, Founder & Yoga Instructor, Resham Yogaa | Gurugram, Haryana, India
+`,
+  },
   {
     id: 23,
     month: "December 2026",
