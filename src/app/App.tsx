@@ -258,6 +258,15 @@ export default function App() {
           />
 
           <Route
+            path="/it"
+            element={
+              <MagazineLayout>
+                <TechnologyPage />
+              </MagazineLayout>
+            }
+          />
+
+          <Route
             path="/finance"
             element={
               <MagazineLayout>

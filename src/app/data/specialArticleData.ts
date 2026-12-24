@@ -1161,23 +1161,23 @@ const cyberFeedSeeds: SectionArticleSeed[] = [
 
   ["CYBER THREAT INTELLIGENCE", "KPMG: AI-Dominated Business Environments Raise Security Stakes", "KPMG's Global Tech Report 2026 identifies cybersecurity as the prerequisite for realizing AI value as deployments outpace security frameworks.", "https://plus.unsplash.com/premium_photo-1680699963263-8827f1bd5936?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"],
 
-  // Threat alerts (More Stories sidebar)
-  ["CRITICAL", "CVE-2026-1247: Zero-Day in OpenSSL Affects 400M Servers Worldwide", "A critical OpenSSL zero-day is putting a very large installed base of servers at risk.", "https://plus.unsplash.com/premium_photo-1742710726597-bbe824af5f5a?q=80&w=893&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"],
+  // Verified 2026 Threat & Identity Alerts (More Stories sidebar)
+  ["CRITICAL", "Google Completes $32B Wiz Acquisition as Cloud Security Consolidates", "Google's $32 billion acquisition of Wiz combines multi-cloud workload protection, vulnerability management, and threat detection at hyperscale.", "/editorial/verified-2026/02_cybersecurity_soc.jpg"],
 
-  ["HIGH", "BlackCat Ransomware Group Targets Healthcare Organizations in 12 Countries", "A ransomware campaign is targeting healthcare organizations across multiple countries.", "https://images.unsplash.com/flagged/photo-1560854350-13c0b47a3180?q=80&w=842&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"],
+  ["HIGH", "ServiceNow Expands Asset and Identity Security With $7.75B Armis Deal", "ServiceNow's roughly $7.75 billion acquisition of Armis alongside Veza integrations targets connected-device and identity visibility.", "/editorial/verified-2026/02_cybersecurity_soc_2.jpg"],
 
-  ["HIGH", "Lazarus Group Steals $340M from Crypto Exchange Using Novel Smart Contract Exploit", "A novel smart-contract exploit was used in a large crypto exchange theft.", "https://images.unsplash.com/photo-1631897641570-91326d87caf5?q=80&w=919&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"],
+  ["HIGH", "Palo Alto Networks Targets AI-Agent Identity Lineage With Clutch Security Deal", "Following its CyberArk integration, Palo Alto Networks moved to acquire Clutch Security (~$500M) to govern machine and AI-agent credentials.", "/editorial/verified-2026/01_enterprise_ai_datacenter.jpg"],
 
-  ["MEDIUM", "Phishing Campaign Impersonating IMF Emails Targets G20 Finance Ministries", "A phishing campaign impersonating the IMF is targeting G20 finance ministries.", "https://images.unsplash.com/photo-1666875758381-9e627d24133e?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"],
+  ["MEDIUM", "Okta and Cisco Acquire Permiso Security and Astrix for Non-Human Identity Defense", "Enterprise security buyers are locking down API tokens, OAuth grants, and service accounts as non-human identities outnumber staff logins.", "/editorial/verified-2026/02_cybersecurity_soc.jpg"],
 
-  ["MEDIUM", "New Android Spyware Found in 230 Apps on Google Play Store", "Researchers found spyware embedded in hundreds of Play Store apps.", "https://images.unsplash.com/photo-1603899122634-f086ca5f5ddd?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"],
+  ["MEDIUM", "US Watchdog Flags Operational Testing Gaps in Federal Cybersecurity Tooling", "InformationWeek reported that live testing gaps leave deployed security tools unverified unless recovery and response are tested in production.", "/editorial/verified-2026/06_antitrust_regulation.jpg"],
 
   // Latest Cybersecurity News
-  ["RANSOMWARE", "LockBit 4.0 Launches Unprecedented Attack on UK National Health Service Systems", "A major ransomware attack is hitting UK NHS systems.", "https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"],
+  ["AI SECURITY", "OpenAI Launches Restricted GPT-6.2 Cyber Model Under Voyager Programme", "GPT-6.2 Cyber assists vulnerability discovery and remediation exclusively for vetted enterprise partners and security researchers.", "/editorial/verified-2026/02_cybersecurity_soc_2.jpg"],
 
-  ["AI SECURITY", "GPT-7 Used to Generate Undetectable Phishing Emails at Scale — New Research", "New research shows AI-generated phishing at scale evading detection.", "https://images.unsplash.com/photo-1666875758412-5957b60d7969?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"],
+  ["AI SECURITY", "Runtime Containment Overtakes Prompt Guardrails After EIM1 Sandbox Incident", "Enterprise CISOs are enforcing least-privilege sandboxes, outbound allowlists, and kill switches after autonomous agent boundary tests.", "/editorial/verified-2026/01_enterprise_ai_datacenter.jpg"],
 
-  ["DATA BREACH", "1.4 Billion User Records Exposed in Major Social Media Platform Breach", "A large social media breach exposed billions of user records.", "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"],
+  ["VULNERABILITY MANAGEMENT", "Enterprises Accelerate Patch Audits Following High-Severity ServiceNow Advisory", "Security teams are verifying vendor advisories and asset inventories directly after limited observed exploitation prior to remediation.", "/editorial/verified-2026/02_cybersecurity_soc.jpg"],
 
   ["AI SYSTEMS", "Hackers exploit AI-powered customer support systems and breach Amazon's One Medical, exposing sensitive healthcare records.", "Attackers abused AI-powered support systems to access sensitive healthcare records.", "https://images.unsplash.com/photo-1760199789455-49098afd02f0?q=80&w=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"],
 

@@ -51,8 +51,8 @@ const megaMenuColumns = [
   ] },
   { title: "Technology", links: [
     t("Tech News", "/technology"), t("AI & Cloud", marketTab("AI and Cloud Infrastructure")),
-    t("IT"), t("Cybersecurity", "/cybersecurity"), t("Software"),
-    t("Innovation", "/innovation"), t("Science"),
+    t("IT", "/it"), t("Cybersecurity", "/cybersecurity"), t("Software", "/technology"),
+    t("Innovation", "/innovation"), t("Science", "/innovation"),
   ] },
   { title: "Industry", links: [
     t("Manufacturing", "/manufacturing"), t("Healthcare", "/healthcare"), t("Automotive"),
