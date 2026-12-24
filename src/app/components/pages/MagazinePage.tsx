@@ -1523,7 +1523,7 @@ Daniel firmly believes that artificial intelligence is not here to replace teach
     image: ErikaImg,
     images: [ErikaImg, ErikaImg1, ErikaImg2],
     premium: false,
-    category: "Healthcare",
+    category: "Business",
     author: "The Pride Times Health Desk",
     readTime: "10 min read",
     content: `
@@ -1562,7 +1562,7 @@ The combination of biotechnology, AI and advanced diagnostics could become one o
     image: EyeslImg1,
     images: [EyeslImg1, EyeslImg2],
     premium: false,
-    category: "Technology",
+    category: "Education",
     author: "The Pride Times Mobility Desk",
     readTime: "8 min read",
     content: `
@@ -2698,7 +2698,7 @@ export function MagazinePage() {
                       .map((line: string, i: number) => {
                         const isHeading =
                           (line === line.toUpperCase() && /[A-Z]/.test(line) && line.length < 70) ||
-                          /^\d+\.\s/.test(line);
+                          (/^\d+\.\s/.test(line) && line.length < 70);
                         const isQuote = line.startsWith('"');
 
                         if (isHeading)
