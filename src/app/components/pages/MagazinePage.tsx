@@ -56,6 +56,9 @@ import CahyaImg from "../../../imports/Sri-Cahyowati.png";
 import TepiImg from "../../../imports/Tepi-AI.png";
 import SriHariKolusuImg from "../../../imports/Sri-Hari-Kolusu.jpg";
 import BandanaBawriImg from "../../../imports/Bandana-Bawri.jpg";
+import MuskaanGoyalImg from "../../../imports/Muskaan-Goyal.jpg";
+import SumanPandeyImg from "../../../imports/Suman-Pandey.jpg";
+import AbdulAzizQuraishiImg from "../../../imports/AbdulAziz-Quraishi.jpg";
 /* =========================================================
    SECTION HEADER
    ========================================================= */
@@ -90,6 +93,243 @@ function SH({
    ========================================================= */
 
 const Articles = [
+  {
+    id: 23,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline:
+      "Muskaan Goyal: Building a Future Through Compassion, Empowerment and Opportunity",
+    dek: "Founder & Chairperson, Supporting Hands Foundation — Empowering communities, transforming lives and creating opportunities for a more inclusive society.",
+    image: MuskaanGoyalImg,
+    images: [MuskaanGoyalImg],
+    premium: false,
+    category: "Leadership",
+    author: "The Pride Times Editorial Desk",
+    readTime: "8 min read",
+    content: `
+In a world where social challenges continue to evolve, meaningful leadership is defined not merely by achievements but by the positive difference one creates in the lives of others. For Muskaan Goyal, Founder and Chairperson of Supporting Hands Foundation, the belief that every individual deserves dignity, opportunity and independence has become the foundation of her journey in social development.
+
+Established in 2022 by Muskaan Goyal and her father, Mr. S.K. Goyal, Supporting Hands Foundation was born from a shared vision of contributing to a better society. What began with a commitment to community service has gradually developed into a broader social development initiative addressing education, livelihood generation, women's safety, healthcare, environmental protection and community welfare.
+
+Her philosophy is simple yet powerful: helping someone today is valuable, but creating opportunities that enable them to build a better tomorrow is even more meaningful.
+
+A Vision Rooted in Dignity and Inclusion
+
+Muskaan Goyal believes that social progress must be inclusive. Every individual, regardless of their financial or social circumstances, should have access to opportunities that allow them to develop their abilities and lead an independent life.
+
+For her, empowerment is not limited to financial assistance. It involves education, practical skills, confidence, healthcare awareness and access to resources that can improve the quality of life.
+
+Supporting Hands Foundation works across interconnected areas of social development. Its initiatives recognise that a young woman needs opportunities to become financially independent, children deserve education and safe environments, communities require accessible healthcare, and environmental protection is a shared responsibility.
+
+The Foundation's larger vision is to contribute towards a society where fewer people are held back by circumstances beyond their control.
+
+From a Shared Belief to a Growing Movement
+
+The Foundation's journey began with grassroots initiatives, including medical camps, plantation drives, cleanliness campaigns and assistance to families requiring essential support.
+
+As its engagement with communities expanded, the organisation recognised that different individuals needed different forms of support. Some needed healthcare assistance, others required vocational training, livelihood opportunities, education or guidance.
+
+This understanding shaped the Foundation's growth and encouraged a more structured approach to social impact.
+
+In 2025, Supporting Hands Foundation established its Skill Centre, creating a dedicated platform for vocational learning and practical skill development.
+
+Through its collective programmes and initiatives, the Foundation has impacted more than 10,000 people, reaching individuals and families across different community needs.
+
+For Muskaan, this progress represents more than a milestone. It reflects the importance of consistent efforts, community participation and the belief that even small opportunities can create meaningful change.
+
+Empowering Women Through Skills and Independence
+
+Women's empowerment remains one of the important pillars of Supporting Hands Foundation.
+
+Muskaan Goyal believes that when women receive access to practical skills, knowledge and confidence, they become better equipped to shape their own futures and contribute to their families and communities.
+
+Through its initiatives, the Foundation supports women and young girls in exploring opportunities for employment and self-employment.
+
+One example is its Mehendi skill-development initiative, through which young girls receive training that can help them turn their abilities into income-generating opportunities.
+
+The Foundation also conducts women's safety and self-defence workshops in collaboration with Delhi Police and retired Army personnel. These programmes aim to strengthen awareness, confidence and personal safety among participants.
+
+Beyond individual development, the broader objective is to encourage women to become confident, independent and active contributors to society.
+
+Skill Development Meets Artificial Intelligence
+
+Recognising the changing demands of the modern economy, Supporting Hands Foundation is integrating digital learning and emerging technologies into its community development approach.
+
+Its Skill Centre provides free vocational training to young people and women in areas such as digital marketing, AI-enabled marketing, sales, customer relationship management, apparel and stitching, and beauty and wellness.
+
+The Foundation is also introducing exposure to Artificial Intelligence and digital tools to help participants understand how technology can support their professional and entrepreneurial journeys.
+
+Muskaan believes that access to emerging technology should not remain limited to privileged sections of society.
+
+By introducing practical digital capabilities, the Foundation aims to help individuals explore new livelihood opportunities, improve their work and identify additional sources of income.
+
+This approach reflects an important shift in social development: preparing communities not only for present opportunities but also for the changing requirements of the future.
+
+Four Programmes, One Purpose
+
+Supporting Hands Foundation has developed focused programmes to address different aspects of community development:
+
+- Skill Centre: Free vocational training in digital marketing, AI-enabled marketing, sales, customer relationship management, apparel and stitching, and beauty and wellness.
+- Sahyog Pahel: A broader community development initiative covering entrepreneurship, livelihood generation, women's development, healthcare, hygiene awareness, health camps, Mehendi training, self-defence workshops and marriage assistance.
+- Sashakt Setu: Capacity-building initiative strengthening Anganwadi workers through digital capabilities, communication, reporting and community engagement.
+- Tree Tolli: Environmental initiative promoting plantation drives involving 12-foot-tall trees, encouraging greener neighbourhoods and community participation.
+
+Measuring Success Through Lives Impacted
+
+For Muskaan Goyal, the true measure of success lies in the opportunities created for people. Several trainees have gone on to secure jobs and build careers, while others have explored independent earning opportunities using the skills they acquired through the Foundation's programmes.
+
+These efforts reinforce a central belief: sustainable social impact requires more than short-term assistance. It requires creating the conditions in which people can continue progressing independently.
+
+The Importance of Collaboration
+
+Muskaan Goyal believes that social development cannot be achieved by one organisation working alone. Education, healthcare, poverty, women's development and environmental sustainability are interconnected challenges requiring cooperation between foundations, institutions, government bodies, professionals, volunteers and communities.
+
+Supporting Hands Foundation's collaboration with Delhi Police and retired Army personnel for women's safety workshops reflects the value of bringing different capabilities together for a common purpose.
+
+Looking Ahead: A Future Built on Opportunity
+
+As Supporting Hands Foundation continues to evolve, its focus remains on expanding meaningful initiatives, strengthening existing programmes and identifying new areas where communities need support.
+
+Through Supporting Hands Foundation, Muskaan Goyal is working towards a future where compassion becomes action, skills become independence and opportunities become pathways to transformation.
+
+Her message is clear: Empower. Include. Transform.
+`,
+  },
+  {
+    id: 24,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline:
+      "The Health Asset We Often Forget: Why Oral Health Deserves a Priority in Our Busy Lives",
+    dek: "By Dr. Suman Pandey, BDS, Dental Surgeon | Daau Dental Clinic, Hinjawadi, Pune",
+    image: SumanPandeyImg,
+    images: [SumanPandeyImg],
+    premium: false,
+    category: "Healthcare",
+    author: "Dr. Suman Pandey",
+    readTime: "7 min read",
+    content: `
+The Hidden Connection Between Oral Health and Overall Wellbeing
+
+In today's fast-paced world, professionals carefully manage their careers, finances, fitness and personal responsibilities. We schedule meetings, monitor investments, maintain our vehicles and keep up with technology. Yet one essential aspect of our health often receives attention only when something goes wrong: our oral health.
+
+A healthy mouth is much more than an attractive smile. It plays an important role in eating, speaking, confidence and overall wellbeing. Neglecting dental care can lead to problems that affect everyday comfort, productivity and quality of life.
+
+Oral diseases are among the most common health conditions worldwide. According to the World Health Organization, nearly half of the global population is affected by oral diseases. Tooth decay and gum disease are widespread, but many of these conditions are preventable through appropriate daily care and timely professional attention.
+
+The message is simple: dental care should not begin with pain. It should begin with prevention.
+
+More Than Just a Beautiful Smile
+
+Our mouth is an important part of the body's overall health system. When oral health deteriorates, its effects can extend beyond the teeth and gums.
+
+A persistent toothache can disturb sleep, affect concentration and reduce productivity. Gum inflammation can cause discomfort while eating and may gradually damage the tissues supporting the teeth.
+
+The relationship between oral health and diabetes is particularly important. Poorly controlled blood sugar can increase the risk of gum disease, while inflammation associated with gum disease may make blood sugar management more difficult.
+
+People living with diabetes should therefore consider regular dental examinations an important part of their healthcare routine. Coordinated care between dentists and physicians can help patients manage their overall health more effectively.
+
+Everyday Workplace Habits That Affect Your Teeth
+
+Professional life often creates habits that are not particularly friendly to dental health.
+
+Consider a typical working day: sweetened coffee in the morning, biscuits during meetings, sugary tea in the afternoon and perhaps a soft drink to overcome tiredness. These small habits may appear harmless, but frequent sugar consumption gives bacteria in the mouth opportunities to produce acids that damage tooth enamel.
+
+The frequency of sugar exposure matters, not just the total quantity consumed. Repeatedly sipping sweet beverages throughout the day can increase the risk of tooth decay.
+
+Stress is another overlooked factor. Some people unconsciously clench their jaws or grind their teeth, particularly during demanding work periods or while sleeping. This may contribute to jaw discomfort, headaches and worn tooth surfaces.
+
+Tobacco use, including smoking, gutka and other chewing products, presents additional risks. It can contribute to gum disease and increases the risk of oral cancer. Quitting tobacco is one of the most valuable steps individuals can take towards protecting their health.
+
+Six Simple Habits for a Healthier Smile
+
+Maintaining good oral hygiene does not require an expensive routine or hours of effort. Consistency is what makes the difference.
+
+1. Brush twice every day: Brush for two minutes in the morning and before going to bed using fluoride toothpaste containing approximately 1,000–1,500 ppm fluoride for adults. Night-time brushing is particularly important because it removes food particles and plaque accumulated during the day.
+2. Clean between your teeth: A toothbrush cannot effectively reach every space between the teeth. Daily cleaning with dental floss or interdental brushes helps remove plaque and food particles from these areas.
+3. Reduce frequent sugar consumption: Limit sweets, sugary beverages and repeated snacking. Choose water between meals instead of continuously consuming sweetened drinks.
+4. Replace your toothbrush regularly: Change your toothbrush approximately every three months or sooner if its bristles become damaged or spread out.
+5. Avoid tobacco products: Smoking and chewing tobacco can seriously damage oral health. Seek professional support if you need help quitting.
+6. Schedule regular dental check-ups: Do not wait for pain before visiting your dentist. The appropriate examination frequency depends on your individual dental condition and risk factors.
+
+Warning Signs Your Mouth Should Never Ignore
+
+Bleeding gums, persistent bad breath, prolonged tooth sensitivity, loose teeth and swelling should not be ignored. Similarly, an oral ulcer or red or white patch that remains for more than two weeks requires prompt professional assessment.
+
+Swelling that spreads towards the face or neck, fever, or difficulty swallowing or breathing requires emergency medical attention. Early diagnosis often makes treatment simpler and helps protect natural teeth.
+
+Why Early Treatment Makes a Difference
+
+Managing advanced gum disease requires a systematic approach: examining the gums, measuring periodontal pockets, checking for bleeding and tooth mobility, and reviewing X-rays and blood sugar results such as HbA1c. Treatment may involve professional cleaning, scaling and root planing, diabetes management and follow-up visits. Although gum disease can often be controlled, bone already lost around teeth does not simply grow back—making early intervention especially valuable.
+
+Oral Health at Every Stage of Life
+
+Dental care is important from childhood through older adulthood. Children should begin oral cleaning as soon as their first tooth appears, and milk teeth should never be neglected because they support chewing, speech and permanent tooth spacing. Adults should maintain consistent hygiene practices, while older adults may need additional attention to dry mouth, root decay and denture fit.
+
+Overcoming Dental Anxiety
+
+Open communication with your dentist can make a significant difference. Share your concerns, ask questions and discuss available treatment options. Preventive care is generally simpler than treating advanced dental problems.
+
+Make Your Health a Priority
+
+Start with simple actions: brush twice daily, clean between your teeth, reduce sugary snacks, avoid tobacco and schedule regular dental examinations. A healthy smile is an investment in a healthier, more confident and productive life.
+
+About the Author: Dr. Suman Pandey is a dental surgeon holding a Bachelor of Dental Surgery (BDS) degree, with close to ten years of clinical experience, practising at Daau Dental Clinic, Laxmi Chowk Road, Hinjawadi Phase 1, Pune. Her areas of clinical practice include gum care, root canal treatment, dental extractions and implant-related care. This article is intended for general educational purposes and does not replace an individual dental examination.
+`,
+  },
+  {
+    id: 25,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline:
+      "From Personal Healing to a Life of Purpose: The Inspiring Journey of Resham Yadav",
+    dek: "How a personal search for better health transformed into a mission to make yoga accessible, meaningful and inclusive for everyone — Resham Yogaa, Gurugram",
+    image: AbdulAzizQuraishiImg,
+    images: [AbdulAzizQuraishiImg],
+    premium: false,
+    category: "Healthcare",
+    author: "The Pride Times Editorial Desk",
+    readTime: "8 min read",
+    content: `
+Every meaningful journey begins with a moment that changes the way we see life. For Resham Yadav, Founder and Yoga Instructor at Resham Yogaa, that moment came nearly two decades ago when she was searching for relief from frequent and debilitating migraines. What initially appeared to be a personal effort to improve her health gradually developed into a lifelong passion, a professional identity and a mission to help others discover the benefits of mindful living.
+
+Today, Resham Yadav represents a story of determination, personal transformation and entrepreneurial courage. Through Resham Yogaa, based in Gurugram, Haryana, she has created a welcoming wellness community where yoga is not simply a physical activity but an opportunity to develop greater awareness, balance and a healthier relationship with oneself.
+
+A Personal Challenge That Became a Turning Point
+
+Before becoming a professional yoga instructor and entrepreneur, Resham was a homemaker and mother managing her family responsibilities while dealing with recurring migraines. Despite regular medication, the headaches continued to affect her everyday life.
+
+When she attended her first yoga class, her intention was straightforward: she wanted to find relief and improve her well-being. As she continued practising, her migraines improved, and her interest in yoga developed into a deeper appreciation for its contribution to overall wellness. Inspired by her experience, Resham pursued formal yoga training in New Delhi to understand the discipline deeply and share it with others.
+
+The Courage to Build a New Identity
+
+Transitioning from homemaker to professional yoga instructor and entrepreneur was not without challenges. When Resham first expressed her intention to establish a yoga centre, her decision was met with scepticism. Nevertheless, she remained committed to her vision, focusing on developing her skills and creating an environment where students could feel comfortable and supported.
+
+Her journey reflects an important message for women who wish to pursue professional ambitions after years of family responsibilities: a new beginning does not require a perfect starting point. It requires the willingness to take the first step and remain consistent.
+
+Resham Yogaa: Growing Through Trust and Personal Attention
+
+Gradually, word-of-mouth recommendations helped the centre grow into Resham Yogaa. Today, the community includes approximately 80–90 students attending four daily batches, and has welcomed non-resident Indians and international participants from countries including France and Australia.
+
+At Resham Yogaa, individual attention remains central even during group sessions. Before beginning practice, she understands each student's health concerns, physical limitations and personal goals—recognising that yoga should adapt to the individual rather than expecting every individual to practise in the exact same way.
+
+Bringing Traditional Yoga Into Modern Lifestyles
+
+Having worked closely with corporate professionals in fast-paced environments such as Gurugram's Cyber Hub, Resham understands the importance of making wellness realistic and sustainable. Her programmes include Traditional Hatha Yoga, Ashtanga Yoga, therapeutic yoga practices, pranayama, breathing techniques, meditation, mindfulness and Surya Namaskar, as well as sessions for women's wellness (PCOS and menopause), senior citizens, joint mobility, weight management and back and neck discomfort—offered both online and offline.
+
+Adapting Through Challenges and Expanding Reach
+
+During the COVID-19 pandemic, Resham transitioned to online teaching, helping participants maintain continuity in their practice while expanding beyond geographical boundaries. She has also conducted community yoga sessions and participated in International Day of Yoga celebrations.
+
+Looking Ahead: A Legacy Built on Purpose
+
+Looking ahead, Resham hopes to reach a wider community through online platforms while preserving the personal attention and human connection that define Resham Yogaa, and advocates closer collaboration between healthcare professionals and trained yoga practitioners.
+
+"Never stop dreaming, never stop believing in yourself, and never let the timing of someone else's journey define your own. It is never too late to discover your purpose and create a life you are proud of."
+
+— Resham Yadav, Founder & Yoga Instructor, Resham Yogaa | Gurugram, Haryana, India
+`,
+  },
   {
     id: 21,
     month: "December 2026",
