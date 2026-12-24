@@ -39,6 +39,10 @@ import {
   type TechnologyArticle,
   technologyArticlePath,
 } from "../../data/technologyNewsData";
+import {
+  getTechVerticalArticleById,
+  TECH_VERTICAL_META,
+} from "../../data/techVerticalsData";
 
 import {
   getSpecialArticleById,
@@ -1736,6 +1740,18 @@ function backToLabel(path: string) {
     return "Technology";
   }
 
+  if (path === "/it") {
+    return "Enterprise IT";
+  }
+
+  if (path === "/software") {
+    return "Software";
+  }
+
+  if (path === "/science") {
+    return "Science";
+  }
+
   return "Home";
 }
 
@@ -1963,6 +1979,18 @@ function renderArticle(id: string | undefined): ReactNode {
       <MagazineBlog
         article={technologyArticle}
         backTo="/technology"
+      />
+    );
+  }
+
+  /* IT / SOFTWARE / SCIENCE VERTICAL ARTICLES */
+  const techVerticalArticle = getTechVerticalArticleById(id);
+
+  if (techVerticalArticle) {
+    return (
+      <MagazineBlog
+        article={techVerticalArticle}
+        backTo={TECH_VERTICAL_META[techVerticalArticle.vertical].path}
       />
     );
   }

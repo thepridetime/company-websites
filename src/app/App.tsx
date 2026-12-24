@@ -21,6 +21,7 @@ const lazyNamed = <T extends Record<string, React.ComponentType<any>>>(
 
 const PremiumPage = lazyNamed(() => import("./components/pages/PremiumPage"), "PremiumPage");
 const TechnologyPage = lazyNamed(() => import("./components/pages/TechnologyPage"), "TechnologyPage");
+const TechVerticalPage = lazyNamed(() => import("./components/pages/TechVerticalPage"), "TechVerticalPage");
 const FinancePage = lazyNamed(() => import("./components/pages/FinancePage"), "FinancePage");
 const BillionairesPage = lazyNamed(() => import("./components/pages/BillionairesPage"), "BillionairesPage");
 const WorldPage = lazyNamed(() => import("./components/pages/WorldPage"), "WorldPage");
@@ -261,7 +262,25 @@ export default function App() {
             path="/it"
             element={
               <MagazineLayout>
-                <TechnologyPage />
+                <TechVerticalPage vertical="it" />
+              </MagazineLayout>
+            }
+          />
+
+          <Route
+            path="/software"
+            element={
+              <MagazineLayout>
+                <TechVerticalPage vertical="software" />
+              </MagazineLayout>
+            }
+          />
+
+          <Route
+            path="/science"
+            element={
+              <MagazineLayout>
+                <TechVerticalPage vertical="science" />
               </MagazineLayout>
             }
           />
