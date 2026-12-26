@@ -4,6 +4,8 @@ import {
   ArrowLeft,
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
+  Globe,
   LayoutGrid,
   Lock,
   Maximize2,
@@ -21,6 +23,93 @@ interface FlipPageItem {
   kind: "cover" | "opener" | "image" | "editorial" | "back";
   image?: string;
   paragraphs?: string[];
+}
+
+function isLinkInfoBlock(text: string): boolean {
+  const hasUrl = /(https?:\/\/[^\s|]+|www\.[^\s|]+|\b[a-z0-9-]+\.(?:com|in|co\.in|org|net|io|ai)\b)/i.test(text);
+  const hasMetaPrefix = /^(Company|Website|Founder|Location|Contact|Email|LinkedIn|Instagram|Follow|Connect)\s*:/i.test(text) || text.includes("Website:") || text.includes(" | ");
+  return hasUrl && hasMetaPrefix;
+}
+
+function normalizeHref(raw: string): string {
+  const cleaned = raw.replace(/[.,;)]+$/, "");
+  if (/^https?:\/\//i.test(cleaned)) return cleaned;
+  return `https://${cleaned}`;
+}
+
+function renderInlineTextWithLinks(text: string): React.ReactNode {
+  const urlRegex = /(https?:\/\/[^\s|,;)]+|www\.[^\s|,;)]+|\b[a-z0-9-]+\.(?:com|in|co\.in|org|net|io|ai)(?:\/[^\s|,;)]*)?)/gi;
+  const parts = text.split(urlRegex);
+  if (parts.length === 1) return text;
+
+  return parts.map((part, idx) => {
+    if (urlRegex.test(part)) {
+      urlRegex.lastIndex = 0;
+      const href = normalizeHref(part);
+      return (
+        <a
+          key={idx}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          className="inline-flex items-center gap-0.5 font-semibold text-[#ED1C24] underline decoration-[#ED1C24]/50 underline-offset-2 transition-colors hover:text-[#111111]"
+        >
+          <span>{part}</span>
+          <ExternalLink size={10} className="inline shrink-0" />
+        </a>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
+
+function renderEditorialBlock(para: string, idx: number, isOpener = false): React.ReactNode {
+  if (isSubheading(para)) {
+    return (
+      <h3
+        key={idx}
+        className={`border-l-2 border-[#ED1C24] pl-2 ${
+          isOpener ? "pt-0.5 text-[13px]" : "pt-1 text-[13px] sm:text-[14px]"
+        } font-serif font-bold leading-snug text-[#111111]`}
+      >
+        {para}
+      </h3>
+    );
+  }
+
+  if (isLinkInfoBlock(para)) {
+    const segments = para
+      .split(/\s*\|\s*|\n+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    return (
+      <div
+        key={idx}
+        onClick={(e) => e.stopPropagation()}
+        className="mt-2 border border-[#E2DDD3] border-l-[3px] border-l-[#ED1C24] bg-[#F5F2EB] px-3.5 py-2.5 text-left"
+      >
+        <div className="mb-1.5 flex items-center gap-1.5 text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-[#ED1C24]">
+          <Globe size={11} />
+          <span>Featured Profile &amp; Links</span>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-gray-800">
+          {segments.map((seg, sIdx) => (
+            <span key={sIdx} className="inline-flex items-center gap-1 font-medium">
+              {renderInlineTextWithLinks(seg)}
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <p key={idx} className="text-justify">
+      {renderInlineTextWithLinks(para)}
+    </p>
+  );
 }
 
 function isSubheading(text: string): boolean {
@@ -285,7 +374,7 @@ export function MagazineFlipbookPage() {
         flipTimerRef.current = window.setTimeout(() => {
           setCurrentIndex(clamped);
           setActiveFlip(null);
-        }, 670);
+        }, 660);
       } else {
         setCurrentIndex(clamped);
       }
@@ -434,18 +523,9 @@ export function MagazineFlipbookPage() {
             <span>{issue.readTime}</span>
           </div>
 
+          {/* Opening story paragraphs fill the rest of Page 2 */}
           <div className="mt-2.5 flex-1 space-y-2 overflow-y-auto pr-1 text-[11.5px] leading-[1.6] text-gray-800 sm:text-[12px]">
-            {item.paragraphs?.map((para, idx) =>
-              isSubheading(para) ? (
-                <h3 key={idx} className="pt-1 font-serif text-[13px] font-bold text-[#111111]">
-                  {para}
-                </h3>
-              ) : (
-                <p key={idx} className="text-justify">
-                  {para}
-                </p>
-              )
-            )}
+            {item.paragraphs?.map((para, idx) => renderEditorialBlock(para, idx, true))}
           </div>
 
           <div className="mt-2 flex items-center justify-between border-t border-gray-200 pt-1.5 text-[10px] font-semibold text-gray-400">
@@ -500,20 +580,7 @@ export function MagazineFlipbookPage() {
         </div>
 
         <div className="flex-1 space-y-3 overflow-y-auto pr-1 text-[11.8px] leading-[1.66] text-gray-800 sm:text-[12.4px]">
-          {item.paragraphs?.map((para, idx) =>
-            isSubheading(para) ? (
-              <h3
-                key={idx}
-                className="border-l-2 border-[#ED1C24] pl-2 pt-1 font-serif text-[13px] font-bold leading-snug text-[#111111] sm:text-[14px]"
-              >
-                {para}
-              </h3>
-            ) : (
-              <p key={idx} className="text-justify">
-                {para}
-              </p>
-            )
-          )}
+          {item.paragraphs?.map((para, idx) => renderEditorialBlock(para, idx, false))}
         </div>
 
         <div className="mt-2 flex items-center justify-between border-t border-gray-200 pt-1.5 text-[10px] font-semibold text-gray-400">
@@ -593,16 +660,16 @@ export function MagazineFlipbookPage() {
 
           {/* 3D Hinged Front Cover flipping from right to left (or left to right) */}
           <div
-            className={`pointer-events-none absolute inset-y-0 z-30 w-1/2 ${
+            className={`pointer-events-none absolute inset-y-0 z-30 w-1/2 will-change-transform ${
               isOpeningFront
-                ? "right-0 origin-left animate-[leafTurnNext_0.68s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
-                : "left-0 origin-right animate-[leafTurnPrev_0.68s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
+                ? "right-0 origin-left animate-[leafTurnNext_0.65s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
+                : "left-0 origin-right animate-[leafTurnPrev_0.65s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
             }`}
             style={{ transformStyle: "preserve-3d" }}
           >
             <div className="absolute inset-0 h-full w-full shadow-2xl" style={{ backfaceVisibility: "hidden" }}>
               {renderSheet(leafFrontPage, isOpeningFront ? "right" : "left")}
-              <div className="pointer-events-none absolute inset-0 animate-[leafSheen_0.68s_ease-in-out_forwards]" />
+              <div className="pointer-events-none absolute inset-0 animate-[leafSheen_0.65s_ease-in-out_forwards]" />
             </div>
             <div
               className="absolute inset-0 h-full w-full shadow-2xl"
@@ -612,7 +679,7 @@ export function MagazineFlipbookPage() {
               }}
             >
               {renderSheet(leafBackPage, isOpeningFront ? "left" : "right")}
-              <div className="pointer-events-none absolute inset-0 animate-[leafSheen_0.68s_ease-in-out_forwards]" />
+              <div className="pointer-events-none absolute inset-0 animate-[leafSheen_0.65s_ease-in-out_forwards]" />
             </div>
           </div>
         </div>
@@ -641,10 +708,10 @@ export function MagazineFlipbookPage() {
           <div className="h-full w-1/2 bg-transparent" />
 
           <div
-            className={`pointer-events-none absolute inset-y-0 z-30 w-1/2 ${
+            className={`pointer-events-none absolute inset-y-0 z-30 w-1/2 will-change-transform ${
               isClosingBack
-                ? "right-0 origin-left animate-[leafTurnNext_0.58s_cubic-bezier(0.645,0.045,0.355,1)_forwards]"
-                : "left-0 origin-right animate-[leafTurnPrev_0.58s_cubic-bezier(0.645,0.045,0.355,1)_forwards]"
+                ? "right-0 origin-left animate-[leafTurnNext_0.65s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
+                : "left-0 origin-right animate-[leafTurnPrev_0.65s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
             }`}
             style={{ transformStyle: "preserve-3d" }}
           >
@@ -718,10 +785,10 @@ export function MagazineFlipbookPage() {
         {/* 3D Hinged Turning Page Leaf */}
         {activeFlip && (
           <div
-            className={`pointer-events-none absolute inset-y-0 z-30 w-1/2 ${
+            className={`pointer-events-none absolute inset-y-0 z-30 w-1/2 will-change-transform ${
               activeFlip.dir === "next"
-                ? "right-0 origin-left animate-[leafTurnNext_0.68s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
-                : "left-0 origin-right animate-[leafTurnPrev_0.68s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
+                ? "right-0 origin-left animate-[leafTurnNext_0.65s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
+                : "left-0 origin-right animate-[leafTurnPrev_0.65s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
             }`}
             style={{ transformStyle: "preserve-3d" }}
           >
@@ -730,7 +797,7 @@ export function MagazineFlipbookPage() {
               style={{ backfaceVisibility: "hidden" }}
             >
               {renderSheet(flipFrontPage, activeFlip.dir === "next" ? "right" : "left")}
-              <div className="pointer-events-none absolute inset-0 animate-[leafSheen_0.68s_ease-in-out_forwards]" />
+              <div className="pointer-events-none absolute inset-0 animate-[leafSheen_0.65s_ease-in-out_forwards]" />
             </div>
 
             <div
@@ -741,7 +808,7 @@ export function MagazineFlipbookPage() {
               }}
             >
               {renderSheet(flipBackPage, activeFlip.dir === "next" ? "left" : "right")}
-              <div className="pointer-events-none absolute inset-0 animate-[leafSheen_0.68s_ease-in-out_forwards]" />
+              <div className="pointer-events-none absolute inset-0 animate-[leafSheen_0.65s_ease-in-out_forwards]" />
             </div>
           </div>
         )}
@@ -800,7 +867,7 @@ export function MagazineFlipbookPage() {
     <div
       ref={stageRef}
       onContextMenu={(e) => e.preventDefault()}
-      className={`flex min-h-screen flex-col text-white select-none transition-opacity duration-200 ${
+      className={`flex min-h-screen flex-col text-white select-none antialiased transition-opacity duration-200 ${
         isLeaving ? "opacity-0" : "opacity-100 animate-[stageFadeIn_0.32s_ease-out]"
       }`}
       style={{
@@ -1078,14 +1145,14 @@ export function MagazineFlipbookPage() {
           100% { opacity: 1; transform: translateY(0) scale(1); }
         }
         @keyframes leafTurnNext {
-          0% { transform: rotateY(0deg); }
-          50% { transform: rotateY(-92deg) scaleY(1.015); }
-          100% { transform: rotateY(-180deg); }
+          0% { transform: translateZ(0) rotateY(0deg); }
+          50% { transform: translateZ(0) rotateY(-90deg); }
+          100% { transform: translateZ(0) rotateY(-180deg); }
         }
         @keyframes leafTurnPrev {
-          0% { transform: rotateY(0deg); }
-          50% { transform: rotateY(92deg) scaleY(1.015); }
-          100% { transform: rotateY(180deg); }
+          0% { transform: translateZ(0) rotateY(0deg); }
+          50% { transform: translateZ(0) rotateY(90deg); }
+          100% { transform: translateZ(0) rotateY(180deg); }
         }
         @keyframes leafSheen {
           0% { background: linear-gradient(to left, rgba(0,0,0,0.08), transparent 40%); }

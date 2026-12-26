@@ -61,6 +61,7 @@ import SumanPandeyImg from "../../../imports/Suman-Pandey.jpg";
 import ReshamYadavImg from "../../../imports/Resham-Yadav.jpg";
 import VishalPoonawalaImg from "../../../imports/Vishal-Poonawala.jpg";
 import AxisElevateImg from "../../../imports/Axis-Elevate.jpg";
+import AbdulAzizQuraishiImg from "../../../imports/AbdulAziz-Quraishi.jpg";
 /* =========================================================
    SECTION HEADER
    ========================================================= */
@@ -106,6 +107,227 @@ function SH({
    ========================================================= */
 
 const Articles = [
+  {
+    id: 28,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline:
+      "The Race to Leave a Legacy: Building a Global Ecosystem of Survival, Wellness and Transformational Impact",
+    dek: "AbdulAziz Abbas Quraishi — Director of International Business Operations, Transmural Biotech Spain S.L. | Global Business Leader, International Strategist, Sustainability Visionary & Ecosystem Builder",
+    image: AbdulAzizQuraishiImg,
+    images: [AbdulAzizQuraishiImg],
+    premium: false,
+    category: "Leadership",
+    author: "The Pride Times Editorial Desk",
+    readTime: "11 min read",
+    content: `
+THE ARCHITECTURE OF A MEANINGFUL LEGACY
+
+There are leaders who build businesses, and there are visionaries who seek to build ecosystems capable of transforming the way industries, institutions and communities interact. For Abdul Aziz Abbas Quraishi, the distinction lies in the purpose behind the enterprise.
+
+In a world confronting increasingly complex challenges—from water insecurity and food vulnerability to climate change, healthcare accessibility and economic inequality—the traditional boundaries between industries are becoming less relevant. The future demands a more integrated approach, one in which innovation, sustainability, technology and human development operate as interconnected forces.
+
+It is within this global context that Quraishi's vision has taken shape.
+
+His professional journey, spanning the Gulf Cooperation Council (GCC), Africa, Europe and Asia, reflects an enduring commitment to developing initiatives that connect environmental stewardship with economic opportunity and social progress. His ambition extends beyond the creation of individual businesses. It is centred on building a sustainable framework through which technology, institutional collaboration and responsible enterprise can contribute to a better future.
+
+For him, the ultimate measure of success is not simply what an organisation achieves today, but the value it leaves behind for generations yet to come.
+
+FROM ENVIRONMENTAL CONVICTION TO A GLOBAL ECOSYSTEM
+
+The Integra Ecosystem | An Integrated Vision for Planetary Resilience
+
+The origins of Quraishi's environmental journey can be traced to Abu Dhabi in 2006. What began as an interest in environmental solutions gradually developed into a broader understanding of the interconnected challenges facing humanity.
+
+Water, food, climate, finance and human wellbeing are not independent development priorities. They form a complex system in which progress in one area can influence outcomes in another.
+
+This philosophy became the foundation of the Integra Ecosystem—a strategic vision bringing together a portfolio of initiatives across environmental technology, sustainable agriculture, climate education, financial innovation, healthcare and social development.
+
+Rather than viewing sustainability as a standalone corporate responsibility, the Integra approach seeks to position it as a fundamental principle of enterprise development.
+
+Its ambition is to connect practical solutions with institutional partnerships and emerging technologies, creating opportunities for responsible growth across international markets.
+
+WATER SECURITY: CONNECTING EARTH WITH SPACE
+
+Nexus Waters Technologies Inc. | Nexus LEO
+
+Water security is among the defining challenges of the coming decades. Population growth, changing climatic conditions, agricultural demand and pressure on existing infrastructure make effective water management increasingly important.
+
+Through Nexus Waters Technologies Inc. and Nexus LEO, Quraishi's vision explores the potential of Low Earth Orbit satellite intelligence in strengthening water monitoring, resource assessment and management.
+
+The convergence of space technology and environmental intelligence offers opportunities to improve the way water resources are observed and understood. Satellite-derived information, integrated with reliable ground-based data and local expertise, can support more informed decisions.
+
+The underlying philosophy is that technological advancement must ultimately deliver practical value on the ground.
+
+For Quraishi, water is not merely an environmental resource. It is the foundation of public health, agricultural productivity, economic resilience and the continuity of life itself.
+
+FOOD SECURITY AND THE RESTORATION OF NATURAL CAPITAL
+
+Nexus Verti farm Technologies Inc. | For Trees • Agroforestry Inc.
+
+The future of food security requires a balance between agricultural productivity, resource efficiency and environmental responsibility.
+
+Through Nexus Verti farm Technologies Inc., the ecosystem seeks to advance the potential of controlled-environment and vertical farming systems. These approaches offer opportunities to explore efficient production models, particularly in urban and resource-constrained environments.
+
+Complementing this direction is For Trees • Agroforestry Inc., an initiative focused on agroforestry, tree-based agricultural systems and reforestation.
+
+Together, these initiatives reflect a wider commitment to two fundamental priorities: ensuring access to sustainable food systems and supporting the restoration of natural landscapes.
+
+The philosophy is captured in a simple expression: FOOD FOR SURVIVAL. FORESTS FOR THE FUTURE.
+
+The long-term opportunity lies in developing approaches that respect local ecological conditions, support communities and connect productive agriculture with environmental restoration.
+
+CLIMATE INTELLIGENCE AND THE FINANCIAL ARCHITECTURE OF SUSTAINABILITY
+
+Clime Aboard | Karbon Credit Registry | GBWB
+
+Environmental transformation requires more than scientific innovation. It requires informed societies, credible financial structures and institutional frameworks capable of supporting long-term investment.
+
+Quraishi's ecosystem addresses this dimension through several initiatives.
+
+Clime Aboard, conceived as a climate strategy board game, seeks to make climate education more engaging by introducing complex environmental choices through an interactive learning experience.
+
+The Karbon Credit Registry represents another dimension of the vision, focusing on the potential role of transparent carbon-related infrastructure in supporting environmental projects.
+
+The financial dimension also includes the Middle Eastern Blockchain Development Bank and the Global Blockchain Bank for Waqf (GBWB).
+
+These initiatives reflect an ambition to explore how emerging financial technologies and values-led institutional models could support ethical, sustainable and regenerative development.
+
+The larger proposition is to connect environmental responsibility with financial participation—recognising that the transition towards sustainability requires appropriate capital, sound governance, transparency and credible measurement.
+
+HUMAN DEVELOPMENT: THE SOCIAL DIMENSION OF SUSTAINABILITY
+
+Pronto Healthcare | Pronto Education | My Pronto Cash
+
+No development model can be considered truly sustainable if it overlooks the wellbeing of the people it is intended to serve.
+
+This belief extends the Integra vision into healthcare, education and financial inclusion.
+
+Pronto Healthcare, guided by the philosophy Care with Compassion, represents the healthcare dimension of the ecosystem.
+
+Pronto Education, under the message Learn with Compassion, reflects the importance of knowledge, learning opportunities and human development.
+
+My Pronto Cash adds a financial-services dimension, with an emphasis on accessible and convenient financial solutions.
+
+Together, these initiatives express an important principle: environmental progress must be accompanied by social progress.
+
+The objective is to explore an integrated development approach in which healthier communities, stronger educational opportunities and accessible financial services complement environmental and economic initiatives.
+
+AMARA'S SIGNATURE FOODS: REDEFINING HOSPITALITY THROUGH HERITAGE
+
+Where Every Cup Tells a Story
+
+The expansion of Quraishi's entrepreneurial vision into the hospitality and wellness sector represents another dimension of the wider ecosystem.
+
+Through Amara's Signature Foods, plans are being developed for Tea and Coffee Factory Outlets across the GCC, bringing traditional beverage culture into a contemporary hospitality setting.
+
+The concept, Where Every Cup Tells a Story, celebrates the region's deep-rooted traditions of Chai, Karak, Adeni, Irani and Masala.
+
+In the Gulf, tea and coffee occupy a distinctive place in social and cultural life. They are expressions of welcome, friendship, hospitality and shared identity.
+
+Amara's Signature Foods seeks to build upon this cultural foundation through a premium offering centred on quality ingredients, ethical sourcing and more sustainable brewing practices.
+
+The opportunity extends beyond the beverage market. It is about creating hospitality experiences that connect heritage with modern consumer expectations while encouraging responsible sourcing and operational practices.
+
+In this vision, a cup of tea becomes more than a product. It becomes a symbol of connection, culture and enterprise with purpose.
+
+TRANSMURAL BIOTECH SPAIN S.L.: ADVANCING THE INTERNATIONAL HEALTHCARE FRONTIER
+
+A New Chapter in Biotechnology and Global Business Development
+
+Quraishi's appointment as Director of International Business Operations at Transmural Biotech Spain S.L. marks an important development in his international professional journey.
+
+It brings a new dimension to his wider commitment to human wellbeing, technological innovation and cross-border institutional cooperation.
+
+According to his account, a recent launch in Amman, Jordan, received an encouraging response. Building on this momentum, preparations are under way for four further major launches across Africa.
+
+The ambition is to support the international expansion of advanced medical and biotechnology solutions through appropriate partnerships and market development.
+
+The significance of this direction lies in the potential to connect innovation with healthcare needs across different regions.
+
+International biotechnology development, however, requires rigorous attention to clinical evidence, regulatory requirements, professional training, quality assurance and the specific needs of local health systems.
+
+For Quraishi, the broader principle is clear: the preservation of human health must remain an essential component of any meaningful vision for sustainable development.
+
+A healthy planet and healthy populations are mutually reinforcing priorities.
+
+A GLOBAL JOURNEY SHAPED BY INTERNATIONAL ENGAGEMENT
+
+Across Continents. Across Institutions. Across Perspectives.
+
+Leadership is shaped not only by professional responsibilities, but also by the people, institutions and experiences encountered along the way.
+
+Quraishi's international journey includes engagements and personal experiences across the GCC, Africa, Europe and Asia.
+
+From Abu Dhabi in 2006, where his environmental journey began, to Baghdad, Meghalaya, Mumbai, Riyadh, Dubai, Nouakchott, Amman, London and Madrid, each destination has contributed to his understanding of different cultures, institutions and opportunities for collaboration.
+
+Among the experiences he recalls are an invitation to the House of Lords in London by Sir John Reid, participation in the 50th General Assembly of ARCO, humanitarian engagement in Mauritania, visits to the Jordan Red Crescent Headquarters in Amman and a private meeting with the Director General of the Port of Aqaba Authority.
+
+His recollections also include time with colleagues and volunteers in the forests of Meghalaya, professional relationships in India and international partner engagements in Dubai and other locations.
+
+These experiences form part of a wider narrative of international exposure and relationship-building.
+
+For a leader working across multiple sectors and geographies, such engagement reinforces the importance of cultural understanding, institutional trust and the ability to develop partnerships around shared objectives.
+
+THE PHILOSOPHY OF INTEGRATED LEADERSHIP
+
+Innovation Must Serve Humanity
+
+The defining feature of Quraishi's vision is its emphasis on interconnection.
+
+Water security cannot be separated from food production. Food systems cannot be separated from environmental resilience. Environmental resilience cannot be separated from public health. And none of these priorities can be advanced sustainably without education, finance, technology and institutional cooperation.
+
+This interconnected perspective challenges conventional approaches to enterprise development.
+
+It encourages leaders to think beyond individual products, isolated commercial opportunities and short-term returns, towards systems that can create enduring economic and social value.
+
+The Integra Ecosystem represents an attempt to translate this philosophy into a network of initiatives operating across complementary sectors.
+
+Its future potential will depend on disciplined execution, capable partnerships, responsible governance and measurable outcomes.
+
+Yet the guiding principle remains consistent: enterprise should be capable of creating value not only for shareholders and stakeholders, but also for the communities and environments within which it operates.
+
+THE NEXT FRONTIER: A FUTURE WITHOUT ARTIFICIAL BOUNDARIES
+
+The global development landscape is entering a period in which traditional sector boundaries are increasingly being challenged by technological progress and shared environmental pressures.
+
+The opportunities ahead will belong to organisations that can combine knowledge, innovation and collaboration across disciplines.
+
+For Quraishi, the next chapter is about strengthening the relationships between his environmental initiatives, social development platforms, hospitality ambitions and international biotechnology responsibilities.
+
+Across the GCC, Africa and other international markets, the ambition is to identify opportunities where innovation can contribute to resource resilience, human wellness and sustainable economic participation.
+
+The objective is not simply expansion for its own sake. It is the creation of a connected vision in which each initiative contributes to a larger purpose.
+
+THE RACE CONTINUES: DEFINING A LEGACY THAT ENDURES
+
+When Abdul Aziz Abbas Quraishi speaks of legacy, he does not refer to monuments of stone or the temporary recognition associated with individual achievement.
+
+He speaks of a tree planted today that may provide shade to generations yet unborn.
+
+He speaks of communities gaining access to better healthcare, sustainable food systems and educational opportunities.
+
+He speaks of responsible businesses that bring people together, create meaningful employment and respect the resources on which future prosperity depends.
+
+And sometimes, he speaks of something as simple and timeless as a cup of chai shared between friends.
+
+These images reveal the human philosophy behind a complex and ambitious international vision.
+
+Through the Integra Ecosystem, Amara's Signature Foods and his responsibilities at Transmural Biotech Spain S.L., Quraishi seeks to demonstrate that business and social purpose need not exist in separate worlds.
+
+The real opportunity lies in bringing them together.
+
+The race for a sustainable future will not be won by any single organisation, nation or individual. It will require collaboration across generations, disciplines and borders.
+
+But every meaningful contribution matters.
+
+The planet is not ours to keep. It is ours to protect.
+
+And perhaps the most enduring measure of leadership is not how far one travels, how much one builds or how widely one's name is recognised.
+
+It is whether the world becomes a better place because one chose to make a difference.
+`,
+  },
   {
     id: 27,
     month: "December 2026",
