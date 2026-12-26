@@ -47,6 +47,7 @@ const LeadershipGovernancePage = lazyNamed(() => import("./components/pages/Lead
 const SustainabilityEsgPage = lazyNamed(() => import("./components/pages/SustainabilityEsgPage"), "SustainabilityEsgPage");
 const InnovationPage = lazyNamed(() => import("./components/pages/InnovationPage"), "InnovationPage");
 const MagazinePage = lazyNamed(() => import("./components/pages/MagazinePage"), "MagazinePage");
+const MagazineFlipbookPage = lazyNamed(() => import("./components/pages/MagazineFlipbookPage"), "MagazineFlipbookPage");
 const CeoSpotlightPage = lazyNamed(() => import("./components/pages/CeoSpotlightPage"), "CeoSpotlightPage");
 const AboutUsPage = lazyNamed(() => import("./components/pages/AboutUsPage"), "AboutUsPage");
 const AdvertisePage = lazyNamed(() => import("./components/pages/AdvertisePage"), "AdvertisePage");
@@ -404,6 +405,11 @@ export default function App() {
                 <MagazinePage />
               </MagazineLayout>
             }
+          />
+
+          <Route
+            path="/magazine/read/:id"
+            element={<MagazineFlipbookPage />}
           />
 
           {/* ==================================================

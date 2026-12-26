@@ -15,7 +15,7 @@ import {
   Clock,
   Lock,
 } from "lucide-react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useAuth } from "../../context/AuthContext";
 import { useState, useEffect } from "react";
 import { downloadExecutiveReport } from "../../../lib/reportDownload";
@@ -59,6 +59,8 @@ import BandanaBawriImg from "../../../imports/Bandana-Bawri.jpg";
 import MuskaanGoyalImg from "../../../imports/Muskaan-Goyal.jpg";
 import SumanPandeyImg from "../../../imports/Suman-Pandey.jpg";
 import ReshamYadavImg from "../../../imports/Resham-Yadav.jpg";
+import VishalPoonawalaImg from "../../../imports/Vishal-Poonawala.jpg";
+import AxisElevateImg from "../../../imports/Axis-Elevate.jpg";
 /* =========================================================
    SECTION HEADER
    ========================================================= */
@@ -84,6 +86,17 @@ function SH({
       </div>
 
       <span className="hidden h-[2px] w-6 bg-red-600 sm:block" />
+      {openingId !== null &&
+        createPortal(
+          <div className="pointer-events-none fixed inset-0 z-[9998] bg-[#16171B] opacity-100 transition-opacity duration-200 animate-[fadeInStudio_0.22s_ease-out_forwards]" />,
+          document.body
+        )}
+      <style>{`
+        @keyframes fadeInStudio {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+      `}</style>
     </div>
   );
 }
@@ -93,6 +106,271 @@ function SH({
    ========================================================= */
 
 const Articles = [
+  {
+    id: 27,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline:
+      "Axis Elevate: Redefining Business Growth Through Artificial Intelligence, Technology and Digital Innovation",
+    dek: "How a New Delhi-based technology and digital growth company founded by Azhak Abad is helping businesses develop smarter systems, strengthen their market presence and build a more secure digital future.",
+    image: AxisElevateImg,
+    images: [AxisElevateImg],
+    premium: false,
+    category: "Technology",
+    author: "The Pride Times Editorial Desk",
+    readTime: "10 min read",
+    content: `
+In an economy where technology is increasingly determining how businesses compete, grow and operate, the ability to adapt has become a defining factor in long-term success. From developing digital infrastructure and reaching new customers to automating business processes and protecting critical digital assets, modern organisations need more than individual technology solutions. They need an integrated approach to digital transformation. This is the vision driving Axis Elevate.
+
+The digital transformation of businesses is no longer restricted to large corporations with substantial technology budgets. Small and medium-sized enterprises, emerging startups, established brands and large organisations are all recognising the importance of building a strong digital foundation. Websites have become essential business assets, digital marketing has evolved into a major customer acquisition channel, automation is transforming internal operations, and cybersecurity has emerged as a fundamental requirement for business continuity.
+
+Yet, despite the growing availability of digital tools and platforms, many organisations continue to face a common challenge: their technology, marketing and security initiatives operate independently, often resulting in fragmented systems, inefficient processes and missed growth opportunities.
+
+Axis Elevate, an AI-powered technology and digital growth company headquartered in New Delhi, India, is addressing this challenge through an integrated business model built around three central pillars: Development, Marketing and Cybersecurity.
+
+Rather than approaching these disciplines as isolated services, the company brings them together to help businesses establish their digital presence, improve operational capabilities, attract customers and protect their digital infrastructure.
+
+Beyond Traditional Digital Marketing
+
+The traditional agency model has largely focused on individual deliverables, such as website development, social media management, search engine optimisation or paid advertising. While these services remain important, the modern business environment demands a more comprehensive approach.
+
+A business may have an attractive website but lack the systems required to manage customer enquiries. Another may invest heavily in advertising but struggle with conversion optimisation or customer retention. An organisation may adopt multiple digital tools without having an integrated system to manage its operations effectively.
+
+Axis Elevate approaches these challenges from a broader business perspective.
+
+Its philosophy centres on understanding the organisation's objectives before identifying the appropriate combination of technology, marketing and security solutions. This allows businesses to move beyond simply establishing an online presence and towards building digital capabilities that contribute to measurable business outcomes.
+
+The company's approach is particularly relevant in an environment where artificial intelligence, automation, changing consumer behaviour and increasingly competitive digital markets are reshaping the expectations placed on businesses.
+
+1. Development: Building the Digital Infrastructure of Tomorrow
+
+Digital development is one of the foundational pillars of Axis Elevate. The company works towards helping organisations translate business requirements into practical, scalable digital solutions.
+
+Its development capabilities span website design and development, e-commerce platforms, mobile applications, custom software, SaaS platforms, web applications, customer relationship management systems and business management portals.
+
+However, the objective extends beyond simply delivering functional software.
+
+For many organisations, operational inefficiencies arise because essential business activities are distributed across spreadsheets, messaging applications, emails and disconnected third-party platforms. As companies grow, these fragmented processes can become increasingly difficult to manage.
+
+Axis Elevate addresses these requirements through customised digital systems designed around the specific operational needs of businesses.
+
+For example, a distribution company may require a dedicated B2B ordering portal to manage product catalogues, customer accounts and incoming orders. A service-based organisation may benefit from a customised CRM to organise leads, automate follow-ups and improve customer management. An emerging business may need an e-commerce platform that supports its products, payment processes and customer journey.
+
+Similarly, businesses seeking to introduce new digital products can explore web applications and SaaS solutions that support their commercial objectives.
+
+The emphasis is on developing technology that solves actual business problems rather than introducing unnecessary complexity.
+
+By combining functionality, user experience and practical business requirements, Axis Elevate aims to help organisations establish digital infrastructure capable of supporting their next stage of growth.
+
+2. Marketing: Turning Digital Presence into Business Opportunities
+
+Building a digital presence is only the beginning. Businesses must also ensure that their products, services and value propositions reach the right audiences.
+
+This is where Axis Elevate's marketing capabilities become central to its integrated model.
+
+The company offers a broad range of digital marketing services, including search engine optimisation, local SEO, social media management, content marketing, performance advertising, lead generation, email marketing, branding and digital analytics.
+
+Its approach recognises that different organisations require different marketing strategies.
+
+For a local business, visibility in location-based searches and an optimised Google Business Profile may be essential for generating enquiries. For an e-commerce brand, customer acquisition, product visibility, conversion optimisation and repeat purchases may represent more immediate priorities. A technology company targeting international markets may need a combination of search visibility, professional positioning, targeted advertising and qualified lead generation.
+
+Axis Elevate works across these requirements through a combination of strategic planning, creative execution and performance measurement.
+
+The Next Evolution of Search Visibility
+
+Search behaviour is evolving rapidly. Traditional search engine optimisation remains important, but businesses are increasingly encountering new discovery channels powered by artificial intelligence.
+
+AI-generated answers, conversational search and generative search platforms are changing how consumers discover information, compare solutions and evaluate businesses.
+
+Recognising this transition, modern digital visibility requires an expanded approach.
+
+In addition to conventional SEO, Axis Elevate incorporates emerging areas such as Answer Engine Optimisation (AEO) and Generative Engine Optimisation (GEO) into its broader search visibility direction.
+
+The objective is to help businesses establish a stronger digital information footprint, improve their discoverability and position their expertise across an evolving search ecosystem.
+
+Performance Marketing and Measurable Growth
+
+Paid advertising continues to be an important customer acquisition mechanism, particularly for businesses seeking faster market penetration.
+
+Axis Elevate works with platforms including Meta and Google to develop and manage performance-oriented advertising initiatives. Its wider marketing capabilities also encompass LinkedIn and marketplace advertising requirements.
+
+The focus is not simply on generating impressions or increasing website traffic. Effective performance marketing requires an understanding of the customer journey, campaign economics, audience behaviour and conversion objectives.
+
+Through campaign management, creative development, performance monitoring and analytics, Axis Elevate seeks to help businesses make more informed marketing decisions.
+
+The company's approach places importance on connecting marketing activity with meaningful business indicators, including qualified enquiries, customer acquisition and return on advertising investment.
+
+3. Cybersecurity: Protecting the Digital Foundation
+
+As organisations become increasingly dependent on digital infrastructure, cybersecurity can no longer be treated as an optional or secondary consideration.
+
+Websites, applications, databases, customer information and internal business systems represent important digital assets. Weaknesses in these environments can expose organisations to operational disruptions, data security risks and reputational consequences.
+
+Axis Elevate recognises that digital expansion must be accompanied by appropriate security considerations.
+
+Its cybersecurity services include website security audits, application security assessments, Vulnerability Assessment and Penetration Testing (VAPT), and cybersecurity consulting.
+
+The objective is to help organisations understand potential vulnerabilities, evaluate their security posture and identify areas that require attention.
+
+This capability is particularly important for businesses developing custom software, operating e-commerce platforms, handling customer information or managing increasingly complex digital environments.
+
+By bringing cybersecurity into the broader development and digital transformation process, Axis Elevate reinforces an important principle: successful digital growth must also be responsible and secure.
+
+Artificial Intelligence as a Business Enabler
+
+Artificial intelligence is rapidly transforming the way organisations develop products, communicate with customers, analyse information and manage operations.
+
+However, the real value of AI does not lie in adopting technology simply because it is becoming popular. Its significance lies in identifying meaningful applications that improve efficiency, strengthen decision-making and create measurable business value.
+
+Axis Elevate's AI-powered philosophy is built around this practical approach.
+
+From supporting marketing workflows and improving data-driven decision-making to exploring intelligent automation and customised business solutions, the company views AI as an enabling layer across its broader service ecosystem.
+
+In development, AI can support more intelligent workflows and the creation of business-specific applications. In marketing, it can assist with research, content workflows, performance analysis and operational efficiency. In business operations, automation can reduce repetitive work and help teams manage processes more effectively.
+
+The objective is not to replace the importance of human expertise and strategic thinking, but to combine technological capabilities with business understanding.
+
+As AI adoption continues to expand across industries, companies that successfully integrate these capabilities into their everyday operations will be better positioned to respond to changing market expectations.
+
+For Axis Elevate, the opportunity lies in making these capabilities accessible and commercially relevant to organisations at different stages of digital maturity.
+
+An Integrated Approach for Businesses of Different Sizes
+
+One of the defining characteristics of the modern business landscape is the diversity of digital requirements across organisations.
+
+A startup may be looking to establish its first website, validate a digital product or generate its initial customer base. A growing business may need custom software, automated workflows and a more structured marketing strategy. An established enterprise may require specialised development, cybersecurity assessments, digital optimisation and technology consulting.
+
+These requirements differ considerably, which makes a standardised approach difficult to apply universally.
+
+Axis Elevate's service model is designed to accommodate these varying needs through a combination of individual solutions and integrated engagements.
+
+Its client portfolio reflects exposure to organisations across different sectors, including education, technology, professional services, e-commerce, consumer businesses and social-impact initiatives.
+
+The company has served more than 100 clients globally, reflecting its experience in supporting businesses and organisations with diverse digital requirements.
+
+Its website also highlights its ecosystem of advertising platform partnerships, including Google Ads, Meta Ads, LinkedIn Ads, Amazon Ads, Flipkart Ads and Meesho Ads.
+
+This combination of cross-industry exposure and multi-platform capabilities enables the company to approach digital growth from different commercial perspectives.
+
+A Founder-Led Vision Built Around Innovation
+
+At the foundation of Axis Elevate is the vision of its founder, Azhak Abad, who established the company with an ambition to bridge the gap between business growth, technology and digital innovation.
+
+The philosophy behind the organisation is rooted in a simple observation: businesses should not have to navigate disconnected technology providers, marketing agencies and digital consultants to build a strong digital ecosystem.
+
+By bringing development, marketing and cybersecurity under one unified business framework, Axis Elevate aims to provide a more connected approach to addressing modern organisational challenges.
+
+The company's direction reflects an understanding that technology must ultimately serve business objectives. Innovation becomes meaningful when it solves real problems, improves efficiency and creates opportunities for sustainable growth.
+
+This founder-led vision continues to shape the company's positioning as it explores new opportunities across artificial intelligence, digital infrastructure, business automation and cybersecurity.
+
+New Delhi Roots, Global Business Outlook
+
+Operating from New Delhi, India, Axis Elevate represents a growing category of technology and digital service companies serving businesses beyond geographical boundaries.
+
+India's technology ecosystem has created opportunities for companies to work with clients across international markets while combining technical capabilities, strategic expertise and commercially accessible solutions.
+
+Axis Elevate's global client exposure reflects this broader shift.
+
+Its ability to work across development, marketing and cybersecurity allows it to engage with organisations at different points in their digital journey, from establishing a basic online presence to improving complex business processes.
+
+As geographical boundaries become less restrictive in the digital economy, the demand for reliable technology and growth partners is likely to continue expanding.
+
+For companies seeking to establish stronger digital capabilities, having a partner that understands both technology and commercial outcomes can become an important advantage.
+
+Looking Ahead: Building Businesses for an AI-Driven Economy
+
+The next phase of digital transformation will be shaped by the convergence of artificial intelligence, automation, advanced software, digital commerce and cybersecurity.
+
+Businesses will increasingly need interconnected systems rather than individual digital tools. Marketing will become more closely integrated with analytics and automation. Software will become more intelligent and adaptive. Security will need to remain an integral consideration throughout the technology lifecycle.
+
+These developments present both challenges and opportunities.
+
+Axis Elevate's direction reflects an understanding of this convergence. By combining development, marketing and cybersecurity under one operating philosophy, the company is positioning itself to support organisations as they navigate an increasingly technology-driven economy.
+
+Its ambition extends beyond helping businesses become digitally visible. It is about helping them become digitally capable.
+
+That distinction is important.
+
+A strong digital future is not built through a website alone, an advertising campaign or the adoption of a new software platform. It comes from bringing together the right technology, the right strategy, the right execution and the right safeguards.
+
+For businesses looking to move beyond fragmented digital initiatives and build a more connected foundation for growth, this integrated approach offers a compelling direction.
+
+Axis Elevate's central philosophy can be expressed in three words: Develop. Market. Secure.
+
+Develop the technology that moves businesses forward. Market their value to the audiences that matter. Secure the digital foundations on which their future depends.
+
+In an economy increasingly defined by innovation and adaptability, Axis Elevate is working towards a clear objective: helping businesses grow smarter, operate better and compete with greater confidence.
+
+About Axis Elevate — Develop. Market. Secure.
+An AI-powered technology and digital growth company helping businesses transform, innovate and grow through integrated development, marketing and cybersecurity solutions. Founder: Azhak Abad | Website: axiselevate.in | Contact: +918447522694 | Location: New Delhi, India
+`,
+  },
+  {
+    id: 26,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline:
+      "Vishal Poonawala: Redefining Real Estate Marketing Through Transparency, Innovation and Customer Trust",
+    dek: "Chief Marketing Officer, Top Realtors — Bridging the gap between property buyers and developers through transparent, customer-focused real estate marketing in Pune.",
+    image: VishalPoonawalaImg,
+    images: [VishalPoonawalaImg],
+    premium: false,
+    category: "Business",
+    author: "The Pride Times Editorial Desk",
+    readTime: "6 min read",
+    content: `
+In today's rapidly evolving real estate landscape, finding the right property is about more than location, pricing, and investment. It is about trust, transparency, and having the right guidance throughout the home-buying journey. Recognizing these needs, Vishal Poonawala, Chief Marketing Officer at Top Realtors, is bringing a fresh perspective to real estate marketing and customer engagement.
+
+Founded in December 2023 in Pune, Maharashtra, Top Realtors is a dynamic real estate digital marketing and sales company established with a clear vision: to bridge the gap between property buyers and developers through innovative marketing strategies and customer-focused services.
+
+From Professional Experience to Entrepreneurial Vision
+
+Vishal Poonawala's professional journey reflects a combination of business knowledge, operational experience, and an evolving passion for marketing. An MBA graduate from Pune University (2011), he began his career as an operations professional with First.com.
+
+Over the years, he gained valuable industry experience while working with multiple organizations across Pune, Mumbai, and Bangalore. These professional experiences helped him develop a deeper understanding of business operations, human resource management, customer relationships, and organizational growth.
+
+His diverse professional background eventually inspired him to explore the opportunities within the real estate sector, where he identified the potential to create a more transparent, accessible, and customer-friendly property-buying experience.
+
+Top Realtors: Connecting Buyers and Developers
+
+With the establishment of Top Realtors, Vishal set out to transform the way people discover and purchase properties. The company focuses on real estate digital marketing, sales support, and connecting genuine property buyers with developers.
+
+By leveraging modern digital marketing techniques, Top Realtors helps developers reach potential customers while making property discovery easier for buyers.
+
+One of the company's most distinctive commitments is its buyer-friendly approach. Recognizing that purchasing a home is one of the most significant emotional and financial decisions in a person's life, Top Realtors provides its services to buyers without charging them any commission.
+
+This approach reflects the company's commitment to transparency, fairness, and building long-term relationships based on trust rather than transactions.
+
+A Customer-First Approach to Real Estate
+
+For Vishal, real estate is not simply about selling properties; it is about understanding people's aspirations and helping them make informed decisions.
+
+Top Realtors aims to simplify the property-buying process by reducing the gap between buyers and developers. Through strategic digital outreach, effective communication, and a customer-centric business model, the company strives to create a seamless and hassle-free experience.
+
+Its approach emphasizes the importance of transparency at every stage, ensuring that customers receive meaningful assistance while exploring their property options.
+
+Investment Experience and Future Aspirations
+
+Beyond his leadership role at Top Realtors, Vishal has also developed an interest in real estate investments, having invested in several real estate projects.
+
+His exposure to the investment side of the industry provides an additional perspective on property markets, project opportunities, and the importance of making informed real estate decisions.
+
+Looking ahead, he envisions expanding his entrepreneurial activities into joint ventures, creating new opportunities for collaboration and growth within the real estate ecosystem.
+
+Building a More Transparent Real Estate Future
+
+As digital transformation continues to reshape the property sector, companies that combine technology, customer understanding, and ethical business practices are positioned to create meaningful industry impact.
+
+Through Top Realtors, Vishal Poonawala is working towards a real estate ecosystem where buyers can explore opportunities with greater confidence and developers can connect with their target audiences more effectively.
+
+His journey demonstrates how professional experience, entrepreneurial thinking, and a commitment to customer satisfaction can come together to build a purpose-driven business.
+
+For Vishal Poonawala, the vision is clear: simplify real estate, strengthen trust, and make the journey of finding a dream home a more rewarding experience.
+
+Company: Top Realtors | Website: https://toprealtors.co.in/ | Location: Pune, Maharashtra, India
+`,
+  },
   {
     id: 25,
     month: "December 2026",
@@ -1734,12 +2012,15 @@ function reportFileUrl(title: string) {
    ========================================================= */
 
 export function MagazinePage() {
+  const navigate = useNavigate();
   const { isSignedIn, user } = useAuth();
 
   const isPremium = user?.tier === "premium";
 
   const [selectedArticle, setSelectedArticle] =
     useState<any>(null);
+
+  const [openingId, setOpeningId] = useState<number | null>(null);
 
   const [currentImage, setCurrentImage] = useState(0);
 
@@ -1761,10 +2042,17 @@ export function MagazinePage() {
 
   const heroArticle = Articles[0];
 
+  const preloadFlipbook = () => {
+    void import("./MagazineFlipbookPage");
+  };
+
   const openArticle = (article: any) => {
-    setSelectedArticle(article);
-    setCurrentImage(0);
-    setZoom(1);
+    if (openingId !== null) return;
+    preloadFlipbook();
+    setOpeningId(article.id);
+    window.setTimeout(() => {
+      navigate(`/magazine/read/${article.id}`);
+    }, 220);
   };
 
   const filteredIssues =
@@ -1848,9 +2136,12 @@ export function MagazinePage() {
           {filteredIssues.map((issue, idx) => (
             <div
               key={issue.id}
+              onMouseEnter={preloadFlipbook}
               onClick={() => openArticle(issue)}
               title={issue.headline}
-              className="group cursor-pointer overflow-hidden bg-white shadow-sm transition-shadow duration-300 hover:shadow-xl hover:ring-2 hover:ring-[#ED1C24]"
+              className={`group cursor-pointer overflow-hidden bg-white shadow-sm transition-all duration-300 hover:shadow-xl hover:ring-2 hover:ring-[#ED1C24] ${
+                openingId === issue.id ? "scale-[1.03] opacity-80 ring-2 ring-[#ED1C24]" : ""
+              }`}
             >
               <div className="aspect-[3/4] w-full overflow-hidden bg-white">
                 <ImageWithFallback
@@ -2295,128 +2586,6 @@ export function MagazinePage() {
       <PrideTimesAd variant="first" className="my-6" />
 
       {/* =====================================================
-          3. PREMIUM EXCLUSIVE CONTENT
-         ===================================================== */}
-
-      <section className="mb-16">
-        <div className="relative mb-6 flex flex-col justify-between gap-4 border-b border-[#E5E7EB] pb-4 sm:flex-row sm:items-end">
-          <div>
-            <h2
-              style={{
-                fontFamily: "'Playfair Display', Georgia, serif",
-                fontWeight: 800,
-                letterSpacing: "-0.02em",
-              }}
-              className="text-[24px] leading-tight text-[#111111] sm:text-[28px]"
-            >
-              Premium Exclusive <span className="text-[#dc2626]">Content</span>
-            </h2>
-            <p className="mt-1.5 max-w-3xl font-sans text-[13px] text-[#6B7280] sm:text-[14px]">
-              Go beyond the headlines with exclusive interviews, research,
-              conference sessions and market intelligence.
-            </p>
-          </div>
-          <span className="absolute -bottom-[1px] left-0 h-[2.5px] w-12 bg-[#dc2626]" />
-
-          <Link
-            to={isSignedIn ? "/dashboard" : "/login"}
-            className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#B91C1C]"
-          >
-            <span>View All Premium</span>
-            <ArrowRight size={13} />
-          </Link>
-        </div>
-
-        {/* 4 Equal-Height Warm-Ivory Cards (No Numbering) */}
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {premiumContent.map((content) => {
-            const durationLabel =
-              content.duration === "2 hr read"
-                ? "2 hr interview"
-                : content.duration === "16 hrs"
-                  ? "16 hr series"
-                  : content.duration === "90 min read"
-                    ? "90 min report"
-                    : content.duration;
-
-            return (
-              <Link
-                key={content.title}
-                to={isSignedIn ? "/dashboard" : "/premium"}
-                className="group flex h-full flex-col justify-between rounded-md border border-[#EAE7E1] bg-[#FAF9F7] p-5 transition-all duration-300 hover:border-[#D6D0C4] hover:shadow-md"
-              >
-                <div>
-                  {/* Top Row: Text-Only Category + Bronze Lock Badge */}
-                  <div className="mb-4 flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#B91C1C] sm:text-[11px]">
-                      {content.badge}
-                    </span>
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E2D3BE] bg-[#F5EFE6] text-[#A67C42]">
-                      <Lock size={13} strokeWidth={2} />
-                    </span>
-                  </div>
-
-                  {/* Contained Middle Image Slot (Crisp Sharper Corners) */}
-                  <div className="mb-4 aspect-[16/10] overflow-hidden rounded-sm border border-[#EAE7E1] bg-white">
-                    <ImageWithFallback
-                      src={content.image}
-                      alt={content.title}
-                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-
-                  {/* Classic Black Serif Headline */}
-                  <h3 className="line-clamp-3 font-serif text-[16px] font-bold leading-snug text-[#111111] transition-colors group-hover:text-[#B91C1C] sm:text-[17px]">
-                    {content.title}
-                  </h3>
-                </div>
-
-                {/* Bottom Divider & Footer Row */}
-                <div className="mt-4 flex items-center justify-between border-t border-[#E5E7E1] pt-3">
-                  <span className="font-sans text-xs text-[#6B7280]">
-                    {durationLabel}
-                  </span>
-                  <span className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-[#111111] transition-colors group-hover:text-[#B91C1C]">
-                    Unlock
-                    <ArrowRight
-                      size={12}
-                      className="transition-transform group-hover:translate-x-0.5"
-                    />
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-
-        {/* Unlock Premium Strip */}
-        <div className="mt-6 flex flex-col items-start justify-between gap-4 border border-amber-300/60 bg-[#fff9ea] p-4 sm:flex-row sm:items-center sm:px-6">
-          <div className="flex items-center gap-3">
-
-
-            <div>
-              <h3 className="font-serif text-sm font-bold text-gray-900 md:text-base">
-                Unlock Premium Intelligence
-              </h3>
-
-              <p className="text-xs text-gray-600">
-                Access exclusive content, research, data and expert interviews.
-              </p>
-            </div>
-          </div>
-
-          <Link
-            to={isSignedIn ? "/dashboard" : "/login"}
-            className="flex flex-shrink-0 items-center gap-1.5 bg-amber-500 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-black transition-colors hover:bg-amber-600"
-          >
-            Start Free 30-Day Trial
-            <ArrowRight size={13} />
-          </Link>
-        </div>
-
-      </section>
-
-      {/* =====================================================
           4. SPECIAL REPORTS & RESEARCH
          ===================================================== */}
 
@@ -2747,6 +2916,17 @@ export function MagazinePage() {
         document.body
       )}
 
+      {openingId !== null &&
+        createPortal(
+          <div className="pointer-events-none fixed inset-0 z-[9998] bg-[#16171B] opacity-100 transition-opacity duration-200 animate-[fadeInStudio_0.22s_ease-out_forwards]" />,
+          document.body
+        )}
+      <style>{`
+        @keyframes fadeInStudio {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+      `}</style>
     </div>
   );
 }
@@ -2757,4 +2937,5 @@ function Kicker({ children }: { children: React.ReactNode }) {
     </span>
   );
 }
+export const magazineArticles = Articles;
 export default MagazinePage;
