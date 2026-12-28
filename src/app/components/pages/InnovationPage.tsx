@@ -2,11 +2,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import { ImageWithFallback } from "../figma/ImageWithFallback";
 import {
-  Clock,
   ArrowRight,
-  TrendingUp,
-  TrendingDown,
+  Clock,
+  Cpu,
+  Layers,
   MapPin,
+  TrendingDown,
+  TrendingUp,
 } from "lucide-react";
 
 import { getQuotes } from "../../../services/marketApi";
@@ -21,10 +23,6 @@ import {
 } from "../../data/innovationData";
 import { innovationExtraStories } from "../../data/innovationArticleData";
 
-/* =========================================================
-   TYPES
-========================================================= */
-
 type MarketItem = {
   symbol: string;
   value: string | number;
@@ -34,18 +32,11 @@ type MarketItem = {
 
 type MarketTab = "Indices" | "Crypto";
 
-/* =========================================================
-   DATA (unchanged)
-========================================================= */
-
 const storyHref = (story: { id: string; url?: string }) =>
   story.url || `/article/${story.id}`;
 
-const storyCount = (n: number) => `${n} ${n === 1 ? "story" : "stories"}`;
-
 const PAGE_SIZE = 8;
 
-// Every unique innovation story: homepage-style lists plus the full articles
 const allStories: InnovationStory[] = Array.from(
   new Map(
     [
@@ -69,136 +60,60 @@ const categoryGroups = categoryNames.map((name) => ({
   stories: allStories.filter((s) => s.category === name),
 }));
 
-const marketTableRows = (
-  Object.keys(defaultMarketSnapshot) as (keyof typeof defaultMarketSnapshot)[]
-).flatMap((tab) =>
-  defaultMarketSnapshot[tab].map((item) => ({ tab, ...item }))
-);
+const READINESS_STAGES: Record<string, { stage: string; pct: number; catalyst: string }> = {
+  "AI HARDWARE": {
+    stage: "Commercial Scale",
+    pct: 88,
+    catalyst: "Photonics interconnects & liquid cooling tackle hyperscale thermal limits.",
+  },
+  ROBOTICS: {
+    stage: "Commercial Rollout",
+    pct: 76,
+    catalyst: "Warehouse & factory fleets move from pilots to multi-site logistics networks.",
+  },
+  "SMART MANUFACTURING": {
+    stage: "Commercial Rollout",
+    pct: 80,
+    catalyst: "Digital twins and AI vision systems run continuous daily plant operations.",
+  },
+  "SPACE TECH": {
+    stage: "Global Scale",
+    pct: 90,
+    catalyst: "Reusable launch vehicles & LEO constellations expand remote broadband.",
+  },
+  "QUANTUM COMPUTING": {
+    stage: "Lab → Pilot",
+    pct: 48,
+    catalyst: "1,000-qubit milestones shift focus toward fault-tolerant error correction.",
+  },
+  "ENERGY TECH": {
+    stage: "Commercial Rollout",
+    pct: 72,
+    catalyst: "LFP holds 85–90% utility BESS share while sodium-ion targets extreme cold climates.",
+  },
+  BIOTECH: {
+    stage: "Clinical Translation",
+    pct: 64,
+    catalyst: "CRISPR base/prime editing & AI-designed biologics enter Phase 3 human trials.",
+  },
+};
 
-/* =========================================================
-   SMALL UI PIECES
-   - Bloomberg style: sans-serif headlines, grey kickers,
-     square corners, thin grey (gray-300) lines.
-   - Hover = underline (not colour change).
-   - Black top rule on every section header.
-========================================================= */
+const deepDiveStory =
+  allStories.find((s) => s.id === "innovation-edge-ai-npu-silicon") ??
+  allStories[0];
 
 function ChangeChip({ change, up }: { change: string; up: boolean }) {
   return (
     <span
-      className={`flex items-center gap-1 text-[11px] font-semibold tabular-nums ${
+      className={`inline-flex items-center gap-1 text-[11px] font-semibold tabular-nums ${
         up ? "text-emerald-600" : "text-red-600"
       }`}
     >
-      {up ? (
-        <TrendingUp size={11} strokeWidth={2.25} />
-      ) : (
-        <TrendingDown size={11} strokeWidth={2.25} />
-      )}
+      {up ? <TrendingUp size={11} strokeWidth={2.25} /> : <TrendingDown size={11} strokeWidth={2.25} />}
       {change}
     </span>
   );
 }
-
-// OLD (commented):
-// function SectionHeader({
-//   title,
-//   link,
-//   linkText = "View All",
-// }: {
-//   title: string;
-//   link?: string;
-//   linkText?: string;
-// }) {
-//   return (
-//     <div className="mb-4 flex items-baseline justify-between border-t-[3px] border-black pt-2">
-//       <h2 className="text-[12px] font-bold uppercase tracking-[0.16em] text-gray-950">
-//         {title}
-//       </h2>
-//
-//       {link && (
-//         <Link
-//           to={link}
-//           className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-red-600 hover:underline"
-//         >
-//           {linkText}
-//           <ArrowRight size={10} />
-//         </Link>
-//       )}
-//     </div>
-//   );
-// }
-
-// NEW:
-function SectionHeader({
-  title,
-  link,
-  linkText = "View All",
-}: {
-  title: string;
-  link?: string;
-  linkText?: string;
-}) {
-  return (
-    <div className="mb-4 flex items-baseline justify-between border-t-[3px] border-black pt-2">
-      <h2 className="text-[13px] font-extrabold uppercase tracking-[0.04em] text-gray-950">
-        {title}
-      </h2>
-
-      {link && (
-        <Link
-          to={link}
-          className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.1em] text-gray-500 hover:text-gray-950 hover:underline"
-        >
-          {linkText}
-          <ArrowRight size={10} />
-        </Link>
-      )}
-    </div>
-  );
-}
-
-// OLD (commented):
-// function Kicker({ children }: { children: React.ReactNode }) {
-//   return (
-//     <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-red-600">
-//       {children}
-//     </span>
-//   );
-// }
-
-// NEW (grey kicker):
-function Kicker({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-gray-500">
-      {children}
-    </span>
-  );
-}
-
-// OLD (commented):
-// function TimeStamp({ children }: { children: React.ReactNode }) {
-//   return (
-//     <span className="flex items-center gap-1 text-[10px] text-gray-400">
-//       <Clock size={9} />
-//       {children}
-//     </span>
-//   );
-// }
-
-// NEW:
-function TimeStamp({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="flex items-center gap-1 text-[11px] text-gray-400">
-      <Clock size={9} />
-      {children}
-    </span>
-  );
-}
-
-/* =========================================================
-   INNOVATION PAGE
-========================================================= */
 
 export function InnovationPage() {
   const [activeMarketTab, setActiveMarketTab] = useState<MarketTab>("Indices");
@@ -209,13 +124,10 @@ export function InnovationPage() {
 
   const newsListRef = useRef<HTMLDivElement | null>(null);
 
-  /* ---------- Market data (live, with static fallback) ---------- */
-
   useEffect(() => {
     const loadMarketData = async () => {
       try {
         const data = await getQuotes();
-
         setLiveMarket({
           Indices: data.indices.map((item: any) => ({
             symbol: item.name,
@@ -249,8 +161,6 @@ export function InnovationPage() {
           up: item.up,
         }));
 
-  /* ---------- Latest news filtering ---------- */
-
   const filteredStories = useMemo(
     () =>
       activeNewsTab === "All"
@@ -274,7 +184,6 @@ export function InnovationPage() {
 
   const openCategoryFeed = (name: string) => {
     selectTab(name);
-
     window.requestAnimationFrame(() => {
       newsListRef.current?.scrollIntoView({
         behavior: "smooth",
@@ -284,465 +193,330 @@ export function InnovationPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white font-sans text-gray-900 antialiased">
-      {/* OLD (commented): <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"> */}
-      {/* NEW: */}
-      <div className="w-full px-4 md:px-6 xl:px-8">
-        <main className="pb-16 pt-4 md:pt-6">
+    <div className="min-h-screen bg-white text-[#101522] antialiased">
+      <div className="mx-auto w-full max-w-[1640px] px-4 sm:px-6 lg:px-10">
+        <main className="pb-16 pt-6 md:pt-8">
           {/* =================================================
-              1. TOP SECTION — 3 columns
-                 LEFT   : image + news cards
-                 CENTER : lead story + 2 secondary stories
-                 RIGHT  : Markets panel + Editor's Pick
+              MASTHEAD & DESK NAVIGATION
           ================================================= */}
+          <header className="mb-8 border-b border-gray-200 pb-5">
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <div>
+                <div className="mb-1.5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#ED1C24]">
+                  <Cpu size={13} />
+                  <span>Frontier Desk</span>
+                </div>
+                <h1
+                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                  className="text-3xl font-bold tracking-tight text-[#101522] sm:text-4xl lg:text-[42px]"
+                >
+                  Innovation &amp; Frontier Tech
+                </h1>
+                <p className="mt-1.5 max-w-2xl text-sm text-gray-600">
+                  Coverage of AI hardware, industrial robotics, quantum milestones, and next-generation manufacturing.
+                </p>
+              </div>
 
-          {/* OLD (commented): serif, rounded, gray-200 lines, red kickers, dark Markets panel
-          <section className="mb-10 border-b border-gray-300 pb-8">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-0">
-              LEFT: top headlines (text only)
-              <aside className="order-2 min-w-0 lg:order-1 lg:col-span-3 lg:border-r lg:border-gray-200 lg:pr-6">
-                <div className="mb-1 border-t-[3px] border-black pt-2">
-                  <h2 className="text-[12px] font-bold uppercase tracking-[0.16em]">
-                    Top Stories
+              <div className="flex flex-wrap items-center gap-2">
+                {categoryNames.slice(0, 4).map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => openCategoryFeed(cat)}
+                    className="border border-gray-200 bg-[#FAF9F7] px-3 py-1.5 text-xs font-semibold text-[#101522] transition-colors hover:border-[#101522] hover:bg-[#101522] hover:text-white"
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </header>
+
+          {/* =================================================
+              1. ASYMMETRIC LEAD FEATURE + BREAKTHROUGH WATCH
+          ================================================= */}
+          <section className="mb-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
+            {/* Lead Feature (7 cols) */}
+            <div className="lg:col-span-7">
+              <Link
+                to={storyHref(leadStory)}
+                className="group relative flex h-full min-h-[380px] flex-col justify-end overflow-hidden bg-[#101522] sm:min-h-[460px]"
+              >
+                <ImageWithFallback
+                  src={leadStory.image}
+                  alt={leadStory.title}
+                  priority
+                  className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0D14] via-[#0A0D14]/65 to-transparent" />
+
+                <div className="relative z-10 p-6 sm:p-8">
+                  <span className="inline-block bg-[#ED1C24] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
+                    {leadStory.category}
+                  </span>
+
+                  <h2
+                    style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                    className="mt-3 text-2xl font-bold leading-[1.15] text-white group-hover:underline sm:text-3xl lg:text-[34px]"
+                  >
+                    {leadStory.title}
                   </h2>
+
+                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-gray-200 sm:text-[15px]">
+                    {leadStory.summary}
+                  </p>
+
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-white">
+                    Read Full Analysis
+                    <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                  </span>
                 </div>
+              </Link>
+            </div>
 
-                <ul className="divide-y divide-gray-200">
-                  {sideHeadlines.map((story) => (
-                    <li key={story.id}>
-                      <Link to={storyHref(story)} className="group block py-3.5">
-                        <Kicker>{story.category}</Kicker>
-
-                        <h3 className="mt-1 font-serif text-[17px] font-bold leading-[1.25] text-gray-950 group-hover:underline">
-                          {story.title}
-                        </h3>
-
-                        <div className="mt-1.5">
-                          <TimeStamp>{story.publishedAt}</TimeStamp>
-                        </div>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </aside>
-
-              CENTER: lead story
-              <div className="order-1 min-w-0 lg:order-2 lg:col-span-6 lg:px-6">
-                <Link to={storyHref(leadStory)} className="group block">
-                  <div className="relative overflow-hidden rounded-sm bg-black">
-                    <ImageWithFallback
-                      src={leadStory.image}
-                      alt={leadStory.title}
-                      className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                    />
-                  </div>
-
-                  <div className="mt-4">
-                    <Kicker>{leadStory.category}</Kicker>
-
-                    <h1 className="mt-1.5 font-serif text-[24px] font-bold leading-[1.15] text-gray-950 group-hover:underline md:text-[30px]">
-                      {leadStory.title}
-                    </h1>
-
-                    <p className="mt-3 text-[15px] leading-[1.55] text-gray-600">
-                      {leadStory.summary}
-                    </p>
-                  </div>
-                </Link>
-
-                <div className="mt-6 grid grid-cols-1 gap-6 border-t border-gray-200 pt-5 sm:grid-cols-2">
-                  {majorStories.map((story) => (
-                    <Link key={story.id} to={storyHref(story)} className="group block">
-                      <div className="overflow-hidden rounded-sm">
-                        <ImageWithFallback
-                          src={story.image}
-                          alt={story.title}
-                          className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                        />
-                      </div>
-
-                      <div className="mt-2.5">
-                        <Kicker>{story.category}</Kicker>
-
-                        <h3 className="mt-1 font-serif text-[19px] font-bold leading-[1.2] text-gray-950 group-hover:underline">
-                          {story.title}
-                        </h3>
-
-                        <div className="mt-1.5">
-                          <TimeStamp>{story.publishedAt}</TimeStamp>
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              RIGHT: markets + editor's pick
-              <aside className="order-3 min-w-0 lg:col-span-3 lg:border-l lg:border-gray-200 lg:pl-6">
-                <div className="rounded-sm bg-black p-4 text-white">
-                  <div className="flex items-center justify-between border-b border-white/20 pb-2">
-                    <h2 className="text-[12px] font-bold uppercase tracking-[0.16em]">
-                      Markets
-                    </h2>
-
-                    <div className="flex gap-3">
-                      {(["Indices", "Crypto"] as const).map((tab) => (
-                        <button
-                          key={tab}
-                          type="button"
-                          onClick={() => setActiveMarketTab(tab)}
-                          className={`text-[10px] font-semibold uppercase tracking-wide ${
-                            activeMarketTab === tab
-                              ? "text-white underline underline-offset-4"
-                              : "text-gray-500 hover:text-gray-200"
-                          }`}
-                        >
-                          {tab}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="divide-y divide-white/10">
-                    {marketRows.slice(0, 6).map((market) => (
-                      <div
-                        key={market.symbol}
-                        className="flex items-center justify-between py-2.5"
-                      >
-                        <span className="text-[12px] font-semibold text-gray-100">
-                          {market.symbol}
-                        </span>
-
-                        <div className="flex items-center gap-3">
-                          <span className="text-[12px] tabular-nums text-gray-300">
-                            {market.value}
-                          </span>
-
-                          <ChangeChip change={market.change} up={market.up} />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
+            {/* Breakthrough Watch + Editor's Pick (5 cols) */}
+            <div className="flex flex-col justify-between gap-5 lg:col-span-5">
+              <div className="space-y-5">
+                {majorStories.map((story) => (
                   <Link
-                    to="/markets"
-                    className="mt-2 flex w-fit items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-white hover:underline"
+                    key={story.id}
+                    to={storyHref(story)}
+                    className="group grid grid-cols-1 gap-4 border border-gray-200 bg-[#FAF9F7] p-4 transition-colors hover:border-[#101522] sm:grid-cols-[160px_1fr]"
                   >
-                    View all markets
-                    <ArrowRight size={10} />
-                  </Link>
-                </div>
-
-                <div className="mt-6">
-                  <div className="mb-3 flex items-baseline justify-between border-t-[3px] border-black pt-2">
-                    <h2 className="text-[12px] font-bold uppercase tracking-[0.16em]">
-                      Editor's Pick
-                    </h2>
-
-                    <Link
-                      to="/technology"
-                      className="text-[10px] font-semibold uppercase tracking-wide text-red-600 hover:underline"
-                    >
-                      Explore more
-                    </Link>
-                  </div>
-
-                  <Link to={storyHref(editorsPick)} className="group block">
-                    <div className="overflow-hidden rounded-sm">
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-gray-200 sm:aspect-auto sm:h-full">
                       <ImageWithFallback
-                        src={editorsPick.image}
-                        alt={editorsPick.title}
-                        className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        src={story.image}
+                        alt={story.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
 
-                    <div className="mt-2.5">
-                      <Kicker>{editorsPick.category}</Kicker>
-
-                      <h3 className="mt-1 font-serif text-[17px] font-bold leading-[1.25] text-gray-950 group-hover:underline">
-                        {editorsPick.title}
-                      </h3>
-
-                      {editorsPick.summary && (
-                        <p className="mt-1.5 text-[12px] leading-[1.5] text-gray-500 line-clamp-2">
-                          {editorsPick.summary}
-                        </p>
-                      )}
-                    </div>
-                  </Link>
-                </div>
-              </aside>
-            </div>
-          </section>
-          */}
-
-          {/* NEW: 3-column band inside one thin grey border, Bloomberg style */}
-          <section className="mb-10">
-            <div className="grid grid-cols-1 gap-0 border border-gray-300 lg:grid-cols-12">
-              {/* LEFT: image + news cards, no "Top Stories" heading */}
-              <aside className="order-2 min-w-0 border-b border-gray-300 p-4 lg:order-1 lg:col-span-3 lg:border-b-0 lg:border-r">
-                <ul className="divide-y divide-gray-300">
-                  {sideHeadlines.map((story) => (
-                    <li key={story.id} className="py-4 first:pt-0 last:pb-0">
-                      <Link to={storyHref(story)} className="group block">
-                        <div className="overflow-hidden bg-gray-100">
-                          <ImageWithFallback
-                            src={story.image}
-                            alt={story.title}
-                            className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                          />
-                        </div>
-
-                        <div className="mt-2.5">
-                          <Kicker>{story.category}</Kicker>
-
-                          <h3 className="mt-1 text-[16px] font-bold leading-[1.2] tracking-tight text-gray-950 group-hover:underline">
-                            {story.title}
-                          </h3>
-
-                          <div className="mt-1.5">
-                            <TimeStamp>{story.publishedAt}</TimeStamp>
-                          </div>
-                        </div>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </aside>
-
-              {/* CENTER: lead story + 2 secondary stories */}
-              <div className="order-1 min-w-0 border-b border-gray-300 p-4 lg:order-2 lg:col-span-6 lg:border-b-0 lg:border-r">
-                <Link to={storyHref(leadStory)} className="group block">
-                  <div className="relative overflow-hidden bg-black">
-                    <ImageWithFallback
-                      src={leadStory.image}
-                      alt={leadStory.title}
-                      className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                    />
-                  </div>
-
-                  <div className="mt-3">
-                    <Kicker>{leadStory.category}</Kicker>
-
-                    <h1 className="mt-1.5 text-[22px] font-bold leading-[1.15] tracking-tight text-gray-950 group-hover:underline md:text-[28px]">
-                      {leadStory.title}
-                    </h1>
-
-                    <p className="mt-2 text-[14px] leading-snug text-gray-700">
-                      {leadStory.summary}
-                    </p>
-                  </div>
-                </Link>
-
-                <div className="mt-5 grid grid-cols-1 gap-5 border-t border-gray-300 pt-4 sm:grid-cols-2">
-                  {majorStories.map((story) => (
-                    <Link key={story.id} to={storyHref(story)} className="group block">
-                      <div className="overflow-hidden bg-gray-100">
-                        <ImageWithFallback
-                          src={story.image}
-                          alt={story.title}
-                          className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                        />
-                      </div>
-
-                      <div className="mt-2.5">
-                        <Kicker>{story.category}</Kicker>
-
-                        <h3 className="mt-1 text-[18px] font-bold leading-[1.15] tracking-tight text-gray-950 group-hover:underline">
+                    <div className="flex flex-col justify-between">
+                      <div>
+                        <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#ED1C24]">
+                          {story.category}
+                        </span>
+                        <h3
+                          style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                          className="mt-1 text-lg font-bold leading-snug text-[#101522] group-hover:underline"
+                        >
                           {story.title}
                         </h3>
-
-                        <div className="mt-1.5">
-                          <TimeStamp>{story.publishedAt}</TimeStamp>
-                        </div>
+                        {story.summary && (
+                          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-gray-600">
+                            {story.summary}
+                          </p>
+                        )}
                       </div>
-                    </Link>
-                  ))}
-                </div>
+
+                      <div className="mt-2.5 flex items-center gap-1.5 text-[11px] text-gray-500">
+                        <Clock size={11} />
+                        <span>{story.publishedAt}</span>
+                        <span>·</span>
+                        <span>{story.readTime}</span>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
               </div>
 
-              {/* RIGHT: markets (light panel) + editor's pick */}
-              <aside className="order-3 min-w-0 p-4 lg:col-span-3">
-                <div className="border border-gray-300 p-4">
-                  <div className="flex items-center justify-between border-b border-gray-300 pb-2">
-                    <h2 className="text-[15px] font-bold tracking-tight text-gray-950">
-                      Markets
-                    </h2>
-
-                    <div className="flex gap-3">
-                      {(["Indices", "Crypto"] as const).map((tab) => (
-                        <button
-                          key={tab}
-                          type="button"
-                          onClick={() => setActiveMarketTab(tab)}
-                          className={`text-[10px] font-bold uppercase tracking-[0.1em] ${
-                            activeMarketTab === tab
-                              ? "text-gray-950 underline underline-offset-4"
-                              : "text-gray-400 hover:text-gray-800"
-                          }`}
-                        >
-                          {tab}
-                        </button>
-                      ))}
-                    </div>
+              {/* Editor's Pick Strip */}
+              {editorsPick && (
+                <Link
+                  to={storyHref(editorsPick)}
+                  className="group flex items-center justify-between gap-4 border-l-4 border-[#ED1C24] bg-[#101522] p-4 text-white transition-colors hover:bg-[#192033]"
+                >
+                  <div className="min-w-0">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#ED1C24]">
+                      Editor&apos;s Pick · {editorsPick.category}
+                    </span>
+                    <h4 className="mt-1 line-clamp-2 font-serif text-base font-bold leading-snug text-white group-hover:underline">
+                      {editorsPick.title}
+                    </h4>
                   </div>
-
-                  <div className="divide-y divide-gray-300">
-                    {marketRows.slice(0, 6).map((market) => (
-                      <div
-                        key={market.symbol}
-                        className="flex items-center justify-between py-2.5"
-                      >
-                        <span className="text-[13px] font-bold text-gray-950">
-                          {market.symbol}
-                        </span>
-
-                        <div className="flex items-center gap-3">
-                          <span className="text-[13px] tabular-nums text-gray-600">
-                            {market.value}
-                          </span>
-
-                          <ChangeChip change={market.change} up={market.up} />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <Link
-                    to="/markets"
-                    className="mt-2 flex w-fit items-center gap-1 text-[10px] font-bold uppercase tracking-[0.1em] text-gray-950 hover:underline"
-                  >
-                    View all markets
-                    <ArrowRight size={10} />
-                  </Link>
-                </div>
-
-                <div className="mt-5">
-                  <div className="mb-3 flex items-baseline justify-between border-t-[3px] border-black pt-2">
-                    <h2 className="text-[13px] font-extrabold uppercase tracking-[0.04em] text-gray-950">
-                      Editor's Pick
-                    </h2>
-
-                    <Link
-                      to="/technology"
-                      className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-500 hover:text-gray-950 hover:underline"
-                    >
-                      Explore more
-                    </Link>
-                  </div>
-
-                  <Link to={storyHref(editorsPick)} className="group block">
-                    <div className="overflow-hidden bg-gray-100">
-                      <ImageWithFallback
-                        src={editorsPick.image}
-                        alt={editorsPick.title}
-                        className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                      />
-                    </div>
-
-                    <div className="mt-2.5">
-                      <Kicker>{editorsPick.category}</Kicker>
-
-                      <h3 className="mt-1 text-[16px] font-bold leading-[1.2] tracking-tight text-gray-950 group-hover:underline">
-                        {editorsPick.title}
-                      </h3>
-
-                      {editorsPick.summary && (
-                        <p className="mt-1.5 text-[12px] leading-snug text-gray-700 line-clamp-2">
-                          {editorsPick.summary}
-                        </p>
-                      )}
-                    </div>
-                  </Link>
-                </div>
-              </aside>
+                  <ArrowRight
+                    size={18}
+                    className="shrink-0 text-gray-300 transition-transform group-hover:translate-x-1 group-hover:text-white"
+                  />
+                </Link>
+              )}
             </div>
           </section>
-
-          <PrideTimesAd />
 
           {/* =================================================
-              2. LATEST NEWS
+              2. GLOBAL INNOVATION METRICS BAND
           ================================================= */}
+          <section
+            aria-label="Innovation Metrics"
+            className="mb-12 border-t-2 border-[#ED1C24] bg-[#101522] px-6 py-6 text-white sm:px-8"
+          >
+            <div className="mb-5 flex items-center justify-between border-b border-white/15 pb-2.5">
+              <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-gray-200">
+                Global Innovation Indicators
+              </span>
+              <span className="text-[11px] text-gray-400">Verified Sector Benchmarks</span>
+            </div>
 
-          <section aria-label="Latest innovation news" className="mb-12">
-            <SectionHeader title="Latest Innovation News" link="/technology" />
-
-            {/* OLD (commented): <ol className="grid grid-cols-1 gap-x-8 md:grid-cols-2 lg:grid-cols-3"> */}
-            {/* NEW: (same grid, same content) */}
-            <ol className="grid grid-cols-1 gap-x-8 md:grid-cols-2 lg:grid-cols-3">
-              {defaultLatestInnovationNews.map((story, index) => (
-                /* OLD (commented): <li key={story.id} className="border-b border-gray-200"> */
-                /* NEW: */
-                <li key={story.id} className="border-b border-gray-300">
-                  <Link to={storyHref(story)} className="group flex gap-3 py-3.5">
-                    {/* OLD (commented): <span className="w-6 shrink-0 font-serif text-[22px] font-bold leading-none tabular-nums text-gray-300"> */}
-                    {/* NEW: */}
-                    <span className="w-6 shrink-0 text-[22px] font-bold leading-none tracking-tight tabular-nums text-gray-300">
-                      {index + 1}
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {defaultInnovationMetrics.map((metric) => {
+                const isNeg = metric.change.trim().startsWith("-");
+                const tagLabel =
+                  metric.iconType === "capex"
+                    ? "AI Capex"
+                    : metric.iconType === "revenue"
+                      ? "Cloud Revenue"
+                      : metric.iconType === "exports"
+                        ? "Chip Exports"
+                        : "Deep-Tech VC";
+                return (
+                  <div
+                    key={metric.id}
+                    className="border-l border-white/15 pl-4 first:border-l-0 first:pl-0"
+                  >
+                    <span className="mb-1 block text-[10px] font-bold uppercase tracking-[0.14em] text-[#ED1C24]">
+                      {tagLabel}
                     </span>
-
-                    <div className="min-w-0">
-                      <Kicker>
-                        {story.category}
-                        {story.location ? ` · ${story.location}` : ""}
-                      </Kicker>
-
-                      {/* OLD (commented): <span className="mt-1 block font-serif text-[16px] font-bold leading-[1.3] text-gray-950 group-hover:underline"> */}
-                      {/* NEW: */}
-                      <span className="mt-1 block text-[15px] font-bold leading-[1.25] tracking-tight text-gray-950 group-hover:underline">
-                        {story.title}
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="font-serif text-2xl font-bold tabular-nums text-white sm:text-[28px]">
+                        {metric.value}
+                      </span>
+                      <span
+                        className={`text-xs font-bold tabular-nums ${
+                          isNeg ? "text-red-400" : "text-emerald-400"
+                        }`}
+                      >
+                        {metric.change}
                       </span>
                     </div>
-                  </Link>
-                </li>
-              ))}
-            </ol>
+                    <p className="mt-1 text-xs font-medium text-gray-300">
+                      {metric.label}
+                    </p>
+                    <p className="mt-0.5 text-[10px] uppercase tracking-wider text-gray-500">
+                      {metric.changePeriod}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
 
-            <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[1.9fr_0.7fr]">
-              {/* Feed */}
+          {/* =================================================
+              3. FRONTIER READINESS RADAR (TOP SECTION #3)
+          ================================================= */}
+          <section aria-label="Frontier Technology Readiness" className="mb-12">
+            <div className="mb-5 flex flex-col justify-between gap-2 border-b border-gray-200 pb-3 sm:flex-row sm:items-end">
+              <div>
+                <div className="mb-1 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#ED1C24]">
+                  <Layers size={12} />
+                  <span>Adoption Tracker</span>
+                </div>
+                <h2
+                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                  className="text-2xl font-bold text-[#101522]"
+                >
+                  Frontier Readiness Radar
+                </h2>
+              </div>
+              <span className="text-xs text-gray-500">
+                Commercial maturity across {categoryGroups.length} tracked sectors
+              </span>
+            </div>
 
-              <div ref={newsListRef} className="scroll-mt-24 min-w-0">
-                <SectionHeader title="More Innovation Stories" />
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {categoryGroups.slice(0, 6).map((group) => {
+                const meta = READINESS_STAGES[group.name.toUpperCase()] ?? {
+                  stage: "Active Deployment",
+                  pct: 68,
+                  catalyst: group.stories[0]?.summary ?? "Emerging enterprise adoption across global markets.",
+                };
+                const anchorStory = group.stories[0];
+                return (
+                  <div
+                    key={group.name}
+                    className="flex flex-col justify-between border border-gray-200 bg-[#FAF9F7] p-5 transition-colors hover:border-[#101522]"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#101522]">
+                          {group.name}
+                        </span>
+                        <span className="bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#ED1C24] border border-gray-200">
+                          {meta.stage}
+                        </span>
+                      </div>
 
-                {/* OLD (commented): <div className="no-scrollbar mb-1 flex items-center gap-5 overflow-x-auto border-b border-gray-200 pb-3"> */}
-                {/* NEW: */}
-                <div className="no-scrollbar mb-1 flex items-center gap-5 overflow-x-auto border-b border-gray-300 pb-3">
-                  {newsTabs.map((tab) => (
-                    <button
-                      key={tab}
-                      type="button"
-                      onClick={() => selectTab(tab)}
-                      /* OLD (commented): text-[11px] font-semibold uppercase tracking-wide */
-                      /* NEW: */
-                      className={`whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.1em] transition-colors ${
-                        activeNewsTab === tab
-                          ? "border-b-2 border-black pb-1 text-black"
-                          : "pb-1 text-gray-400 hover:text-gray-800"
-                      }`}
-                    >
-                      {tab}
-                    </button>
-                  ))}
+                      {/* Readiness Progress Track */}
+                      <div className="mt-3 h-1.5 w-full bg-gray-200">
+                        <div
+                          className="h-full bg-[#101522]"
+                          style={{ width: `${meta.pct}%` }}
+                        />
+                      </div>
+
+                      <p className="mt-3 text-xs leading-relaxed text-gray-600">
+                        {meta.catalyst}
+                      </p>
+                    </div>
+
+                    {anchorStory && (
+                      <Link
+                        to={storyHref(anchorStory)}
+                        className="mt-4 inline-flex items-center justify-between gap-2 border-t border-gray-200 pt-3 text-xs font-bold text-[#101522] hover:text-[#ED1C24]"
+                      >
+                        <span className="line-clamp-1">{anchorStory.title}</span>
+                        <ArrowRight size={13} className="shrink-0" />
+                      </Link>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* =================================================
+              4. FILTERABLE INNOVATION FEED + LIVE MARKETS RAIL
+          ================================================= */}
+          <section ref={newsListRef} className="mb-14 scroll-mt-20">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+              {/* Left 8 Cols: Interactive Feed */}
+              <div className="lg:col-span-8">
+                <div className="mb-5 flex flex-col justify-between gap-3 border-b border-gray-200 pb-3 sm:flex-row sm:items-end">
+                  <h2
+                    style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                    className="text-2xl font-bold text-[#101522]"
+                  >
+                    Latest Dispatches
+                  </h2>
+
+                  <div className="flex flex-wrap gap-4">
+                    {newsTabs.map((tab) => {
+                      const active = activeNewsTab === tab;
+                      return (
+                        <button
+                          key={tab}
+                          type="button"
+                          onClick={() => selectTab(tab)}
+                          className={`border-b-2 pb-1.5 text-xs font-bold tracking-wide transition-colors ${
+                            active
+                              ? "border-[#ED1C24] text-[#101522]"
+                              : "border-transparent text-gray-500 hover:text-[#101522]"
+                          }`}
+                        >
+                          {tab}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
-                {/* OLD (commented): <div className="divide-y divide-gray-200"> */}
-                {/* NEW: */}
-                <div className="divide-y divide-gray-300">
-                  {latestStories.length === 0 && (
-                    <p className="py-6 text-[12px] text-gray-400">
-                      No stories in this category yet.
-                    </p>
-                  )}
-
+                <div className="divide-y divide-gray-200">
                   {latestStories.map((story) => (
-                    /* OLD (commented):
                     <Link
                       key={story.id}
                       to={storyHref(story)}
-                      className="group grid grid-cols-[110px_1fr] gap-4 py-5 sm:grid-cols-[200px_1fr] sm:gap-5"
+                      className="group grid grid-cols-[110px_1fr] items-start gap-4 py-5 sm:grid-cols-[210px_1fr] sm:gap-6"
                     >
-                      <div className="h-[80px] w-full overflow-hidden rounded-sm sm:h-[126px]">
+                      <div className="aspect-[16/10] w-full overflow-hidden bg-gray-100">
                         <ImageWithFallback
                           src={story.image}
                           alt={story.title}
@@ -751,85 +525,37 @@ export function InnovationPage() {
                       </div>
 
                       <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-x-2">
-                          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-red-600">
-                            {story.category}
-                          </span>
-
+                        <div className="flex flex-wrap items-center gap-x-2 text-[10px] font-bold uppercase tracking-[0.12em]">
+                          <span className="text-[#ED1C24]">{story.category}</span>
                           {story.location && (
                             <>
-                              <span className="text-[10px] text-gray-300">•</span>
-                              <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-400">
-                                <MapPin size={9} />
+                              <span className="text-gray-300">•</span>
+                              <span className="inline-flex items-center gap-1 text-gray-500">
+                                <MapPin size={10} />
                                 {story.location}
                               </span>
                             </>
                           )}
                         </div>
 
-                        <h3 className="mt-1 font-serif text-[16px] font-bold leading-[1.25] text-gray-950 group-hover:underline sm:text-[21px]">
+                        <h3
+                          style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                          className="mt-1.5 text-lg font-bold leading-snug text-[#101522] group-hover:underline sm:text-xl"
+                        >
                           {story.title}
                         </h3>
 
                         {story.summary && (
-                          <p className="mt-1.5 hidden text-[13px] leading-[1.5] text-gray-500 line-clamp-2 sm:block">
+                          <p className="mt-1.5 line-clamp-2 hidden text-sm leading-relaxed text-gray-600 sm:block">
                             {story.summary}
                           </p>
                         )}
 
-                        <div className="mt-1.5">
-                          <TimeStamp>
+                        <div className="mt-2 flex items-center gap-1.5 text-[11px] text-gray-500">
+                          <Clock size={11} />
+                          <span>
                             {story.publishedAt} · {story.readTime}
-                          </TimeStamp>
-                        </div>
-                      </div>
-                    </Link>
-                    */
-                    /* NEW: */
-                    <Link
-                      key={story.id}
-                      to={storyHref(story)}
-                      className="group grid grid-cols-[110px_1fr] items-start gap-4 py-5 sm:grid-cols-[200px_1fr] sm:gap-5"
-                    >
-                      <div className="h-[80px] w-full overflow-hidden bg-gray-100 sm:h-[126px]">
-                        <ImageWithFallback
-                          src={story.image}
-                          alt={story.title}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                      </div>
-
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-x-2">
-                          <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-500">
-                            {story.category}
                           </span>
-
-                          {story.location && (
-                            <>
-                              <span className="text-[10px] text-gray-300">•</span>
-                              <span className="inline-flex items-center gap-0.5 text-[10px] font-bold uppercase tracking-[0.1em] text-gray-400">
-                                <MapPin size={9} />
-                                {story.location}
-                              </span>
-                            </>
-                          )}
-                        </div>
-
-                        <h3 className="mt-1 line-clamp-2 text-[16px] font-bold leading-[1.2] tracking-tight text-gray-950 group-hover:underline sm:text-[19px]">
-                          {story.title}
-                        </h3>
-
-                        {story.summary && (
-                          <p className="mt-1.5 hidden text-[13px] leading-snug text-gray-700 line-clamp-2 sm:block">
-                            {story.summary}
-                          </p>
-                        )}
-
-                        <div className="mt-1.5">
-                          <TimeStamp>
-                            {story.publishedAt} · {story.readTime}
-                          </TimeStamp>
                         </div>
                       </div>
                     </Link>
@@ -837,11 +563,7 @@ export function InnovationPage() {
                 </div>
 
                 {hasMore && (
-                  /* OLD (commented): <div className="mt-5 flex flex-col items-center gap-2 border-t border-gray-200 pt-5"> */
-                  /* NEW: */
-                  <div className="mt-5 flex flex-col items-center gap-2 border-t border-gray-300 pt-5">
-                    {/* OLD (commented): className="rounded-sm border border-black px-6 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-black transition-colors hover:bg-black hover:text-white" */}
-                    {/* NEW: */}
+                  <div className="mt-6 flex flex-col items-center gap-2 border-t border-gray-200 pt-6">
                     <button
                       type="button"
                       onClick={() =>
@@ -849,322 +571,196 @@ export function InnovationPage() {
                           Math.min(count + PAGE_SIZE, filteredStories.length)
                         )
                       }
-                      className="border border-black px-6 py-2 text-[11px] font-bold uppercase tracking-[0.1em] text-black transition-colors hover:bg-black hover:text-white"
+                      className="border border-[#101522] px-7 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#101522] transition-colors hover:bg-[#101522] hover:text-white"
                     >
-                      Show more stories
+                      Load More Stories
                     </button>
-
-                    {/* OLD (commented): <span className="text-[10px] text-gray-400"> */}
-                    {/* NEW: */}
-                    <span className="text-[11px] text-gray-400">
+                    <span className="text-xs text-gray-500">
                       Showing {latestStories.length} of {filteredStories.length}
                     </span>
                   </div>
                 )}
               </div>
 
-              {/* Numbers at a glance (sticky sidebar) */}
-
-              <div className="min-w-0">
-                <div className="lg:sticky lg:top-24">
-                  <SectionHeader title="Numbers at a Glance" />
-
-                  {/* OLD (commented): dark panel
-                  <div className="rounded-sm bg-black p-5 text-white">
-                    <div className="divide-y divide-white/10">
-                      {defaultInnovationMetrics.map((metric) => (
-                        <div
-                          key={metric.id}
-                          className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
-                        >
-                          <div className="min-w-0">
-                            <span className="block font-serif text-[20px] font-bold leading-tight tabular-nums">
-                              {metric.value}
-                            </span>
-                            <span className="block text-[11px] leading-snug text-gray-400">
-                              {metric.label}
-                            </span>
-                          </div>
-
-                          <div className="shrink-0 text-right">
-                            <span
-                              className={`block text-[12px] font-semibold tabular-nums ${
-                                metric.change.trim().startsWith("-")
-                                  ? "text-red-400"
-                                  : "text-emerald-400"
-                              }`}
-                            >
-                              {metric.change}
-                            </span>
-                            <span className="block text-[10px] text-gray-500">
-                              {metric.changePeriod}
-                            </span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  */}
-
-                  {/* NEW: light bordered panel, square corners */}
-                  <div className="border border-gray-300 p-4">
-                    <div className="divide-y divide-gray-300">
-                      {defaultInnovationMetrics.map((metric) => (
-                        <div
-                          key={metric.id}
-                          className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
-                        >
-                          <div className="min-w-0">
-                            <span className="block text-[20px] font-bold leading-tight tracking-tight tabular-nums text-gray-950">
-                              {metric.value}
-                            </span>
-                            <span className="block text-[12px] leading-snug text-gray-500">
-                              {metric.label}
-                            </span>
-                          </div>
-
-                          <div className="shrink-0 text-right">
-                            <span
-                              className={`block text-[12px] font-semibold tabular-nums ${
-                                metric.change.trim().startsWith("-")
-                                  ? "text-red-600"
-                                  : "text-emerald-600"
-                              }`}
-                            >
-                              {metric.change}
-                            </span>
-                            <span className="block text-[11px] text-gray-400">
-                              {metric.changePeriod}
-                            </span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-8 lg:sticky lg:top-24">
-                    <PrideTimesAd />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* =================================================
-              3. DEEP DIVE + CATEGORY BRIEFINGS
-          ================================================= */}
-
-          <section aria-label="Innovation deep dive" className="mb-12">
-            <SectionHeader title="Deep Dive" link="/technology" />
-
-            <Link
-              to={storyHref(defaultTopInnovationStories[0])}
-              /* OLD (commented): className="group relative block min-h-[220px] overflow-hidden rounded-sm bg-black" */
-              /* NEW: square corners */
-              className="group relative block min-h-[220px] overflow-hidden bg-black"
-            >
-              <ImageWithFallback
-                src={defaultTopInnovationStories[0].image}
-                alt={defaultTopInnovationStories[0].title}
-                className="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-[1.03]"
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
-
-              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                {/* OLD (commented): <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-red-400"> */}
-                {/* NEW: grey kicker */}
-                <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-300">
-                  {defaultTopInnovationStories[0].category}
-                  {defaultTopInnovationStories[0].location
-                    ? ` · ${defaultTopInnovationStories[0].location}`
-                    : ""}
-                </span>
-
-                {/* OLD (commented): <h3 className="mt-2 max-w-3xl font-serif text-2xl font-bold leading-[1.15] text-white group-hover:underline sm:text-[30px]"> */}
-                {/* NEW: */}
-                <h3 className="mt-2 max-w-3xl text-2xl font-bold leading-[1.1] tracking-tight text-white group-hover:underline sm:text-[30px]">
-                  {defaultTopInnovationStories[0].title}
-                </h3>
-
-                {defaultTopInnovationStories[0].summary && (
-                  <p className="mt-2 max-w-3xl text-[13px] leading-snug text-gray-300 line-clamp-2">
-                    {defaultTopInnovationStories[0].summary}
-                  </p>
-                )}
-              </div>
-            </Link>
-          </section>
-
-          <section className="mb-12">
-            <SectionHeader title="Stories by Category" />
-
-            <div className="grid grid-cols-1 gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
-              {allStories.map((story) => (
-                <Link key={story.id} to={storyHref(story)} className="group flex h-full flex-col">
-                  <div className="aspect-[16/10] w-full overflow-hidden rounded-md bg-gray-100">
-                    <ImageWithFallback
-                      src={story.image}
-                      alt={story.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-
-                  <span className="mt-2.5 block text-[10px] font-bold uppercase tracking-[0.1em] text-red-600">
-                    {story.category}
-                  </span>
-
-                  <h4 className="mt-1 line-clamp-2 text-[16px] font-bold leading-[1.2] tracking-tight text-gray-950 group-hover:underline">
-                    {story.title}
-                  </h4>
-
-                  <span className="mt-auto pt-2 block text-[10px] text-gray-500">
-                    {story.publishedAt}
-                  </span>
-                </Link>
-              ))}
-            </div>
-
-            {/* Market data table (collapsed by default) */}
-
-            {/* OLD (commented): <details className="mt-6 rounded-sm border border-gray-300"> */}
-            {/* NEW: */}
-            <details className="mt-6 border border-gray-300">
-              <summary className="cursor-pointer select-none px-4 py-3 text-[11px] font-bold uppercase tracking-[0.1em] text-gray-900">
-                Full market snapshot
-              </summary>
-
-              {/* OLD (commented): <div className="overflow-x-auto border-t border-gray-200"> */}
-              {/* NEW: */}
-              <div className="overflow-x-auto border-t border-gray-300">
-                <table className="w-full min-w-[480px] text-left text-[12px]">
-                  <thead className="bg-gray-50 text-[10px] uppercase tracking-wide text-gray-500">
-                    <tr>
-                      <th className="px-4 py-2 font-semibold">Market</th>
-                      <th className="px-4 py-2 font-semibold">Symbol</th>
-                      <th className="px-4 py-2 font-semibold">Value</th>
-                      <th className="px-4 py-2 font-semibold">Change</th>
-                    </tr>
-                  </thead>
-
-                  {/* OLD (commented): <tbody className="divide-y divide-gray-100"> */}
-                  {/* NEW: */}
-                  <tbody className="divide-y divide-gray-300">
-                    {marketTableRows.map((row) => (
-                      <tr key={`${row.tab}-${row.symbol}`}>
-                        <td className="px-4 py-2 text-gray-500">{row.tab}</td>
-                        <td className="px-4 py-2 font-medium text-gray-900">{row.symbol}</td>
-                        <td className="px-4 py-2 tabular-nums text-gray-700">{row.value}</td>
-                        <td
-                          className={`px-4 py-2 font-semibold tabular-nums ${
-                            row.up ? "text-emerald-600" : "text-red-600"
+              {/* Right 4 Cols: Live Markets + Top Headlines + Ad */}
+              <aside className="space-y-8 lg:col-span-4">
+                {/* Live Markets Snapshot */}
+                <div className="border border-gray-200 bg-[#FAF9F7] p-5">
+                  <div className="mb-4 flex items-center justify-between border-b border-gray-200 pb-3">
+                    <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#101522]">
+                      Live Tech Markets
+                    </h3>
+                    <div className="flex gap-1">
+                      {(["Indices", "Crypto"] as MarketTab[]).map((tab) => (
+                        <button
+                          key={tab}
+                          type="button"
+                          onClick={() => setActiveMarketTab(tab)}
+                          className={`px-2.5 py-1 text-[11px] font-bold transition-colors ${
+                            activeMarketTab === tab
+                              ? "bg-[#101522] text-white"
+                              : "bg-white text-gray-600 hover:text-[#101522]"
                           }`}
                         >
-                          {row.change}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </details>
-          </section>
-
-          {/* =================================================
-              4. BROWSE BY CATEGORY + KEY FIGURES
-          ================================================= */}
-
-          <section className="mb-12">
-            <SectionHeader title="Browse by Category" />
-
-            <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-2 lg:grid-cols-5">
-              {categoryGroups.map((group) => {
-                const top = group.stories[0];
-
-                return (
-                  /* OLD (commented): <div key={group.name} className="flex flex-col border-b border-gray-200 py-4"> */
-                  /* NEW: */
-                  <div key={group.name} className="flex flex-col border-b border-gray-300 py-4">
-                    {/* OLD (commented): className="w-fit text-left text-[12px] font-bold uppercase tracking-[0.12em] text-gray-950 hover:underline" */}
-                    {/* NEW: */}
-                    <button
-                      type="button"
-                      onClick={() => openCategoryFeed(group.name)}
-                      className="w-fit text-left text-[12px] font-extrabold uppercase tracking-[0.04em] text-gray-950 hover:underline"
-                    >
-                      {group.name}
-                    </button>
-
-                    {top && (
-                      <Link to={storyHref(top)} className="group mt-2 block">
-                        {/* OLD (commented): <span className="block font-serif text-[15px] font-bold leading-[1.3] text-gray-950 group-hover:underline line-clamp-4"> */}
-                        {/* NEW: */}
-                        <span className="block text-[15px] font-bold leading-[1.25] tracking-tight text-gray-950 group-hover:underline line-clamp-4">
-                          {top.title}
-                        </span>
-                      </Link>
-                    )}
-
-                    {/* OLD (commented): className="mt-3 w-fit text-[10px] font-bold uppercase tracking-wide text-red-600 hover:underline" */}
-                    {/* NEW: */}
-                    <button
-                      type="button"
-                      onClick={() => openCategoryFeed(group.name)}
-                      className="mt-3 w-fit text-[10px] font-bold uppercase tracking-[0.1em] text-gray-500 hover:text-gray-950 hover:underline"
-                    >
-                      {storyCount(group.stories.length)}
-                    </button>
+                          {tab}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                );
-              })}
+
+                  <div className="divide-y divide-gray-200">
+                    {marketRows.slice(0, 6).map((row) => (
+                      <div
+                        key={row.symbol}
+                        className="flex items-center justify-between py-2.5 first:pt-0 last:pb-0"
+                      >
+                        <span className="text-xs font-bold text-[#101522]">
+                          {row.symbol}
+                        </span>
+                        <div className="flex items-center gap-3">
+                          <span className="text-xs font-semibold tabular-nums text-gray-700">
+                            {row.value}
+                          </span>
+                          <ChangeChip change={row.change} up={row.up} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Quick-Scan Headlines */}
+                <div className="border-t-2 border-[#101522] pt-4">
+                  <h3 className="mb-3 text-xs font-extrabold uppercase tracking-[0.14em] text-[#101522]">
+                    Briefing Wire
+                  </h3>
+                  <ul className="divide-y divide-gray-200">
+                    {sideHeadlines.map((story) => (
+                      <li key={story.id}>
+                        <Link
+                          to={storyHref(story)}
+                          className="group block py-3"
+                        >
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#ED1C24]">
+                            {story.category}
+                          </span>
+                          <h4 className="mt-1 font-serif text-[15px] font-bold leading-snug text-[#101522] group-hover:underline">
+                            {story.title}
+                          </h4>
+                          <span className="mt-1 block text-[11px] text-gray-500">
+                            {story.publishedAt}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="lg:sticky lg:top-20">
+                  <PrideTimesAd />
+                </div>
+              </aside>
             </div>
           </section>
 
-          <section>
-            <SectionHeader title="Key Figures Shaping Innovation" link="/markets" linkText="Full Data" />
-
-            <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
-              {defaultInnovationMetrics.map((metric, index) => (
-                /* OLD (commented): <div key={metric.id} className="flex items-start gap-4 border-b border-gray-200 py-3.5"> */
-                /* NEW: */
-                <div
-                  key={metric.id}
-                  className="flex items-start gap-4 border-b border-gray-300 py-3.5"
-                >
-                  {/* OLD (commented): <span className="w-8 shrink-0 font-serif text-[22px] font-bold leading-none tabular-nums text-gray-300"> */}
-                  {/* NEW: */}
-                  <span className="w-8 shrink-0 text-[22px] font-bold leading-none tracking-tight tabular-nums text-gray-300">
-                    {String(index + 1).padStart(2, "0")}
+          {/* =================================================
+              5. DEEP DIVE SPOTLIGHT + SECTOR BRIEFINGS
+          ================================================= */}
+          <section className="border-t-2 border-[#101522] pt-8">
+            {deepDiveStory && (
+              <Link
+                to={storyHref(deepDiveStory)}
+                className="group mb-10 grid grid-cols-1 overflow-hidden border border-gray-200 bg-[#FAF9F7] transition-colors hover:border-[#101522] lg:grid-cols-12"
+              >
+                <div className="aspect-[16/10] w-full overflow-hidden bg-gray-200 lg:col-span-5 lg:aspect-auto">
+                  <ImageWithFallback
+                    src={deepDiveStory.image}
+                    alt={deepDiveStory.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-7">
+                  <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#ED1C24]">
+                    Deep Dive · {deepDiveStory.category}
                   </span>
+                  <h2
+                    style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                    className="mt-2 text-2xl font-bold leading-snug text-[#101522] group-hover:underline sm:text-[28px]"
+                  >
+                    {deepDiveStory.title}
+                  </h2>
+                  {deepDiveStory.summary && (
+                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-gray-600">
+                      {deepDiveStory.summary}
+                    </p>
+                  )}
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#101522] group-hover:text-[#ED1C24]">
+                    Read Deep Dive
+                    <ArrowRight size={13} />
+                  </span>
+                </div>
+              </Link>
+            )}
 
-                  <div className="min-w-0">
-                    <p className="text-[14px] font-bold text-gray-950">
-                      {metric.value}
-                      <span className="font-normal text-gray-400">
-                        {" "}
-                        · {metric.change} {metric.changePeriod}
+            <div className="mb-6 flex items-baseline justify-between">
+              <h2
+                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                className="text-2xl font-bold text-[#101522]"
+              >
+                Explore by Sector
+              </h2>
+              <Link
+                to="/technology"
+                className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#ED1C24] hover:underline"
+              >
+                Technology Desk
+                <ArrowRight size={12} />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+              {categoryGroups.slice(0, 6).map((group) => (
+                <div
+                  key={group.name}
+                  className="flex flex-col justify-between border-t-2 border-[#101522] pt-3"
+                >
+                  <div>
+                    <div className="mb-3 flex items-center justify-between border-b border-gray-200 pb-2">
+                      <span className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#101522]">
+                        {group.name}
                       </span>
-                    </p>
+                      <span className="text-[11px] font-medium text-gray-500">
+                        {group.stories.length} {group.stories.length === 1 ? "story" : "stories"}
+                      </span>
+                    </div>
 
-                    {/* OLD (commented): <p className="mt-1 text-[11px] leading-[1.5] text-gray-500 line-clamp-2"> */}
-                    {/* NEW: */}
-                    <p className="mt-1 text-[12px] leading-snug text-gray-500 line-clamp-2">
-                      {metric.label}
-                    </p>
+                    <ul className="divide-y divide-gray-100">
+                      {group.stories.slice(0, 2).map((s) => (
+                        <li key={s.id} className="py-2 first:pt-0 last:pb-0">
+                          <Link
+                            to={storyHref(s)}
+                            className="group block font-serif text-[15px] font-bold leading-snug text-[#101522] hover:underline"
+                          >
+                            {s.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={() => openCategoryFeed(group.name)}
+                    className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#ED1C24] hover:underline"
+                  >
+                    Filter {group.name}
+                    <ArrowRight size={12} />
+                  </button>
                 </div>
               ))}
             </div>
           </section>
         </main>
       </div>
-
-      <style>{`
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        html { scroll-behavior: smooth; }
-        ::selection { background: rgba(227, 27, 35, 0.12); color: inherit; }
-      `}</style>
     </div>
   );
 }

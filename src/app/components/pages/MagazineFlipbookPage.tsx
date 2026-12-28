@@ -46,6 +46,7 @@ function renderInlineTextWithLinks(text: string): React.ReactNode {
     if (urlRegex.test(part)) {
       urlRegex.lastIndex = 0;
       const href = normalizeHref(part);
+      const displayUrl = part.length > 44 ? part.replace(/\?.*$/, "") : part;
       return (
         <a
           key={idx}
@@ -55,7 +56,7 @@ function renderInlineTextWithLinks(text: string): React.ReactNode {
           onClick={(e) => e.stopPropagation()}
           className="inline-flex items-center gap-0.5 font-semibold text-[#ED1C24] underline decoration-[#ED1C24]/50 underline-offset-2 transition-colors hover:text-[#111111]"
         >
-          <span>{part}</span>
+          <span>{displayUrl}</span>
           <ExternalLink size={10} className="inline shrink-0" />
         </a>
       );

@@ -1,8 +1,8 @@
-import img_innovation_hero_ai from "../../imports/innovation-hero-ai.jpg";
-import img_semiconductor_ai_chip from "../../imports/semiconductor-ai-chip.jpg";
+import img_photonics_chip from "../../imports/photonics-chip-engineer.jpg";
 import img_humanoid_robot_factory from "../../imports/humanoid-robot-factory.jpg";
 import img_satellite_orbit_space from "../../imports/satellite-orbit-space.jpg";
 import img_quantum_computing_chip from "../../imports/quantum-computing-chip.jpg";
+import img_digital_twin from "../../imports/Manu2.png";
 
 export interface InnovationStory {
   id: string;
@@ -44,16 +44,16 @@ export interface InnovationMetric {
 
 /* =========================================================
    FEATURED INNOVATION STORY (LEFT COLUMN)
-   (Text and links come from existing articles in the data folder)
+   (Native Innovation article from innovationArticleData.ts)
 ========================================================= */
 export const defaultFeaturedInnovation: InnovationFeaturedStoryData = {
-  id: "manufacturing-ai-hardware-production",
+  id: "innovation-photonics-data-centres",
   category: "AI HARDWARE",
-  title: "AI Hardware Demand Raises the Importance of Advanced Manufacturing Quality Control",
+  title: "Why Optical Interconnects and Co-Packaged Optics Are Replacing Copper Inside Hyperscale AI Clusters",
   summary:
-    "The expansion of AI hardware production increases pressure on manufacturers to improve process visibility, defect detection and yield management.",
-  image: "https://images.unsplash.com/photo-1785522318345-67f8549614f6?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-  url: "/article/manufacturing-ai-hardware-production",
+    "As frontier training runs stretch past 100,000 accelerators, copper cabling has hit thermal, reach, and power limits—forcing chipmakers and foundries toward light-based I/O.",
+  image: img_photonics_chip,
+  url: "/article/innovation-photonics-data-centres",
 };
 
 /* =========================================================
@@ -61,37 +61,37 @@ export const defaultFeaturedInnovation: InnovationFeaturedStoryData = {
 ========================================================= */
 export const defaultTopInnovationStories: InnovationStory[] = [
   {
-    id: "manufacturing-mind-robotics-500m",
+    id: "innovation-humanoid-commercial-rollout",
     category: "ROBOTICS",
-    title: "Mind Robotics Raises $500M Series A to Address Western Manufacturing Labor Shortages",
+    title: "Warehouse and Factory Humanoids Shift From Lab Demos to Hourly Unit Economics",
     summary:
-      "The Rivian spin-off is using large-scale venture funding to develop robotics for manufacturers facing persistent labor shortages across Western markets.",
-    publishedAt: "September 29, 2026",
-    readTime: "8 min read",
+      "Bipedal humanoids are entering paid automotive and third-party logistics shifts—forcing vendors to prove uptime, safety fencing, and $20–$25/hr Robot-as-a-Service parity.",
+    publishedAt: "December 2026",
+    readTime: "7 min read",
     image: img_humanoid_robot_factory,
-    url: "/article/manufacturing-mind-robotics-500m",
+    url: "/article/innovation-humanoid-commercial-rollout",
   },
   {
-    id: "world-quantum-1000-qubit",
+    id: "innovation-quantum-error-correction",
     category: "QUANTUM COMPUTING",
-    title: "Quantum Computing Reaches Commercial Milestone: 1,000-Qubit Processor Achieved",
+    title: "Logical Fidelity Replaces Raw Physical Qubit Counts as the True Quantum Benchmark",
     summary:
-      "A reported 1,000-qubit milestone highlights the rapid development of quantum hardware and the continuing challenge of making systems commercially useful.",
-    publishedAt: "September 26, 2026",
+      "With below-threshold error suppression and qLDPC encoding demonstrated across superconducting and trapped-ion platforms, quantum computing has pivoted to real-time decoding.",
+    publishedAt: "December 2026",
     readTime: "7 min read",
     image: img_quantum_computing_chip,
-    url: "/article/world-quantum-1000-qubit",
+    url: "/article/innovation-quantum-error-correction",
   },
   {
-    id: "manufacturing-ai-robotics-digital-twins",
+    id: "innovation-digital-twins-daily-operations",
     category: "SMART MANUFACTURING",
-    title: "AI, Robotics and Digital Twins Transform Factory Operations",
+    title: "Industrial Digital Twins Shift From Visualization Showcases to Live Factory Operating Systems",
     summary:
-      "Smart manufacturing combines artificial intelligence, robotics and digital-twin technology to improve production planning, maintenance, quality control and factory simulation.",
-    publishedAt: "September 29, 2026",
-    readTime: "8 min read",
-    image: "https://images.unsplash.com/photo-1684369176170-463e84248b70?q=80&w=484&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-    url: "/article/manufacturing-ai-robotics-digital-twins",
+      "Coupling CAD engineering datasets with Nvidia Omniverse physics simulation lets manufacturers like BMW and PepsiCo test plant upgrades virtually before committing capital.",
+    publishedAt: "December 2026",
+    readTime: "6 min read",
+    image: img_digital_twin,
+    url: "/article/innovation-digital-twins-daily-operations",
   },
 ];
 
@@ -264,14 +264,14 @@ export const defaultInnovationMetrics: InnovationMetric[] = [
 ========================================================= */
 export const defaultLatestInnovationNews: InnovationStory[] = [
   {
-    id: "world-starlink-gen3-global",
+    id: "innovation-leo-broadband-remote-regions",
     category: "SPACE TECH",
-    title: "SpaceX Starlink Gen 3 Delivers 1 Gbps to 50 Million New Users Globally",
+    title: "Direct-to-Cell Satellites Turn Standard Smartphones Into Global Broadband Terminals",
     summary:
-      "The latest satellite expansion is aimed at increasing high-speed connectivity across regions where conventional broadband remains difficult to deploy.",
-    publishedAt: "September 26, 2026",
-    readTime: "7 min read",
+      "Modified Low Earth Orbit constellations now bridge terrestrial cellular dead zones without specialised dishes—reshaping rural connectivity, aviation mobility, and telecom alliances.",
+    publishedAt: "December 2026",
+    readTime: "6 min read",
     image: img_satellite_orbit_space,
-    url: "/article/world-starlink-gen3-global",
+    url: "/article/innovation-leo-broadband-remote-regions",
   },
 ];

@@ -165,6 +165,8 @@ With three decades of industry experience, a problem-solving mindset and a passi
 His journey highlights an important principle: meaningful innovation begins with understanding real-world problems and having the courage to imagine better solutions.
 
 Nilesh J. Sompura | Founder & Innovator, SWSPL® | Innovation | Optimization | Automation
+
+Company: Shallow Waterways Shipping Pvt. Ltd. (SWSPL®) | LinkedIn: https://www.linkedin.com/in/nilesh-sompura-80b08224?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app | YouTube: https://youtu.be/OrEGB0OBsAM?si=DsrYOFFjbYc56upn | Podcast: https://youtu.be/YuEdi3DJjt8?si=RhGooMvije2mY4Mh
 `,
   },
   {

@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { searchIndex } from "../data/searchIndex";
-import { AppInstallPrompt } from "./common/AppInstallPrompt";
 import { AccountDrawer } from "./AccountDrawer";
 
 /* Tagline font (loaded in index.html). */
@@ -283,7 +282,7 @@ export function Header() {
           }}
         />
 
-        <div className="pt-container relative min-w-0 flex items-center justify-between gap-3 py-5 sm:py-6">
+        <div className="pt-container relative min-w-0 flex items-center justify-between gap-3 py-3 sm:py-3.5">
           {/* =================================================
               LOGO + TAGLINE (tagline sits beside the logo)
           ================================================= */}
@@ -318,12 +317,7 @@ export function Header() {
 
             {/* Tagline with one short divider line (wide screens only) */}
             <div
-              className="hidden xl:flex"
-              style={{
-                alignItems: "center",
-                marginLeft: 260,
-                flexShrink: 0,
-              }}
+              className="hidden xl:flex items-center flex-shrink-0 ml-14"
             >
               <span
                 style={{
@@ -425,9 +419,6 @@ export function Header() {
                 </div>
               )}
             </div>
-
-            {/* Install Desktop & Mobile App */}
-            <AppInstallPrompt />
 
             {/* Circle search icon (below lg only) */}
             <button
