@@ -62,7 +62,6 @@ import ReshamYadavImg from "../../../imports/Resham-Yadav.jpg";
 import VishalPoonawalaImg from "../../../imports/Vishal-Poonawala.jpg";
 import AxisElevateImg from "../../../imports/Axis-Elevate.jpg";
 import AbdulAzizQuraishiImg from "../../../imports/AbdulAziz-Quraishi.jpg";
-import NileshSompuraImg from "../../../imports/Nilesh-Sompura.jpg";
 /* =========================================================
    SECTION HEADER
    ========================================================= */
@@ -108,67 +107,6 @@ function SH({
    ========================================================= */
 
 const Articles = [
-  {
-    id: 29,
-    month: "December 2026",
-    editionLabel: "DECEMBER 2026",
-    headline:
-      "Nilesh J. Sompura: Transforming Maritime Operations Through Innovation, Optimization & Automation",
-    dek: "Founder & Innovator | SWSPL® — 30 years of port & shipping experience, transforming practical innovations into globally scalable maritime solutions.",
-    image: NileshSompuraImg,
-    images: [NileshSompuraImg],
-    premium: false,
-    category: "Business",
-    author: "The Pride Times Editorial Desk",
-    readTime: "6 min read",
-    content: `
-Three Decades of Maritime Experience, A Vision for the Future
-
-With 30 years of experience in port and shipping operations, Nilesh J. Sompura has built his professional journey around a powerful belief: complex operational challenges can become opportunities for innovation. A seasoned expert in supply chain management and maritime operations, he brings extensive industry knowledge, strategic thinking and a forward-looking approach to transforming conventional practices into more efficient and scalable solutions.
-
-His expertise spans diverse cargo-handling operations across onshore and offshore environments, particularly Single Point Mooring (SPM) operations. Over the years, he has developed a deep understanding of the operational complexities, execution challenges and strategic requirements that define the maritime sector.
-
-For Sompura, maritime operations are not simply about moving cargo from one destination to another. They represent an interconnected ecosystem where operational efficiency, logistics, technology, infrastructure and strategic decision-making must work together seamlessly.
-
-Turning Challenges into Opportunities
-
-One of Sompura's defining professional strengths is his ability to approach problems through innovation, optimization and automation. Rather than accepting conventional limitations, he believes in examining existing processes, identifying opportunities for improvement and developing practical solutions that deliver meaningful results.
-
-His approach combines operational experience with creative thinking and business acumen. Whether addressing complex operational requirements or exploring new possibilities in logistics and infrastructure, his focus remains on creating solutions that are practical, efficient and capable of scaling.
-
-Through SWSPL®, his vision reflects a commitment to transforming practical innovations into globally scalable solutions, guided by the principles of Innovation, Optimization and Automation.
-
-Leadership Beyond Conventional Thinking
-
-Beyond technical expertise, Sompura believes that effective leadership begins with empathy, imagination and the ability to create something meaningful.
-
-He describes himself as an empathetic leader and creator, valuing collaboration, understanding and the potential of people to contribute towards a shared vision. His leadership philosophy is rooted in the belief that innovation is not limited to technology or machinery; it also emerges from the way people think, communicate and solve problems.
-
-For him, imagination is an important driving force. The ability to visualize possibilities beyond existing systems opens the door to new ideas, improved processes and transformative solutions.
-
-Connecting Science, Spirituality and Innovation
-
-An important dimension of Sompura's personality is his passion for learning. His interests extend beyond the maritime industry into the fundamental principles of science and spirituality.
-
-He believes that continuous learning and deeper understanding can offer new perspectives on challenges and opportunities. This curiosity influences his approach to professional and personal development, encouraging him to explore ideas beyond conventional boundaries.
-
-His interest in science and spirituality also reflects a broader outlook: progress should not be measured only through technology and business achievements, but also through knowledge, purpose and the ability to create something valuable for society.
-
-Building an Ecosystem for the Future
-
-Sompura's larger ambition goes beyond individual innovations. His passion is to create an ecosystem where ideas, technology, operational expertise and collaborative thinking can come together to generate sustainable value.
-
-In an increasingly interconnected global economy, the maritime and supply chain sectors require solutions that are adaptable, efficient and future-ready. His experience and vision reflect the importance of developing integrated approaches that can address industry challenges while creating opportunities for long-term growth.
-
-With three decades of industry experience, a problem-solving mindset and a passion for creation, Nilesh J. Sompura represents a professional philosophy that combines experience with imagination.
-
-His journey highlights an important principle: meaningful innovation begins with understanding real-world problems and having the courage to imagine better solutions.
-
-Nilesh J. Sompura | Founder & Innovator, SWSPL® | Innovation | Optimization | Automation
-
-Company: Shallow Waterways Shipping Pvt. Ltd. (SWSPL®) | LinkedIn: https://www.linkedin.com/in/nilesh-sompura-80b08224?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app | YouTube: https://youtu.be/OrEGB0OBsAM?si=DsrYOFFjbYc56upn | Podcast: https://youtu.be/YuEdi3DJjt8?si=RhGooMvije2mY4Mh
-`,
-  },
   {
     id: 28,
     month: "December 2026",
