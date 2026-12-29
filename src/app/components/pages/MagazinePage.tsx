@@ -63,6 +63,7 @@ import VishalPoonawalaImg from "../../../imports/Vishal-Poonawala.jpg";
 import AxisElevateImg from "../../../imports/Axis-Elevate.jpg";
 import AbdulAzizQuraishiImg from "../../../imports/AbdulAziz-Quraishi.jpg";
 import AdarshhPanndeyImg from "../../../imports/Adarshh-Panndey.jpg";
+import NehaMistryImg from "../../../imports/Neha-Mistry.jpg";
 /* =========================================================
    SECTION HEADER
    ========================================================= */
@@ -108,6 +109,97 @@ function SH({
    ========================================================= */
 
 const Articles = [
+  {
+    id: 30,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline:
+      "Neha Mistry: Connecting Dentistry, Yoga and Sleep Science for a Healthier Tomorrow",
+    dek: "Advancing Holistic Healthcare Through Clinical Expertise, Scientific Curiosity and Community Impact — Founder, Niraamay Dental Care | Dentist | Yoga and Sleep Health Advocate | TMD and Orofacial Pain Fellow.",
+    image: NehaMistryImg,
+    images: [NehaMistryImg],
+    premium: false,
+    category: "Healthcare",
+    author: "The Pride Times Editorial Desk",
+    readTime: "6 min read",
+    content: `
+Advancing Holistic Healthcare Through Clinical Expertise, Scientific Curiosity and Community Impact
+
+Dentist | Yoga and Sleep Health Advocate | TMD and Orofacial Pain Fellow
+
+Healthcare is evolving beyond the treatment of individual symptoms towards a more integrated understanding of human wellbeing. At the intersection of clinical dentistry, breathing, sleep science and holistic wellness, Dr. Neha Mistry is building a professional journey that reflects this transformation.
+
+A Mumbai-based dental professional with over 26 years of clinical experience, Dr. Mistry brings together conventional dental practice, specialised clinical interests, academic learning in Yogashastra and a strong commitment to accessible community healthcare. Her philosophy centres on understanding the interconnected dimensions of health and exploring how interdisciplinary approaches can contribute to better quality of life.
+
+A Strong Foundation in Clinical Dentistry
+
+Dr. Neha Mistry graduated with a Bachelor of Dental Surgery (BDS) from Government Dental College and Hospital, Mumbai, in 2000. Following her early professional experience working alongside senior dentists in Ghatkopar and Thane, she established her independent practice, Niraamay Dental Care, in 2005.
+
+Over the years, she has developed clinical interests across dental implants, smile makeovers, full-mouth rehabilitation, temporomandibular disorders (TMD) and orofacial pain.
+
+Her commitment to professional development led her to pursue additional training in implantology through the Indian Dental Association (IDA) in 2012. She subsequently undertook fellowship training in TMD and Orofacial Pain with IDA and Dr. Varun Kunte of Arthrose TMJ.
+
+These experiences strengthened her interest in understanding complex jaw-related conditions and chronic orofacial pain, broadening her perspective on the relationship between oral health and overall wellbeing.
+
+Exploring the Connection Between Dentistry, Breathing and Sleep
+
+An important evolution in Dr. Mistry's professional journey has been her growing interest in dental sleep health.
+
+She recognises that oral health, breathing patterns and sleep quality are interconnected areas deserving greater attention within modern healthcare. Her developing interests include identifying potential sleep-related breathing disorders, patient screening, interdisciplinary collaboration and oral appliance therapy where clinically appropriate.
+
+Rather than viewing dentistry as an isolated discipline, she is interested in exploring how dental professionals can contribute to broader conversations around sleep health and respiratory wellbeing.
+
+Her approach reflects an emerging vision of healthcare in which collaboration between dental professionals, sleep specialists and other healthcare practitioners can support more comprehensive patient care.
+
+The Transformative Role of Yoga and Yogashastra
+
+Beyond clinical dentistry, yoga has played a significant role in shaping Dr. Mistry's personal and professional outlook.
+
+What initially began as a personal pursuit of balance gradually developed into a deeper academic interest. This journey inspired her to pursue an MA in Yogashastra, which she completed in 2021 through Ghantali Mitra Mandal and Mahakavikulaguru Kalidasa Sanskrit University.
+
+She is also a Level 4 examiner for the Yoga Certification Board and has undertaken further training at SVYASA, Bengaluru, including the SMET and MSRT programmes.
+
+Her academic and practical engagement with yoga has encouraged her to explore the connections between breathing, autonomic nervous system regulation, stress and sleep.
+
+She is particularly interested in understanding how evidence-based yoga and relaxation practices can complement conventional healthcare approaches in promoting better sleep and wellbeing. This multidisciplinary perspective forms an important foundation of her broader healthcare philosophy.
+
+Building Sustainable Rural Healthcare Through Community Collaboration
+
+For Dr. Mistry, healthcare is not limited to the walls of a clinical practice. Accessibility, continuity and community participation are equally important.
+
+In February 2024, following a dental camp at Nadsur, a village near Pali in Maharashtra, conducted in association with SSYRF, she recognised a significant challenge: occasional dental camps could not adequately address the extensive and continuing treatment requirements of rural communities.
+
+This experience became the starting point for a more sustainable healthcare initiative. As a key initiating member, she helped conceptualise the establishment of a continuing dental care facility closer to the community. With the support of Swami Yogpratapji and SSYRF, a dental facility was established in the Pali Temple Trust building and became operational in September 2024.
+
+Responding to growing community needs, a second dental unit was added in August 2025. The initiative subsequently developed an academic collaboration with MGM Hospital, with support from its Dean, Dr. Srivalli Natarajan. Through this collaboration, postgraduate students and interns attend weekend clinics, while consulting specialist support strengthens the services available to local residents.
+
+This initiative demonstrates the importance of institutional partnerships in developing sustainable community healthcare infrastructure. For Dr. Mistry, the objective extends beyond providing occasional treatment. It is about creating continuity of care and bringing quality dental services closer to people who need them.
+
+Advancing Health Education and Sleep Awareness
+
+Dr. Mistry's interests also extend into health education and medical writing.
+
+Through her LinkedIn newsletter, she explores subjects related to sleep health, circadian rhythms, breathing, yoga and the science of restorative living.
+
+She is also developing Nidrasana – Sleep Better. Live Better, an educational initiative intended to make evidence-based information about sleep, breathing and wellbeing more accessible. The initiative reflects her belief that health education should empower individuals to understand their bodies, recognise potential concerns and make informed decisions about their wellbeing.
+
+By combining professional experience with continued learning and public education, she hopes to contribute to greater awareness of sleep health and its importance in everyday life.
+
+A Vision for Integrated and Accessible Healthcare
+
+Looking ahead, Dr. Neha Mistry aims to bring together her experience in clinical dentistry, community healthcare, Yogashastra and sleep science through continued education, interdisciplinary collaboration, research and public engagement.
+
+Her broader vision is to encourage a healthcare approach that considers the interconnected dimensions of human health rather than focusing exclusively on individual symptoms.
+
+Whether through her clinical practice, rural healthcare initiatives or educational work, she remains committed to exploring meaningful ways to improve patient wellbeing and expand access to quality oral healthcare.
+
+Her professional journey reflects a simple but powerful philosophy: better health begins with a more complete understanding of the individual. Her mission is to help people breathe better, sleep better and live better, while making quality oral healthcare more accessible to communities that need it.
+
+DR. NEHA MISTRY — Founder, Niraamay Dental Care
+
+Company: Niraamay Dental Care | Address: 9, Silver Birch, Opp. Vasant Garden, Swapna Nagari, Mulund West, Mumbai – 400080, Maharashtra, India | Contact: +91 9819815905 | Email: mistryneha@gmail.com | Website: https://www.niraamaydentalcare.in
+`,
+  },
   {
     id: 29,
     month: "December 2026",
