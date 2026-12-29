@@ -62,6 +62,7 @@ import ReshamYadavImg from "../../../imports/Resham-Yadav.jpg";
 import VishalPoonawalaImg from "../../../imports/Vishal-Poonawala.jpg";
 import AxisElevateImg from "../../../imports/Axis-Elevate.jpg";
 import AbdulAzizQuraishiImg from "../../../imports/AbdulAziz-Quraishi.jpg";
+import AdarshhPanndeyImg from "../../../imports/Adarshh-Panndey.jpg";
 /* =========================================================
    SECTION HEADER
    ========================================================= */
@@ -107,6 +108,142 @@ function SH({
    ========================================================= */
 
 const Articles = [
+  {
+    id: 29,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline:
+      "Adarshh Panndey: From Employee to Entrepreneur — The Inspiring Journey of a Numerology Career Coach Transforming Knowledge into Professional Opportunities",
+    dek: "Numerologist | Award-Winning Author | Entrepreneur | Vastu Consultant | Keynote Speaker — Founder, NumericcVaastu Training & Consultancy LLP (20,000+ Consultations | 5,000+ Students Trained | 80+ Podcast Appearances | Reach Across 15+ Countries).",
+    image: AdarshhPanndeyImg,
+    images: [AdarshhPanndeyImg],
+    premium: false,
+    category: "Leadership",
+    author: "The Pride Times Editorial Desk",
+    readTime: "7 min read",
+    content: `
+ADARSHH PANNDEY — From Employee to Entrepreneur
+
+The Inspiring Journey of a Numerology Career Coach Transforming Knowledge into Professional Opportunities
+
+Numerologist | Award-Winning Author | Entrepreneur | Vastu Consultant | Keynote Speaker
+Founder – NumericcVaastu Training & Consultancy LLP
+20,000+ Consultations | 5,000+ Students Trained | 80+ Podcast Appearances | Reach Across 15+ Countries
+
+From Pharma to Purpose: A Journey of Reinvention
+
+Every remarkable entrepreneurial journey begins with a moment of possibility — a decision to look beyond existing circumstances and pursue a greater purpose. For Adarshh Panndey, the transition from a pharmaceutical professional to an entrepreneur, numerologist and career mentor represents a journey shaped by determination, curiosity and the courage to embrace change.
+
+His professional journey began in 2012 when he joined Cadila as a Sales Executive, earning approximately ₹15,000 per month. What followed was a steady progression built on discipline, hard work and professional commitment. Over time, he advanced to a managerial position, gaining valuable experience in sales, communication, leadership, relationship management and understanding human behaviour.
+
+Although he was progressing professionally, Adarshh remained interested in exploring opportunities that would allow him to create a more meaningful identity. This aspiration gradually led him towards education and mentoring. He initially began guiding students in Science before developing an interest in Vedic Mathematics.
+
+His growing fascination with numbers eventually introduced him to Numerology — a field that would significantly influence his professional direction.
+
+In 2020, Adarshh made a defining decision to pursue Numerology and Vastu professionally. Stepping away from the familiarity of an established career, he embraced entrepreneurship with a vision to transform his knowledge and interests into a meaningful professional venture.
+
+Through continuous learning, practical experience and consistent execution, he established NumericcVaastu Training & Consultancy LLP, creating a platform dedicated to Numerology education, professional consultancy and career mentorship.
+
+According to Adarshh, his business now generates approximately ₹15 lakh in monthly revenue — a significant progression from his initial monthly salary of ₹15,000.
+
+His journey demonstrates that professional reinvention is possible when ambition is supported by learning, discipline and the willingness to take calculated risks.
+
+Building Professional Careers Through Numerology
+
+For Adarshh, Numerology is not limited to individual consultations. He sees an opportunity to develop a structured professional ecosystem in which people can acquire knowledge, build practical capabilities and explore independent career opportunities.
+
+With more than seven years of involvement in Numerology, he has conducted over 20,000 consultations and trained more than 5,000 students, extending his professional reach to individuals across over 15 countries.
+
+His areas of expertise include Personal Numerology, Business Numerology, Vedic Numerology, Name Correction, Mobile Number Analysis, Relationship Compatibility, Corporate Vastu and Brand Name Analysis.
+
+During his professional journey, Adarshh identified a recurring challenge among aspiring Numerologists. While many individuals developed theoretical knowledge, they often found it difficult to translate that knowledge into professional practice, attract clients or establish sustainable independent careers.
+
+Recognising this gap, he introduced his flagship Numerology Career Launchpad Mentorship Program — a comprehensive six-month initiative designed to combine advanced Numerology education with practical business development.
+
+The programme focuses on five important dimensions:
+• Advanced Numerology Education: Developing deeper subject knowledge through practical applications and case studies.
+• Professional Consultation Skills: Learning client communication, consultation processes and professional service delivery.
+• Personal Branding: Building professional visibility through social media and digital platforms.
+• Business Development: Understanding lead generation, client acquisition and premium consultation sales.
+• Entrepreneurial Mentorship: Developing the confidence and capabilities required to establish and grow an independent professional practice.
+
+Through this initiative, Adarshh works with working professionals, homemakers, entrepreneurs and practising Numerologists who aspire to create independent professional identities.
+
+His approach is guided by a simple but powerful philosophy:
+“Knowledge never changes life. Execution changes life.”
+— Adarshh Panndey
+
+For him, learning becomes meaningful when it is translated into action and creates tangible progress.
+
+An Award-Winning Author and Recognised Industry Voice
+
+Adarshh's contribution extends beyond professional consultations and mentorship. He has also established himself as an author and an active voice in conversations surrounding Numerology, entrepreneurship and personal development.
+
+His book, Number Dadi Speaks, reflects his interest in presenting Numerology in an accessible and engaging manner, helping readers explore the subject beyond conventional technical explanations. His literary contribution has been associated with the Author of the Year Award 2024.
+
+Over the years, he has also participated in more than 80 podcast appearances, sharing his perspectives on Numerology, relationships, career development, entrepreneurship, business growth and personal transformation.
+
+His professional insights and articles have received media visibility through platforms including News18, Jansatta and Dainik Jagran.
+
+He has additionally been invited to speak at business events, including an engagement in Indore, where he shared perspectives on the application of Numerology and Vastu in business environments.
+
+These engagements reflect his growing involvement in public discussions and his commitment to making his professional knowledge accessible to a wider audience.
+
+Awards and Professional Recognition
+
+Recognition has been an important part of Adarshh Panndey's professional journey, acknowledging his work in Numerology, entrepreneurship, education and authorship.
+
+His notable recognitions include:
+• 40 Under 40 – The Popular Story: Recognised for his entrepreneurial journey and contribution as a Numerology Career Coach.
+• Rashtriya Udyog Ratna Award 2025: Recognised in the category of Best Numerology Career Coach.
+• Author of the Year Award 2024: For his literary contribution through Number Dadi Speaks.
+• India Best Numerologist Award 2024 and 2025: Recognising his professional work and contribution to the field of Numerology.
+• Business Maharathi Samman: Another notable recognition in his professional journey.
+
+Each milestone represents an important chapter in his continuing efforts to build credibility, expand his professional reach and contribute to the development of Numerology as a structured learning and consultancy practice.
+
+A Journey Reflected in Numbers
+
+The scale of Adarshh's professional journey can be understood through the milestones he has achieved:
+• Involvement in Numerology: 7+ Years
+• Consultations Conducted: 20,000+
+• Students Trained and Mentored: 5,000+
+• Podcast Appearances: 80+
+• International Reach: 15+ Countries
+• Industry Recognition: 40 Under 40
+
+Behind these figures are individual experiences, professional aspirations and opportunities to learn, grow and build independent careers.
+
+A Vision Beyond Personal Success
+
+Perhaps the most meaningful aspect of Adarshh Panndey's journey is the transformation of his own professional experience into an opportunity to guide others.
+
+There was a time when he was exploring his own career direction and searching for a professional identity beyond his established role. Today, through NumericcVaastu, he works with individuals who are navigating similar questions about their future, capabilities and professional aspirations.
+
+For him, success is not measured exclusively through business growth or professional recognition. It is also reflected in the progress of his students — particularly those who develop the confidence to conduct their first consultations, establish their professional presence and take meaningful steps towards financial independence.
+
+His long-term vision is to establish NumericcVaastu Training & Consultancy LLP as a globally recognised institution for Numerology education, professional consultancy and career mentorship.
+
+He aims to strengthen the organisation's educational ecosystem, expand its international presence and create more opportunities for individuals interested in developing professional careers in this field.
+
+The Power of Starting Again
+
+Adarshh Panndey's story carries a message that extends beyond Numerology or entrepreneurship. It is a reminder that professional beginnings do not have to define lifelong destinations.
+
+His transition from pharmaceutical sales to education, from exploring Vedic Mathematics to building a career in Numerology, and from an individual professional to an entrepreneur and mentor reflects the importance of remaining open to new possibilities.
+
+The journey from earning ₹15,000 a month to building a business with a reported monthly revenue of approximately ₹15 lakh represents more than financial progress. It illustrates the possibilities that can emerge through continuous learning, self-belief, professional reinvention and consistent execution.
+
+From building his own career to helping thousands of others explore theirs, Adarshh continues to pursue a larger purpose through education, consultancy and mentorship.
+
+Because sometimes, the most important career decision is not choosing a different job, but finding the courage to create a different future.
+
+ADARSHH PANNDEY
+Founder – NumericcVaastu Training & Consultancy LLP
+New Delhi, India | Website: http://www.numericcvaastu.com
+THE PRIDE TIMES | GLOBAL BUSINESS MAGAZINE — Inspiring a Better Tomorrow
+`,
+  },
   {
     id: 28,
     month: "December 2026",
