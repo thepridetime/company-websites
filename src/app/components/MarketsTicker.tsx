@@ -11,6 +11,12 @@ import {
 
 import { getQuotes } from "../../services/marketApi";
 import { specialArticles } from "../data/specialArticleData";
+import {
+  ALL_BOOKS_MEDIA_ITEMS,
+  SECTION_METADATA,
+  resolveEditorialSection,
+} from "../data/booksMediaData";
+import { BooksAndMediaPage } from "./pages/BooksAndMediaPage";
 
 // Markets articles are maintained in the shared specialArticle.ts data file.
 const marketArticles = specialArticles.filter(
@@ -878,10 +884,82 @@ export function MarketsPage() {
 }
 export function TopicPage() {
   const { name } = useParams();
+  const matchedSection = resolveEditorialSection(name);
+
+  if (matchedSection) {
+    return <BooksAndMediaPage section={matchedSection} />;
+  }
+
+  const decodedName = name ? decodeURIComponent(name) : "Topic";
+  const keyword = decodedName.toLowerCase();
+  const matchingFeatures = ALL_BOOKS_MEDIA_ITEMS.filter(
+    (item) =>
+      item.title.toLowerCase().includes(keyword) ||
+      item.category.toLowerCase().includes(keyword) ||
+      item.dek.toLowerCase().includes(keyword)
+  ).slice(0, 6);
+
   return (
-    <main className="pt-container min-h-[50vh] py-8">
-      <h1 className="border-t-[3px] border-[#d71920] pt-4 font-serif text-[32px] font-bold">{name}</h1>
-      <p className="mt-2 text-sm text-gray-500">Stories coming soon.</p>
+    <main className="min-h-[65vh] bg-[#FAF9F7] py-8 text-[#111111]">
+      <div className="pt-container">
+        <div className="border-t-[3px] border-[#d71920] pt-4 pb-5 border-b border-[#E5E7EB]">
+          <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#d71920]">
+            The Pride Times · Topic Desk
+          </span>
+          <h1 className="mt-1.5 font-serif text-[32px] font-bold leading-tight">
+            {decodedName}
+          </h1>
+          <p className="mt-1.5 max-w-2xl text-sm text-[#4B5563]">
+            Curated dispatches, verified profiles, and cross-desk analysis related to {decodedName}.
+          </p>
+        </div>
+
+        {matchingFeatures.length > 0 ? (
+          <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {matchingFeatures.map((item) => (
+              <Link
+                key={item.id}
+                to={`${SECTION_METADATA[item.section].slug}?story=${encodeURIComponent(item.id)}`}
+                className="group flex flex-col border border-[#E5E7EB] bg-white p-5 transition-colors hover:border-[#111111]"
+              >
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#d71920]">
+                  {item.section} · {item.category}
+                </span>
+                <h2 className="mt-2 font-serif text-lg font-bold leading-snug text-[#111111] group-hover:text-[#d71920]">
+                  {item.title}
+                </h2>
+                <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[#4B5563]">
+                  {item.dek}
+                </p>
+                <span className="mt-4 text-xs font-bold text-[#d71920]">
+                  Read Full Feature →
+                </span>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <div className="mt-6 border border-[#E5E7EB] bg-white p-6">
+            <h2 className="font-serif text-lg font-bold text-[#111111]">
+              Explore Verified Editorial Desks
+            </h2>
+            <p className="mt-1 text-sm text-[#4B5563]">
+              Browse full coverage across global business, markets, technology, books, and live media.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2.5 text-xs font-semibold">
+              <Link to="/topic/Books" className="border border-[#E5E7EB] px-3.5 py-2 hover:border-[#111111]">Books</Link>
+              <Link to="/topic/Reviews" className="border border-[#E5E7EB] px-3.5 py-2 hover:border-[#111111]">Reviews</Link>
+              <Link to="/topic/Biographies" className="border border-[#E5E7EB] px-3.5 py-2 hover:border-[#111111]">Biographies</Link>
+              <Link to="/topic/Inspiring%20Stories" className="border border-[#E5E7EB] px-3.5 py-2 hover:border-[#111111]">Inspiring Stories</Link>
+              <Link to="/topic/Videos" className="border border-[#E5E7EB] px-3.5 py-2 hover:border-[#111111]">Videos</Link>
+              <Link to="/topic/Podcasts" className="border border-[#E5E7EB] px-3.5 py-2 hover:border-[#111111]">Podcasts</Link>
+              <Link to="/topic/Events" className="border border-[#E5E7EB] px-3.5 py-2 hover:border-[#111111]">Events</Link>
+              <Link to="/topic/Awards" className="border border-[#E5E7EB] px-3.5 py-2 hover:border-[#111111]">Awards</Link>
+              <Link to="/innovation" className="border border-[#E5E7EB] px-3.5 py-2 hover:border-[#111111]">Innovation</Link>
+              <Link to="/markets" className="border border-[#E5E7EB] px-3.5 py-2 hover:border-[#111111]">Markets</Link>
+            </div>
+          </div>
+        )}
+      </div>
     </main>
   );
 }

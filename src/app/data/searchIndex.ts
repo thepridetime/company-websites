@@ -15,6 +15,7 @@
 import { octEditionArticles } from "./octEditionData";
 import { oct13EditionArticles } from "./oct13EditionData";
 import { specialArticles } from "./specialArticleData";
+import { ALL_BOOKS_MEDIA_ITEMS, SECTION_METADATA } from "./booksMediaData";
 
 export type SearchItem = {
   id: string;
@@ -235,5 +236,13 @@ searchIndex.push(
     excerpt: article.dek,
     time: article.publishedAt,
     link: `/article/${article.id}`,
+  })),
+  ...ALL_BOOKS_MEDIA_ITEMS.map((item) => ({
+    id: item.id,
+    title: item.title,
+    category: `${item.section} · ${item.category}`,
+    excerpt: item.dek,
+    time: item.publishedDate,
+    link: `${SECTION_METADATA[item.section].slug}?story=${encodeURIComponent(item.id)}`,
   }))
 );

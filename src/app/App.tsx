@@ -52,6 +52,8 @@ const CeoSpotlightPage = lazyNamed(() => import("./components/pages/CeoSpotlight
 const AboutUsPage = lazyNamed(() => import("./components/pages/AboutUsPage"), "AboutUsPage");
 const AdvertisePage = lazyNamed(() => import("./components/pages/AdvertisePage"), "AdvertisePage");
 const CareersPage = lazyNamed(() => import("./components/pages/CareersPage"), "CareersPage");
+const BooksAndMediaPage = lazyNamed(() => import("./components/pages/BooksAndMediaPage"), "BooksAndMediaPage");
+const TopicPage = lazyNamed(() => import("./components/MarketsTicker"), "TopicPage");
 
 const MergersAcquisitionsPage = lazyNamed(() => import("./components/pages/MergersAcquisitionsPage"), "MergersAcquisitionsPage");
 const MergersAcquisitionsArticlePage = lazyNamed(() => import("./components/pages/MergersAcquisitionsPage"), "MergersAcquisitionsArticlePage");
@@ -417,6 +419,21 @@ export default function App() {
           {/* ==================================================
               ADDITIONAL NEWS PAGES
               ================================================== */}
+
+          {/* ==================================================
+              BOOKS & STORIES + MEDIA SECTIONS
+              ================================================== */}
+
+          <Route path="/topic/:name" element={<MagazineLayout><TopicPage /></MagazineLayout>} />
+          <Route path="/books" element={<MagazineLayout><BooksAndMediaPage section="Books" /></MagazineLayout>} />
+          <Route path="/authors" element={<MagazineLayout><BooksAndMediaPage section="Authors" /></MagazineLayout>} />
+          <Route path="/reviews" element={<MagazineLayout><BooksAndMediaPage section="Reviews" /></MagazineLayout>} />
+          <Route path="/biographies" element={<MagazineLayout><BooksAndMediaPage section="Biographies" /></MagazineLayout>} />
+          <Route path="/inspiring-stories" element={<MagazineLayout><BooksAndMediaPage section="Inspiring Stories" /></MagazineLayout>} />
+          <Route path="/videos" element={<MagazineLayout><BooksAndMediaPage section="Videos" /></MagazineLayout>} />
+          <Route path="/podcasts" element={<MagazineLayout><BooksAndMediaPage section="Podcasts" /></MagazineLayout>} />
+          <Route path="/events" element={<MagazineLayout><BooksAndMediaPage section="Events" /></MagazineLayout>} />
+          <Route path="/awards" element={<MagazineLayout><BooksAndMediaPage section="Awards" /></MagazineLayout>} />
 
           <Route
             path="/featured"
