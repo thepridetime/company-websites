@@ -1,8 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no" class="notranslate">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="google" content="notranslate" />
+    <script>
+      if ((location.hostname === "localhost" || location.hostname === "127.0.0.1") && "serviceWorker" in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function(regs) {
+          if (regs.length > 0) {
+            Promise.all(regs.map(function(r) { return r.unregister(); })).then(function() {
+              if ("caches" in window) {
+                caches.keys().then(function(keys) {
+                  return Promise.all(keys.map(function(k) { return caches.delete(k); }));
+                }).then(function() {
+                  if (!sessionStorage.getItem("__sw_cleaned")) {
+                    sessionStorage.setItem("__sw_cleaned", "1");
+                    location.reload();
+                  }
+                });
+              }
+            });
+          }
+        });
+      }
+    </script>
     <title>The Pride Times — Global News And Media Insights</title>
     <meta name="description" content="The Pride Times covers global business, technology, startups, manufacturing and leadership with data-led reporting on the stories shaping global industries." />
     <meta name="keywords" content="The Pride Times, Global News, Business News, Technology, Finance, Markets, Leadership, Innovation, Economy" />
@@ -41,27 +62,39 @@
       rel="stylesheet"
     />
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NWQRNETK47"></script>
+    <!-- Google tag (gtag.js) & Google Tag Manager (production only) -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-NWQRNETK47');
+      if (location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+        var gs = document.createElement("script");
+        gs.async = true;
+        gs.src = "https://www.googletagmanager.com/gtag/js?id=G-NWQRNETK47";
+        document.head.appendChild(gs);
+
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', 'G-NWQRNETK47');
+
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-T42VW2KP');
+      }
     </script>
 
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-T42VW2KP');</script>
-    <!-- End Google Tag Manager -->
-
-    <!-- Google AdSense -->
+    <!-- Google AdSense (production only; skipped on localhost to avoid ad iframe noise) -->
     <meta name="google-adsense-account" content="ca-pub-2331501617441941" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2331501617441941"
-      crossorigin="anonymous"></script>
+    <script>
+      if (location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2331501617441941";
+        s.crossOrigin = "anonymous";
+        document.head.appendChild(s);
+      }
+    </script>
     <meta name="monetag" content="e6ebc1207e91851d32e81d3c3adcae9d">
   </head>
   <body>
@@ -88,6 +121,5 @@
       </div>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   </body>
 </html>

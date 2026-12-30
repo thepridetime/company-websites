@@ -207,7 +207,7 @@ function Photo({
       src={resolved}
       alt=""
       className={`${className} object-cover`}
-      fetchPriority={priority ? "high" : undefined}
+      {...(priority ? { fetchpriority: "high" } : {})}
       onError={() => {
         if (!useFallback) setUseFallback(true);
       }}

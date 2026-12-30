@@ -4,8 +4,6 @@ import {
   ArrowLeft,
   ChevronLeft,
   ChevronRight,
-  ExternalLink,
-  Globe,
   LayoutGrid,
   Lock,
   Maximize2,
@@ -17,157 +15,30 @@ import {
 } from "lucide-react";
 import { magazineArticles } from "./MagazinePage";
 import { useAuth } from "../../context/AuthContext";
+import {
+  UnifiedSpreadView,
+  isBulletLine,
+  isLinkInfoBlock,
+  isSubheading,
+  pickCategoryPhoto,
+  pickIssueDesignTheme,
+  renderEditorialBlock,
+  type EditorialDesignTheme,
+  type MagazineIssueLike,
+  type UnifiedSpreadData,
+  type UnifiedSpreadKind,
+} from "./magazineSpreadLayouts";
 
 interface FlipPageItem {
   pageNumber: number;
-  kind: "cover" | "opener" | "image" | "editorial" | "back";
+  kind: "cover" | "image" | "unified-half" | "mobile-text" | "back";
   image?: string;
   paragraphs?: string[];
-  isStoryEnd?: boolean;
-  emptyPx?: number;
+  isOpener?: boolean;
+  unifiedSpread?: UnifiedSpreadData;
+  halfSide?: "left" | "right";
 }
 
-interface TypographyPreset {
-  id: "standard" | "compact" | "relaxed";
-  openerTextClass: string;
-  openerGapClass: string;
-  editorialTextClass: string;
-  editorialGapClass: string;
-  subheadOpenerClass: string;
-  subheadEditorialClass: string;
-}
-
-const TYPOGRAPHY_PRESETS: Record<TypographyPreset["id"], TypographyPreset> = {
-  standard: {
-    id: "standard",
-    openerTextClass: "text-[11.5px] leading-[1.58] sm:text-[12px]",
-    openerGapClass: "space-y-2",
-    editorialTextClass: "text-[11.8px] leading-[1.64] sm:text-[12.2px]",
-    editorialGapClass: "space-y-2.5",
-    subheadOpenerClass: "pt-0.5 text-[12.5px] sm:text-[13px]",
-    subheadEditorialClass: "pt-1 text-[13px] sm:text-[13.8px]",
-  },
-  compact: {
-    id: "compact",
-    openerTextClass: "text-[11px] leading-[1.5] sm:text-[11.4px]",
-    openerGapClass: "space-y-1.5",
-    editorialTextClass: "text-[11.2px] leading-[1.54] sm:text-[11.5px]",
-    editorialGapClass: "space-y-2",
-    subheadOpenerClass: "pt-0.5 text-[12px] sm:text-[12.5px]",
-    subheadEditorialClass: "pt-0.5 text-[12.5px] sm:text-[13px]",
-  },
-  relaxed: {
-    id: "relaxed",
-    openerTextClass: "text-[12.2px] leading-[1.68] sm:text-[12.8px]",
-    openerGapClass: "space-y-3",
-    editorialTextClass: "text-[12.2px] leading-[1.7] sm:text-[12.8px]",
-    editorialGapClass: "space-y-3",
-    subheadOpenerClass: "pt-1 text-[13.5px] sm:text-[14px]",
-    subheadEditorialClass: "pt-1 text-[13.8px] sm:text-[14.5px]",
-  },
-};
-
-function isLinkInfoBlock(text: string): boolean {
-  const hasUrl = /(https?:\/\/[^\s|]+|www\.[^\s|]+|\b[a-z0-9-]+\.(?:com|in|co\.in|org|net|io|ai)\b)/i.test(text);
-  const hasMetaPrefix = /^(Company|Website|Founder|Location|Contact|Email|LinkedIn|Instagram|Follow|Connect)\s*:/i.test(text) || text.includes("Website:") || text.includes(" | ");
-  return hasUrl && hasMetaPrefix;
-}
-
-function normalizeHref(raw: string): string {
-  const cleaned = raw.replace(/[.,;)]+$/, "");
-  if (/^https?:\/\//i.test(cleaned)) return cleaned;
-  return `https://${cleaned}`;
-}
-
-function renderInlineTextWithLinks(text: string): React.ReactNode {
-  const urlRegex = /(https?:\/\/[^\s|,;)]+|www\.[^\s|,;)]+|\b[a-z0-9-]+\.(?:com|in|co\.in|org|net|io|ai)(?:\/[^\s|,;)]*)?)/gi;
-  const parts = text.split(urlRegex);
-  if (parts.length === 1) return text;
-
-  return parts.map((part, idx) => {
-    if (urlRegex.test(part)) {
-      urlRegex.lastIndex = 0;
-      const href = normalizeHref(part);
-      const displayUrl = part.length > 44 ? part.replace(/\?.*$/, "") : part;
-      return (
-        <a
-          key={idx}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-          className="inline-flex items-center gap-0.5 font-semibold text-[#ED1C24] underline decoration-[#ED1C24]/50 underline-offset-2 transition-colors hover:text-[#111111]"
-        >
-          <span>{displayUrl}</span>
-          <ExternalLink size={10} className="inline shrink-0" />
-        </a>
-      );
-    }
-    return <React.Fragment key={idx}>{part}</React.Fragment>;
-  });
-}
-
-function isBulletLine(text: string): boolean {
-  return /^(?:[-•*]|\d+\.)\s/.test(text);
-}
-
-function renderEditorialBlock(
-  para: string,
-  idx: number,
-  isOpener = false,
-  preset: TypographyPreset = TYPOGRAPHY_PRESETS.standard
-): React.ReactNode {
-  if (isSubheading(para)) {
-    return (
-      <h3
-        key={idx}
-        className={`border-l-2 border-[#ED1C24] pl-2 ${
-          isOpener ? preset.subheadOpenerClass : preset.subheadEditorialClass
-        } font-serif font-bold leading-snug text-[#111111]`}
-      >
-        {para}
-      </h3>
-    );
-  }
-
-  if (isLinkInfoBlock(para)) {
-    const segments = para
-      .split(/\s*\|\s*|\n+/)
-      .map((s) => s.trim())
-      .filter(Boolean);
-
-    return (
-      <div
-        key={idx}
-        onClick={(e) => e.stopPropagation()}
-        className="mt-2 border border-[#E2DDD3] border-l-[3px] border-l-[#ED1C24] bg-[#F5F2EB] px-3.5 py-2.5 text-left"
-      >
-        <div className="mb-1.5 flex items-center gap-1.5 text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-[#ED1C24]">
-          <Globe size={11} />
-          <span>Featured Profile &amp; Links</span>
-        </div>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-gray-800">
-          {segments.map((seg, sIdx) => (
-            <span key={sIdx} className="inline-flex items-center gap-1 font-medium">
-              {renderInlineTextWithLinks(seg)}
-            </span>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <p key={idx} className={isBulletLine(para) ? "text-left" : "text-justify"}>
-      {renderInlineTextWithLinks(para)}
-    </p>
-  );
-}
-
-/**
- * Normalizes raw article text into clean renderable blocks, splitting multi-paragraph
- * blocks that only used single newlines (except Link Info boxes which stay unified).
- */
 function extractArticleBlocks(rawContent: string): string[] {
   const rough = (rawContent ?? "")
     .split(/\n\s*\n/)
@@ -189,10 +60,6 @@ function extractArticleBlocks(rawContent: string): string[] {
   return normalized;
 }
 
-/**
- * Finds sentence boundaries in a plain prose paragraph so oversized blocks can fill
- * remaining page height without leaving awkward whitespace or scrollbars.
- */
 function getSentenceCutOffsets(text: string): number[] {
   const cuts: number[] = [];
   const re = /[.!?]["”'’)]*\s+(?=[A-Z0-9“"'(])/g;
@@ -221,7 +88,7 @@ function computeSheetMetrics(vw: number, vh: number): SheetMetrics {
   if (mobile) {
     let sheetW = Math.min(Math.round(vw * 0.88), 420);
     let sheetH = Math.round(sheetW * (4 / 3));
-    const maxMobH = Math.max(360, Math.round(vh * 0.72));
+    const maxMobH = Math.max(360, Math.round(vh * 0.74));
     if (sheetH > maxMobH) {
       sheetH = maxMobH;
       sheetW = Math.round(sheetH * 0.75);
@@ -229,15 +96,16 @@ function computeSheetMetrics(vw: number, vh: number): SheetMetrics {
     return { vw, vh, isMobile: true, sheetW, sheetH };
   }
 
-  const maxSpreadW = Math.max(540, vw - 128);
-  const maxDeskH = Math.min(Math.round(vh * 0.76), 620);
+  // Big, commanding desktop magazine spread (~1064 x 710 on standard 1080p screens)
+  const maxSpreadW = Math.max(600, vw - 116);
+  const maxDeskH = Math.min(Math.round(vh * 0.80), 710);
   const widthCapH = Math.floor((maxSpreadW / 2) * (4 / 3));
-  const sheetH = Math.max(420, Math.min(maxDeskH, widthCapH));
+  const sheetH = Math.max(440, Math.min(maxDeskH, widthCapH));
   const sheetW = Math.round(sheetH * 0.75);
   return { vw, vh, isMobile: false, sheetW, sheetH };
 }
 
-function blockToMeasureHtml(para: string, isOpener: boolean, preset: TypographyPreset): string {
+function blockToMeasureHtml(para: string, theme: EditorialDesignTheme, applyDropcap = false): string {
   const esc = (s: string) =>
     s
       .replace(/&/g, "&amp;")
@@ -246,8 +114,7 @@ function blockToMeasureHtml(para: string, isOpener: boolean, preset: TypographyP
       .replace(/"/g, "&quot;");
 
   if (isSubheading(para)) {
-    const cls = isOpener ? preset.subheadOpenerClass : preset.subheadEditorialClass;
-    return `<h3 class="border-l-2 border-[#ED1C24] pl-2 ${cls} font-serif font-bold leading-snug text-[#111111]">${esc(para)}</h3>`;
+    return `<h3 class="mt-1 flex items-baseline gap-2 border-l-2 ${theme.accentBorder} pl-2.5 pt-0.5 font-serif text-[13px] font-bold leading-snug text-[#111111]"><span class="font-mono text-[9.5px] font-extrabold tracking-widest ${theme.accentText}">01</span><span>${esc(para)}</span></h3>`;
   }
 
   if (isLinkInfoBlock(para)) {
@@ -258,39 +125,38 @@ function blockToMeasureHtml(para: string, isOpener: boolean, preset: TypographyP
     const segHtml = segments
       .map((seg) => `<span class="inline-flex items-center gap-1 font-medium">${esc(seg)}</span>`)
       .join("");
-    return `<div class="mt-2 border border-[#E2DDD3] border-l-[3px] border-l-[#ED1C24] bg-[#F5F2EB] px-3.5 py-2.5 text-left">
-      <div class="mb-1.5 flex items-center gap-1.5 text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-[#ED1C24]"><span>Featured Profile &amp; Links</span></div>
+    return `<div class="mt-2 border border-[#E2DDD3] border-l-[3px] ${theme.accentBorder} ${theme.calloutBg} px-3.5 py-2.5 text-left">
+      <div class="mb-1.5 flex items-center gap-1.5 text-[9.5px] font-extrabold uppercase tracking-[0.16em] ${theme.accentText}"><span>Featured Profile &amp; Links</span></div>
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-gray-800">${segHtml}</div>
     </div>`;
   }
 
-  const align = isBulletLine(para) ? "text-left" : "text-justify";
-  return `<p class="${align}">${esc(para)}</p>`;
+  if (isBulletLine(para)) {
+    const clean = para.replace(/^(?:[-•*]|\d+\.)\s+/, "");
+    return `<p class="relative pl-3.5 text-left"><span class="absolute left-0 top-0 text-[9px] ${theme.accentText}">●</span>${esc(clean)}</p>`;
+  }
+
+  return `<p class="text-left indent-3 ${applyDropcap ? `!indent-0 ${theme.dropcapClass}` : ""}">${esc(para)}</p>`;
 }
 
-interface MeasuredPackResult {
-  preset: TypographyPreset;
-  openerParagraphs: string[];
-  pages: string[][];
-  lastFillRatio: number;
-  lastEmptyPx: number;
-  openerEmptyPx: number;
-}
-
-function measureAndPackIssue(
+function measureAndPackUnifiedSpreads(
   rawBlocks: string[],
-  issue: (typeof magazineArticles)[number],
+  issue: MagazineIssueLike,
   metrics: SheetMetrics
-): MeasuredPackResult {
+): UnifiedSpreadData[] {
   if (typeof document === "undefined" || rawBlocks.length === 0) {
-    return {
-      preset: TYPOGRAPHY_PRESETS.standard,
-      openerParagraphs: rawBlocks,
-      pages: [],
-      lastFillRatio: 1,
-      lastEmptyPx: 0,
-      openerEmptyPx: 0,
-    };
+    return [
+      {
+        kind: "opener-classic",
+        spreadNumber: 1,
+        leftPageNumber: 2,
+        rightPageNumber: 3,
+        columns: [rawBlocks.slice(0, 3), rawBlocks.slice(3, 6)],
+        photos: [pickCategoryPhoto(issue.category, 0), pickCategoryPhoto(issue.category, 1)],
+        highlights: rawBlocks.filter(isSubheading).slice(0, 4),
+        isLastSpread: true,
+      },
+    ];
   }
 
   const esc = (s: string) =>
@@ -300,299 +166,290 @@ function measureAndPackIssue(
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
 
+  const spreadW = metrics.sheetW * 2;
+  const spreadH = metrics.sheetH;
+  const theme = pickIssueDesignTheme(issue.category);
+  const allHighlights = rawBlocks.filter(isSubheading);
+
   const sandbox = document.createElement("div");
   sandbox.style.position = "fixed";
   sandbox.style.left = "-99999px";
   sandbox.style.top = "0";
-  sandbox.style.width = `${metrics.sheetW}px`;
-  sandbox.style.height = `${metrics.sheetH}px`;
+  sandbox.style.width = `${spreadW}px`;
+  sandbox.style.height = `${spreadH}px`;
   sandbox.style.visibility = "hidden";
   sandbox.style.pointerEvents = "none";
   sandbox.style.zIndex = "-1";
   document.body.appendChild(sandbox);
 
-  const measureAvailableAndRun = (preset: TypographyPreset): MeasuredPackResult => {
-    const padCls = metrics.isMobile ? "p-5" : "p-6";
-
-    // 1. Measure Opener body box height using nested content wrapper matching renderSheet exactly
-    sandbox.innerHTML = `
-      <div class="relative flex h-full w-full flex-col bg-[#FAF9F7] ${padCls}">
-        <div class="flex items-center justify-between border-b-2 border-[#111111] pb-1.5">
-          <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#ED1C24]">${esc(issue.category)} · Cover Feature</span>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-gray-500">${esc(issue.editionLabel ?? "")}</span>
-        </div>
-        <h2 class="mt-2.5 font-serif text-[17px] font-bold leading-snug text-[#111111] sm:text-[19px]">${esc(issue.headline)}</h2>
-        ${issue.dek ? `<p class="mt-1 text-[11.5px] font-medium leading-snug text-gray-600 sm:text-[12px]">${esc(issue.dek)}</p>` : ""}
-        <div class="mt-2 flex items-center justify-between border-y border-gray-200 py-1 text-[9.5px] font-semibold uppercase tracking-wider text-gray-500">
-          <span>By ${esc(issue.author)}</span>
-          <span>${esc(issue.readTime)}</span>
-        </div>
-        <div id="__measure_outer" class="mt-2.5 flex flex-1 min-h-0 flex-col justify-between overflow-hidden">
-          <div id="__measure_inner" class="${preset.openerGapClass} ${preset.openerTextClass} text-gray-800"></div>
-        </div>
-        <div class="mt-2 flex items-center justify-between border-t border-gray-200 pt-1.5 text-[10px] font-semibold text-gray-400">
-          <span>www.thepridetime.com</span><span>2</span>
-        </div>
-      </div>
-    `;
-    const openerOuterEl = sandbox.querySelector("#__measure_outer") as HTMLElement;
-    const openerBodyEl = sandbox.querySelector("#__measure_inner") as HTMLElement;
-    const openerAvailH = Math.max(120, Math.floor(openerOuterEl.clientHeight) - 8);
-
-    const doesSliceFit = (targetEl: HTMLElement, maxH: number, slice: string[], isOpener: boolean): { fits: boolean; usedH: number } => {
-      targetEl.innerHTML = slice.map((b) => blockToMeasureHtml(b, isOpener, preset)).join("");
-      const usedH = Math.ceil(targetEl.getBoundingClientRect().height);
-      return { fits: usedH <= maxH, usedH };
-    };
-
-    const queue = [...rawBlocks];
-    const openerParagraphs: string[] = [];
-    let openerUsedH = 0;
-
-    while (queue.length > 0) {
-      const next = queue[0];
-      const testWhole = doesSliceFit(openerBodyEl, openerAvailH, [...openerParagraphs, next], true);
-      if (testWhole.fits) {
-        // Guard against orphan subheading at bottom of opener without any of its following paragraph
-        if (isSubheading(next) && queue.length > 1) {
-          const withFollowing = doesSliceFit(openerBodyEl, openerAvailH, [...openerParagraphs, next, queue[1]], true);
-          if (!withFollowing.fits) {
-            const nextCuts = !isSubheading(queue[1]) && !isLinkInfoBlock(queue[1]) && !isBulletLine(queue[1])
-              ? getSentenceCutOffsets(queue[1])
-              : [];
-            let fitHead: string | null = null;
-            let fitTail: string | null = null;
-            for (let c = nextCuts.length - 1; c >= 0; c--) {
-              const h = queue[1].slice(0, nextCuts[c]).trim();
-              const t = queue[1].slice(nextCuts[c]).trim();
-              if (doesSliceFit(openerBodyEl, openerAvailH, [...openerParagraphs, next, h], true).fits) {
-                fitHead = h;
-                fitTail = t;
-                break;
-              }
-            }
-            if (fitHead && fitTail) {
-              openerParagraphs.push(next, fitHead);
-              openerUsedH = doesSliceFit(openerBodyEl, openerAvailH, openerParagraphs, true).usedH;
-              queue.splice(0, 2, fitTail);
-              break;
-            }
-            if (openerParagraphs.length > 0) break;
-          }
-        }
-        openerParagraphs.push(next);
-        openerUsedH = testWhole.usedH;
-        queue.shift();
-      } else {
-        // Try sentence split on plain prose paragraph to maximize opener fill cleanly
-        const remainingPx = openerAvailH - openerUsedH;
-        if (remainingPx >= 76 && !isSubheading(next) && !isLinkInfoBlock(next) && !isBulletLine(next)) {
-          const cuts = getSentenceCutOffsets(next);
-          let bestIdx = -1;
-          for (let c = cuts.length - 1; c >= 0; c--) {
-            const head = next.slice(0, cuts[c]).trim();
-            const res = doesSliceFit(openerBodyEl, openerAvailH, [...openerParagraphs, head], true);
-            if (res.fits) {
-              bestIdx = cuts[c];
-              openerUsedH = res.usedH;
-              break;
-            }
-          }
-          if (bestIdx > 0) {
-            openerParagraphs.push(next.slice(0, bestIdx).trim());
-            queue[0] = next.slice(bestIdx).trim();
-            break;
-          }
-        }
-        if (openerParagraphs.length === 0) {
-          openerParagraphs.push(next);
-          openerUsedH = testWhole.usedH;
-          queue.shift();
-        }
-        break;
-      }
+  try {
+  const createColumnsForKind = (kind: UnifiedSpreadKind): { colEls: HTMLElement[]; avails: number[] } => {
+    if (kind === "opener-classic") {
+      sandbox.innerHTML = `
+        <div style="width:${spreadW}px;height:${spreadH}px" class="relative flex flex-col ${theme.paperBg} px-7 py-5">
+          <div class="flex items-center gap-3 pb-1.5"><span class="${theme.pillBg} px-2.5 py-0.5 text-[9.5px] font-extrabold uppercase text-white">Cover Story</span></div>
+          <div class="mt-1 grid flex-1 min-h-0 grid-cols-2 gap-12 overflow-hidden">
+            <div class="flex min-h-0 flex-col overflow-hidden">
+              <div class="text-[9.5px] font-bold uppercase tracking-[0.14em] text-gray-500">By ${esc(issue.author)} · ${esc(issue.readTime)}</div>
+              <h2 class="mt-1 font-serif text-[23px] font-bold leading-[1.12] text-[#111111]">${esc(issue.headline)}</h2>
+              ${issue.dek ? `<p class="mt-1.5 border-b border-gray-200 pb-2 text-[12px] font-medium leading-snug text-gray-600">${esc(issue.dek)}</p>` : ""}
+              <div class="mt-2.5 grid flex-1 min-h-0 grid-cols-2 gap-4 overflow-hidden">
+                <div class="__col_outer min-h-0 overflow-hidden"><div class="__col_inner space-y-2.5 text-[12px] leading-[1.64] text-gray-800"></div></div>
+                <div class="__col_outer min-h-0 overflow-hidden"><div class="__col_inner space-y-2.5 text-[12px] leading-[1.64] text-gray-800"></div></div>
+              </div>
+            </div>
+            <div></div>
+          </div>
+          <div class="mt-2 border-t pt-1.5 text-[9.5px]">Folio</div>
+        </div>`;
+    } else if (kind === "panoramic-3col") {
+      sandbox.innerHTML = `
+        <div style="width:${spreadW}px;height:${spreadH}px" class="relative flex flex-col ${theme.paperBg} px-7 py-5">
+          <div class="flex items-center gap-3 pb-1.5"><span class="px-2.5 py-0.5 text-[9.5px]">Rubric</span></div>
+          <div class="mt-1 h-[38%] w-full shrink-0 bg-gray-200"></div>
+          <div class="mt-3 grid flex-1 min-h-0 grid-cols-[1fr_1fr_1fr_0.92fr] gap-5 overflow-hidden">
+            <div class="__col_outer min-h-0 overflow-hidden">
+              <p class="mb-2 border-b border-gray-200 pb-1.5 text-[10px] italic leading-snug text-gray-500">Editorial panorama perspective across featured regions.</p>
+              <div class="__col_inner space-y-2.5 text-[12px] leading-[1.64] text-gray-800"></div>
+            </div>
+            <div class="__col_outer min-h-0 overflow-hidden"><div class="__col_inner space-y-2.5 text-[12px] leading-[1.64] text-gray-800"></div></div>
+            <div class="__col_outer min-h-0 overflow-hidden"><div class="__col_inner space-y-2.5 text-[12px] leading-[1.64] text-gray-800"></div></div>
+            <div></div>
+          </div>
+          <div class="mt-2 border-t pt-1.5 text-[9.5px]">Folio</div>
+        </div>`;
+    } else if (kind === "bento-3col") {
+      sandbox.innerHTML = `
+        <div style="width:${spreadW}px;height:${spreadH}px" class="relative flex flex-col ${theme.paperBg} px-7 py-5">
+          <div class="flex items-center gap-3 pb-1.5"><span class="px-2.5 py-0.5 text-[9.5px]">Rubric</span></div>
+          <div class="mt-1 h-[43%] w-full shrink-0 bg-gray-200"></div>
+          <div class="mt-3 grid flex-1 min-h-0 grid-cols-[1fr_1fr_1fr_0.75fr] gap-5 overflow-hidden">
+            <div class="__col_outer min-h-0 overflow-hidden"><div class="__col_inner space-y-2.5 text-[12px] leading-[1.64] text-gray-800"></div></div>
+            <div class="__col_outer min-h-0 overflow-hidden"><div class="__col_inner space-y-2.5 text-[12px] leading-[1.64] text-gray-800"></div></div>
+            <div class="__col_outer min-h-0 overflow-hidden"><div class="__col_inner space-y-2.5 text-[12px] leading-[1.64] text-gray-800"></div></div>
+            <div></div>
+          </div>
+          <div class="mt-2 border-t pt-1.5 text-[9.5px]">Folio</div>
+        </div>`;
+    } else if (kind === "portrait-left-guide") {
+      sandbox.innerHTML = `
+        <div style="width:${spreadW}px;height:${spreadH}px" class="relative flex flex-col ${theme.paperBg}">
+          <div class="grid flex-1 min-h-0 grid-cols-2 overflow-hidden">
+            <div></div>
+            <div class="flex min-h-0 flex-col justify-between px-6 py-5 overflow-hidden">
+              <div class="pb-1.5 text-[10px]">Header</div>
+              <div class="grid flex-1 min-h-0 grid-cols-[1.05fr_0.95fr] gap-4 overflow-hidden py-2">
+                <div class="__col_outer min-h-0 overflow-hidden"><div class="__col_inner space-y-2.5 text-[12px] leading-[1.64] text-gray-800"></div></div>
+                <div></div>
+              </div>
+              <div class="border-t pt-1.5 text-[9.5px]">Folio</div>
+            </div>
+          </div>
+        </div>`;
+    } else if (kind === "monochrome-split") {
+      sandbox.innerHTML = `
+        <div style="width:${spreadW}px;height:${spreadH}px" class="relative flex flex-col ${theme.paperBg}">
+          <div class="grid flex-1 min-h-0 grid-cols-2 overflow-hidden">
+            <div></div>
+            <div class="flex min-h-0 flex-col justify-between px-6 py-5 overflow-hidden">
+              <div class="pb-2 text-[10px]">Header</div>
+              <div class="mb-3 h-[145px] shrink-0 bg-gray-200"></div>
+              <div class="grid flex-1 min-h-0 grid-cols-[1.4fr_0.95fr] gap-4 overflow-hidden">
+                <div class="__col_outer min-h-0 overflow-hidden"><div class="__col_inner space-y-2.5 text-[12px] leading-[1.64] text-gray-800"></div></div>
+                <div></div>
+              </div>
+              <div class="mt-2 border-t pt-1.5 text-[9.5px]">Folio</div>
+            </div>
+          </div>
+        </div>`;
+    } else if (kind === "lwrap-gallery") {
+      sandbox.innerHTML = `
+        <div style="width:${spreadW}px;height:${spreadH}px" class="relative flex flex-col ${theme.paperBg} px-7 py-5">
+          <div class="flex items-center justify-between pb-2 text-[10px]">Header</div>
+          <div class="grid flex-1 min-h-0 grid-cols-12 gap-5 overflow-hidden">
+            <div class="col-span-5 flex flex-col gap-3">
+              <div class="h-[190px] w-full"></div>
+              <div class="grid grid-cols-2 gap-2.5 flex-1 min-h-0"></div>
+            </div>
+            <div class="col-span-7 flex flex-col min-h-0">
+              <div class="grid flex-1 min-h-0 grid-cols-2 gap-4 overflow-hidden">
+                <div class="__col_outer min-h-0 overflow-hidden"><div class="__col_inner space-y-2.5 text-[12px] leading-[1.64] text-gray-800"></div></div>
+                <div class="__col_outer min-h-0 overflow-hidden"><div class="__col_inner space-y-2.5 text-[12px] leading-[1.64] text-gray-800"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-2 border-t pt-1.5 text-[9.5px]">Folio</div>
+        </div>`;
+    } else if (kind === "visual-interlude") {
+      sandbox.innerHTML = `
+        <div style="width:${spreadW}px;height:${spreadH}px" class="relative flex items-center justify-end p-8">
+          <div class="w-[46%] flex flex-col p-6">
+            <div class="__col_outer min-h-0 max-h-[260px] overflow-hidden"><div class="__col_inner space-y-2.5 text-[12px] leading-[1.64] text-gray-800"></div></div>
+          </div>
+        </div>`;
+    } else {
+      // closing-spread
+      sandbox.innerHTML = `
+        <div style="width:${spreadW}px;height:${spreadH}px" class="relative flex flex-col ${theme.paperBg} px-7 py-5">
+          <div class="flex items-center gap-3 pb-1.5"><span class="px-2.5 py-0.5 text-[9.5px]">Rubric</span></div>
+          <div class="mt-2 grid flex-1 min-h-0 grid-cols-2 gap-12 overflow-hidden">
+            <div class="__col_outer min-h-0 overflow-hidden"><div class="__col_inner space-y-2.5 text-[12px] leading-[1.64] text-gray-800"></div></div>
+            <div class="flex min-h-0 flex-col justify-between overflow-hidden">
+              <div class="__col_outer flex-1 min-h-0 overflow-hidden"><div class="__col_inner space-y-2.5 text-[12px] leading-[1.64] text-gray-800"></div></div>
+              <div class="mt-3 h-[86px] shrink-0"></div>
+            </div>
+          </div>
+          <div class="mt-2 border-t pt-1.5 text-[9.5px]">Folio</div>
+        </div>`;
     }
 
-    // 2. Measure Editorial body box height using nested content wrapper matching renderSheet exactly
-    sandbox.innerHTML = `
-      <div class="relative flex h-full w-full flex-col bg-[#FFFEFC] ${padCls}">
-        <div class="mb-2.5 flex items-center justify-between border-b border-gray-200 pb-1.5 text-[9.5px] font-bold uppercase tracking-widest text-gray-400">
-          <span class="truncate pr-2 text-[#111111]">${esc(issue.category)} Feature</span>
-          <span>${esc(issue.editionLabel ?? "")}</span>
-        </div>
-        <div id="__measure_ed_outer" class="flex flex-1 min-h-0 flex-col justify-between overflow-hidden">
-          <div id="__measure_ed_inner" class="${preset.editorialGapClass} ${preset.editorialTextClass} text-gray-800"></div>
-        </div>
-        <div class="mt-2 flex items-center justify-between border-t border-gray-200 pt-1.5 text-[10px] font-semibold text-gray-400">
-          <span>The Pride Times</span><span>3</span>
-        </div>
-      </div>
-    `;
-    const edOuterEl = sandbox.querySelector("#__measure_ed_outer") as HTMLElement;
-    const edBodyEl = sandbox.querySelector("#__measure_ed_inner") as HTMLElement;
-    const edAvailH = Math.max(150, Math.floor(edOuterEl.clientHeight) - 8);
+    const outers = Array.from(sandbox.querySelectorAll(".__col_outer")) as HTMLElement[];
+    const colEls = Array.from(sandbox.querySelectorAll(".__col_inner")) as HTMLElement[];
+    const avails = outers.map((el, idx) => {
+      // Subtract caption height for col 0 of panoramic-3col
+      if (kind === "panoramic-3col" && idx === 0) {
+        const cap = el.querySelector("p");
+        const capH = cap ? cap.getBoundingClientRect().height + 8 : 30;
+        return Math.max(120, Math.floor(el.clientHeight - capH) - 6);
+      }
+      return Math.max(120, Math.floor(el.clientHeight) - 6);
+    });
+    return { colEls, avails };
+  };
 
-    const pages: string[][] = [];
-    const pageHeights: number[] = [];
+  const doesColFit = (el: HTMLElement, maxH: number, slice: string[], useFirstDrop: boolean): { fits: boolean; usedH: number } => {
+    let dropUsed = false;
+    el.innerHTML = slice
+      .map((b) => {
+        const isProse = !isSubheading(b) && !isLinkInfoBlock(b) && !isBulletLine(b);
+        const drop = useFirstDrop && isProse && !dropUsed;
+        if (drop) dropUsed = true;
+        return blockToMeasureHtml(b, theme, drop);
+      })
+      .join("");
+    const usedH = Math.ceil(el.getBoundingClientRect().height);
+    return { fits: usedH <= maxH, usedH };
+  };
 
-    while (queue.length > 0) {
-      const current: string[] = [];
+  const interiorRotation: UnifiedSpreadKind[][] = [
+    ["panoramic-3col", "lwrap-gallery", "portrait-left-guide", "bento-3col", "monochrome-split"],
+    ["bento-3col", "lwrap-gallery", "monochrome-split", "panoramic-3col", "portrait-left-guide"],
+    ["portrait-left-guide", "bento-3col", "lwrap-gallery", "panoramic-3col", "monochrome-split"],
+  ];
+  const rot = interiorRotation[Math.abs(issue.id) % interiorRotation.length];
+
+  const queue = [...rawBlocks];
+  const spreads: UnifiedSpreadData[] = [];
+  let spreadCounter = 1;
+  let pageCursor = 2;
+
+  while (queue.length > 0) {
+    const remainingChars = queue.reduce((s, b) => s + b.length, 0);
+    let kind: UnifiedSpreadKind;
+    if (spreads.length === 0) {
+      kind = "opener-classic";
+    } else if (spreads.length === 2 && queue.length >= 10) {
+      kind = "visual-interlude";
+    } else if (remainingChars < 1600 && queue.length <= 10) {
+      kind = "closing-spread";
+    } else {
+      kind = rot[(spreads.length - 1) % rot.length];
+    }
+
+    const { colEls, avails } = createColumnsForKind(kind);
+    const cols: string[][] = colEls.map(() => []);
+
+    for (let cIdx = 0; cIdx < colEls.length && queue.length > 0; cIdx++) {
+      const colEl = colEls[cIdx];
+      const maxH = avails[cIdx];
+      const useDrop = (kind === "opener-classic" || kind === "monochrome-split") && cIdx === 0;
       let curH = 0;
 
       while (queue.length > 0) {
         const next = queue[0];
-        const testWhole = doesSliceFit(edBodyEl, edAvailH, [...current, next], false);
-        if (testWhole.fits) {
-          // Never leave a lonely subheading at the bottom of a page without its body copy
+        const test = doesColFit(colEl, maxH, [...cols[cIdx], next], useDrop);
+        if (test.fits) {
           if (isSubheading(next) && queue.length > 1) {
-            const withFollowing = doesSliceFit(edBodyEl, edAvailH, [...current, next, queue[1]], false);
-            if (!withFollowing.fits) {
-              const nextCuts = !isSubheading(queue[1]) && !isLinkInfoBlock(queue[1]) && !isBulletLine(queue[1])
-                ? getSentenceCutOffsets(queue[1])
-                : [];
-              let fitHead: string | null = null;
-              let fitTail: string | null = null;
-              for (let c = nextCuts.length - 1; c >= 0; c--) {
-                const h = queue[1].slice(0, nextCuts[c]).trim();
-                const t = queue[1].slice(nextCuts[c]).trim();
-                if (doesSliceFit(edBodyEl, edAvailH, [...current, next, h], false).fits) {
-                  fitHead = h;
-                  fitTail = t;
+            const withNext = doesColFit(colEl, maxH, [...cols[cIdx], next, queue[1]], useDrop);
+            if (!withNext.fits) {
+              const cuts =
+                !isSubheading(queue[1]) && !isLinkInfoBlock(queue[1]) && !isBulletLine(queue[1])
+                  ? getSentenceCutOffsets(queue[1])
+                  : [];
+              let fitH: string | null = null;
+              let fitT: string | null = null;
+              for (let k = cuts.length - 1; k >= 0; k--) {
+                const h = queue[1].slice(0, cuts[k]).trim();
+                const t = queue[1].slice(cuts[k]).trim();
+                if (doesColFit(colEl, maxH, [...cols[cIdx], next, h], useDrop).fits) {
+                  fitH = h;
+                  fitT = t;
                   break;
                 }
               }
-              if (fitHead && fitTail) {
-                current.push(next, fitHead);
-                curH = doesSliceFit(edBodyEl, edAvailH, current, false).usedH;
-                queue.splice(0, 2, fitTail);
+              if (fitH && fitT) {
+                cols[cIdx].push(next, fitH);
+                queue.splice(0, 2, fitT);
                 break;
               }
-              if (current.length > 0) break;
+              if (cols[cIdx].length > 0) break;
             }
           }
-          current.push(next);
-          curH = testWhole.usedH;
+          cols[cIdx].push(next);
+          curH = test.usedH;
           queue.shift();
         } else {
-          const remainingPx = edAvailH - curH;
-          if (remainingPx >= 76 && !isSubheading(next) && !isLinkInfoBlock(next) && !isBulletLine(next)) {
+          const remPx = maxH - curH;
+          if (remPx >= 72 && !isSubheading(next) && !isLinkInfoBlock(next) && !isBulletLine(next)) {
             const cuts = getSentenceCutOffsets(next);
-            let bestIdx = -1;
-            for (let c = cuts.length - 1; c >= 0; c--) {
-              const head = next.slice(0, cuts[c]).trim();
-              const res = doesSliceFit(edBodyEl, edAvailH, [...current, head], false);
+            let bestCut = -1;
+            for (let k = cuts.length - 1; k >= 0; k--) {
+              const head = next.slice(0, cuts[k]).trim();
+              const res = doesColFit(colEl, maxH, [...cols[cIdx], head], useDrop);
               if (res.fits) {
-                bestIdx = cuts[c];
-                curH = res.usedH;
+                bestCut = cuts[k];
                 break;
               }
             }
-            if (bestIdx > 0) {
-              current.push(next.slice(0, bestIdx).trim());
-              queue[0] = next.slice(bestIdx).trim();
+            if (bestCut > 0) {
+              cols[cIdx].push(next.slice(0, bestCut).trim());
+              queue[0] = next.slice(bestCut).trim();
               break;
             }
           }
-          if (current.length === 0) {
-            current.push(next);
-            curH = testWhole.usedH;
+          if (cols[cIdx].length === 0) {
+            cols[cIdx].push(next);
             queue.shift();
           }
           break;
         }
       }
-
-      pages.push(current);
-      pageHeights.push(curH);
     }
 
-    // If the final page has only a tiny orphan sliver (< 30% full), gently pull 1 block from previous page
-    // (keeping earlier pages 1..N-2 untouched at 100% fill!)
-    if (pages.length >= 2) {
-      const lastIdx = pages.length - 1;
-      const lastRatio = pageHeights[lastIdx] / edAvailH;
-      if (lastRatio < 0.30 && pages[lastIdx - 1].length >= 2) {
-        const prev = [...pages[lastIdx - 1]];
-        const last = [...pages[lastIdx]];
-        const pulled = prev.pop()!;
-        const candidateLast = [pulled, ...last];
-        // Also pull preceding subheading if popping `pulled` left a lonely subheading at end of prev
-        if (prev.length >= 1 && isSubheading(prev[prev.length - 1])) {
-          candidateLast.unshift(prev.pop()!);
-        }
-        const fitLast = doesSliceFit(edBodyEl, edAvailH, candidateLast, false);
-        if (prev.length >= 1 && fitLast.fits) {
-          pages[lastIdx - 1] = prev;
-          pages[lastIdx] = candidateLast;
-          pageHeights[lastIdx] = fitLast.usedH;
-        }
-      }
-    } else if (pages.length === 1 && pageHeights[0] / edAvailH < 0.30 && openerParagraphs.length >= 3) {
-      const prev = [...openerParagraphs];
-      const last = [...pages[0]];
-      const pulled = prev.pop()!;
-      const candidateLast = [pulled, ...last];
-      if (prev.length >= 1 && isSubheading(prev[prev.length - 1])) {
-        candidateLast.unshift(prev.pop()!);
-      }
-      const fitLast = doesSliceFit(edBodyEl, edAvailH, candidateLast, false);
-      if (prev.length >= 1 && fitLast.fits) {
-        openerParagraphs.length = 0;
-        openerParagraphs.push(...prev);
-        openerUsedH = doesSliceFit(openerBodyEl, openerAvailH, openerParagraphs, true).usedH;
-        pages[0] = candidateLast;
-        pageHeights[0] = fitLast.usedH;
-      }
-    }
+    const spreadBlocks = cols.flat();
+    const localHighlights = spreadBlocks.filter(isSubheading);
 
-    const lastFillRatio = pages.length > 0 ? pageHeights[pages.length - 1] / edAvailH : openerUsedH / openerAvailH;
-    const lastEmptyPx = pages.length > 0 ? Math.max(0, edAvailH - pageHeights[pages.length - 1]) : 0;
-    const openerEmptyPx = Math.max(0, openerAvailH - openerUsedH);
-
-    return {
-      preset,
-      openerParagraphs,
-      pages,
-      lastFillRatio,
-      lastEmptyPx,
-      openerEmptyPx,
-    };
-  };
-
-  let best = measureAvailableAndRun(TYPOGRAPHY_PRESETS.standard);
-
-  // Case 1: Ultra-short article fits on opener alone (or opener + tiny spillover) with plenty of space -> use relaxed editorial sizing
-  if (best.pages.length === 0 && best.openerEmptyPx > 120) {
-    const relaxed = measureAvailableAndRun(TYPOGRAPHY_PRESETS.relaxed);
-    if (relaxed.pages.length === 0) {
-      best = relaxed;
-    }
-  } else if (best.pages.length >= 1 && best.lastFillRatio < 0.54) {
-    // Case 2: Trailing editorial page is <54% full -> try compact preset to pull content onto previous page & fill pages fully
-    const compact = measureAvailableAndRun(TYPOGRAPHY_PRESETS.compact);
-    if (compact.pages.length < best.pages.length || compact.lastFillRatio > best.lastFillRatio + 0.12) {
-      best = compact;
-    }
+    spreads.push({
+      kind,
+      spreadNumber: spreadCounter++,
+      leftPageNumber: pageCursor,
+      rightPageNumber: pageCursor + 1,
+      columns: cols,
+      photos: [
+        pickCategoryPhoto(issue.category, spreads.length * 2),
+        pickCategoryPhoto(issue.category, spreads.length * 2 + 1),
+        pickCategoryPhoto(issue.category, spreads.length * 2 + 2),
+      ],
+      highlights: localHighlights.length > 0 ? localHighlights : allHighlights.slice(0, 4),
+      isLastSpread: queue.length === 0,
+    });
+    pageCursor += 2;
   }
 
-  document.body.removeChild(sandbox);
-  return best;
-}
-
-// Keep helper stub intact cleanly below (measurement handled dynamically by measureAndPackIssue)
-function isSubheading(text: string): boolean {
-  return (
-    text.length > 0 &&
-    text.length <= 82 &&
-    !text.endsWith(".") &&
-    !text.endsWith("!") &&
-    !text.endsWith("?") &&
-    !text.startsWith("-") &&
-    !text.startsWith("•") &&
-    !text.startsWith('"') &&
-    !text.startsWith("“") &&
-    !text.startsWith("—")
-  );
+  return spreads;
+  } finally {
+    sandbox.parentNode?.removeChild(sandbox);
+  }
 }
 
 interface ActiveFlip {
@@ -621,21 +478,25 @@ export function MagazineFlipbookPage() {
   const [metrics, setMetrics] = useState<SheetMetrics>(() =>
     typeof window !== "undefined"
       ? computeSheetMetrics(window.innerWidth, window.innerHeight)
-      : { vw: 1280, vh: 800, isMobile: false, sheetW: 465, sheetH: 620 }
+      : { vw: 1280, vh: 800, isMobile: false, sheetW: 532, sheetH: 710 }
   );
 
-  const [packed, setPacked] = useState<MeasuredPackResult>(() => ({
-    preset: TYPOGRAPHY_PRESETS.standard,
-    openerParagraphs: rawBlocks.slice(0, 3),
-    pages: rawBlocks.length > 3 ? [rawBlocks.slice(3)] : [],
-    lastFillRatio: 1,
-    lastEmptyPx: 0,
-    openerEmptyPx: 0,
-  }));
+  const [packedSpreads, setPackedSpreads] = useState<UnifiedSpreadData[]>(() => [
+    {
+      kind: "opener-classic",
+      spreadNumber: 1,
+      leftPageNumber: 2,
+      rightPageNumber: 3,
+      columns: [rawBlocks.slice(0, 3), rawBlocks.slice(3, 6)],
+      photos: [pickCategoryPhoto(issue.category, 0), pickCategoryPhoto(issue.category, 1)],
+      highlights: rawBlocks.filter(isSubheading).slice(0, 4),
+      isLastSpread: true,
+    },
+  ]);
 
   useLayoutEffect(() => {
-    const res = measureAndPackIssue(rawBlocks, issue, metrics);
-    setPacked(res);
+    const res = measureAndPackUnifiedSpreads(rawBlocks, issue, metrics);
+    setPackedSpreads(res);
   }, [rawBlocks, issue, metrics]);
 
   const pages = useMemo<FlipPageItem[]>(() => {
@@ -648,13 +509,43 @@ export function MagazineFlipbookPage() {
       image: issue.image,
     });
 
-    list.push({
-      pageNumber: pageNum++,
-      kind: "opener",
-      paragraphs: packed.openerParagraphs,
-      isStoryEnd: packed.pages.length === 0,
-      emptyPx: packed.pages.length === 0 ? packed.openerEmptyPx : 0,
-    });
+    if (metrics.isMobile) {
+      // Mobile: 1 crisp readable page per swipe
+      packedSpreads.forEach((sp, spIdx) => {
+        sp.columns.forEach((colBlocks, cIdx) => {
+          if (colBlocks.length === 0) return;
+          list.push({
+            pageNumber: pageNum++,
+            kind: "mobile-text",
+            paragraphs: colBlocks,
+            isOpener: spIdx === 0 && cIdx === 0,
+          });
+        });
+      });
+    } else {
+      // Desktop: Full double-page unified Pulse spreads sliced cleanly across the spine
+      packedSpreads.forEach((sp) => {
+        const leftPg = pageNum++;
+        const rightPg = pageNum++;
+        const spreadWithPages: UnifiedSpreadData = {
+          ...sp,
+          leftPageNumber: leftPg,
+          rightPageNumber: rightPg,
+        };
+        list.push({
+          pageNumber: leftPg,
+          kind: "unified-half",
+          unifiedSpread: spreadWithPages,
+          halfSide: "left",
+        });
+        list.push({
+          pageNumber: rightPg,
+          kind: "unified-half",
+          unifiedSpread: spreadWithPages,
+          halfSide: "right",
+        });
+      });
+    }
 
     if (Array.isArray(issue.images) && issue.images.length > 1) {
       for (let i = 1; i < issue.images.length; i++) {
@@ -666,24 +557,13 @@ export function MagazineFlipbookPage() {
       }
     }
 
-    packed.pages.forEach((ep, idx) => {
-      const isLastEditorial = idx === packed.pages.length - 1;
-      list.push({
-        pageNumber: pageNum++,
-        kind: "editorial",
-        paragraphs: ep,
-        isStoryEnd: isLastEditorial,
-        emptyPx: isLastEditorial ? packed.lastEmptyPx : 0,
-      });
-    });
-
     list.push({
       pageNumber: pageNum++,
       kind: "back",
     });
 
     return list;
-  }, [issue, packed]);
+  }, [issue, packedSpreads, metrics.isMobile]);
 
   const isMobile = metrics.isMobile;
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -817,7 +697,7 @@ export function MagazineFlipbookPage() {
       const p = activeSpread[0] + 1;
       return p === 1 ? `Cover · 1 of ${pages.length}` : `Back · ${p} of ${pages.length}`;
     }
-    return `Pages ${activeSpread[0] + 1}–${activeSpread[1] + 1} of ${pages.length}`;
+    return `Spread ${activeSpread[0] + 1}–${activeSpread[1] + 1} of ${pages.length}`;
   }, [isMobile, displayIdx, activeSpread, pages.length]);
 
   const progressPct = maxIndex > 0 ? Math.round((displayIdx / maxIndex) * 100) : 100;
@@ -831,8 +711,8 @@ export function MagazineFlipbookPage() {
       side === "left"
         ? "shadow-[inset_-18px_0_26px_-14px_rgba(0,0,0,0.2)]"
         : side === "right"
-        ? "shadow-[inset_18px_0_26px_-14px_rgba(0,0,0,0.2)]"
-        : "shadow-[inset_10px_0_20px_-12px_rgba(0,0,0,0.22)]";
+          ? "shadow-[inset_18px_0_26px_-14px_rgba(0,0,0,0.2)]"
+          : "shadow-[inset_10px_0_20px_-12px_rgba(0,0,0,0.22)]";
 
     if (item.kind === "cover") {
       return (
@@ -843,7 +723,6 @@ export function MagazineFlipbookPage() {
             draggable={false}
             className="block h-full w-full object-contain pointer-events-none"
           />
-          {/* Glossy magazine cover spine crease & subtle light sheen */}
           <div className="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/30 via-black/10 to-transparent" />
           <div className="pointer-events-none absolute inset-y-0 left-3 w-px bg-white/30" />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-black/10" />
@@ -874,59 +753,23 @@ export function MagazineFlipbookPage() {
       );
     }
 
-    if (item.kind === "opener") {
+    if (item.kind === "unified-half" && item.unifiedSpread) {
+      const half = item.halfSide ?? (side === "right" ? "right" : "left");
       return (
-        <div className={`relative flex h-full w-full flex-col bg-[#FAF9F7] p-5 sm:p-6 select-none ${spineShadow}`}>
-          <div className="flex items-center justify-between border-b-2 border-[#111111] pb-1.5">
-            <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#ED1C24]">
-              {issue.category} · Cover Feature
-            </span>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500">
-              {issue.editionLabel}
-            </span>
-          </div>
-
-          <h2 className="mt-2.5 font-serif text-[17px] font-bold leading-snug text-[#111111] sm:text-[19px]">
-            {issue.headline}
-          </h2>
-
-          {issue.dek && (
-            <p className="mt-1 text-[11.5px] font-medium leading-snug text-gray-600 sm:text-[12px]">
-              {issue.dek}
-            </p>
-          )}
-
-          <div className="mt-2 flex items-center justify-between border-y border-gray-200 py-1 text-[9.5px] font-semibold uppercase tracking-wider text-gray-500">
-            <span>By {issue.author}</span>
-            <span>{issue.readTime}</span>
-          </div>
-
-          {/* Opening story paragraphs fill the rest of Page 2 without internal scrolling */}
-          <div className="mt-2.5 flex flex-1 min-h-0 flex-col justify-between overflow-hidden">
-            <div
-              className={`${packed.preset.openerGapClass} ${packed.preset.openerTextClass} text-gray-800`}
-            >
-              {item.paragraphs?.map((para, idx) =>
-                renderEditorialBlock(para, idx, true, packed.preset)
-              )}
-            </div>
-
-            {item.isStoryEnd && (item.emptyPx ?? 0) >= 92 && (
-              <div className="mt-3 border-t border-[#E2DDD3] bg-[#F5F2EB] px-3 py-2 text-left">
-                <div className="flex items-center justify-between text-[9px] font-extrabold uppercase tracking-[0.16em] text-[#ED1C24]">
-                  <span>End of Feature</span>
-                  <span className="text-gray-500">{issue.readTime}</span>
-                </div>
-                <p className="mt-0.5 truncate text-[10.5px] font-medium text-gray-600">
-                  {issue.category} · Reported by {issue.author} · {issue.editionLabel}
-                </p>
-              </div>
-            )}
-          </div>
-
-          <div className="mt-2 flex items-center justify-between border-t border-gray-200 pt-1.5 text-[10px] font-semibold text-gray-400">
-            <span>www.thepridetime.com</span>
-            <span>{item.pageNumber}</span>
+        <div className={`relative h-full w-full overflow-hidden ${spineShadow}`}>
+          <div
+            style={{
+              width: metrics.sheetW * 2,
+              height: metrics.sheetH,
+              transform: half === "right" ? "translateX(-50%)" : "none",
+            }}
+          >
+            <UnifiedSpreadView
+              spread={item.unifiedSpread}
+              issue={issue}
+              spreadW={metrics.sheetW * 2}
+              spreadH={metrics.sheetH}
+            />
           </div>
         </div>
       );
@@ -968,39 +811,29 @@ export function MagazineFlipbookPage() {
       );
     }
 
+    // Mobile single-page readable fallback
+    const theme = pickIssueDesignTheme(issue.category);
     return (
-      <div className={`relative flex h-full w-full flex-col bg-[#FFFEFC] p-5 sm:p-6 select-none ${spineShadow}`}>
-        <div className="mb-2.5 flex items-center justify-between border-b border-gray-200 pb-1.5 text-[9.5px] font-bold uppercase tracking-widest text-gray-400">
-          <span className="truncate pr-2 text-[#111111]">{issue.category} Feature</span>
-          <span>{issue.editionLabel}</span>
+      <div className={`relative flex h-full w-full flex-col ${theme.paperBg} p-5 select-none ${spineShadow}`}>
+        <div className="mb-2 flex items-center gap-2">
+          <span className={`${theme.pillBg} px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white`}>
+            {issue.category}
+          </span>
+          <span className="h-px flex-1 bg-black/15" />
+          <span className="text-[9px] font-bold uppercase text-gray-500">{issue.editionLabel}</span>
         </div>
-
-        <div className="flex flex-1 min-h-0 flex-col justify-between overflow-hidden">
-          <div
-            className={`${packed.preset.editorialGapClass} ${packed.preset.editorialTextClass} text-gray-800`}
-          >
-            {item.paragraphs?.map((para, idx) =>
-              renderEditorialBlock(para, idx, false, packed.preset)
-            )}
-          </div>
-
-          {item.isStoryEnd && (item.emptyPx ?? 0) >= 105 && (
-            <div className="mt-3 border border-[#E2DDD3] border-l-[3px] border-l-[#ED1C24] bg-[#F5F2EB] px-3.5 py-2.5 text-left">
-              <div className="flex items-center justify-between text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-[#ED1C24]">
-                <span>End of Cover Feature</span>
-                <span className="text-gray-500">{issue.editionLabel}</span>
-              </div>
-              <p className="mt-1 text-[11px] leading-snug text-gray-700">
-                <span className="font-semibold text-[#111111]">{issue.category}</span> · Written by{" "}
-                <span className="font-medium text-[#111111]">{issue.author}</span> · Continue to the back cover or browse all editions.
-              </p>
-            </div>
+        {item.isOpener && (
+          <h2 className="mb-2 font-serif text-[17px] font-bold leading-snug text-[#111111]">
+            {issue.headline}
+          </h2>
+        )}
+        <div className="flex-1 min-h-0 space-y-2 overflow-hidden text-[11.5px] leading-[1.56] text-gray-800">
+          {item.paragraphs?.map((para, idx) =>
+            renderEditorialBlock(para, idx, theme, Boolean(item.isOpener && idx === 0))
           )}
         </div>
-
-        <div className="mt-2 flex items-center justify-between border-t border-gray-200 pt-1.5 text-[10px] font-semibold text-gray-400">
-          <span>The Pride Times</span>
-          <span>{item.pageNumber}</span>
+        <div className="mt-2 border-t border-gray-200 pt-1 text-[9.5px] font-bold uppercase text-gray-500">
+          {String(item.pageNumber).padStart(2, "0")} | The Pride Times
         </div>
       </div>
     );
@@ -1010,13 +843,13 @@ export function MagazineFlipbookPage() {
     const fromSpread = activeFlip ? spreads[activeFlip.fromIdx] : spreads[currentIndex];
     const toSpread = activeFlip ? spreads[activeFlip.toIdx] : spreads[currentIndex];
 
-    // Resting on Front Cover or single Back Cover -> container hugs cover's exact natural aspect ratio (0 cropping, 0 white bars)
     if (!activeFlip && fromSpread.length === 1) {
       const onlyPage = fromSpread[0];
       const isFront = onlyPage === 0;
       if (isFront) {
         return (
           <div
+            key="desktop-front"
             onClick={goNext}
             title="Click to open magazine"
             className="group relative inline-flex w-fit cursor-pointer bg-[#141518] ring-1 ring-white/10 shadow-[0_32px_70px_-12px_rgba(0,0,0,0.85),2px_0_0_#EAE6DE,4px_0_0_#CFC9BC] transition-all duration-300 hover:-translate-y-0.5"
@@ -1037,6 +870,7 @@ export function MagazineFlipbookPage() {
       }
       return (
         <div
+          key="desktop-back"
           onClick={goPrev}
           title="Click to turn back"
           className="group relative cursor-pointer bg-[#141518] ring-1 ring-white/10 shadow-[0_32px_70px_-12px_rgba(0,0,0,0.85),-2px_0_0_#EAE6DE,-4px_0_0_#CFC9BC] transition-all duration-300 hover:-translate-y-0.5"
@@ -1048,8 +882,6 @@ export function MagazineFlipbookPage() {
       );
     }
 
-    // Opening Front Cover -> [1, 2] OR Closing [1, 2] -> Front Cover:
-    // True 3D hinged cover flip on the 2-page stage (tabletop on left, Page 3 underneath on right)
     const isOpeningFront =
       activeFlip?.dir === "next" && activeFlip.fromIdx === 0 && fromSpread.length === 1;
     const isClosingFront =
@@ -1062,6 +894,7 @@ export function MagazineFlipbookPage() {
 
       return (
         <div
+          key="desktop-door-front"
           className="relative flex"
           style={{
             width: metrics.sheetW * 2,
@@ -1070,21 +903,16 @@ export function MagazineFlipbookPage() {
             perspective: "2400px",
           }}
         >
-          {/* Left side is empty studio backdrop while cover opens/closes */}
           <div className="h-full w-1/2 bg-transparent" />
-
-          {/* Right side shows Page 3 underneath */}
           <div className="h-full w-1/2 bg-[#FAF9F7] shadow-[0_24px_60px_rgba(0,0,0,0.6),2px_0_0_#EAE6DE,4px_0_0_#D2CCC0]">
             {renderSheet(rightUnderPage, "right")}
           </div>
 
-          {/* 3D Hinged Front Cover flipping from right to left (or left to right) */}
           <div
-            className={`pointer-events-none absolute inset-y-0 z-30 w-1/2 will-change-transform ${
-              isOpeningFront
-                ? "right-0 origin-left animate-[leafTurnNext_0.65s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
-                : "left-0 origin-right animate-[leafTurnPrev_0.65s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
-            }`}
+            className={`pointer-events-none absolute inset-y-0 z-30 w-1/2 will-change-transform ${isOpeningFront
+              ? "right-0 origin-left animate-[leafTurnNext_0.65s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
+              : "left-0 origin-right animate-[leafTurnPrev_0.65s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
+              }`}
             style={{ transformStyle: "preserve-3d" }}
           >
             <div className="absolute inset-0 h-full w-full shadow-2xl" style={{ backfaceVisibility: "hidden" }}>
@@ -1106,7 +934,6 @@ export function MagazineFlipbookPage() {
       );
     }
 
-    // Closing to / Opening from single Back Cover (last spread has 1 page)
     const isClosingBack =
       activeFlip?.dir === "next" && toSpread.length === 1 && activeFlip.toIdx === spreads.length - 1;
     const isOpeningFromBack =
@@ -1119,6 +946,7 @@ export function MagazineFlipbookPage() {
 
       return (
         <div
+          key="desktop-door-back"
           className="relative flex"
           style={{
             width: metrics.sheetW * 2,
@@ -1133,11 +961,10 @@ export function MagazineFlipbookPage() {
           <div className="h-full w-1/2 bg-transparent" />
 
           <div
-            className={`pointer-events-none absolute inset-y-0 z-30 w-1/2 will-change-transform ${
-              isClosingBack
-                ? "right-0 origin-left animate-[leafTurnNext_0.65s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
-                : "left-0 origin-right animate-[leafTurnPrev_0.65s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
-            }`}
+            className={`pointer-events-none absolute inset-y-0 z-30 w-1/2 will-change-transform ${isClosingBack
+              ? "right-0 origin-left animate-[leafTurnNext_0.65s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
+              : "left-0 origin-right animate-[leafTurnPrev_0.65s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
+              }`}
             style={{ transformStyle: "preserve-3d" }}
           >
             <div className="absolute inset-0 h-full w-full shadow-2xl" style={{ backfaceVisibility: "hidden" }}>
@@ -1157,7 +984,6 @@ export function MagazineFlipbookPage() {
       );
     }
 
-    // Standard 2-page interior spread with true 3D hinged leaf turn
     const baseLeft = activeFlip
       ? activeFlip.dir === "next"
         ? fromSpread[0]
@@ -1184,6 +1010,7 @@ export function MagazineFlipbookPage() {
 
     return (
       <div
+        key="desktop-spread"
         className="relative flex bg-[#FAF9F7] ring-1 ring-white/10 shadow-[0_34px_85px_-14px_rgba(0,0,0,0.85),-2px_0_0_#EAE6DE,2px_0_0_#EAE6DE,-4px_0_0_#CFC9BC,4px_0_0_#CFC9BC]"
         style={{
           width: metrics.sheetW * 2,
@@ -1194,7 +1021,7 @@ export function MagazineFlipbookPage() {
       >
         <div
           onClick={goPrev}
-          className="h-full w-1/2 cursor-pointer border-r border-black/15 bg-[#FAF9F7]"
+          className="h-full w-1/2 cursor-pointer bg-[#FAF9F7]"
           title="Previous page"
         >
           {renderSheet(baseLeft, "left")}
@@ -1208,24 +1035,18 @@ export function MagazineFlipbookPage() {
           {renderSheet(baseRight, "right")}
         </div>
 
-        {/* Realistic Multi-Stop Book Spine Crease & Paper Curvature */}
-        <div className="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-10 -translate-x-1/2 bg-gradient-to-r from-transparent via-black/30 to-transparent opacity-65" />
-        <div className="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-px -translate-x-1/2 bg-black/35" />
+        <div className="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-6 -translate-x-1/2 bg-gradient-to-r from-transparent via-black/[0.04] to-transparent" />
 
-        {/* 3D Hinged Turning Page Leaf */}
         {activeFlip && (
           <div
-            className={`pointer-events-none absolute inset-y-0 z-30 w-1/2 will-change-transform ${
-              activeFlip.dir === "next"
-                ? "right-0 origin-left animate-[leafTurnNext_0.65s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
-                : "left-0 origin-right animate-[leafTurnPrev_0.65s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
-            }`}
+            key={`leaf-${activeFlip.dir}-${activeFlip.fromIdx}`}
+            className={`pointer-events-none absolute inset-y-0 z-30 w-1/2 will-change-transform ${activeFlip.dir === "next"
+              ? "right-0 origin-left animate-[leafTurnNext_0.65s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
+              : "left-0 origin-right animate-[leafTurnPrev_0.65s_cubic-bezier(0.45,0.05,0.25,1)_forwards]"
+              }`}
             style={{ transformStyle: "preserve-3d" }}
           >
-            <div
-              className="absolute inset-0 h-full w-full shadow-2xl"
-              style={{ backfaceVisibility: "hidden" }}
-            >
+            <div className="absolute inset-0 h-full w-full shadow-2xl" style={{ backfaceVisibility: "hidden" }}>
               {renderSheet(flipFrontPage, activeFlip.dir === "next" ? "right" : "left")}
               <div className="pointer-events-none absolute inset-0 animate-[leafSheen_0.65s_ease-in-out_forwards]" />
             </div>
@@ -1253,6 +1074,7 @@ export function MagazineFlipbookPage() {
     if (!activeFlip && underIdx === 0) {
       return (
         <div
+          key="mobile-front"
           onClick={goNext}
           className="relative inline-flex max-h-[72vh] w-fit max-w-[88vw] cursor-pointer bg-[#141518] shadow-[0_22px_55px_rgba(0,0,0,0.6),2px_0_0_#EAE6DE,4px_0_0_#D2CCC0]"
           style={{ transformStyle: "preserve-3d", perspective: "2000px" }}
@@ -1270,6 +1092,7 @@ export function MagazineFlipbookPage() {
 
     return (
       <div
+        key="mobile-spread"
         className="relative bg-[#141518] shadow-[0_22px_55px_rgba(0,0,0,0.6),2px_0_0_#EAE6DE,4px_0_0_#D2CCC0]"
         style={{
           width: metrics.sheetW,
@@ -1278,17 +1101,15 @@ export function MagazineFlipbookPage() {
           perspective: "2000px",
         }}
       >
-        <div className="absolute inset-0 h-full w-full">
-          {renderSheet(underIdx, "single")}
-        </div>
+        <div className="absolute inset-0 h-full w-full">{renderSheet(underIdx, "single")}</div>
 
         {activeFlip && (
           <div
-            className={`pointer-events-none absolute inset-0 z-20 h-full w-full origin-left ${
-              activeFlip.dir === "next"
-                ? "animate-[mobileLeafNext_0.54s_cubic-bezier(0.645,0.045,0.355,1)_forwards]"
-                : "animate-[mobileLeafPrev_0.54s_cubic-bezier(0.645,0.045,0.355,1)_forwards]"
-            }`}
+            key={`mleaf-${activeFlip.dir}-${activeFlip.fromIdx}`}
+            className={`pointer-events-none absolute inset-0 z-20 h-full w-full origin-left ${activeFlip.dir === "next"
+              ? "animate-[mobileLeafNext_0.54s_cubic-bezier(0.645,0.045,0.355,1)_forwards]"
+              : "animate-[mobileLeafPrev_0.54s_cubic-bezier(0.645,0.045,0.355,1)_forwards]"
+              }`}
             style={{ backfaceVisibility: "hidden" }}
           >
             {renderSheet(topIdx, "single")}
@@ -1301,15 +1122,14 @@ export function MagazineFlipbookPage() {
   return (
     <div
       ref={stageRef}
+      translate="no"
       onContextMenu={(e) => e.preventDefault()}
-      className={`flex min-h-screen flex-col text-white select-none antialiased transition-opacity duration-200 ${
-        isLeaving ? "opacity-0" : "opacity-100 animate-[stageFadeIn_0.32s_ease-out]"
-      }`}
+      className={`notranslate flex min-h-screen flex-col text-white select-none antialiased transition-opacity duration-200 ${isLeaving ? "opacity-0" : "opacity-100 animate-[stageFadeIn_0.32s_ease-out]"
+        }`}
       style={{
         background: "radial-gradient(circle at 50% 45%, #272930 0%, #16171B 68%, #0E0F12 100%)",
       }}
     >
-      {/* Clean Editorial Top Masthead */}
       <header className="z-30 flex items-center justify-between gap-4 border-b border-white/10 bg-[#111214] px-4 py-3 sm:px-7">
         <div className="flex min-w-0 items-center gap-4">
           <button
@@ -1347,11 +1167,9 @@ export function MagazineFlipbookPage() {
         </button>
       </header>
 
-      {/* Main 3D Flipbook Stage */}
       <main
-        className={`relative flex flex-1 items-center justify-center px-3 py-5 sm:px-12 ${
-          zoom > 1 ? "overflow-auto" : "overflow-hidden"
-        }`}
+        className={`relative flex flex-1 items-center justify-center px-3 py-4 sm:px-10 ${zoom > 1 ? "overflow-auto" : "overflow-hidden"
+          }`}
         onTouchStart={(e) => {
           touchStartX.current = e.touches[0]?.clientX ?? null;
         }}
@@ -1370,12 +1188,13 @@ export function MagazineFlipbookPage() {
           onClick={goPrev}
           disabled={currentIndex === 0 || Boolean(activeFlip)}
           aria-label="Previous page"
-          className="fixed left-2 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-white/15 bg-[#111214]/85 text-white transition-colors hover:border-[#ED1C24] hover:bg-[#ED1C24] disabled:cursor-not-allowed disabled:opacity-20 sm:left-5 sm:h-11 sm:w-11"
+          className="fixed left-2 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-white/15 bg-[#111214]/85 text-white transition-colors hover:border-[#ED1C24] hover:bg-[#ED1C24] disabled:cursor-not-allowed disabled:opacity-20 sm:left-4 sm:h-11 sm:w-11"
         >
           <ChevronLeft size={20} />
         </button>
 
         <div
+          key={isMobile ? "book-mobile" : "book-desktop"}
           className="relative flex items-center justify-center transition-transform duration-200 ease-out animate-[bookRiseIn_0.44s_cubic-bezier(0.22,1,0.36,1)]"
           style={{
             transform: `scale(${zoom})`,
@@ -1390,13 +1209,12 @@ export function MagazineFlipbookPage() {
           onClick={goNext}
           disabled={currentIndex >= maxIndex || Boolean(activeFlip)}
           aria-label="Next page"
-          className="fixed right-2 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-white/15 bg-[#111214]/85 text-white transition-colors hover:border-[#ED1C24] hover:bg-[#ED1C24] disabled:cursor-not-allowed disabled:opacity-20 sm:right-5 sm:h-11 sm:w-11"
+          className="fixed right-2 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-white/15 bg-[#111214]/85 text-white transition-colors hover:border-[#ED1C24] hover:bg-[#ED1C24] disabled:cursor-not-allowed disabled:opacity-20 sm:right-4 sm:h-11 sm:w-11"
         >
           <ChevronRight size={20} />
         </button>
       </main>
 
-      {/* Thumbnail Strip */}
       {showThumbnails && (
         <div className="z-30 border-t border-white/10 bg-[#111214] px-4 py-3">
           <div className="mx-auto flex max-w-5xl gap-2.5 overflow-x-auto pb-1">
@@ -1407,11 +1225,10 @@ export function MagazineFlipbookPage() {
                   key={p.pageNumber}
                   type="button"
                   onClick={() => jumpToPage(idx)}
-                  className={`flex h-20 w-16 shrink-0 flex-col items-center justify-center border text-[10px] font-bold transition-colors ${
-                    isSelected
-                      ? "border-[#ED1C24] bg-[#ED1C24]/15 text-white"
-                      : "border-white/15 bg-white/5 text-gray-300 hover:border-white/40"
-                  }`}
+                  className={`flex h-20 w-16 shrink-0 flex-col items-center justify-center border text-[10px] font-bold transition-colors ${isSelected
+                    ? "border-[#ED1C24] bg-[#ED1C24]/15 text-white"
+                    : "border-white/15 bg-white/5 text-gray-300 hover:border-white/40"
+                    }`}
                 >
                   {p.image ? (
                     <img
@@ -1422,7 +1239,7 @@ export function MagazineFlipbookPage() {
                     />
                   ) : (
                     <span className="px-1 text-center uppercase">
-                      {p.kind === "opener" ? "Story" : p.kind === "back" ? "Back" : `Pg ${p.pageNumber}`}
+                      {p.kind === "back" ? "Back" : `Pg ${p.pageNumber}`}
                     </span>
                   )}
                   <span className="mt-0.5 text-[9px] text-gray-400">{p.pageNumber}</span>
@@ -1433,14 +1250,10 @@ export function MagazineFlipbookPage() {
         </div>
       )}
 
-      {/* Minimal Floating Editorial Control Bar */}
-      <footer className="z-30 pb-4 pt-1 px-4">
+      <footer className="z-30 pb-3 pt-1 px-4">
         <div className="mx-auto flex max-w-2xl flex-col overflow-hidden border border-white/15 bg-[#111214] shadow-2xl">
           <div className="h-[2px] w-full bg-white/10">
-            <div
-              className="h-full bg-[#ED1C24] transition-all duration-300"
-              style={{ width: `${progressPct}%` }}
-            />
+            <div className="h-full bg-[#ED1C24] transition-all duration-300" style={{ width: `${progressPct}%` }} />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs">
@@ -1455,7 +1268,7 @@ export function MagazineFlipbookPage() {
                 <ChevronLeft size={17} />
               </button>
 
-              <span className="min-w-[110px] text-center font-mono text-[11px] font-medium tracking-tight text-gray-200">
+              <span className="min-w-[118px] text-center font-mono text-[11px] font-medium tracking-tight text-gray-200">
                 {pageStatusLabel}
               </span>
 
@@ -1502,9 +1315,8 @@ export function MagazineFlipbookPage() {
                 type="button"
                 onClick={() => setShowThumbnails((s) => !s)}
                 title="All pages"
-                className={`p-1.5 transition-colors ${
-                  showThumbnails ? "text-[#ED1C24]" : "text-gray-300 hover:text-white"
-                }`}
+                className={`p-1.5 transition-colors ${showThumbnails ? "text-[#ED1C24]" : "text-gray-300 hover:text-white"
+                  }`}
               >
                 <LayoutGrid size={15} />
               </button>
@@ -1522,7 +1334,6 @@ export function MagazineFlipbookPage() {
         </div>
       </footer>
 
-      {/* Paid PDF Lock Modal */}
       {showPaidModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
           <div className="relative w-full max-w-md border border-white/15 bg-[#141518] p-6 text-white shadow-2xl">

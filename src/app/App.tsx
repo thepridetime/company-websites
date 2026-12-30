@@ -9,6 +9,8 @@ import { PageLayout } from "./components/PageLayout";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { RouteAdScripts } from "./components/RouteAdScripts";
 import { HomePage } from "./components/pages/HomePage";
+import { MagazinePage } from "./components/pages/MagazinePage";
+import { MagazineFlipbookPage } from "./components/pages/MagazineFlipbookPage";
 
 const lazyNamed = <T extends Record<string, React.ComponentType<any>>>(
   loader: () => Promise<T>,
@@ -46,8 +48,6 @@ const ArticleDetailPage = lazyNamed(() => import("./components/pages/ArticleDeta
 const LeadershipGovernancePage = lazyNamed(() => import("./components/pages/LeadershipGovernancePage"), "LeadershipGovernancePage");
 const SustainabilityEsgPage = lazyNamed(() => import("./components/pages/SustainabilityEsgPage"), "SustainabilityEsgPage");
 const InnovationPage = lazyNamed(() => import("./components/pages/InnovationPage"), "InnovationPage");
-const MagazinePage = lazyNamed(() => import("./components/pages/MagazinePage"), "MagazinePage");
-const MagazineFlipbookPage = lazyNamed(() => import("./components/pages/MagazineFlipbookPage"), "MagazineFlipbookPage");
 const CeoSpotlightPage = lazyNamed(() => import("./components/pages/CeoSpotlightPage"), "CeoSpotlightPage");
 const AboutUsPage = lazyNamed(() => import("./components/pages/AboutUsPage"), "AboutUsPage");
 const AdvertisePage = lazyNamed(() => import("./components/pages/AdvertisePage"), "AdvertisePage");

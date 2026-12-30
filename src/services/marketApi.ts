@@ -16,19 +16,49 @@ async function finnhubQuote(symbol: string) {
   return d;
 }
 
-// NOTE: Crypto quote: if Finnhub key is configured, use Finnhub. Otherwise, use public Binance ticker.
+// NOTE: Crypto quote: if Finnhub key is configured, use Finnhub. Otherwise, use CoinGecko
+// (public, CORS-enabled, and avoids api.binance.com regional timeouts).
+const COINGECKO_IDS: Record<string, string> = {
+  BTCUSDT: "bitcoin",
+  ETHUSDT: "ethereum",
+  SOLUSDT: "solana",
+};
+
+let coinGeckoInflight: Promise<Record<string, { usd?: number; usd_24h_change?: number }>> | null = null;
+let coinGeckoCachedAt = 0;
+
+async function fetchCoinGeckoBatch() {
+  const now = Date.now();
+  if (!coinGeckoInflight || now - coinGeckoCachedAt > 15_000) {
+    coinGeckoCachedAt = now;
+    coinGeckoInflight = fetch(
+      "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd&include_24hr_change=true",
+      { signal: AbortSignal.timeout(5000) }
+    ).then(async (res) => {
+      if (!res.ok) throw new Error(`CoinGecko failed: ${res.status}`);
+      return res.json();
+    });
+  }
+  return coinGeckoInflight;
+}
+
 async function cryptoQuote(symbol: string) {
   if (FINNHUB_KEY && FINNHUB_KEY !== "undefined" && FINNHUB_KEY.trim() !== "") {
     return finnhubQuote(`BINANCE:${symbol}`);
   }
+  const id = COINGECKO_IDS[symbol];
+  if (!id) throw new Error(`Unsupported crypto symbol: ${symbol}`);
   try {
-    const res = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbol=${symbol}`);
-    if (!res.ok) throw new Error(`Binance ticker failed: ${symbol}`);
-    const d = await res.json();
+    const data = await fetchCoinGeckoBatch();
+    const entry = data?.[id];
+    if (!entry || typeof entry.usd !== "number") {
+      throw new Error(`CoinGecko missing data: ${symbol}`);
+    }
+    const pct = typeof entry.usd_24h_change === "number" ? entry.usd_24h_change : 0;
     return {
-      c: parseFloat(d.lastPrice),
-      dp: parseFloat(d.priceChangePercent),
-      d: parseFloat(d.priceChange),
+      c: entry.usd,
+      dp: pct,
+      d: pct,
     };
   } catch {
     throw new Error(`Crypto quote failed: ${symbol}`);

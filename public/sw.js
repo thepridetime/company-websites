@@ -1,7 +1,7 @@
 // The Pride Times - Service Worker for PWA Offline & Performance
 // OLD (commented): const CACHE_NAME = "pridetime-cache-v1";
 // NEW: bumped so every visitor drops the old cache and gets the fixed worker
-const CACHE_NAME = "pridetime-cache-v3";
+const CACHE_NAME = "pridetime-cache-v4";
 const STATIC_ASSETS = [
   "/",
   "/index.html",
@@ -49,6 +49,14 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
+  // Never intercept requests on localhost / Vite dev server
+  if (
+    self.location.hostname === "localhost" ||
+    self.location.hostname === "127.0.0.1"
+  ) {
+    return;
+  }
+
   // Only handle GET requests
   if (event.request.method !== "GET") return;
 

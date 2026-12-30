@@ -29,6 +29,12 @@ export default defineConfig({
       // Alias @ to the src directory
       '@': path.resolve(__dirname, './src'),
     },
+    dedupe: ['react', 'react-dom'],
+  },
+  server: {
+    host: 'localhost',
+    port: 5173,
+    strictPort: true,
   },
 
   // File types to support raw imports. Never add .css, .tsx, or .ts files to this.

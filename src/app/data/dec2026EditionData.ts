@@ -58,7 +58,7 @@ export const dec2026EditionArticles: SpecialArticle[] = [
     category: "AI & CLOUD INFRASTRUCTURE",
     title: "Nvidia Supply Commitments Hit $390B as Blackstone Buys $5B AWS Stake",
     dek: "Nvidia guided to $130B Q4 revenue with Vera Rubin generating ~$20B in its first quarter, while hyperscaler capex shifts toward debt and equity financing.",
-    image: "https://images.unsplash.com/photo-1597852074816-d933c2d22975?auto=format&fit=crop&w=1200&q=80",
+    image: "/editorial/verified-2026/01_enterprise_ai_datacenter.jpg",
     author: "Marcus Vance",
     publishedAt: "December 2026",
     readTime: "4 min read",

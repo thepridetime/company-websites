@@ -2584,34 +2584,50 @@ export function MagazinePage() {
 
         {/* Magazine Grid */}
         <div className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-          {filteredIssues.map((issue, idx) => (
-            <div
-              key={issue.id}
-              onMouseEnter={preloadFlipbook}
-              onClick={() => openArticle(issue)}
-              title={issue.headline}
-              className={`group cursor-pointer overflow-hidden bg-white shadow-sm transition-all duration-300 hover:shadow-xl hover:ring-2 hover:ring-[#ED1C24] ${
-                openingId === issue.id ? "scale-[1.03] opacity-80 ring-2 ring-[#ED1C24]" : ""
-              }`}
-            >
-              <div className="aspect-[3/4] w-full overflow-hidden bg-white">
-                <ImageWithFallback
-                  src={issue.image}
-                  alt={issue.headline}
-                  priority={idx < 5}
-                  className="h-full w-full bg-white object-contain"
-                />
+          {filteredIssues.map((issue, idx) => {
+            const catLower = (issue.category || "").toLowerCase();
+            const pillBg = catLower.includes("health")
+              ? "bg-[#1F4E46]"
+              : catLower.includes("tech") || catLower.includes("business")
+              ? "bg-[#1E3A8A]"
+              : catLower.includes("edu")
+              ? "bg-[#141619]"
+              : "bg-[#D71920]";
+            return (
+              <div
+                key={issue.id}
+                onMouseEnter={preloadFlipbook}
+                onClick={() => openArticle(issue)}
+                title={issue.headline}
+                className={`group cursor-pointer overflow-hidden border border-[#E5E7EB] bg-white shadow-sm transition-all duration-300 hover:shadow-xl hover:ring-2 hover:ring-[#ED1C24] ${
+                  openingId === issue.id ? "scale-[1.03] opacity-80 ring-2 ring-[#ED1C24]" : ""
+                }`}
+              >
+                <div className="aspect-[3/4] w-full overflow-hidden bg-white">
+                  <ImageWithFallback
+                    src={issue.image}
+                    alt={issue.headline}
+                    priority={idx < 5}
+                    className="h-full w-full bg-white object-contain"
+                  />
+                </div>
+                <div className="min-h-[82px] border-t border-[#E5E7EB] border-b-2 border-b-[#ED1C24] bg-[#FAF9F6] px-3 py-2.5 text-left">
+                  <div className="flex items-center gap-2">
+                    <span className={`${pillBg} px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-[0.14em] text-white`}>
+                      {issue.category}
+                    </span>
+                    <span className="h-px flex-1 bg-black/15" />
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500">
+                      {issue.month.replace("December ", "Dec ").replace("November ", "Nov ").replace("October ", "Oct ")}
+                    </span>
+                  </div>
+                  <span className="mt-1.5 line-clamp-2 block font-serif text-[13.5px] font-bold leading-snug text-[#111111] transition-colors group-hover:text-[#D71920]">
+                    {issue.headline}
+                  </span>
+                </div>
               </div>
-              <div className="min-h-[76px] border-b-2 border-[#ED1C24] bg-[#e6e6e6] px-3 py-2.5 text-center">
-                <span className="block text-[12px] font-bold uppercase tracking-wider text-[#ED1C24]">
-                  {issue.month}
-                </span>
-                <span className="mt-1 line-clamp-2 block text-[14px] font-semibold leading-snug text-gray-900">
-                  {issue.headline}
-                </span>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
       </section>
@@ -2988,21 +3004,21 @@ export function MagazinePage() {
                 {
                   cat: "TECHNOLOGY",
                   title: "Microsoft Cuts 4,800 Jobs, Plans to Slash 20% of Xbox Workforce",
-                  img: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=500&q=80",
+                  img: "/editorial/verified-2026/01_enterprise_ai_datacenter.jpg",
                   path: "/technology",
                   meta: "Dec 2026 • 2 min",
                 },
                 {
                   cat: "AUTOMOTIVE",
                   title: "Mahindra Unveils 26-Vehicle Roadmap, Vows 'Attack Mode' Growth",
-                  img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=500&q=80",
+                  img: "/editorial/verified-2026/03_automotive_factory_ai.jpg",
                   path: "/business-news",
                   meta: "Dec 2026 • 4 min",
                 },
                 {
                   cat: "ECONOMY",
                   title: "World Bank Cuts 2026 Global Growth Forecast to 2.5%",
-                  img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=500&q=80",
+                  img: "/editorial/exchange.webp",
                   path: "/markets",
                   meta: "Dec 2026 • 3 min",
                 },
@@ -3035,6 +3051,42 @@ export function MagazinePage() {
           BLOOMBERG SPONSORED EDITORIAL AD BREAK
          ===================================================== */}
       <PrideTimesAd variant="first" className="my-6" />
+
+      {/* =====================================================
+          PULSE STYLE-20 EXECUTIVE SUMMARY & FOOTPRINT KPI BAR
+         ===================================================== */}
+      <section className="my-6 border border-[#E5E7EB] border-t-2 border-t-[#1B8A4B] bg-[#FAF9F6] px-5 py-4 sm:px-7">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <span className="bg-[#141619] px-2 py-0.5 text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-white">
+              Executive Summary
+            </span>
+            <span className="text-xs font-semibold text-gray-600">
+              Global Editorial Reach &amp; Digital Edition Scale
+            </span>
+          </div>
+          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#1B8A4B]">
+            Print + 3D Interactive Archive
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 border-t border-[#E5E7EB] pt-3 sm:grid-cols-3 lg:grid-cols-5">
+          {[
+            { val: `${Articles.length}+`, lbl: "Published Editions & Profiles" },
+            { val: "5 DESKS", lbl: "Business, Tech, Health, Leadership, Edu" },
+            { val: "15+ NATIONS", lbl: "Featured Global Entrepreneurs" },
+            { val: "ZERO-SCROLL", lbl: "DOM-Measured 3D Flipbook Layout" },
+            { val: "100% VERIFIED", lbl: "Primary-Source Editorial Dossiers" },
+          ].map((kpi) => (
+            <div key={kpi.val}>
+              <div className="font-sans text-sm font-extrabold tracking-tight text-[#111111] sm:text-base">
+                {kpi.val}
+              </div>
+              <div className="mt-0.5 text-[11px] text-gray-500">{kpi.lbl}</div>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* =====================================================
           4. SPECIAL REPORTS & RESEARCH
