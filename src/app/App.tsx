@@ -109,7 +109,7 @@ function MagazineLayout({
     <div className="min-h-screen bg-white flex flex-col">
       <Header />
       {showTicker && (
-        <div className="sticky top-0 z-50 bg-white shadow-sm">
+        <div className="bg-white border-b border-gray-100">
           <MarketsTicker />
         </div>
       )}
