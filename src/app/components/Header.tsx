@@ -83,6 +83,12 @@ const SUB_NAV_ITEMS: SubNavItem[] = [
     matchPaths: ["/ceospotlight", "/leadership-governance", "/leadership"],
   },
   {
+    id: "magazines",
+    label: "Magazines",
+    path: "/magazine",
+    matchPaths: ["/magazine"],
+  },
+  {
     id: "more",
     label: "More",
     path: "/cover-stories",
