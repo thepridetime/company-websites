@@ -22,106 +22,9 @@ interface FlipPageItem {
   pageNumber: number;
   kind: "cover" | "opener" | "image" | "editorial" | "back";
   image?: string;
-  isTopicPhoto?: boolean;
   paragraphs?: string[];
   isStoryEnd?: boolean;
   emptyPx?: number;
-}
-
-const TOPIC_PHOTO_CATEGORIES: Record<string, string[]> = {
-  dental_wellness: [
-    "/editorial/verified-magazine-2026/dental_clinic_05.jpg",
-    "/editorial/ai-magazine-2026/ai_health_clinic.jpg",
-  ],
-  healthcare_biotech: [
-    "/editorial/ai-magazine-2026/ai_health_clinic.jpg",
-    "/editorial/verified-2026/09_executive_boardroom_2.jpg",
-    "/editorial/verified-books-media-2026/15_stockholm_nobel_hall.jpg",
-  ],
-  vastu_numerology_coaching: [
-    "/editorial/verified-books-media-2026/01_library_books.jpg",
-    "/editorial/verified-books-media-2026/02_nypl_reading_room.jpg",
-    "/editorial/verified-books-media-2026/07_author_book_signing.jpg",
-    "/editorial/verified-magazine-2026/edu_library_03.jpg",
-  ],
-  eco_agro_water: [
-    "/editorial/verified-magazine-2026/eco_farm_11.jpg",
-    "/editorial/verified-books-media-2026/17_solar_farm_india.jpg",
-    "/editorial/verified-2026/07_power_grid_substation.jpg",
-    "/editorial/verified-markets-2026/02_lng_tanker_energy.jpg",
-  ],
-  ai_software_saas: [
-    "/editorial/ai-magazine-2026/ai_tech_enterprise.jpg",
-    "/editorial/verified-2026/01_enterprise_ai_datacenter.jpg",
-    "/editorial/verified-2026/01_enterprise_ai_datacenter_2.jpg",
-    "/editorial/verified-2026/02_cybersecurity_soc.jpg",
-  ],
-  semiconductors_robotics: [
-    "/editorial/verified-2026/05_semiconductor_wafer.jpg",
-    "/editorial/verified-2026/05_semiconductor_wafer_2.jpg",
-    "/editorial/verified-2026/03_automotive_factory_ai.jpg",
-    "/editorial/verified-markets-2026/06_robotics_tech.jpg",
-    "/editorial/verified-books-media-2026/13_taipei_computex.jpg",
-  ],
-  maritime_logistics: [
-    "/editorial/verified-magazine-2026/biz_port_07.jpg",
-    "/editorial/verified-markets-2026/02_lng_tanker_energy.jpg",
-    "/editorial/verified-markets-2026/02_lng_tanker_energy_2.jpg",
-    "/editorial/verified-books-media-2026/14_singapore_marina_bay.jpg",
-  ],
-  finance_markets: [
-    "/editorial/ai-magazine-2026/ai_biz_skyline.jpg",
-    "/editorial/verified-2026/10_global_tech_markets.jpg",
-    "/editorial/verified-2026/10_global_tech_markets_2.jpg",
-    "/editorial/verified-markets-2026/04_global_ma_markets.jpg",
-    "/editorial/verified-markets-2026/04_global_ma_markets_2.jpg",
-  ],
-  education_publishing: [
-    "/editorial/verified-magazine-2026/edu_library_03.jpg",
-    "/editorial/verified-magazine-2026/edu_lecture_04.jpg",
-    "/editorial/verified-books-media-2026/01_library_books.jpg",
-    "/editorial/verified-books-media-2026/02_nypl_reading_room.jpg",
-    "/editorial/verified-books-media-2026/07_author_book_signing.jpg",
-  ],
-  leadership_enterprise: [
-    "/editorial/verified-2026/09_executive_boardroom.jpg",
-    "/editorial/verified-2026/09_executive_boardroom_2.jpg",
-    "/editorial/verified-books-media-2026/10_wef_davos.jpg",
-    "/editorial/verified-books-media-2026/11_bharat_mandapam_delhi.jpg",
-    "/editorial/verified-2026/04_jakarta_skyline_infra.jpg",
-  ],
-};
-
-function getTopicMatchedPhotos(issue: { headline: string; dek?: string; category: string; content?: string }): string[] {
-  const haystack = `${issue.category} ${issue.headline} ${issue.dek ?? ""} ${(issue.content ?? "").slice(0, 800)}`.toLowerCase();
-  if (/(dental|dentist|niraamay|orofacial|sleep health|yogashastra)/.test(haystack)) {
-    return TOPIC_PHOTO_CATEGORIES.dental_wellness;
-  }
-  if (/(vastu|numerology|numericcvaastu|career coach)/.test(haystack)) {
-    return TOPIC_PHOTO_CATEGORIES.vastu_numerology_coaching;
-  }
-  if (/(water|agroforestry|vertical farm|climate|ecosystem|solar|sustainability|renewable|energy)/.test(haystack)) {
-    return TOPIC_PHOTO_CATEGORIES.eco_agro_water;
-  }
-  if (/(maritime|shipping|port|waterways|supply chain|logistics)/.test(haystack)) {
-    return TOPIC_PHOTO_CATEGORIES.maritime_logistics;
-  }
-  if (/(semiconductor|chip|wafer|robot|manufacturing|factory|hardware)/.test(haystack)) {
-    return TOPIC_PHOTO_CATEGORIES.semiconductors_robotics;
-  }
-  if (/(healthcare|medical|biotech|clinic|patient|pharma)/.test(haystack)) {
-    return TOPIC_PHOTO_CATEGORIES.healthcare_biotech;
-  }
-  if (/(education|university|student|school|library|book|author|learning)/.test(haystack)) {
-    return TOPIC_PHOTO_CATEGORIES.education_publishing;
-  }
-  if (/(software|saas|digital|cyber|cloud|artificial intelligence|\bai\b|tech)/.test(haystack)) {
-    return TOPIC_PHOTO_CATEGORIES.ai_software_saas;
-  }
-  if (/(finance|market|investment|capital|bank|ipo|stock)/.test(haystack)) {
-    return TOPIC_PHOTO_CATEGORIES.finance_markets;
-  }
-  return TOPIC_PHOTO_CATEGORIES.leadership_enterprise;
 }
 
 interface TypographyPreset {
@@ -753,9 +656,6 @@ export function MagazineFlipbookPage() {
       emptyPx: packed.pages.length === 0 ? packed.openerEmptyPx : 0,
     });
 
-    const topicPhotos = getTopicMatchedPhotos(issue);
-    let topicIdx = 0;
-
     if (Array.isArray(issue.images) && issue.images.length > 1) {
       for (let i = 1; i < issue.images.length; i++) {
         list.push({
@@ -764,13 +664,6 @@ export function MagazineFlipbookPage() {
           image: issue.images[i],
         });
       }
-    } else if (packed.pages.length >= 2 && topicPhotos.length > 0) {
-      list.push({
-        pageNumber: pageNum++,
-        kind: "image",
-        image: topicPhotos[topicIdx++ % topicPhotos.length],
-        isTopicPhoto: true,
-      });
     }
 
     packed.pages.forEach((ep, idx) => {
@@ -782,14 +675,6 @@ export function MagazineFlipbookPage() {
         isStoryEnd: isLastEditorial,
         emptyPx: isLastEditorial ? packed.lastEmptyPx : 0,
       });
-      if (!isLastEditorial && (idx + 1) % 3 === 0 && topicIdx < topicPhotos.length) {
-        list.push({
-          pageNumber: pageNum++,
-          kind: "image",
-          image: topicPhotos[topicIdx++ % topicPhotos.length],
-          isTopicPhoto: true,
-        });
-      }
     });
 
     list.push({
@@ -976,9 +861,9 @@ export function MagazineFlipbookPage() {
           <div className="flex-1 overflow-hidden bg-white">
             <img
               src={item.image}
-              alt={issue.headline}
+              alt={`${issue.headline} spread`}
               draggable={false}
-              className={`h-full w-full ${item.isTopicPhoto ? "object-cover" : "object-contain"} pointer-events-none`}
+              className="h-full w-full object-contain pointer-events-none"
             />
           </div>
           <div className="mt-2 flex items-center justify-between text-[10px] text-gray-400">
