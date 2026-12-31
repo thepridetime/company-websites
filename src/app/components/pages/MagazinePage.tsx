@@ -64,6 +64,7 @@ import AxisElevateImg from "../../../imports/Axis-Elevate.jpg";
 import AbdulAzizQuraishiImg from "../../../imports/AbdulAziz-Quraishi.jpg";
 import AdarshhPanndeyImg from "../../../imports/Adarshh-Panndey.jpg";
 import NehaMistryImg from "../../../imports/Neha-Mistry.jpg";
+import ParamjeetChaddhaImg from "../../../imports/Paramjeet-Chaddha.jpg";
 /* =========================================================
    SECTION HEADER
    ========================================================= */
@@ -109,6 +110,289 @@ function SH({
    ========================================================= */
 
 const Articles = [
+  {
+    id: 31,
+    month: "December 2026",
+    editionLabel: "DECEMBER 2026",
+    headline:
+      "Paramjeet Chaddha: Designing Lives with Purpose — A Journey of Holistic Wellness, Spiritual Leadership and Social Transformation",
+    dek: "Life Designer | Reiki Grand Master | Founder, AMPARA Institute of Healing Sciences — Empowering individuals to rediscover their inner potential, overcome personal limitations and consciously design lives filled with peace, purpose, confidence and happiness.",
+    image: ParamjeetChaddhaImg,
+    images: [ParamjeetChaddhaImg],
+    premium: false,
+    category: "Leadership",
+    author: "The Pride Times Editorial Desk",
+    readTime: "10 min read",
+    content: `
+Designing Lives with Purpose: A Journey of Holistic Wellness, Spiritual Leadership and Social Transformation
+
+Paramjeet Chaddha | Life Designer | Reiki Grand Master | Founder, AMPARA Institute of Healing Sciences
+
+Empowering individuals to rediscover their inner potential, overcome personal limitations and consciously design lives filled with peace, purpose, confidence and happiness.
+
+The Leadership Perspective: Transforming Lives Through Inner Awareness
+
+In an increasingly complex world, where professional ambitions, personal responsibilities and changing social expectations continuously influence human behaviour, the importance of emotional wellbeing, self-awareness and personal development has become more significant than ever. While modern society frequently measures success through professional achievements, financial growth and external recognition, the deeper dimensions of human development often require a different kind of attention: understanding oneself, developing emotional resilience, cultivating inner peace and discovering a meaningful direction in life.
+
+It is within this broader understanding of human development that Paramjeet Chaddha, a Life Designer, holistic healing practitioner, spiritual wellness facilitator, educator and social worker from Patiala, Punjab, India, has built her professional journey.
+
+With more than three decades of experience in Reiki and holistic healing, alongside 25 years of commitment to social work, Paramjeet represents a professional philosophy that brings together spiritual exploration, education, personal transformation and community service.
+
+Her journey is not limited to a single discipline. It reflects a wider commitment to helping individuals understand their strengths, recognise their potential and develop the confidence to move forward with greater awareness and purpose.
+
+As the Founder of AMPARA Institute of Healing Sciences, Patiala, she has established a professional identity around holistic wellness, personal development, spiritual education and the empowerment of individuals, particularly women.
+
+Her central belief is straightforward yet powerful: every individual carries immense potential, but emotional pain, fear, limiting beliefs and difficult life experiences can sometimes prevent people from recognising their own strengths.
+
+Through holistic practices, education and personal guidance, her work seeks to encourage individuals to reconnect with their inner resources and consciously shape a more fulfilling future.
+
+An Educational Foundation and a Lifelong Commitment to Human Development
+
+Paramjeet's professional journey is supported by an academic background that includes a Master of Arts (M.A.) and a Master of Education (M.Ed.).
+
+Her educational qualifications have contributed to a professional perspective rooted in learning, knowledge-sharing, mentoring and guiding others. Education has remained an important part of her approach, particularly in understanding how individuals develop, learn and respond to different life experiences.
+
+Rather than approaching personal development through a single perspective, she combines educational understanding with years of experience in spiritual and holistic practices.
+
+Over the past 30 years, her engagement with Reiki and holistic healing has evolved into a lifelong commitment to learning, practising and sharing knowledge. Her professional profile reflects an ongoing exploration of different approaches to wellness, self-awareness and spiritual development.
+
+This combination of education and practical experience has shaped her identity as a Life Designer: someone whose work focuses on supporting people as they explore their personal journeys and consider new possibilities for growth.
+
+Reiki Grand Master: More Than Three Decades of Experience in Holistic Healing
+
+One of the most significant dimensions of Paramjeet's professional journey is her long-standing involvement in Reiki and holistic healing.
+
+As a Reiki Grand Master and Teacher, she has dedicated more than 30 years to the practice and exploration of this traditional Japanese energy-based wellbeing approach, according to her professional profile.
+
+Her work reflects an interest in the relationship between personal awareness, emotional wellbeing and spiritual development.
+
+Reiki, within its traditional practice, is commonly approached as a complementary spiritual wellbeing discipline. For Paramjeet, it forms part of a broader framework through which individuals can explore relaxation, self-reflection and personal awareness.
+
+Her role as a teacher also reflects her interest in sharing knowledge and supporting aspiring practitioners in developing their understanding of responsible and ethical wellness practices.
+
+Her professional areas of practice extend beyond Reiki and include several complementary approaches:
+
+Guided Meditation and Mindfulness: Encouraging present-moment awareness, reflection and mindful living.
+
+Cosmic Energy and Spiritual Healing Practices: Exploring spiritual perspectives on energy and personal awareness.
+
+Theta-Based Healing Practices: Spiritual and meditative approaches associated with relaxation and inner exploration.
+
+Mind Programming: Exploring the influence of thought patterns and beliefs on personal perspectives.
+
+Neuro-Linguistic Programming (NLP) Coaching: An approach focused on communication, thought patterns and personal development.
+
+Past Life Regression Therapy: A spiritual and exploratory practice focused on personal reflection.
+
+Numerology: Exploring traditional symbolic interpretations associated with numbers.
+
+Tarot Card Reading and Angel Card Reading: Reflective spiritual practices used for personal exploration and guidance.
+
+Reiki Grand Master and Teacher: Long-standing engagement with Reiki practice, learning and knowledge-sharing.
+
+These disciplines collectively reflect her broader interest in holistic wellness and the different ways individuals can engage with personal development.
+
+The Life Designer Philosophy: Helping Individuals Take Ownership of Their Journey
+
+The identity of a Life Designer represents the central philosophy behind Paramjeet's professional work.
+
+Life designing, in this context, is about encouraging individuals to become more conscious of their thoughts, beliefs, decisions and aspirations. It is about recognising that personal growth requires more than simply changing external circumstances; it also involves understanding the internal patterns that influence everyday choices.
+
+Many individuals experience periods of uncertainty, emotional pressure, fear, self-doubt or a lack of direction. Such experiences can influence confidence, relationships, personal ambitions and the ability to recognise new opportunities.
+
+Paramjeet's approach focuses on helping people reflect on these experiences and explore ways to move forward.
+
+Her personal philosophy is centred on helping individuals:
+
+Understand themselves more deeply.
+
+Move forward from experiences and patterns that no longer serve their development.
+
+Recognise their individual strengths and inner potential.
+
+Develop greater confidence and self-responsibility.
+
+Cultivate peace, purpose and happiness.
+
+Consciously create lives that reflect their personal aspirations.
+
+The underlying message is that personal transformation begins with awareness and develops through continuous learning, reflection and responsible action.
+
+A Vision for a More Emotionally Strong and Empowered Society
+
+Paramjeet's vision extends beyond individual wellbeing.
+
+She aspires to contribute towards a world where people are emotionally stronger, mentally peaceful, spiritually connected and confident enough to consciously design the lives they truly desire.
+
+Her professional profile places particular emphasis on the empowerment of women and the development of communities that value emotional wellbeing, self-awareness, compassion and personal growth.
+
+This vision is especially relevant in a society where women frequently navigate multiple responsibilities, professional expectations, family commitments and changing social roles.
+
+Through education, personal guidance, wellness initiatives and mentoring, she seeks to encourage women to develop greater confidence, independence, leadership capabilities and a stronger understanding of their personal potential.
+
+For Paramjeet, empowerment is not simply about providing motivation. It is also about encouraging individuals to recognise their capabilities, take responsibility for their development and make informed decisions about their futures.
+
+Her approach connects individual growth with a broader social objective: creating communities where compassion, dignity, equality and mutual support become important foundations of progress.
+
+25 Years of Social Work: Leadership Beyond Professional Identity
+
+A particularly important dimension of Paramjeet's journey is her commitment to social service.
+
+Alongside her professional work in holistic wellness and personal transformation, she has remained actively involved in social work for 25 years.
+
+Her profile demonstrates that community service is not an additional activity in her professional life; it is an important part of her personal philosophy and leadership identity.
+
+She believes meaningful success should also involve giving back to society, supporting people in need, encouraging women's empowerment and contributing to community welfare.
+
+Her social leadership and organisational associations include:
+
+Vice Chairperson – Human Rights.
+
+Past President – Inner Wheel Club, Patiala.
+
+Past President – Elite Club, Patiala.
+
+Association with the Red Cross Society.
+
+Participation in women's empowerment initiatives.
+
+Association with Patiala Women NGO.
+
+Participation in social welfare, humanitarian and community development initiatives.
+
+These associations reflect her engagement with community-oriented leadership and social responsibility.
+
+Her experience in organisational roles also highlights the importance of collective participation, community networks and initiatives that create opportunities for individuals to contribute positively to society.
+
+For Paramjeet, social work is closely connected to the values of service, compassion, dignity and equality.
+
+It is this combination of professional practice and community engagement that gives her journey a broader social dimension.
+
+Inner Peace to Outer Glow: Building a Culture of Wellbeing
+
+Among the important themes reflected in Paramjeet's community initiatives is the philosophy of "Inner Peace to Outer Glow."
+
+The idea emphasises that wellbeing begins internally and can influence the way individuals approach their relationships, responsibilities and communities.
+
+Over the years, she has been involved in organising and supporting:
+
+Meditation camps.
+
+Healing sessions.
+
+Wellness seminars.
+
+Community programmes.
+
+Initiatives focused on inner peace.
+
+Emotional wellbeing and self-care activities.
+
+These programmes create opportunities for participants to explore meditation, personal reflection and different approaches to wellbeing.
+
+Her work in guided meditation and mindfulness also reflects an interest in making such experiences accessible to people with different levels of familiarity with spiritual and meditative practices.
+
+Bringing Guided Meditation to a Wider Audience
+
+Her official digital platform introduces live group healing and guided meditation experiences through Google Meet.
+
+The format allows participants to join remotely using a phone or laptop, without requiring previous meditation experience.
+
+The official website currently lists a one-hour group session, while private one-on-one sessions are described as opening soon.
+
+This digital approach creates an opportunity to extend participation beyond geographical boundaries and explore ways of making guided wellbeing experiences more accessible.
+
+Paramjeet Chaddha | Group healing session, live on Google Meet: Healing sessions with Paramjeet Chaddha, Reiki Grand Master with 25+ years of experience. Join the one-hour group session live on Google Meet, Friday 22 January 2027, 7 pm India time. ₹199.
+
+Official platform: https://paramjeetchaddha.com/ | Group session and booking: https://circle.paramjeetchaddha.com/
+
+These sessions are presented as spiritual and wellbeing experiences, not as replacements for medical or psychological treatment.
+
+AMPARA Institute of Healing Sciences: An Institutional Dimension to Her Vision
+
+As Founder of AMPARA Institute of Healing Sciences in Patiala, Paramjeet's professional journey also includes an institutional dimension.
+
+The institute represents an important part of her identity as an educator and holistic wellness practitioner.
+
+Her wider professional mission includes sharing knowledge through workshops, training programmes and educational initiatives, as well as mentoring aspiring practitioners in responsible and ethical wellness practices.
+
+This emphasis on education and mentoring is significant because the long-term development of the holistic wellness sector depends not only on individual practitioners but also on knowledge-sharing, responsible conduct and a commitment to continuous learning.
+
+Her ambition to expand educational opportunities reflects an interest in creating a wider platform through which individuals can learn about Reiki, tarot, numerology and related areas of spiritual and personal development.
+
+The institute's role in her professional vision is therefore connected to a larger aspiration: building an environment where learning, personal development and holistic wellness can grow together.
+
+Recognition, Contribution and Continued Commitment
+
+Over the years, Paramjeet has received awards and recognition in appreciation of her involvement in healing, social service and community initiatives, according to her professional profile.
+
+While individual award names, awarding organisations and dates have not been supplied for this feature, these recognitions form part of her professional journey.
+
+For her, recognition is an encouragement to continue learning, serving and making a positive difference.
+
+Her broader contribution is reflected in the continuity of her work across several dimensions: education, holistic wellness, community development, women's empowerment and humanitarian service.
+
+Rather than defining success through recognition alone, her philosophy places greater emphasis on meaningful contribution and the positive influence individuals can create within their communities.
+
+The Road Ahead: Expanding Holistic Wellness Through Education and Digital Reach
+
+Looking towards the future, Paramjeet has outlined an ambitious direction for the development of her work.
+
+Her goals extend beyond individual sessions and local initiatives towards building a recognised platform for holistic wellness and life transformation.
+
+Her future priorities include:
+
+1. Building a Recognised Holistic Wellness Platform: Developing a stronger professional platform dedicated to holistic wellness, personal transformation and spiritual development.
+
+2. Expanding Across India and International Markets: Extending workshops, healing education and meditation programmes to a wider audience across India and internationally.
+
+3. Developing Digital Learning Opportunities: Creating accessible online learning opportunities in Reiki, tarot, numerology and related areas.
+
+4. Training and Mentoring Future Practitioners: Supporting more individuals in learning and practising responsible wellness approaches through education and mentoring.
+
+5. Organising Seminars and Retreats: Expanding seminars, retreats and community programmes focused on inner wellbeing, self-awareness and personal growth.
+
+6. Strengthening Her Personal Brand: Further developing Paramjeet Chaddha – Life Designer as a professional identity associated with holistic wellness, empowerment and social impact.
+
+7. Building Meaningful Community Partnerships: Reaching more individuals through digital education, collaborative initiatives and partnerships that support community development.
+
+These objectives demonstrate a direction that combines personal branding, education, community engagement and digital accessibility.
+
+Her ambition is to make the knowledge and practices associated with her work accessible to a broader audience while maintaining an emphasis on responsible learning and personal development.
+
+Leadership That Connects Personal Transformation with Social Responsibility
+
+What distinguishes Paramjeet Chaddha's professional journey is the combination of three interconnected commitments: education, holistic wellness and social service.
+
+Her academic qualifications provide an educational foundation. Her more than three decades of experience in Reiki and holistic healing reflect a longstanding commitment to spiritual wellness practices. Her 25 years of social work demonstrate an equally significant commitment to community development and humanitarian participation.
+
+Together, these dimensions create a professional identity that extends beyond a conventional wellness practice.
+
+She represents a philosophy in which personal development and social responsibility can complement each other. Individuals who become more aware of their own capabilities may also become better positioned to contribute positively to their families, workplaces and communities.
+
+Her work encourages people to view personal growth as an ongoing process rather than a temporary objective.
+
+Through Life Designing, Reiki, meditation, spiritual exploration, educational initiatives and community engagement, she continues to pursue her broader vision of helping individuals move towards lives shaped by greater clarity, confidence, peace and purpose.
+
+A Message for Future Generations
+
+The journey of Paramjeet Chaddha carries a message that is particularly relevant in an era of constant change: the ability to understand oneself is an important part of building a meaningful future.
+
+Professional success, personal fulfilment and social contribution need not exist as separate ambitions. They can become interconnected dimensions of a balanced life.
+
+Her philosophy encourages individuals to acknowledge their experiences, recognise their strengths, develop self-awareness and take responsibility for the direction of their lives.
+
+It also highlights the importance of compassion, education, service and women's empowerment in creating stronger communities.
+
+As she continues working towards expanding her wellness initiatives and educational opportunities, her vision remains focused on a fundamental aspiration: helping people discover the confidence to create lives that reflect their values, potential and purpose.
+
+Because designing a better life does not begin with changing the world around us. It begins with understanding the possibilities within us.
+
+Connect with Paramjeet Chaddha | Website: www.paramjeetchaddha.com | Email: paramjeetchaddha9@gmail.com | Instagram: @Paramjeetchaddha09 | Group Booking: https://circle.paramjeetchaddha.com/ | Phone: +91 98193 52000 | WhatsApp: https://wa.me/919819352000 | Location: Patiala, Punjab, India
+
+Editorial disclaimer: This article describes the professional profile and spiritual wellbeing practices shared by Paramjeet Chaddha. Reiki, tarot, numerology, past-life regression and related practices are presented as spiritual or complementary approaches, not scientifically established medical treatments. They do not replace qualified healthcare.
+`,
+  },
   {
     id: 30,
     month: "December 2026",
