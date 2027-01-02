@@ -2,11 +2,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { Link,  useParams, useSearchParams } from "react-router";
 import {
   TrendingUp,
-  TrendingDown,
-  ChevronLeft,
-  ChevronRight,
   ChevronDown,
-  Menu as MenuIcon,
 } from "lucide-react";
 
 import { getQuotes } from "../../services/marketApi";
@@ -362,124 +358,67 @@ export function MarketsTicker() {
   };
 
   return (
-    <div ref={menuRootRef} className="pt-securities-bar w-full relative">
-      <div className="pt-container flex items-stretch">
-        {/* Menu trigger */}
-        <div className="relative flex-shrink-0 flex items-center">
-                    <button
+    <div ref={menuRootRef} className="w-full relative bg-white border-b border-[#E5E7EB]">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-[38px] flex items-center">
+        {/* Global Markets trigger */}
+        <div className="relative flex-shrink-0 flex items-center pr-4 border-r border-gray-200">
+          <button
             type="button"
             onClick={() => setShowSecurities((previous) => !previous)}
-            aria-label="Top Securities menu"
+            aria-label="Global Markets menu"
             aria-expanded={showSecurities}
-            style={{
-              height: "44px",
-              padding: "0 18px",
-              backgroundColor: "#CC0000",
-              border: "none",
-              borderRadius: "8px",
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "10px",
-              color: "#ffffff",
-              fontSize: "17px",
-              fontWeight: 700,
-              lineHeight: 1,
-              fontFamily: "'DM Sans', Arial, Helvetica, sans-serif",
-              cursor: "pointer",
-              flexShrink: 0,
-              boxSizing: "border-box",
-            }}
+            className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#111111] hover:text-[#B91C1C] transition-colors cursor-pointer whitespace-nowrap"
           >
-            <MenuIcon size={22} strokeWidth={2} />
-            <span>Menu</span>
+            <TrendingUp size={14} strokeWidth={2.2} className="text-[#B91C1C]" />
+            <span>Global Markets</span>
             <ChevronDown
-              size={16}
+              size={12}
               strokeWidth={2}
-              style={{
-                transform: showSecurities ? "rotate(180deg)" : "none",
-                transition: "transform 0.15s ease",
-              }}
+              className={`text-gray-600 transition-transform ${showSecurities ? "rotate-180" : ""}`}
             />
           </button>
         </div>
 
-        {/* Continuously auto-scrolling market cards */}
+        {/* Continuously auto-scrolling flat market items */}
         <div
-          className="relative flex items-center flex-1 min-w-0 pl-3 gap-2"
+          className="relative flex items-center flex-1 min-w-0 ml-4 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_14px,black_calc(100%-14px),transparent)]"
           onMouseEnter={pauseAutoScroll}
           onMouseLeave={resumeAutoScroll}
+          onTouchStart={pauseAutoScroll}
+          onTouchEnd={resumeAutoScroll}
         >
-          <button
-            type="button"
-            className="pt-securities-scroll-arrow hidden sm:flex items-center justify-center"
-            onClick={() => {
-              pauseAutoScroll();
-              scrollByAmount("left");
-            }}
-            aria-label="Scroll left"
-          >
-            <ChevronLeft size={16} />
-          </button>
-
           <div
-            className="overflow-hidden py-2 flex-1"
-            onTouchStart={pauseAutoScroll}
-            onTouchEnd={resumeAutoScroll}
+            ref={trackRef}
+            className="flex items-center w-max will-change-transform"
           >
-            <div
-              ref={trackRef}
-              className="flex items-center gap-4 w-max will-change-transform"
-            >
-              {[...cards, ...cards].map((card, i) => (
-                <div
-                  key={`${card.symbol}-${i}`}
-                  className="pt-market-card flex items-center gap-2 flex-shrink-0"
+            {[...cards, ...cards].map((card, i) => (
+              <div
+                key={`${card.symbol}-${i}`}
+                className="flex items-center flex-shrink-0 whitespace-nowrap"
+              >
+                {i > 0 && <span className="h-3.5 w-px bg-gray-200 mx-4" aria-hidden="true" />}
+                <span className="text-[12px] font-normal text-[#4B5563]">
+                  {card.symbol}
+                </span>
+                <span className="ml-2 text-[12px] font-bold text-[#111111] tabular-nums">
+                  {card.value}
+                </span>
+                <span
+                  className={`ml-1.5 inline-flex items-center gap-0.5 text-[11.5px] font-semibold tabular-nums ${
+                    card.change >= 0 ? "text-[#059669]" : "text-[#DC2626]"
+                  }`}
                 >
-                  <span className="text-xs text-gray-400 font-medium truncate">
-                    {card.symbol}
-                  </span>
-
-                  <span className="text-sm font-semibold">
-                    {card.value}
-                  </span>
-
-                  <span
-                    className={`flex items-center gap-0.5 text-xs font-medium ${
-                      card.change >= 0
-                        ? "pt-market-card-positive"
-                        : "pt-market-card-negative"
-                    }`}
-                  >
-                    {card.change >= 0 ? (
-                      <TrendingUp size={11} />
-                    ) : (
-                      <TrendingDown size={11} />
-                    )}
-
-                    {card.change >= 0 ? "+" : ""}
-                    {card.change}%
-                  </span>
-                </div>
-              ))}
-            </div>
+                  <span className="text-[8px] leading-none">{card.change >= 0 ? "▲" : "▼"}</span>
+                  {card.change >= 0 ? "+" : ""}
+                  {card.change}%
+                </span>
+              </div>
+            ))}
           </div>
-
-          <button
-            type="button"
-            className="pt-securities-scroll-arrow hidden sm:flex items-center justify-center"
-            onClick={() => {
-              pauseAutoScroll();
-              scrollByAmount("right");
-            }}
-            aria-label="Scroll right"
-          >
-            <ChevronRight size={16} />
-          </button>
         </div>
       </div>
 
-            {showSecurities && <MegaMenu onPick={closeMenu} />}
+      {showSecurities && <MegaMenu onPick={closeMenu} />}
     </div>
   );
 }

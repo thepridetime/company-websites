@@ -8,6 +8,7 @@ import {
   Crown,
   LogOut,
   BookOpen,
+  Menu,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { searchIndex } from "../data/searchIndex";
@@ -83,8 +84,8 @@ const SUB_NAV_ITEMS: SubNavItem[] = [
     matchPaths: ["/ceospotlight", "/leadership-governance", "/leadership"],
   },
   {
-    id: "magazines",
-    label: "Magazines",
+    id: "magazine",
+    label: "Magazine",
     path: "/magazine",
     matchPaths: ["/magazine"],
   },
@@ -109,6 +110,7 @@ export function Header() {
   const [dropdownLeft, setDropdownLeft] = useState<number>(0);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [accountDrawerOpen, setAccountDrawerOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -155,6 +157,7 @@ export function Header() {
     setOpenDropdown(null);
     setUserMenuOpen(false);
     setSearchOpen(false);
+    setMobileMenuOpen(false);
     setSearchQuery("");
   }, [location.pathname]);
 
@@ -190,16 +193,30 @@ export function Header() {
 
   return (
     <header ref={headerRef} className="w-full sticky top-0 z-50 bg-white shadow-xs">
-      {/* ROW 1: COMPACT BLACK MASTHEAD (56px) */}
-      <div className="w-full bg-black text-white h-[56px]">
-        <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-full grid grid-cols-[1fr_auto_1fr] items-center">
-          {/* Left: Spacer to keep masthead centered */}
-          <div className="flex items-center justify-start" />
+      {/* ROW 1: COMPACT BLACK MASTHEAD (64px) */}
+      <div className="w-full bg-black text-white h-[64px]">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-full grid grid-cols-[1fr_auto_1fr] items-center">
+          {/* Left: Hamburger Menu Icon */}
+          <div className="flex items-center justify-start">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen((prev) => !prev);
+                setOpenDropdown(null);
+                setSearchOpen(false);
+              }}
+              aria-label="Open navigation menu"
+              aria-expanded={mobileMenuOpen}
+              className="inline-flex items-center justify-center p-1.5 text-white hover:text-[#ED1C24] transition-colors cursor-pointer"
+            >
+              {mobileMenuOpen ? <X size={21} strokeWidth={2} /> : <Menu size={21} strokeWidth={2} />}
+            </button>
+          </div>
 
           {/* Center: THE PRIDE TIMES™ */}
           <Link to="/" className="flex items-start justify-center select-none">
             <span
-              className="text-[24px] sm:text-[32px] md:text-[38px] font-extrabold leading-none tracking-[-0.02em] whitespace-nowrap"
+              className="text-[26px] sm:text-[36px] md:text-[42px] font-extrabold leading-none tracking-[-0.02em] whitespace-nowrap"
               style={{ fontFamily: SERIF }}
             >
               <span className="text-white">THE </span>
@@ -223,10 +240,10 @@ export function Header() {
               aria-expanded={searchOpen}
               className="inline-flex items-center justify-center p-1.5 text-white hover:text-[#ED1C24] transition-colors cursor-pointer"
             >
-              <Search size={21} strokeWidth={2} />
+              <Search size={19} strokeWidth={2} />
             </button>
 
-            <span className="mx-3 sm:mx-4 h-5 w-px bg-white/40" aria-hidden="true" />
+            <span className="mx-3.5 sm:mx-4 h-5 w-px bg-white/35" aria-hidden="true" />
 
             {isSignedIn ? (
               <div className="relative">
@@ -293,7 +310,7 @@ export function Header() {
             ) : (
               <Link
                 to="/signup"
-                className="inline-flex items-center justify-center rounded-[3px] bg-[#DC141C] hover:bg-[#B91C1C] px-3.5 sm:px-4 py-1.5 text-[12.5px] font-bold tracking-wide text-white transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center rounded-[3px] bg-[#DC141C] hover:bg-[#B91C1C] px-5 py-2 text-[13px] font-bold tracking-wide text-white transition-colors whitespace-nowrap"
               >
                 Subscribe
               </Link>
@@ -302,13 +319,13 @@ export function Header() {
         </div>
       </div>
 
-      {/* ROW 2: WHITE CENTERED SUB-NAV (40px) */}
+      {/* ROW 2: WHITE CENTERED SUB-NAV (46px) */}
       <nav
         ref={navRef}
         aria-label="Primary sections"
-        className="relative w-full bg-white h-[40px] border-b border-[#E5E7EB]"
+        className="relative w-full bg-white h-[46px] border-b border-[#E5E7EB]"
       >
-        <div className="w-full max-w-[1400px] mx-auto px-4 h-full flex items-center justify-start sm:justify-center overflow-x-auto no-scrollbar">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-start sm:justify-center flex-nowrap overflow-x-auto no-scrollbar">
           {SUB_NAV_ITEMS.map((item, idx) => {
             const isActive = item.matchPaths.includes(location.pathname);
             const hasChildren = Boolean(item.children && item.children.length > 0);
@@ -317,7 +334,7 @@ export function Header() {
             return (
               <div key={item.id} className="flex items-center h-full shrink-0">
                 {idx > 0 && (
-                  <span className="h-3.5 w-px bg-gray-600 mx-4 sm:mx-5" aria-hidden="true" />
+                  <span className="h-3.5 w-px bg-gray-300 mx-5 sm:mx-7" aria-hidden="true" />
                 )}
 
                 {hasChildren ? (
@@ -325,17 +342,17 @@ export function Header() {
                     type="button"
                     onClick={(e) => handleToggleDropdown(item.id, e.currentTarget)}
                     aria-expanded={isDropOpen}
-                    className={`relative h-full inline-flex items-center gap-1 px-0 text-[13.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`relative h-full inline-flex items-center gap-2 px-1.5 text-[13.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       isActive || isDropOpen
-                        ? "text-[#111111] border-b-2 border-[#B91C1C]"
-                        : "text-[#111111] hover:text-[#B91C1C] border-b-2 border-transparent"
+                        ? "text-[#111111] border-b-[2.5px] border-[#B91C1C]"
+                        : "text-[#111111] hover:text-[#B91C1C] border-b-[2.5px] border-transparent"
                     }`}
                     style={{ fontFamily: SERIF }}
                   >
                     <span>{item.label}</span>
                     <ChevronDown
-                      size={12}
-                      className={`text-gray-700 transition-transform ${
+                      size={11}
+                      className={`text-gray-600 transition-transform ${
                         isDropOpen ? "rotate-180" : ""
                       }`}
                     />
@@ -343,10 +360,10 @@ export function Header() {
                 ) : (
                   <Link
                     to={item.path}
-                    className={`relative h-full inline-flex items-center px-0 text-[13.5px] font-semibold transition-colors whitespace-nowrap ${
+                    className={`relative h-full inline-flex items-center px-1.5 text-[13.5px] font-semibold transition-colors whitespace-nowrap ${
                       isActive
-                        ? "text-[#111111] border-b-2 border-[#B91C1C]"
-                        : "text-[#111111] hover:text-[#B91C1C] border-b-2 border-transparent"
+                        ? "text-[#111111] border-b-[2.5px] border-[#B91C1C]"
+                        : "text-[#111111] hover:text-[#B91C1C] border-b-[2.5px] border-transparent"
                     }`}
                     style={{ fontFamily: SERIF }}
                   >
@@ -461,6 +478,40 @@ export function Header() {
               </div>
             </div>
           )}
+        </div>
+      )}
+
+      {/* HAMBURGER NAVIGATION DRAWER */}
+      {mobileMenuOpen && (
+        <div className="w-full bg-white border-b border-gray-200 shadow-lg relative z-[95]">
+          <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-4 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-4">
+            {SUB_NAV_ITEMS.map((item) => (
+              <div key={item.id}>
+                <Link
+                  to={item.path}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block text-sm font-bold text-gray-900 hover:text-[#ED1C24] mb-1.5"
+                  style={{ fontFamily: SERIF }}
+                >
+                  {item.label}
+                </Link>
+                {item.children && (
+                  <div className="space-y-1">
+                    {item.children.map((child) => (
+                      <Link
+                        key={child.path}
+                        to={child.path}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="block text-xs text-gray-600 hover:text-[#ED1C24]"
+                      >
+                        {child.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
       )}
 
